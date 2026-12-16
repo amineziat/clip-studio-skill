@@ -1,0 +1,45 @@
+# Video and render outputs
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.gif
+frames/
+**/frames/
+renders/
+**/renders/
+episodes/*/out/
+episodes/*/draft/
+episodes/*/final/
+
+# Generated or recorded episode audio (voice and mixes)
+episodes/*/voice/*.wav
+episodes/*/voice/*.mp3
+episodes/*/sound/*.wav
+
+# Archives and big caches
+*.zip
+sfx_library/
+_search/
+
+# Secrets and local settings
+.env
+.env.*
+.secrets/
+*.pem
+*.key
+keyring_pass.cfg
+sessions.json
+credentials*.json
+token*.json
+
+# Python and logs
+__pycache__/
+*.pyc
+*.log
+node_modules/
+
+# Episodes (kept out of the skill repo)
+episodes/dr_fox/
