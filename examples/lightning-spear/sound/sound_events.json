@@ -1,0 +1,962 @@
+[
+ {
+  "t": 0.0,
+  "name": "ambience_empty_street",
+  "gain": -4,
+  "note": "P1 roof and street at purple dusk: wind before the storm, swallows, the town below"
+ },
+ {
+  "t": 0.0,
+  "name": "ambience_storm_wind",
+  "gain": 0,
+  "note": "P1 roof and street at purple dusk: wind before the storm, swallows, the town below"
+ },
+ {
+  "t": 0.0,
+  "name": "ambience_swallows_birds",
+  "gain": -6,
+  "note": "P1 roof and street at purple dusk: wind before the storm, swallows, the town below"
+ },
+ {
+  "t": 0.0,
+  "name": "whip_whoosh",
+  "pan": 0.1,
+  "note": "row 1, on \"nailed\": the hammer swings down (frame 0 is mid-swing; the swing starts in the loop hold)"
+ },
+ {
+  "t": 0.167,
+  "name": "hammer_on_anvil",
+  "pan": 0.1,
+  "note": "row 1, on \"nailed\": HAMMER HIT on the iron bracket, on \"nailed\""
+ },
+ {
+  "t": 0.2,
+  "name": "electric_spark_short",
+  "pan": 0.1,
+  "note": "row 1, on \"nailed\": the one cold spark jumps off the hit"
+ },
+ {
+  "t": 0.667,
+  "name": "light_hammer_tap_on_metal",
+  "pan": 0.1,
+  "note": "row 1, on \"iron\": second, lighter hammer tap seats the bracket"
+ },
+ {
+  "t": 1.0,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 2, on \"spear\": SIGNATURE GLINT born: the cold point on the forged tip"
+ },
+ {
+  "t": 1.4,
+  "name": "wood_plank_impact",
+  "pan": -0.6,
+  "note": "row 1, on \"top\": shutter 1 slams down the street below"
+ },
+ {
+  "t": 1.9,
+  "name": "wood_plank_impact",
+  "pan": 0.4,
+  "note": "row 1, on \"of\": shutter 2 slams"
+ },
+ {
+  "t": 2.167,
+  "name": "wooden_door_slam",
+  "pan": -0.2,
+  "note": "row 1, on \"church\": shutter 3 slams, further away"
+ },
+ {
+  "t": 2.367,
+  "name": "wings_flutter",
+  "pan": 0.3,
+  "note": "row 3, on \"tower\": swallows scatter from the belfry"
+ },
+ {
+  "t": 2.633,
+  "name": "bird_chirp",
+  "pan": -0.3,
+  "note": "row 3, on \"tower\": swallow call as they wheel off"
+ },
+ {
+  "t": 3.367,
+  "name": "whip_whoosh",
+  "pan": -0.5,
+  "note": "row 4, on \"terrified\": a line of washing yanked in through a window"
+ },
+ {
+  "t": 3.933,
+  "name": "wooden_door_slam",
+  "pan": 0.5,
+  "note": "row 4, on \"of\": a door pulled shut on a child"
+ },
+ {
+  "t": 4.367,
+  "name": "distant_thunder_rumble",
+  "pan": 0.0,
+  "note": "row 4, on \"lightning\": far rumble after the pale flash inside the cloud"
+ },
+ {
+  "t": 5.133,
+  "name": "hand_crank_wire",
+  "pan": 0.2,
+  "note": "row 5, on \"ran\": the wire runs off the coil"
+ },
+ {
+  "t": 5.767,
+  "name": "metal_click",
+  "pan": 0.1,
+  "note": "row 5, on \"wire\": wire hooked into the bracket eye"
+ },
+ {
+  "t": 7.3,
+  "name": "rope_slide",
+  "pan": 0.0,
+  "note": "row 6, on \"down\": he rides down the wall on the rope"
+ },
+ {
+  "t": 7.367,
+  "name": "light_hammer_tap_on_metal",
+  "pan": 0.2,
+  "note": "row 6, on \"down\": STAPLE hammered, storey 1"
+ },
+ {
+  "t": 7.733,
+  "name": "light_hammer_tap_on_metal",
+  "pan": 0.1,
+  "note": "row 6, on \"wall\": staple, storey 2"
+ },
+ {
+  "t": 8.033,
+  "name": "light_hammer_tap_on_metal",
+  "pan": 0.0,
+  "note": "row 6, on \"and\": staple, storey 3"
+ },
+ {
+  "t": 8.333,
+  "name": "light_hammer_tap_on_metal",
+  "pan": -0.1,
+  "note": "row 6, on \"into\": staple, storey 4"
+ },
+ {
+  "t": 8.633,
+  "name": "mud_suction",
+  "pan": 0.0,
+  "note": "row 7, on \"mud\": WIRE PUSHED INTO THE MUD, on \"mud\""
+ },
+ {
+  "t": 8.933,
+  "name": "chicken_cluck",
+  "pan": 0.5,
+  "note": "row 7, on \"mud\": the white hen walks up and stares (set-up for row 31)"
+ },
+ {
+  "t": 8.933,
+  "name": "mud_footstep",
+  "pan": 0.0,
+  "note": "row 7, on \"mud\": his foot stamps it in"
+ },
+ {
+  "t": 9.0,
+  "name": "ambience_storm_wind",
+  "gain": -10,
+  "note": "P3 church inside: room tone, dusk wind through the side door"
+ },
+ {
+  "t": 9.0,
+  "name": "room_tone",
+  "gain": 0,
+  "note": "P3 church inside: room tone, dusk wind through the side door"
+ },
+ {
+  "t": 9.033,
+  "name": "water_drip",
+  "pan": 0.3,
+  "note": "row 7, on \"mud\": the puddle shivers"
+ },
+ {
+  "t": 9.2,
+  "name": "soft_footstep",
+  "pan": -0.3,
+  "note": "row 8, on \"fat\": the Priest trots down the nave"
+ },
+ {
+  "t": 9.5,
+  "name": "soft_footstep",
+  "pan": -0.1,
+  "note": "row 8, on \"priest\": step"
+ },
+ {
+  "t": 9.533,
+  "name": "torch_flame_whoosh",
+  "pan": 0.0,
+  "note": "row 8, on \"priest\": CANDLES: flames lean as he passes"
+ },
+ {
+  "t": 9.8,
+  "name": "soft_footstep",
+  "pan": 0.1,
+  "note": "row 8, on \"who\": step"
+ },
+ {
+  "t": 10.267,
+  "name": "torch_flame_whoosh",
+  "pan": 0.3,
+  "note": "row 8, on \"the\": a second row of candles leans"
+ },
+ {
+  "t": 11.067,
+  "name": "xylophone_descending",
+  "pan": 0.0,
+  "note": "row 9, on \"pale\": the colour drains from his face like a glass emptying"
+ },
+ {
+  "t": 11.533,
+  "name": "small_chain_rattle",
+  "pan": -0.1,
+  "note": "row 9, on \"pale\": both fists grab the rosary"
+ },
+ {
+  "t": 12.4,
+  "name": "torch_flame_whoosh",
+  "pan": 0.2,
+  "note": "row 10, on \"lightning\": the candle he shields ducks"
+ },
+ {
+  "t": 14.333,
+  "name": "rubber_band_twang",
+  "pan": 0.2,
+  "note": "row 11, on \"wouldn't\": the Mason tugs the wire: it twangs"
+ },
+ {
+  "t": 15.133,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 11, on \"down\": the spear far above answers with a tiny ring"
+ },
+ {
+  "t": 15.267,
+  "name": "soft_footstep",
+  "pan": 0.3,
+  "note": "row 11, on \"down\": he walks out into the dusk"
+ },
+ {
+  "t": 15.367,
+  "name": "ambience_forest_birds",
+  "gain": -4,
+  "note": "P4 rival hill, bright morning: hill birds, light wind"
+ },
+ {
+  "t": 15.367,
+  "name": "ambience_morning_birds",
+  "gain": 0,
+  "note": "P4 rival hill, bright morning: hill birds, light wind"
+ },
+ {
+  "t": 15.367,
+  "name": "ambience_storm_wind",
+  "gain": -10,
+  "note": "P4 rival hill, bright morning: hill birds, light wind"
+ },
+ {
+  "t": 15.6,
+  "name": "deep_whoosh",
+  "pan": -0.2,
+  "note": "row 12, on \"other\": camera flies up the white tower"
+ },
+ {
+  "t": 18.333,
+  "name": "chain_pulley",
+  "pan": 0.3,
+  "note": "row 13, on \"white\": the rope crane hauls the gold angel up"
+ },
+ {
+  "t": 19.467,
+  "name": "metal_impact",
+  "pan": 0.0,
+  "note": "row 13, on \"angel\": THE ANGEL SEATS on the peak, on \"angel\""
+ },
+ {
+  "t": 19.5,
+  "name": "magic_twinkle",
+  "pan": 0.2,
+  "note": "row 13, on \"angel\": the angel flashes gold as it seats"
+ },
+ {
+  "t": 19.9,
+  "name": "crowd_cheer_distant",
+  "pan": -0.2,
+  "note": "row 13, on \"angel\": the hill cheers, the Rival bows"
+ },
+ {
+  "t": 20.0,
+  "name": "ambience_morning_birds",
+  "gain": -6,
+  "note": "P5 bell chamber, morning: wind through the arches, birds outside"
+ },
+ {
+  "t": 20.0,
+  "name": "ambience_storm_wind",
+  "gain": 0,
+  "note": "P5 bell chamber, morning: wind through the arches, birds outside"
+ },
+ {
+  "t": 21.067,
+  "name": "bell_tap",
+  "pan": 0.0,
+  "note": "row 14, on \"bell\": the Ringer TAPS the bell with a knuckle"
+ },
+ {
+  "t": 21.133,
+  "name": "bell_hum",
+  "pan": 0.0,
+  "note": "row 14, on \"bell\": the HUM of the biggest bell"
+ },
+ {
+  "t": 21.767,
+  "name": "short_whoosh",
+  "pan": 0.3,
+  "note": "row 14, on \"land\": the hum blows his cap off"
+ },
+ {
+  "t": 22.033,
+  "name": "ambience_forest_birds",
+  "gain": -13,
+  "note": "P2 market at golden noon: market crowd"
+ },
+ {
+  "t": 22.033,
+  "name": "ambience_market_crowd",
+  "gain": 0,
+  "note": "P2 market at golden noon: market crowd"
+ },
+ {
+  "t": 22.767,
+  "name": "man_laugh",
+  "pan": -0.4,
+  "note": "row 15, on \"laughed\": THE MARKET LAUGHS: man by the stall"
+ },
+ {
+  "t": 22.867,
+  "name": "hard_laugh",
+  "pan": 0.5,
+  "note": "row 15, on \"laughed\": a woman doubles over"
+ },
+ {
+  "t": 23.0,
+  "name": "silly_laugh",
+  "pan": 0.1,
+  "note": "row 15, on \"laughed\": one more silly laugh on its own beat"
+ },
+ {
+  "t": 23.533,
+  "name": "mouth_pop",
+  "pan": 0.0,
+  "note": "row 15, on \"toothpick\": the olive on its toothpick lines up with the far spear"
+ },
+ {
+  "t": 24.667,
+  "name": "crowd_footsteps",
+  "pan": 0.3,
+  "note": "row 16, on \"climbed\": the whole market streams out up the white road"
+ },
+ {
+  "t": 25.567,
+  "name": "ball_bounce",
+  "pan": -0.2,
+  "note": "row 16, on \"hill\": one dropped orange lands"
+ },
+ {
+  "t": 25.667,
+  "name": "small_object_rolling",
+  "pan": -0.1,
+  "note": "row 16, on \"hill\": and rolls to the Mason's foot"
+ },
+ {
+  "t": 25.967,
+  "name": "ambience_drizzle_on_umbrella",
+  "gain": 0,
+  "note": "P2 arcade, spring drizzle: drizzle on awnings, people under the arcade"
+ },
+ {
+  "t": 25.967,
+  "name": "ambience_market_crowd",
+  "gain": -8,
+  "note": "P2 arcade, spring drizzle: drizzle on awnings, people under the arcade"
+ },
+ {
+  "t": 26.133,
+  "name": "deep_whoosh",
+  "pan": 0.0,
+  "note": "row 17, on \"storms\": time pass: noon to spring"
+ },
+ {
+  "t": 26.7,
+  "name": "distant_thunder_rumble",
+  "pan": -0.3,
+  "note": "row 17, on \"came\": THE STORMS CAME: far roll over the plain"
+ },
+ {
+  "t": 27.567,
+  "name": "water_drip",
+  "pan": 0.3,
+  "note": "row 17, on \"spring\": drizzle begins on the fountain"
+ },
+ {
+  "t": 30.633,
+  "name": "distant_thunder_rumble",
+  "pan": 0.2,
+  "note": "row 18, on \"thunder\": TEN seconds after the flash: a soft far rumble, everybody breathes out"
+ },
+ {
+  "t": 30.833,
+  "name": "single_water_drop",
+  "pan": -0.3,
+  "note": "row 18, on \"thunder\": the puddles tremble"
+ },
+ {
+  "t": 31.233,
+  "name": "ambience_drizzle_on_umbrella",
+  "gain": 0,
+  "note": "P1b church steps: drizzle easing, birds coming back"
+ },
+ {
+  "t": 31.233,
+  "name": "ambience_morning_birds",
+  "gain": -3,
+  "note": "P1b church steps: drizzle easing, birds coming back"
+ },
+ {
+  "t": 31.567,
+  "name": "church_bell_distant",
+  "pan": -0.3,
+  "note": "row 19, on \"bell\": THE GREAT BELL swings in the marble arches (far)"
+ },
+ {
+  "t": 32.767,
+  "name": "church_bell_distant",
+  "pan": -0.3,
+  "note": "row 19, on \"left\": its second swing as the storm leaves"
+ },
+ {
+  "t": 32.833,
+  "name": "magic_twinkle",
+  "pan": -0.2,
+  "note": "row 19, on \"left\": the sunbeam lands on the gold angel"
+ },
+ {
+  "t": 33.867,
+  "name": "soft_pat",
+  "pan": 0.2,
+  "note": "row 20, on \"smiled\": the Priest pats the Mason's shoulder"
+ },
+ {
+  "t": 36.067,
+  "name": "single_water_drop",
+  "pan": 0.0,
+  "note": "row 20, on \"off\": a cold drop on the spear tip"
+ },
+ {
+  "t": 36.133,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 20, on \"off\": the drop glints: the signature light"
+ },
+ {
+  "t": 36.233,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P6 vineyard ridge, summer: rain in sheets, wind"
+ },
+ {
+  "t": 36.233,
+  "name": "ambience_rain_in_trees",
+  "gain": -4,
+  "note": "P6 vineyard ridge, summer: rain in sheets, wind"
+ },
+ {
+  "t": 36.233,
+  "name": "ambience_storm_wind",
+  "gain": -7,
+  "note": "P6 vineyard ridge, summer: rain in sheets, wind"
+ },
+ {
+  "t": 37.233,
+  "name": "thunder_clap",
+  "pan": 0.3,
+  "note": "row 21, on \"five\": FIVE seconds: a nearer, brighter thunder"
+ },
+ {
+  "t": 38.767,
+  "name": "thunder_crack",
+  "pan": 0.2,
+  "note": "row 22, on \"split\": THE BOLT SPLITS THE TREE, on \"split\""
+ },
+ {
+  "t": 38.767,
+  "name": "tree_trunk_crack",
+  "pan": 0.2,
+  "note": "row 22, on \"split\": the trunk cracks down the middle"
+ },
+ {
+  "t": 39.333,
+  "name": "wood_crash",
+  "pan": 0.3,
+  "note": "row 22, on \"two\": the halves fall apart"
+ },
+ {
+  "t": 39.4,
+  "name": "small_fire_crackle",
+  "pan": 0.3,
+  "note": "row 22, on \"two\": the halves burn in the rain"
+ },
+ {
+  "t": 39.667,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P5 bell chamber in the storm: rain and wind through the arches"
+ },
+ {
+  "t": 39.667,
+  "name": "ambience_storm_wind",
+  "gain": -2,
+  "note": "P5 bell chamber in the storm: rain and wind through the arches"
+ },
+ {
+  "t": 39.933,
+  "name": "thunder_clap",
+  "pan": -0.4,
+  "note": "row 23, on \"bell\": white flash through the arches"
+ },
+ {
+  "t": 40.233,
+  "name": "rope_grip_twist",
+  "pan": 0.0,
+  "note": "row 23, on \"ringer\": he hauls the rope with both fists"
+ },
+ {
+  "t": 40.367,
+  "name": "church_bell_ring",
+  "pan": 0.0,
+  "note": "row 23, on \"rang\": THE GIANT BELL swings"
+ },
+ {
+  "t": 41.367,
+  "name": "short_whoosh",
+  "pan": 0.0,
+  "note": "row 23, on \"left\": the bell swings back: his FEET LEAVE THE FLOOR"
+ },
+ {
+  "t": 41.6,
+  "name": "church_bell_ring",
+  "pan": 0.1,
+  "note": "row 23, on \"left\": the swing that lifts him"
+ },
+ {
+  "t": 41.933,
+  "name": "rope_grip_twist",
+  "pan": 0.0,
+  "note": "row 23, on \"floor\": the rope creaks as he hangs"
+ },
+ {
+  "t": 42.4,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P2 square, autumn night storm: rain on stone, wind"
+ },
+ {
+  "t": 42.4,
+  "name": "ambience_storm_wind",
+  "gain": -4,
+  "note": "P2 square, autumn night storm: rain on stone, wind"
+ },
+ {
+  "t": 43.267,
+  "name": "distant_thunder_rumble",
+  "pan": -0.2,
+  "note": "row 24, on \"night\": the autumn night storm opens"
+ },
+ {
+  "t": 44.167,
+  "name": "thunder_crack",
+  "pan": -0.1,
+  "note": "row 24, on \"one\": ONE: flash and thunder almost together"
+ },
+ {
+  "t": 44.267,
+  "name": "wood_plank_impact",
+  "pan": -0.5,
+  "note": "row 24, on \"one\": every shutter bangs: 1"
+ },
+ {
+  "t": 44.4,
+  "name": "wooden_door_slam",
+  "pan": 0.4,
+  "note": "row 24, on \"one\": shutter 2"
+ },
+ {
+  "t": 44.533,
+  "name": "wood_plank_impact",
+  "pan": -0.2,
+  "note": "row 24, on \"one\": shutter 3"
+ },
+ {
+  "t": 44.6,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P4 cypress road, night storm: rain in the trees"
+ },
+ {
+  "t": 44.6,
+  "name": "ambience_rain_in_trees",
+  "gain": -3,
+  "note": "P4 cypress road, night storm: rain in the trees"
+ },
+ {
+  "t": 44.6,
+  "name": "ambience_storm_wind",
+  "gain": -5,
+  "note": "P4 cypress road, night storm: rain in the trees"
+ },
+ {
+  "t": 44.733,
+  "name": "wood_plank_impact",
+  "pan": 0.6,
+  "note": "row 24, on \"one\": shutter 4"
+ },
+ {
+  "t": 45.133,
+  "name": "rope_slide",
+  "pan": 0.0,
+  "note": "row 25, on \"dropped\": he DROPS THE ROPE"
+ },
+ {
+  "t": 46.133,
+  "name": "cartoon_running_feet",
+  "pan": 0.2,
+  "note": "row 25, on \"ran\": and RUNS down the cypress road"
+ },
+ {
+  "t": 46.267,
+  "name": "heavy_splash",
+  "pan": 0.3,
+  "note": "row 25, on \"ran\": feet through the puddles"
+ },
+ {
+  "t": 46.6,
+  "name": "church_bell_distant",
+  "pan": -0.3,
+  "note": "row 25, on \"ran\": the loose rope: the bell tolls once by itself"
+ },
+ {
+  "t": 46.667,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P8 both hills wide, night storm: wind high, rain"
+ },
+ {
+  "t": 46.667,
+  "name": "ambience_storm_wind",
+  "gain": -1,
+  "note": "P8 both hills wide, night storm: wind high, rain"
+ },
+ {
+  "t": 47.333,
+  "name": "electric_arc_buzz",
+  "pan": 0.0,
+  "note": "row 26, on \"lightning\": the slow bolt grows down, three trial branches, choosing"
+ },
+ {
+  "t": 48.533,
+  "name": "distant_thunder_rumble",
+  "pan": 0.3,
+  "note": "row 26, on \"easiest\": the cloud groans while it chooses"
+ },
+ {
+  "t": 50.133,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 27, on \"iron\": the chain lights: spear tip"
+ },
+ {
+  "t": 50.433,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 27, on \"wire\": bracket"
+ },
+ {
+  "t": 50.767,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 27, on \"was\": wire down the wall"
+ },
+ {
+  "t": 51.133,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 27, on \"road\": foot in the earth: the ROAD"
+ },
+ {
+  "t": 52.033,
+  "name": "low_boom",
+  "pan": 0.0,
+  "note": "row 28, on \"bolt\": the whole town shakes"
+ },
+ {
+  "t": 52.033,
+  "name": "metallic_riser",
+  "pan": 0.0,
+  "note": "row 28, on \"bolt\": the air tightens into the strike (peak on \"bolt\")"
+ },
+ {
+  "t": 52.033,
+  "name": "thunder_crack",
+  "pan": 0.0,
+  "note": "row 28, on \"bolt\": THE BOLT HITS THE SPEAR TIP"
+ },
+ {
+  "t": 52.3,
+  "name": "electric_arc_long",
+  "pan": 0.0,
+  "note": "row 28, on \"ran\": it RACES DOWN THE WIRE: crackle"
+ },
+ {
+  "t": 52.6,
+  "name": "welding_sparks",
+  "pan": 0.0,
+  "note": "row 28, on \"down\": staple by staple: hiss and spit"
+ },
+ {
+  "t": 53.233,
+  "name": "electric_arc",
+  "pan": 0.0,
+  "note": "row 29, on \"past\": PAST the windows: inside the candles do not flicker (crackle heard through the stone)"
+ },
+ {
+  "t": 54.167,
+  "name": "ambience_rain",
+  "gain": -6,
+  "note": "P7 wire foot macro, night: rain on mud close"
+ },
+ {
+  "t": 54.167,
+  "name": "ambience_rain_in_trees",
+  "gain": 0,
+  "note": "P7 wire foot macro, night: rain on mud close"
+ },
+ {
+  "t": 54.167,
+  "name": "ambience_storm_wind",
+  "gain": -8,
+  "note": "P7 wire foot macro, night: rain on mud close"
+ },
+ {
+  "t": 54.567,
+  "name": "sizzle",
+  "pan": 0.0,
+  "note": "row 30, on \"wet\": into the WET EARTH: hiss"
+ },
+ {
+  "t": 55.167,
+  "name": "electric_spark_short",
+  "pan": 0.0,
+  "note": "row 31, on \"blue\": BLUE FLASH: the spark dives into the mud"
+ },
+ {
+  "t": 56.2,
+  "name": "steam_hiss",
+  "pan": 0.0,
+  "note": "row 31, on \"puff\": PUFF OF STEAM pops from the puddle"
+ },
+ {
+  "t": 56.233,
+  "name": "blow_out_breath",
+  "pan": 0.0,
+  "note": "row 31, on \"puff\": the steam ball"
+ },
+ {
+  "t": 57.333,
+  "name": "chicken_wing_flap",
+  "pan": 0.4,
+  "note": "row 31, on \"angry\": the hen's feathers blow out into a ball"
+ },
+ {
+  "t": 58.067,
+  "name": "bird_squawk",
+  "pan": 0.4,
+  "note": "row 31, on \"chicken\": ONE ANGRY HEN SQUAWK (in the gap after \"chicken\")"
+ },
+ {
+  "t": 58.233,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P4 marble tower, night storm"
+ },
+ {
+  "t": 58.233,
+  "name": "ambience_storm_wind",
+  "gain": -2,
+  "note": "P4 marble tower, night storm"
+ },
+ {
+  "t": 58.667,
+  "name": "electric_arc_sliding",
+  "pan": -0.2,
+  "note": "row 32, on \"found\": the second bolt's fingers slide over the smooth marble"
+ },
+ {
+  "t": 60.067,
+  "name": "smash",
+  "pan": 0.0,
+  "note": "row 33, on \"smashed\": the angel jumps off its peak"
+ },
+ {
+  "t": 60.067,
+  "name": "thunder_crack",
+  "pan": 0.0,
+  "note": "row 33, on \"smashed\": IT SMASHES the gold angel"
+ },
+ {
+  "t": 60.133,
+  "name": "metal_debris_crash",
+  "pan": 0.2,
+  "note": "row 33, on \"smashed\": gold scraps clatter"
+ },
+ {
+  "t": 60.167,
+  "name": "welding_sparks",
+  "pan": -0.2,
+  "note": "row 33, on \"smashed\": shower of sparks"
+ },
+ {
+  "t": 60.633,
+  "name": "spring_boing",
+  "pan": 0.1,
+  "note": "row 33, on \"gold\": the trumpet bends like a noodle"
+ },
+ {
+  "t": 60.933,
+  "name": "ice_crack",
+  "pan": 0.0,
+  "note": "row 33, on \"angel\": a black crack runs down the marble"
+ },
+ {
+  "t": 61.333,
+  "name": "ambience_rain",
+  "gain": 0,
+  "note": "P2 square at night, the storm passing: rain thinning"
+ },
+ {
+  "t": 61.333,
+  "name": "ambience_storm_wind",
+  "gain": -3,
+  "note": "P2 square at night, the storm passing: rain thinning"
+ },
+ {
+  "t": 61.6,
+  "name": "metal_ting_glint",
+  "pan": 0.5,
+  "note": "row 34, on \"perfect\": one cold spark on the hero spear, near hill"
+ },
+ {
+  "t": 62.3,
+  "name": "big_fire_roar",
+  "pan": -0.4,
+  "note": "row 34, on \"burned\": THE PERFECT TOWER BURNS like a candle, far hill"
+ },
+ {
+  "t": 63.567,
+  "name": "whip_whoosh",
+  "pan": 0.1,
+  "note": "row 34, on \"candle\": the Rival's hat slides off"
+ },
+ {
+  "t": 63.633,
+  "name": "ambience_forest_birds",
+  "gain": -6,
+  "note": "P9 church yard, rose dawn: dawn birds, the hen house, drips"
+ },
+ {
+  "t": 63.633,
+  "name": "ambience_hen_house",
+  "gain": -4,
+  "note": "P9 church yard, rose dawn: dawn birds, the hen house, drips"
+ },
+ {
+  "t": 63.633,
+  "name": "ambience_morning_birds",
+  "gain": 0,
+  "note": "P9 church yard, rose dawn: dawn birds, the hen house, drips"
+ },
+ {
+  "t": 64.8,
+  "name": "metal_clank",
+  "pan": 0.2,
+  "note": "row 35, on \"ordered\": the Priest's armful of small iron spears clanks"
+ },
+ {
+  "t": 65.667,
+  "name": "metal_ting_glint",
+  "pan": -0.5,
+  "note": "row 35, on \"every\": house spear catches the dawn"
+ },
+ {
+  "t": 66.033,
+  "name": "metal_ting_glint",
+  "pan": -0.2,
+  "note": "row 35, on \"roof\": barn spear"
+ },
+ {
+  "t": 66.333,
+  "name": "metal_ting_glint",
+  "pan": 0.2,
+  "note": "row 35, on \"he\": well-roof spear"
+ },
+ {
+  "t": 66.6,
+  "name": "metal_ting_glint",
+  "pan": 0.5,
+  "note": "row 35, on \"owned\": dovecote spear"
+ },
+ {
+  "t": 67.867,
+  "name": "hammer_on_wood",
+  "pan": 0.0,
+  "note": "row 36, on \"coop\": HAMMER TAP on the chicken coop spear, on \"coop\""
+ },
+ {
+  "t": 67.9,
+  "name": "light_hammer_tap_on_metal",
+  "pan": 0.0,
+  "note": "row 36, on \"coop\": iron answers under the hammer"
+ },
+ {
+  "t": 68.4,
+  "name": "chicken_cluck",
+  "pan": 0.4,
+  "note": "row 36, on \"coop\": HOLD ACCENT 68.4 s: the hen beside him, one tiny cluck on his smug look to camera"
+ },
+ {
+  "t": 69.0,
+  "name": "ambience_rain",
+  "gain": -12,
+  "note": "P9b the fly up the tower wall and wire (film f2070 = 69.0 s to the loop): storm wall bed and a low wind that RISE with the camera"
+ },
+ {
+  "t": 69.0,
+  "name": "ambience_storm_wind",
+  "gain": 0,
+  "note": "P9b the fly up the tower wall and wire (film f2070 = 69.0 s to the loop): storm wall bed and a low wind that RISE with the camera"
+ },
+ {
+  "t": 70.267,
+  "name": "metal_ting_glint",
+  "pan": 0.0,
+  "note": "row 36, on \"coop\": v3: the camera LANDS on the big spear tip (f2108): one soft metallic ting on the spear"
+ },
+ {
+  "t": 70.4,
+  "name": "distant_thunder_rumble",
+  "pan": 0.0,
+  "note": "row 36, on \"coop\": v3: low far thunder roll from f2112, carried across the loop into frame 0"
+ }
+]
