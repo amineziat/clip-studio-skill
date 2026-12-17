@@ -648,8 +648,8 @@
       1.25
      ],
      "aim": [
-      1.08,
-      12.06,
+      0.54,
+      12.32,
       1.7
      ],
      "lens": 24,
@@ -669,16 +669,16 @@
       "experts"
      ],
      "pos": [
-      -1.19,
-      3.69,
-      2.6
+      -1.7,
+      3.38,
+      2.1
      ],
      "aim": [
-      0.1,
-      10.56,
+      0.64,
+      10.43,
       1.3
      ],
-     "lens": 24,
+     "lens": 28,
      "subject": "rows",
      "framing": "W",
      "shows": [
@@ -781,8 +781,8 @@
       1.2
      ],
      "aim": [
-      102.6,
-      2.6,
+      102.22,
+      3.06,
       1.45
      ],
      "lens": 24,
@@ -806,8 +806,8 @@
       1.45
      ],
      "aim": [
-      102.1,
-      2.65,
+      102.22,
+      2.49,
       1.2
      ],
      "lens": 24,
@@ -955,13 +955,13 @@
       "sends"
      ],
      "pos": [
-      0.26,
-      -3.72,
+      -0.2,
+      -3.53,
       1.25
      ],
      "aim": [
-      -0.69,
-      -0.09,
+      -1.27,
+      -0.24,
       1.35
      ],
      "lens": 24,
@@ -981,13 +981,13 @@
       "mind"
      ],
      "pos": [
-      0.15,
-      1.2,
+      0.3,
+      1.8,
       2.15
      ],
      "aim": [
-      0.7,
-      8.49,
+      1.5,
+      8.42,
       1.2
      ],
      "lens": 24,
@@ -1026,11 +1026,11 @@
       1.7
      ],
      "aim": [
-      -0.6,
-      6.3,
+      -0.33,
+      6.6,
       0.95
      ],
-     "lens": 24,
+     "lens": 21,
      "subject": "exp4",
      "framing": "W",
      "shows": [
@@ -1038,7 +1038,8 @@
       "exp4",
       "exp1"
      ],
-     "hold": 0.5
+     "hold": 0.5,
+     "creep": 0.0012
     },
     {
      "at": [
@@ -1088,7 +1089,7 @@
       "rows",
       "hall_clock"
      ],
-     "hold": 0.3,
+     "hold": 0.24,
      "travel": 1.5
     },
     {
@@ -1098,7 +1099,7 @@
      "pos": [
       -0.2,
       5.27,
-      3.25
+      2.6
      ],
      "aim": [
       0.4,
@@ -1200,13 +1201,13 @@
       2
      ],
      "pos": [
-      0.4,
-      12.7,
-      2.05
+      2.4,
+      12.5,
+      2.2
      ],
      "aim": [
-      -0.6,
-      4.63,
+      2.4,
+      6.0,
       1.0
      ],
      "lens": 24,
@@ -1299,16 +1300,16 @@
       "love"
      ],
      "pos": [
-      202.5,
-      4.95,
+      202.71,
+      4.61,
       1.45
      ],
      "aim": [
-      199.3,
-      3.0,
+      199.4,
+      2.83,
       1.0
      ],
-     "lens": 24,
+     "lens": 18,
      "subject": "exp6",
      "framing": "W",
      "shows": [
@@ -1317,23 +1318,24 @@
       "complainer"
      ],
      "hold": 0.5,
-     "travel": 1.0
+     "travel": 1.0,
+     "creep": 0.0012
     },
     {
      "at": [
       "complains"
      ],
      "pos": [
-      201.16,
-      4.96,
-      1.15
+      202.4,
+      4.4,
+      1.45
      ],
      "aim": [
-      199.3,
-      3.7,
+      200.5,
+      3.8,
       1.1
      ],
-     "lens": 24,
+     "lens": 28,
      "subject": "complainer",
      "framing": "W",
      "shows": [
@@ -1356,11 +1358,11 @@
       1.55
      ],
      "aim": [
-      299.48,
-      4.96,
+      299.1,
+      4.73,
       1.1
      ],
-     "lens": 24,
+     "lens": 21,
      "subject": "principal",
      "framing": "W",
      "shows": [
@@ -1375,16 +1377,16 @@
       "teachers"
      ],
      "pos": [
-      303.49,
-      0.77,
+      303.73,
+      0.95,
       1.45
      ],
      "aim": [
-      299.93,
-      5.63,
+      299.83,
+      5.56,
       1.05
      ],
-     "lens": 24,
+     "lens": 18,
      "subject": "teach2",
      "framing": "W",
      "shows": [
@@ -1393,7 +1395,8 @@
       "principal"
      ],
      "hold": 0.5,
-     "travel": 0.8
+     "travel": 0.8,
+     "creep": 0.0012
     },
     {
      "at": [
@@ -1427,8 +1430,8 @@
     {
      "at": 1462,
      "pos": [
-      0.3,
-      6.85,
+      0.03,
+      6.97,
       1.35
      ],
      "aim": [
@@ -1436,7 +1439,7 @@
       7.6,
       1.2
      ],
-     "lens": 26,
+     "lens": 30,
      "subject": "exp3",
      "framing": "M",
      "shows": [
@@ -1449,13 +1452,13 @@
       "how"
      ],
      "pos": [
-      -0.2,
-      6.0,
+      0.22,
+      6.27,
       1.6
      ],
      "aim": [
-      0.2,
-      11.4,
+      -0.6,
+      11.38,
       1.7
      ],
      "lens": 24,
@@ -1582,7 +1585,7 @@
      "pos": [
       -3.45,
       10.55,
-      1.6
+      1.95
      ],
      "aim": [
       0.4,
@@ -1603,16 +1606,16 @@
       "learning"
      ],
      "pos": [
-      -3.24,
-      10.66,
+      -2.77,
+      10.5,
       1.65
      ],
      "aim": [
-      -2.2,
-      7.55,
+      -2.39,
+      7.49,
       1.0
      ],
-     "lens": 24,
+     "lens": 21,
      "subject": "exp1",
      "framing": "W",
      "shows": [
@@ -1627,16 +1630,16 @@
       "survey"
      ],
      "pos": [
-      2.2,
-      11.6,
+      2.1,
+      11.99,
       2.3
      ],
      "aim": [
-      3.2,
-      7.9,
+      3.01,
+      7.85,
       1.1
      ],
-     "lens": 24,
+     "lens": 21,
      "subject": "researcher",
      "framing": "W",
      "shows": [
@@ -1653,15 +1656,15 @@
      ],
      "pos": [
       1.4,
-      10.6,
+      11.0,
       1.4
      ],
      "aim": [
-      1.4,
+      1.6,
       7.5,
       1.0
      ],
-     "lens": 45,
+     "lens": 42,
      "subject": "yes_expert",
      "framing": "M",
      "shows": [
@@ -1727,11 +1730,47 @@
  "highlights": [],
  "acts": [
   {
+   "who": "teach2",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach3",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "exp6",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
    "who": "exp3",
    "at": 0,
    "pos": [
     -1.4,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1743,7 +1782,7 @@
    "at": 0,
    "pos": [
     -2.2,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1755,7 +1794,7 @@
    "at": 0,
    "pos": [
     -3.0,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1767,7 +1806,7 @@
    "at": 0,
    "pos": [
     1.4,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1779,7 +1818,7 @@
    "at": 0,
    "pos": [
     2.2,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1791,7 +1830,7 @@
    "at": 0,
    "pos": [
     3.0,
-    7.55,
+    7.7,
     0
    ],
    "view": "front",
@@ -1803,7 +1842,7 @@
    "at": 0,
    "pos": [
     -1.4,
-    6.55,
+    6.7,
     0
    ],
    "view": "front",
@@ -1815,19 +1854,7 @@
    "at": 0,
    "pos": [
     -2.2,
-    6.55,
-    0
-   ],
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp6",
-   "at": 0,
-   "pos": [
-    1.4,
-    6.55,
+    6.7,
     0
    ],
    "view": "front",
@@ -1839,7 +1866,7 @@
    "at": 0,
    "pos": [
     2.2,
-    6.55,
+    6.7,
     0
    ],
    "view": "front",
@@ -1851,7 +1878,7 @@
    "at": 0,
    "pos": [
     3.0,
-    6.55,
+    6.7,
     0
    ],
    "view": "front",
@@ -1863,7 +1890,7 @@
    "at": 0,
    "pos": [
     -1.4,
-    5.55,
+    5.7,
     0
    ],
    "view": "front",
@@ -1875,7 +1902,7 @@
    "at": 0,
    "pos": [
     -2.2,
-    5.55,
+    5.7,
     0
    ],
    "view": "front",
@@ -1887,7 +1914,7 @@
    "at": 0,
    "pos": [
     1.4,
-    5.55,
+    5.7,
     0
    ],
    "view": "front",
@@ -1899,31 +1926,7 @@
    "at": 0,
    "pos": [
     2.2,
-    5.55,
-    0
-   ],
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "standard"
-  },
-  {
-   "who": "teach2",
-   "at": 0,
-   "pos": [
-    -1.4,
-    4.55,
-    0
-   ],
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "standard"
-  },
-  {
-   "who": "teach3",
-   "at": 0,
-   "pos": [
-    1.4,
-    4.55,
+    5.7,
     0
    ],
    "view": "front",
@@ -2464,7 +2467,7 @@
    "who": "researcher",
    "at": 522,
    "pos": [
-    102.45,
+    102.3,
     2.05,
     0
    ],
@@ -2541,8 +2544,8 @@
    "who": "researcher",
    "at": 1762,
    "pos": [
-    4.6,
-    9.0,
+    5.3,
+    8.4,
     0
    ],
    "move_s": 0.04,
@@ -2879,67 +2882,59 @@
    "note": "everyone stands and applauds"
   },
   {
-   "who": "exp6",
+   "who": "exp7",
    "at": 1104,
    "pose": "clap",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
-  },
-  {
-   "who": "exp7",
-   "at": 1098,
-   "pose": "clap",
-   "face": "k:excited",
    "note": "everyone stands and applauds"
   },
   {
    "who": "exp10",
-   "at": 1101,
+   "at": 1098,
    "pose": "clap",
-   "face": "k:happy",
+   "face": "k:excited",
    "note": "everyone stands and applauds"
   },
   {
    "who": "teach1",
-   "at": 1104,
+   "at": 1101,
    "pose": "clap",
-   "face": "k:excited",
+   "face": "k:happy",
    "note": "everyone stands and applauds"
   },
   {
    "who": "teach4",
-   "at": 1098,
+   "at": 1104,
    "pose": "clap",
-   "face": "k:happy",
+   "face": "k:excited",
    "note": "everyone stands and applauds"
   },
   {
    "who": "teach6",
-   "at": 1101,
+   "at": 1098,
    "pose": "clap",
-   "face": "k:excited",
+   "face": "k:happy",
    "note": "everyone stands and applauds"
   },
   {
    "who": "teach5",
-   "at": 1104,
-   "pose": "clap",
-   "face": "k:happy",
-   "note": "everyone stands and applauds"
-  },
-  {
-   "who": "teach2",
-   "at": 1098,
+   "at": 1101,
    "pose": "clap",
    "face": "k:excited",
    "note": "everyone stands and applauds"
   },
   {
-   "who": "teach3",
-   "at": 1101,
-   "pose": "clap",
+   "who": "exp6",
+   "at": 1142,
+   "pose": "sit_chair",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "sits back down"
+  },
+  {
+   "who": "exp7",
+   "at": 1144,
+   "pose": "sit_chair",
+   "face": "k:happy"
   },
   {
    "who": "exp9",
@@ -2997,12 +2992,6 @@
    "face": "k:concentrate"
   },
   {
-   "who": "exp6",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
    "who": "exp7",
    "at": 1178,
    "pose": "sit_chair",
@@ -3039,18 +3028,6 @@
    "face": "k:concentrate"
   },
   {
-   "who": "teach2",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach3",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
    "who": "complainer",
    "at": 0,
    "pos": [
@@ -3066,8 +3043,8 @@
    "who": "complainer",
    "at": 1180,
    "pos": [
-    199.1,
-    3.75,
+    200.7,
+    3.9000000000000004,
     0
    ],
    "move_s": 0.04,
@@ -3081,7 +3058,7 @@
    "at": 1180,
    "pos": [
     198.3,
-    3.75,
+    3.9000000000000004,
     0
    ],
    "move_s": 0.04,
@@ -3095,7 +3072,7 @@
    "at": 1180,
    "pos": [
     199.9,
-    3.75,
+    3.9000000000000004,
     0
    ],
    "move_s": 0.04,
@@ -3108,8 +3085,8 @@
    "who": "exp8",
    "at": 1180,
    "pos": [
-    200.7,
-    3.75,
+    199.1,
+    3.9000000000000004,
     0
    ],
    "move_s": 0.04,
@@ -3123,35 +3100,7 @@
    "at": 1180,
    "pos": [
     198.3,
-    2.65,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp5",
-   "at": 1180,
-   "pos": [
-    199.9,
-    2.65,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp9",
-   "at": 1180,
-   "pos": [
-    200.7,
-    2.65,
+    2.8000000000000003,
     0
    ],
    "move_s": 0.04,
@@ -3226,21 +3175,7 @@
    "at": 1330,
    "pos": [
     -1.4,
-    6.55,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp6",
-   "at": 1330,
-   "pos": [
-    1.4,
-    6.55,
+    6.7,
     0
    ],
    "move_s": 0.04,
@@ -3254,7 +3189,7 @@
    "at": 1330,
    "pos": [
     3.0,
-    7.55,
+    7.7,
     0
    ],
    "move_s": 0.04,
@@ -3268,35 +3203,7 @@
    "at": 1330,
    "pos": [
     3.0,
-    6.55,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp5",
-   "at": 1330,
-   "pos": [
-    -3.0,
-    7.55,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp9",
-   "at": 1330,
-   "pos": [
-    2.2,
-    7.55,
+    6.7,
     0
    ],
    "move_s": 0.04,
@@ -3321,7 +3228,7 @@
    "at": 1330,
    "pos": [
     297.6,
-    4.9,
+    5.0200000000000005,
     0
    ],
    "move_s": 0.04,
@@ -3335,7 +3242,7 @@
    "at": 1330,
    "pos": [
     298.9,
-    4.9,
+    5.0200000000000005,
     0
    ],
    "move_s": 0.04,
@@ -3349,7 +3256,7 @@
    "at": 1330,
    "pos": [
     301.1,
-    4.9,
+    5.0200000000000005,
     0
    ],
    "move_s": 0.04,
@@ -3363,7 +3270,7 @@
    "at": 1330,
    "pos": [
     297.6,
-    3.7,
+    3.8200000000000003,
     0
    ],
    "move_s": 0.04,
@@ -3377,7 +3284,7 @@
    "at": 1330,
    "pos": [
     298.9,
-    3.7,
+    3.8200000000000003,
     0
    ],
    "move_s": 0.04,
@@ -3391,7 +3298,7 @@
    "at": 1330,
    "pos": [
     301.1,
-    3.7,
+    3.8200000000000003,
     0
    ],
    "move_s": 0.04,
@@ -3405,7 +3312,7 @@
    "at": 1330,
    "pos": [
     302.4,
-    3.7,
+    3.8200000000000003,
     0
    ],
    "move_s": 0.04,
@@ -3419,7 +3326,7 @@
    "at": 1330,
    "pos": [
     302.4,
-    4.9,
+    5.0200000000000005,
     0
    ],
    "move_s": 0.04,
@@ -3519,7 +3426,7 @@
    "at": 1462,
    "pos": [
     -1.4,
-    5.55,
+    5.7,
     0
    ],
    "move_s": 0.04,
@@ -3532,36 +3439,30 @@
    "who": "teach2",
    "at": 1462,
    "pos": [
-    -1.4,
-    4.55,
+    900,
+    900,
     0
    ],
    "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
+   "linear": true
   },
   {
    "who": "teach3",
    "at": 1462,
    "pos": [
-    1.4,
-    4.55,
+    900,
+    900,
     0
    ],
    "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
+   "linear": true
   },
   {
    "who": "teach4",
    "at": 1462,
    "pos": [
     -2.2,
-    5.55,
+    5.7,
     0
    ],
    "move_s": 0.04,
@@ -3575,7 +3476,7 @@
    "at": 1462,
    "pos": [
     2.2,
-    5.55,
+    5.7,
     0
    ],
    "move_s": 0.04,
@@ -3589,7 +3490,7 @@
    "at": 1462,
    "pos": [
     1.4,
-    5.55,
+    5.7,
     0
    ],
    "move_s": 0.04,
@@ -3603,7 +3504,7 @@
    "at": 1462,
    "pos": [
     2.2,
-    6.55,
+    6.7,
     0
    ],
    "move_s": 0.04,
@@ -3617,7 +3518,7 @@
    "at": 1462,
    "pos": [
     -2.2,
-    7.55,
+    7.7,
     0
    ],
    "move_s": 0.04,
@@ -3671,7 +3572,7 @@
    "at": 1598,
    "pos": [
     400.0,
-    4.3,
+    4.12,
     0
    ],
    "move_s": 0.04,
@@ -3715,8 +3616,8 @@
    "who": "viewer",
    "at": 1678,
    "pos": [
-    500.0,
-    3.35,
+    499.8,
+    3.1,
     0
    ],
    "move_s": 0.04,
@@ -3757,7 +3658,7 @@
    "at": 1762,
    "pos": [
     3.8,
-    7.55,
+    7.7,
     0
    ],
    "move_s": 0.04,
@@ -3813,12 +3714,6 @@
    "pose": "sit_chair"
   },
   {
-   "who": "exp6",
-   "at": 1764,
-   "face": "k:happy",
-   "pose": "sit_chair"
-  },
-  {
    "who": "exp7",
    "at": 1765,
    "face": "k:happy",
@@ -3851,18 +3746,6 @@
   {
    "who": "teach5",
    "at": 1762,
-   "face": "k:happy",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "teach2",
-   "at": 1764,
-   "face": "k:happy",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "teach3",
-   "at": 1765,
    "face": "k:happy",
    "pose": "sit_chair"
   },
@@ -3941,6 +3824,681 @@
    "pose": "m:thumbs/A",
    "prop": null,
    "note": "ticks YES, nods proudly"
+  },
+  {
+   "who": "actor",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "actor",
+   "at": 120,
+   "visible": false
+  },
+  {
+   "who": "actor",
+   "at": 121,
+   "visible": true
+  },
+  {
+   "who": "actor",
+   "at": 567,
+   "visible": false
+  },
+  {
+   "who": "actor",
+   "at": 584,
+   "visible": true
+  },
+  {
+   "who": "actor",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "actor",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "actor",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "actor",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "researcher",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "researcher",
+   "at": 120,
+   "visible": false
+  },
+  {
+   "who": "researcher",
+   "at": 121,
+   "visible": true
+  },
+  {
+   "who": "researcher",
+   "at": 567,
+   "visible": false
+  },
+  {
+   "who": "researcher",
+   "at": 584,
+   "visible": true
+  },
+  {
+   "who": "researcher",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "researcher",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "complainer",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "complainer",
+   "at": 1180,
+   "visible": true
+  },
+  {
+   "who": "complainer",
+   "at": 1330,
+   "visible": false
+  },
+  {
+   "who": "principal",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "principal",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "principal",
+   "at": 1462,
+   "visible": false
+  },
+  {
+   "who": "yes_expert",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "yes_expert",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "yes_expert",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "yes_expert",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "chef",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "chef",
+   "at": 1598,
+   "visible": true
+  },
+  {
+   "who": "chef",
+   "at": 1678,
+   "visible": false
+  },
+  {
+   "who": "viewer",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "viewer",
+   "at": 1678,
+   "visible": true
+  },
+  {
+   "who": "viewer",
+   "at": 1762,
+   "visible": false
+  },
+  {
+   "who": "exp1",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp1",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp1",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp1",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp1",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "exp1",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp1",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp2",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp2",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp2",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp2",
+   "at": 1330,
+   "visible": false
+  },
+  {
+   "who": "exp2",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp2",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp2",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp3",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp3",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp3",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp3",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp3",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp3",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp3",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp4",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp4",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp4",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp4",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp4",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp4",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp4",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp5",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp5",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp5",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp5",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp5",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp5",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp5",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp6",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "exp6",
+   "at": 1180,
+   "visible": true
+  },
+  {
+   "who": "exp6",
+   "at": 1330,
+   "visible": false
+  },
+  {
+   "who": "exp7",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp7",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp7",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp7",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp7",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "exp7",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp7",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp8",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp8",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp8",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp8",
+   "at": 1330,
+   "visible": false
+  },
+  {
+   "who": "exp8",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp8",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp8",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp9",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp9",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp9",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp9",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "exp9",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp9",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "exp10",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "exp10",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "exp10",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "exp10",
+   "at": 1330,
+   "visible": false
+  },
+  {
+   "who": "exp10",
+   "at": 1462,
+   "visible": true
+  },
+  {
+   "who": "exp10",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "exp10",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "teach1",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "teach1",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "teach1",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "teach1",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "teach1",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach1",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "teach1",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "teach2",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "teach2",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach2",
+   "at": 1462,
+   "visible": false
+  },
+  {
+   "who": "teach3",
+   "at": 0,
+   "visible": false
+  },
+  {
+   "who": "teach3",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach3",
+   "at": 1462,
+   "visible": false
+  },
+  {
+   "who": "teach4",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "teach4",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "teach4",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "teach4",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "teach4",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach4",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "teach4",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "teach5",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "teach5",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "teach5",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "teach5",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "teach5",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach5",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "teach5",
+   "at": 1762,
+   "visible": true
+  },
+  {
+   "who": "teach6",
+   "at": 0,
+   "visible": true
+  },
+  {
+   "who": "teach6",
+   "at": 121,
+   "visible": false
+  },
+  {
+   "who": "teach6",
+   "at": 717,
+   "visible": true
+  },
+  {
+   "who": "teach6",
+   "at": 1180,
+   "visible": false
+  },
+  {
+   "who": "teach6",
+   "at": 1330,
+   "visible": true
+  },
+  {
+   "who": "teach6",
+   "at": 1598,
+   "visible": false
+  },
+  {
+   "who": "teach6",
+   "at": 1762,
+   "visible": true
   }
  ],
  "hand_at": [],

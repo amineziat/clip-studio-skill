@@ -21,7 +21,7 @@ export async function build(THREE, scene, film, ctx) {
     K.add(new THREE.SphereGeometry(.05, 14, 10), ctx.toon('#c8322c'.replace('#c8322c', '#7aa83a')), 'apple', 'plaster', V(.35, -.1, .81), g); F.books(-.4, .05, .76, 0, 6, g);
     cyl(.05, .1, .76, .8, .08, M.brass, 'globe_base', 'metal', g); K.add(new THREE.SphereGeometry(.17, 20, 14), ctx.toon('#5fa0c8'), 'globe', 'plaster', V(.05, .1, 1.0), g); }
   // school desks in rows
-  for (const y of CLASS.rows) for (const x of CLASS.seats) { const g = K.grp(x, y + .45, 0, 0, 'school_desk'); box(-.35, .35, -.25, .25, .7, .74, M.walnutL, 'sdesk_top', 'wood', g); for (const sx of [-1, 1]) bar([sx * .3, 0, 0], [sx * .3, 0, .7], .02, M.steel, 'sdesk_leg', 'metal', g); F.chair(x, y, 180, PAL.orange); }
+  for (const y of CLASS.rows) for (const x of CLASS.seats) { const g = K.grp(x, y + .68, 0, 0, 'school_desk'); box(-.35, .35, -.18, .18, .7, .74, M.walnutL, 'sdesk_top', 'wood', g); for (const sx of [-1, 1]) bar([sx * .3, 0, 0], [sx * .3, 0, .7], .02, M.steel, 'sdesk_leg', 'metal', g); F.chair(x, y, 180, PAL.orange); }
   const tv = F.tvCart(CLASS.tv[0], CLASS.tv[1], 0, { scale: 1.15 });
   // posters, clock, plant, flag of nothing
   const pos = (t, c) => sign(t, 256, 340, { bg: c, ink: PAL.ink, px: 48 }); F.frame(O + 3.2, 7.97, 1.9, 0, .5, .66, pos(['READ!'], PAL.mustard)); F.frame(O + 2.4, 7.97, 1.9, 0, .5, .66, pos(['2+2'], PAL.teal));

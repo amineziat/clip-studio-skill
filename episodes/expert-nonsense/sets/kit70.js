@@ -69,7 +69,7 @@ export function makeKit(THREE, scene, ctx, seed0 = 7) {
   };
   const F = {
     // mustard stacking chair with chrome legs (1970 hotel conference chair)
-    chair(x, y, yaw = 0, col = PAL.mustard, parent = scene) { const g = grp(x, y, 0, yaw, 'chair', parent), m = toon(jit(col, .5)); box(-.23, .23, -.22, .22, .44, .5, m, 'chair_seat', 'cloth', g); box(-.23, .23, .18, .24, .5, .92, m, 'chair_back', 'cloth', g);
+    chair(x, y, yaw = 0, col = PAL.mustard, parent = scene) { const g = grp(x, y, 0, yaw, 'chair', parent), m = toon(jit(col, .5)); box(-.23, .23, -.22, .22, .44, .5, m, 'chair_seat', 'cloth', g); box(-.23, .23, .24, .3, .5, .92, m, 'chair_back', 'cloth', g);
       for (const [a, b] of [[-.2, -.19], [.2, -.19], [-.2, .2], [.2, .2]]) bar([a, b, 0], [a, b, .44], .014, M.chrome, 'chair_leg', 'metal', g); bar([-.2, .21, .44], [-.2, .21, .9], .012, M.chrome, 'chair_post', 'metal', g); bar([.2, .21, .44], [.2, .21, .9], .012, M.chrome, 'chair_post', 'metal', g); return g; },
     // wooden lectern with a gooseneck microphone and a water jug + glass
     podium(x, y, z = 0, yaw = 0, parent = scene) { const g = grp(x, y, z, yaw, 'podium', parent); box(-.38, .38, -.26, .26, 0, 1.02, M.walnut, 'podium_body', 'wood', g); box(-.44, .44, -.34, .3, 1.02, 1.08, M.walnutL, 'podium_top', 'wood', g); box(-.3, .3, -.27, -.25, .3, .9, M.walnutL, 'podium_front_panel', 'wood', g);
