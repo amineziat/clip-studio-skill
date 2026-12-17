@@ -4,8 +4,9 @@
 import { makeArt } from './art70.js';
 import { makeProps } from './props70.js';
 import { makeDetail } from './detail70.js';
-import { makeKit, drawTV, PAL } from './kit70.js';
+import { makeKit, drawTV, loadFeed, PAL } from './kit70.js';
 import { dressLiving } from './dress70.js';
+import { swagLamp } from './living_detail.js';
 export const LIVING = { O: 500, tv: [500.5, 3.9], couch: [499.4, 1.4] };
 
 export async function build(THREE, scene, film, ctx) {
@@ -31,21 +32,40 @@ export async function build(THREE, scene, film, ctx) {
     const owl = K.grp(O - 2.3, .03, 1.4, 180, 'macrame_owl'); K.bar([0, 0, .55], [0, 0, .55], .01, K.M.walnut, 'owl_dowel', 'wood', owl); for (let i = 0; i < 9; i++) K.bar([-.12 + i * .03, 0, .55], [-.1 + i * .025, 0, .05 + (i % 3) * .04], .006, K.toon('#e8d8b0'), 'owl_cord', 'cloth', owl);
     for (const sx of [-1, 1]) { const e = K.cyl(sx * .05, -.01, .36, .37, .035, K.toon('#7a5a30'), 'owl_eye_bead', 'wood', owl); e.rotation.x = Math.PI / 2; } K.cyl(0, 0, .55, .58, .14, K.M.walnut, 'owl_ring', 'wood', owl).rotation.x = Math.PI / 2;
     { const sh = K.grp(O + 2.2, .06, 1.25, 180, 'wall_shelf_small'); K.box(-.3, .3, -.06, .06, 0, .02, K.M.walnut, 'shelf_board', 'wood', sh); for (const sx of [-1, 1]) K.box(sx * .22 - .01, sx * .22 + .01, -.05, .05, -.1, 0, K.M.walnut, 'shelf_bracket', 'wood', sh); P2.knickKnacks(O + 2.2, .06, 1.27, 5); }
-    { const g = K.grp(O - 1.0, 1.0, 2.6, 0, 'swag_lamp'); for (let i = 0; i < 14; i++) K.add(new THREE.TorusGeometry(.012, .003, 4, 8), K.M.brass, 'swag_chain_link', 'metal', V(0, 0, -.03 * i), g).rotation.y = i % 2 ? Math.PI / 2 : 0; const sh = K.add(new THREE.SphereGeometry(.18, 20, 12, 0, Math.PI * 2, 0, Math.PI * .6), K.toon('#d86a2a', { emissive: '#ff9a40', emissiveIntensity: .35, side: THREE.DoubleSide }), 'swag_shade', 'plastic', V(0, 0, -.6), g); sh.rotation.x = Math.PI; } }
+    swagLamp(K, makeProps(K, THREE, ctx), THREE, O - 2.05, 1.05, 2.6, { drop: .42, hookB: [-.5, .3], wall: [-.93, .45] }); }   // living_detail.js: amber molded-glass swag globe on its chain, swagged to the wall outlet
   // light: warm TV glow on the viewer, dim amber lamp, blue night fill
   const glow = point([LIVING.tv[0] - .1, LIVING.tv[1] - .7, 1.2], '#ffc890', 6, 6, false, 'tv_glow'); point([O - 2.3, 4.1, 1.45], '#ffb35a', 2.5, 5, false, 'lamp_light'); point([O, 1, 2.3], '#5a6aa8', 2.0, 8, false, 'night_fill');
   F.glow([LIVING.tv[0] - .08, LIVING.tv[1] - .3, 1.3], 1.6, '#ffc890', .35);
   K.aimSun([O, 2.5, 0], [-5, -3, 6], 6, .2, '#8aa0e0');
-  const update = (f, t) => { tv.draw((g, w, h) => drawTV(g, w, h, 'roast', t)); glow.intensity = 6 + Math.sin(t * 8) * .4; }; update(0, 0);
+  const FEED = await loadFeed('roast', 20), FEED_T0 = 0;   // real frames of the film on the screen (kit70 loadFeed)
+  const update = (f, t) => { tv.draw((g, w, h) => drawTV(g, w, h, 'roast', t + FEED_T0, { feed: FEED })); glow.intensity = 6 + Math.sin(t * 8) * .4; }; update(0, 0);
   return { update, anchors: { tv: tv.centre, screen: [LIVING.tv[0] - .08, LIVING.tv[1] - .3, 1.3] } };
 }
 
-// held3d builder: the EMPTY FORK (steel), grip at the handle end, tip at the tines
+// held3d builder: the EMPTY FORK, grip at the handle end, tip at the tines (CB 2026-12-17 'the fork design is ass': it was 6 boxes in dark
+// mirror metal, read as a brown comb). Now a real 1970 dinner fork: one flat steel outline (rounded handle end, slim waist, flared neck,
+// four rounded tines with real slots), bright satin steel that does not go dark without a reflection map, and a dark ink rim around it
+// like every drawn line in the film. 19 cm long.
 export function buildFork(THREE, opts = {}) {
-  const g = new THREE.Group(); g.name = 'fork'; const mat = new THREE.MeshStandardMaterial({ color: '#d8dee4', metalness: .8, roughness: .25 });
-  const handle = new THREE.Mesh(new THREE.BoxGeometry(.018, .16, .006), mat); handle.position.set(0, .08, 0); g.add(handle);
-  const neck = new THREE.Mesh(new THREE.BoxGeometry(.03, .03, .005), mat); neck.position.set(0, .175, 0); g.add(neck);
-  for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.BoxGeometry(.005, .06, .004), mat); t.position.set(-.0105 + i * .007, .22, 0); g.add(t); }
-  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.name = 'fork_steel'; o.userData.role = 'metal'; } });
-  return { group: g, grip: new THREE.Vector3(0, .04, 0), tip: new THREE.Vector3(0, .25, 0) };
+  const g = new THREE.Group(); g.name = 'fork';
+  const W = .026, T = .0046, S = (W - 4 * T) / 3, Y0 = .172, YT = .232;   // neck width, tine width, slot width, slot bottom, tine top
+  const outline = () => {   // the half-outline points, bottom centre -> up the right side -> across the tines (right to left) -> down the left side
+    const P = [[0, 0], [.009, .002], [.0125, .012], [.0115, .05], [.0055, .118], [.0055, .135], [.008, .152], [W / 2, .166]];
+    for (let k = 3; k >= 0; k--) { const xr = -W / 2 + k * (T + S) + T, xl = xr - T;   // tine k, right edge to left edge, round tip
+      P.push([xr, YT - .003]); P.push([xr - T * .25, YT]); P.push([xl + T * .25, YT]); P.push([xl, YT - .003]);
+      if (k > 0) { P.push([xl, Y0]); P.push([xl - S, Y0]); } }
+    P.push([-W / 2, .166], [-.008, .152], [-.0055, .135], [-.0055, .118], [-.0115, .05], [-.0125, .012], [-.009, .002]); return P; };
+  const offset = (P, d) => P.map((p, i) => { const a = P[(i - 1 + P.length) % P.length], b = P[(i + 1) % P.length];
+    const n1 = [p[1] - a[1], a[0] - p[0]], n2 = [b[1] - p[1], p[0] - b[0]], l1 = Math.hypot(...n1) || 1, l2 = Math.hypot(...n2) || 1;
+    const n = [n1[0] / l1 + n2[0] / l2, n1[1] / l1 + n2[1] / l2], ln = Math.hypot(...n) || 1, c = Math.max(.35, (n[0] * n1[0] / l1 + n[1] * n1[1] / l1) / ln);
+    return [p[0] + n[0] / ln * d / c, p[1] + n[1] / ln * d / c]; });   // counter-clockwise outline: the right-hand edge normal points outward
+  const shape = P => { const sh = new THREE.Shape(); sh.moveTo(P[0][0], P[0][1]); for (const p of P.slice(1)) sh.lineTo(p[0], p[1]); sh.closePath(); return sh; };
+  const P = outline(), steel = new THREE.MeshStandardMaterial({ color: '#eef1f4', metalness: .25, roughness: .32, emissive: '#3a3e44', emissiveIntensity: .35 });
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(P), { depth: .003, bevelEnabled: false, curveSegments: 2 }), steel); body.position.z = -.0015; g.add(body);
+  const ink = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(offset(P, .0011)), { depth: .0018, bevelEnabled: false, curveSegments: 2 }), new THREE.MeshBasicMaterial({ color: '#241a1e' })); ink.position.z = -.0009; g.add(ink);
+  const shine = new THREE.Mesh(new THREE.PlaneGeometry(.0024, .085), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .75 })); shine.position.set(.003, .07, .0016); g.add(shine);
+  body.name = 'fork_steel'; ink.name = 'fork_ink'; shine.name = 'fork_shine';
+  g.traverse(o => { if (o.isMesh) { o.castShadow = o !== shine; o.userData.role = 'metal'; } });
+  g.scale.setScalar(1.3);   // read at phone size
+  return { group: g, grip: new THREE.Vector3(0, .04 * 1.3, 0), tip: new THREE.Vector3(0, .23 * 1.3, 0) };
 }

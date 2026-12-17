@@ -70,13 +70,13 @@ export async function build(THREE, scene, film, ctx) {
   // ceiling: recessed lamps grid (lit by "house")
   const house = []; for (const y of [2.5, 5.5, 8.5]) for (const x of [-4.5, -1.5, 1.5, 4.5]) { const m = K.add(new THREE.CircleGeometry(.16, 20), K.basic('#fff3d8'), 'ceiling_lamp_lens', 'lamp', V(x, y, 4.19), scene, false); m.rotation.x = Math.PI / 2; house.push(m); }
   // ---------- corridor dressing ----------
-  decal(1.45, -.135, 1.65, .7, .42, sign(['ROOM 1', 'LECTURE 8 PM'], 512, 300, { bg: '#f4efe2', border: PAL.brass, bw: 16, px: 84, ink: PAL.walnutD }), 0, 'door_sign');
+  { const g = K.grp(1.42, -.13, 1.62, 0, 'door_plaque'); box(-.2, .2, -.022, 0, -.12, .12, M.brass, 'plaque_frame', 'metal', g, false); decal(0, -.024, 0, .37, .21, sign(['ROOM 1', 'LECTURE 8 PM'], 512, 290, { bg: '#3a2418', border: '#c89a4a', bw: 10, px: 78, ink: '#e8c27a' }), 0, 'door_sign', g); }   // CB 2026-12-17 'stupid white sign': a small walnut plaque with brass letters, flat on the wall
   { const g = K.grp(-3.6, -.13, 1.1, 0, 'fire_hose_cabinet'); box(-.35, .35, -.14, 0, 0, .8, ctx.toon('#c8622a'), 'hose_cabinet', 'metal', g); box(-.3, .3, -.15, -.14, .05, .75, M.glass, 'hose_glass', 'glass', g); K.add(new THREE.TorusGeometry(.18, .05, 8, 20), ctx.toon('#d9c9a4'), 'hose_coil', 'cloth', V(0, -.08, .42), g); }
   const cClock = F.clock(-1.8, -3.99, 2.3, 180, .2);   // corridor south wall: front toward +Y (into the corridor; yaw 0 had it facing the wall)
   [[-4.2, 'landscape', 31], [3.2, 'seascape', 32]].forEach(([x, k, sd]) => F.frame(x, -3.99, 1.65, 180, .9, .65, (K.ART ||= makeArt(K, THREE)).painting(k, sd)));
   // warm bar of stage light under the closed doors (corridor side), and the fluorescent tubes
-  const under = K.add(new THREE.PlaneGeometry(1.7, .5), new THREE.MeshBasicMaterial({ color: '#ffb35a', transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 'door_light_bar', 'lamp', V(0, -.25, .006), scene, false); under.rotation.x = -Math.PI / 2; under.userData.noExport = true;
-  const tubes = []; for (const x of [-4.5, -1.5, 1.5, 4.5]) { box(x - .7, x + .7, -2.2, -1.8, 2.94, 3, ctx.toon('#d8dcd8'), 'tube_housing', 'metal', scene, false); const t = box(x - .62, x + .62, -2.12, -1.88, 2.92, 2.94, K.basic('#eefaff'), 'fluorescent_tube_lens', 'lamp', scene, false); tubes.push(t); }
+  const under = K.add(new THREE.PlaneGeometry(1.7, .5), new THREE.MeshBasicMaterial({ color: '#ffb35a', transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 'door_light_bar', 'lamp', V(0, -.25, .006), scene, false); under.rotation.x = -Math.PI / 2; under.userData.noExport = true;
+  const tubes = [];   // the corridor's lights are the ceiling troffers (detail70 tileCeiling); the old bare tube boxes doubled them and blew the ceiling out (CB 2026-12-17 'lights too shiny')
   // ---------- lights ----------
   const hall = mode === 'hall', S = HALL.speaker;
   const spotL = spot([S[0] - .4, 5.2, 4.05], [S[0], S[1], 1.4], '#ffc27a', hall ? 70 : 40, .2, .55, 30, true, 'stage_spot');
@@ -85,8 +85,8 @@ export async function build(THREE, scene, film, ctx) {
   const fill = point([-3.5, 9, 3.2], '#7fa6b8', hall ? 10 : 3, 16, false, 'teal_fill'); point([3.5, 4, 3.4], '#ffcf96', hall ? 7 : 2, 14, false, 'warm_house_fill');
   const sconceL = []; for (const y of [3, 6.5, 10]) for (const sx of [-1, 1]) sconceL.push(point([sx * 6.5, y, 2.4], '#ffb86a', 1.4, 6, false, 'sconce_light'));
   const houseL = [point([-3, 4, 3.9], '#fff0d0', 0, 16), point([3, 4, 3.9], '#fff0d0', 0, 16), point([0, 8.5, 3.9], '#fff0d0', 0, 16)];
-  const corL = [-4.5, -1.5, 1.5, 4.5].map(x => point([x, -2, 2.7], '#dff3ff', hall ? 1.5 : 5, 7, false, 'corridor_fluo'));
-  const spill = point([0, -.4, .3], '#ffb35a', hall ? 0 : 3, 3, false, 'door_spill');
+  const corL = [-4.5, -1.5, 1.5, 4.5].map(x => point([x, -2, 2.7], '#eef4f4', hall ? 1.2 : 2.6, 7, false, 'corridor_fluo'));
+  const spill = point([0, -.4, .3], '#ffb35a', hall ? 0 : 1.2, 3, false, 'door_spill');
   let hemi = null; scene.traverse(o => { if (o.isHemisphereLight) hemi = o; }); const hemi0 = hemi ? hemi.intensity : 1;
   K.aimSun(hall ? [0, 7, 0] : [0, -2, 0], [-2, -3, 8], 10, hall ? .45 : .35, hall ? '#ffd9a8' : '#e8f4ff');
   // smoke curl in the spot cone (sprites drifting slowly)
@@ -95,7 +95,7 @@ export async function build(THREE, scene, film, ctx) {
   let lastBoard = stage;
   const update = (f, t) => { const s = stateAt(f); const h = s.house; houseL.forEach(l => l.intensity = h * 9); house.forEach(m => m.material.color.set(h > .1 ? '#fff6e0' : '#9a8a70')); if (hemi) hemi.intensity = hemi0 * (.55 + .6 * h); spotL.intensity = (hall ? 70 : 40) * s.spot * (1 - .5 * h);
     doors.open(s.doors); setFormTick(s.tick > .5); spill.intensity = (hall ? 0 : 3) * (1 + 3 * s.doors); clock.set(8 * 60 + 2 + s.minutes, (t * 60) % 60); cClock.set(7 * 60 + 58, (t * 60) % 60);
-    const fl = s.flicker > 0 && (Math.sin(t * 23) + Math.sin(t * 7.3)) > 1.1 ? .25 : 1; tubes[2].material.color.set(fl < 1 ? '#7c8a90' : '#eefaff'); corL[2].intensity = (hall ? 1.5 : 5) * fl;
+    const fl = s.flicker > 0 && (Math.sin(t * 23) + Math.sin(t * 7.3)) > 1.1 ? .25 : 1; if (tubes[2]) tubes[2].material.color.set(fl < 1 ? '#7c8a90' : '#eefaff'); corL[2].intensity = (hall ? 1.2 : 2.6) * fl;
     for (const k of smoke) { k.sp.position.set(k.p0.x + Math.sin(t * .4 + k.ph) * .25, k.p0.y + ((t * .08 + k.ph) % 1) * .4, k.p0.z); }
     { const q = Math.round(s.board * 30) / 30; if (q !== lastBoard) { lastBoard = q; const old = board.mesh.material.map; board.mesh.material.map = K.boardTex((g2, w, h2, C) => drawNonsense(g2, w, h2, C, q)); board.mesh.material.needsUpdate = true; if (old && old !== board.tex) old.dispose(); } } };   // seeded redraw: only the new strokes change
   update(0, 0);
@@ -113,7 +113,7 @@ export function buildForm(THREE, opts = {}) {
   const c = document.createElement('canvas'); c.width = 384; c.height = 500; const g = c.getContext('2d'); drawForm(g, c.width, c.height, TICK);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const grp = new THREE.Group(); grp.name = 'survey_form';
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.21, .28), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false })); m.position.set(0, .14, 0); m.name = 'form_paper'; m.userData.role = 'plaster'; grp.add(m);
-  FORMS.push({ g, c, tex }); return { group: grp, grip: new THREE.Vector3(0, .02, 0), tip: new THREE.Vector3(0, .28, 0) };
+  FORMS.push({ g, c, tex }); return { group: grp, grip: new THREE.Vector3(0, .02, 0), tip: new THREE.Vector3(0, .28, 0), grip_left: new THREE.Vector3(-.1, .09, 0), grip_right: new THREE.Vector3(.1, .09, 0) };   // side edges, low: both fists hold it at the chest
 }
 export function setFormTick(on) { const t = on ? 1 : 0; if (t === TICK) return; TICK = t; for (const F of FORMS) { drawForm(F.g, F.c.width, F.c.height, TICK); F.tex.needsUpdate = true; } }
 

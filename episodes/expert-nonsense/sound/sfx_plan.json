@@ -1,0 +1,1268 @@
+{
+ "end": 71.3,
+ "voice": "voice/voice.wav",
+ "library": "/mnt/project-files/sfx_library",
+ "speech": [
+  [
+   0.0,
+   3.6
+  ],
+  [
+   4.1,
+   6.52
+  ],
+  [
+   6.78,
+   7.24
+  ],
+  [
+   7.74,
+   9.72
+  ],
+  [
+   10.04,
+   10.6
+  ],
+  [
+   10.74,
+   11.6
+  ],
+  [
+   11.96,
+   15.1
+  ],
+  [
+   15.54,
+   16.32
+  ],
+  [
+   16.68,
+   18.66
+  ],
+  [
+   19.02,
+   20.52
+  ],
+  [
+   20.84,
+   22.04
+  ],
+  [
+   22.44,
+   25.54
+  ],
+  [
+   25.92,
+   29.24
+  ],
+  [
+   29.4,
+   29.96
+  ],
+  [
+   30.12,
+   30.56
+  ],
+  [
+   30.68,
+   31.86
+  ],
+  [
+   32.24,
+   33.62
+  ],
+  [
+   33.8,
+   35.62
+  ],
+  [
+   36.14,
+   36.54
+  ],
+  [
+   36.76,
+   39.04
+  ],
+  [
+   39.48,
+   40.72
+  ],
+  [
+   40.86,
+   41.86
+  ],
+  [
+   42.22,
+   44.12
+  ],
+  [
+   44.52,
+   45.2
+  ],
+  [
+   45.38,
+   46.82
+  ],
+  [
+   47.0,
+   48.62
+  ],
+  [
+   49.02,
+   49.3
+  ],
+  [
+   49.5,
+   51.36
+  ],
+  [
+   51.58,
+   53.24
+  ],
+  [
+   53.64,
+   56.98
+  ],
+  [
+   57.3,
+   58.62
+  ],
+  [
+   59.02,
+   59.64
+  ],
+  [
+   59.88,
+   60.42
+  ],
+  [
+   60.58,
+   62.46
+  ],
+  [
+   62.84,
+   64.64
+  ],
+  [
+   65.08,
+   66.18
+  ],
+  [
+   66.6,
+   69.64
+  ]
+ ],
+ "offline": false,
+ "via": "colab",
+ "online_refused": [
+  "Colab: [colab] Upload failed: HTTPSConnectionPool(host='8080-m-s-use1c13-rhqfkj7wga87-c.us-east1.prod.r.colab.dev', port=443): Max retries exceeded with url: /api/contents/content/rcsfx_in.tgz?authuser=0&col; the cache keeps working"
+ ],
+ "cues": [
+  {
+   "t": 0.0,
+   "name": "hotel_hall_room_tone_crowd_murmur",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.8142857142857143,
+   "score": 1.014,
+   "alternates": [
+    "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3 @0.14"
+   ],
+   "until": 4.033
+  },
+  {
+   "t": 0.533,
+   "name": "envelope_cash_bills_flick",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Cash_register_deafdf72.mp3",
+   "title": "Cash register",
+   "creator": "MaoDin204",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/MaoDin204/sounds/721774",
+   "src_start": 0.107,
+   "src_dur": 0.883,
+   "loud_lufs": -16.9,
+   "match": 0.43333333333333335,
+   "score": 0.533,
+   "alternates": [
+    "openverse/Cash_Raining_Down_d15c24ba.mp3 @0.00"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 1.333,
+   "name": "chalk_writing_on_blackboard",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 1.0333333333333334,
+   "score": 1.133,
+   "alternates": []
+  },
+  {
+   "t": 4.033,
+   "name": "office_room_tone_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 1.0307692307692307,
+   "score": 1.231,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "until": 19.467
+  },
+  {
+   "t": 4.267,
+   "name": "wall_clock_ticking",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/clock_tick_01_flac_14b2945e.mp3",
+   "title": "clock-tick-01.flac",
+   "creator": "pbimal",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/pbimal/sounds/534094",
+   "src_start": 0.027,
+   "src_dur": 0.133,
+   "loud_lufs": -35.2,
+   "match": 1.05,
+   "score": 1.15,
+   "alternates": []
+  },
+  {
+   "t": 4.667,
+   "name": "magazine_drop_on_desk",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Single_Water_Drop_3b3af210.mp3",
+   "title": "Single Water Drop",
+   "creator": "paespedro",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/paespedro/sounds/174718",
+   "src_start": 0.022,
+   "src_dur": 0.248,
+   "loud_lufs": -20.8,
+   "match": 0.5333333333333333,
+   "score": 0.633,
+   "alternates": [
+    "openverse/Water_drop_Splash_822b6410.mp3 @0.00"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 5.067,
+   "name": "paper_page_flip",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 1.157,
+   "src_dur": 1.513,
+   "loud_lufs": -29.9,
+   "match": 0.8060606060606061,
+   "score": 0.906,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @0.80",
+    "commons/Turning_a_page_c2399605.ogg @2.97"
+   ]
+  },
+  {
+   "t": 7.867,
+   "name": "chalk_squeak_blackboard",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 0.8333333333333334,
+   "score": 0.783,
+   "alternates": [
+    "commons/Shrieking_squeaking_c2400633.ogg @0.02"
+   ]
+  },
+  {
+   "t": 8.733,
+   "name": "whoosh",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 9.6,
+   "name": "chalk_writing_on_blackboard",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 1.0333333333333334,
+   "score": 0.833,
+   "alternates": []
+  },
+  {
+   "t": 10.0,
+   "name": "bell_ding",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 10.733,
+   "name": "whoosh",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 11.1,
+   "name": "whoosh",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 12.167,
+   "name": "metal_slide",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 13.267,
+   "name": "paper_unroll_rustle",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 1.157,
+   "src_dur": 1.513,
+   "loud_lufs": -29.9,
+   "match": 0.6045454545454545,
+   "score": 0.555,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @0.80",
+    "commons/Turning_a_page_c2399605.ogg @2.97"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 13.533,
+   "name": "typewriter",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 0.8,
+   "src_dur": 0.26,
+   "loud_lufs": -57.8,
+   "match": 0.5015151515151515,
+   "score": 0.402,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @2.97",
+    "commons/Turning_a_page_c2399605.ogg @1.13"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 14.533,
+   "name": "paper_fall_on_floor",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 2.97,
+   "src_dur": 0.39,
+   "loud_lufs": -61.8,
+   "match": 0.40303030303030307,
+   "score": 0.303,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @1.13",
+    "commons/Turning_a_page_c2399605.ogg @0.80"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 16.567,
+   "name": "knock",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 17.4,
+   "name": "chalk_squeak_blackboard",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 0.8333333333333334,
+   "score": 0.483,
+   "alternates": [
+    "commons/Shrieking_squeaking_c2400633.ogg @0.02"
+   ]
+  },
+  {
+   "t": 19.467,
+   "name": "fluorescent_light_hum_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 0.4076923076923077,
+   "score": 0.458,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "weak_match": true,
+   "until": 24.0
+  },
+  {
+   "t": 20.733,
+   "name": "cloth_rustle",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 23.433,
+   "name": "cloth_movement",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 23.633,
+   "name": "stumble",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 23.767,
+   "name": "door_open",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 23.933,
+   "name": "footsteps_carpet",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 24.0,
+   "name": "crowd_murmur_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 1.0107142857142857,
+   "score": 1.061,
+   "alternates": [
+    "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3 @0.14"
+   ],
+   "until": 26.433
+  },
+  {
+   "t": 26.433,
+   "name": "hotel_hall_room_tone_crowd_murmur",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.8142857142857143,
+   "score": 1.514,
+   "alternates": [
+    "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3 @0.14"
+   ],
+   "until": 30.133
+  },
+  {
+   "t": 27.667,
+   "name": "footsteps_wood",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 29.3,
+   "name": "whoosh",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 30.133,
+   "name": "crowd_laugh",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.5035714285714286,
+   "score": 0.254,
+   "alternates": [],
+   "weak_match": true,
+   "until": 31.0
+  },
+  {
+   "t": 31.0,
+   "name": "crowd_cheer_short",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.6053571428571428,
+   "score": 0.205,
+   "alternates": [],
+   "weak_match": true,
+   "until": 32.533
+  },
+  {
+   "t": 31.6,
+   "name": "clock_spin_whir",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/clock_tick_01_flac_14b2945e.mp3",
+   "title": "clock-tick-01.flac",
+   "creator": "pbimal",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/pbimal/sounds/534094",
+   "src_start": 0.027,
+   "src_dur": 0.133,
+   "loud_lufs": -35.2,
+   "match": 0.52,
+   "score": 0.47,
+   "alternates": [],
+   "weak_match": true
+  },
+  {
+   "t": 32.533,
+   "name": "crowd_murmur_hands_raised",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.6738095238095237,
+   "score": 0.124,
+   "alternates": [],
+   "until": 36.667
+  },
+  {
+   "t": 33.667,
+   "name": "chalk_writing_on_blackboard",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 1.0333333333333334,
+   "score": 0.533,
+   "alternates": []
+  },
+  {
+   "t": 35.267,
+   "name": "chime",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 36.533,
+   "name": "chair_scrape",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 0.3416666666666667,
+   "score": -0.308,
+   "alternates": [],
+   "weak_match": true
+  },
+  {
+   "t": 36.667,
+   "name": "applause_large_audience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.4035714285714286,
+   "score": -0.296,
+   "alternates": [],
+   "weak_match": true,
+   "until": 38.0
+  },
+  {
+   "t": 38.0,
+   "name": "crowd_cheer_short",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.6053571428571428,
+   "score": 1.305,
+   "alternates": [],
+   "weak_match": true,
+   "until": 39.333
+  },
+  {
+   "t": 39.333,
+   "name": "tv_static_room_hum_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 0.5868131868131867,
+   "score": 0.487,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "weak_match": true,
+   "until": 44.333
+  },
+  {
+   "t": 39.467,
+   "name": "tape_recorder",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 40.467,
+   "name": "tv_static",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 41.0,
+   "name": "applause",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 4.0,
+   "loud_lufs": -22.3,
+   "match": 0.5017857142857143,
+   "score": -1.848,
+   "alternates": [],
+   "weak_match": true
+  },
+  {
+   "t": 43.6,
+   "name": "exhale",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 44.333,
+   "name": "classroom_ambience_birds_outside",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 0.34102564102564104,
+   "score": 0.091,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "weak_match": true,
+   "until": 48.733
+  },
+  {
+   "t": 45.867,
+   "name": "pencil_writing_on_paper",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 1.157,
+   "src_dur": 1.513,
+   "loud_lufs": -29.9,
+   "match": 0.503030303030303,
+   "score": 0.303,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @0.80",
+    "commons/Turning_a_page_c2399605.ogg @2.97"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 47.967,
+   "name": "chime",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 48.733,
+   "name": "crowd_murmur_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 1.0107142857142857,
+   "score": 1.711,
+   "alternates": [
+    "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3 @0.14"
+   ],
+   "until": 51.833
+  },
+  {
+   "t": 50.5,
+   "name": "whoosh",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 51.833,
+   "name": "crowd_ooh",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.6702380952380952,
+   "score": -0.63,
+   "alternates": [],
+   "until": 53.267
+  },
+  {
+   "t": 52.933,
+   "name": "shimmer",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 53.267,
+   "name": "kitchen_restaurant_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 0.5076923076923077,
+   "score": 0.108,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "weak_match": true,
+   "until": 55.933
+  },
+  {
+   "t": 53.4,
+   "name": "sizzle",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 54.333,
+   "name": "knife_chopping_board",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Write_Draw_with_chalk_on_board_6960e6bd.mp3",
+   "title": "Write/Draw with chalk on board",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447925",
+   "src_start": 0.002,
+   "src_dur": 0.468,
+   "loud_lufs": -19.6,
+   "match": 0.3416666666666667,
+   "score": -0.458,
+   "alternates": [],
+   "weak_match": true
+  },
+  {
+   "t": 55.167,
+   "name": "timer_ding",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 55.933,
+   "name": "living_room_night_tv_hum_ambience",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3",
+   "title": "S05-08 Manipulating small objects indoors; room tone.wav",
+   "creator": "craigsmith",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/craigsmith/sounds/675163",
+   "src_start": 0.14,
+   "src_dur": 48.04,
+   "loud_lufs": -43.6,
+   "match": 0.4598290598290598,
+   "score": -0.09,
+   "alternates": [
+    "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3 @0.00"
+   ],
+   "weak_match": true,
+   "until": 58.733
+  },
+  {
+   "t": 56.667,
+   "name": "tv_click_on",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/clock_tick_01_flac_14b2945e.mp3",
+   "title": "clock-tick-01.flac",
+   "creator": "pbimal",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/pbimal/sounds/534094",
+   "src_start": 0.027,
+   "src_dur": 0.133,
+   "loud_lufs": -35.2,
+   "match": 0.3433333333333333,
+   "score": 0.143,
+   "alternates": [],
+   "weak_match": true
+  },
+  {
+   "t": 58.367,
+   "name": "fork_plate",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 58.733,
+   "name": "hotel_hall_room_tone_crowd_murmur",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.8142857142857143,
+   "score": 1.514,
+   "alternates": [
+    "openverse/S05_08_Manipulating_small_objects_indoors_room_tone_wav_03f88dfa.mp3 @0.14"
+   ],
+   "until": 59.833
+  },
+  {
+   "t": 59.833,
+   "name": "crowd_laugh",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.5035714285714286,
+   "score": 1.204,
+   "alternates": [],
+   "weak_match": true,
+   "until": 61.0
+  },
+  {
+   "t": 61.0,
+   "name": "crowd_cheer_short",
+   "kind": "bed",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "openverse/Busy_Room_Ambience_People_talking_in_background_2_0f7c88ac.mp3",
+   "title": "Busy Room Ambience / People talking in background #2",
+   "creator": "Breviceps",
+   "licence": "CC0 1.0",
+   "page": "https://freesound.org/people/Breviceps/sounds/465699",
+   "src_start": 0.0,
+   "src_dur": 27.5,
+   "loud_lufs": -26.8,
+   "match": 0.6053571428571428,
+   "score": 1.305,
+   "alternates": [],
+   "weak_match": true,
+   "until": 71.3
+  },
+  {
+   "t": 62.667,
+   "name": "footsteps_wood",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 62.833,
+   "name": "footsteps_carpet",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  },
+  {
+   "t": 64.333,
+   "name": "paper_rustle_handout",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 0.8,
+   "src_dur": 0.26,
+   "loud_lufs": -57.8,
+   "match": 0.6045454545454545,
+   "score": 0.355,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @2.97",
+    "commons/Turning_a_page_c2399605.ogg @1.13"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 65.333,
+   "name": "pencil_writing_on_paper",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 2.97,
+   "src_dur": 0.39,
+   "loud_lufs": -61.8,
+   "match": 0.503030303030303,
+   "score": 0.253,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @1.13",
+    "commons/Turning_a_page_c2399605.ogg @0.80"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 67.333,
+   "name": "rubber_stamp_on_paper",
+   "kind": "hit",
+   "sync": "attack",
+   "gain": 0,
+   "pan": 0,
+   "note": "",
+   "file": "commons/Turning_a_page_c2399605.ogg",
+   "title": "Turning a page",
+   "creator": "planish",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATurning_a_page.ogg",
+   "src_start": 1.157,
+   "src_dur": 1.513,
+   "loud_lufs": -29.9,
+   "match": 0.40303030303030307,
+   "score": 0.053,
+   "alternates": [
+    "commons/Turning_a_page_c2399605.ogg @0.80",
+    "commons/Turning_a_page_c2399605.ogg @2.97"
+   ],
+   "weak_match": true
+  },
+  {
+   "t": 69.3,
+   "name": "bell_ding",
+   "kind": "hit",
+   "file": null,
+   "note": "",
+   "why": "no cached sound matched; online search was refused (see top)"
+  }
+ ]
+}

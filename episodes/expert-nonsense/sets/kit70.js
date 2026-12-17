@@ -357,10 +357,22 @@ export function drawNonsense(g, w, h, C, stage = 1) {
     if (p > .85) { const u = Math.min(1, (p - .85) / .15); txt('SEE?', 1250, 700, 70, -.08, ink, u); if (u >= 1) ring(1325, 698, 118, 64, 7, inkP, -2.4, 6.3); } }
 }
 
+// REAL FOOTAGE ON THE TVs (CB 2026-12-17 'use real frames from the video, not some design image'): feeds/<name>/NN.jpg are frames of this
+// film itself (the hall lecture 1066-1118, the kitchen show 1638-1676), rendered with render.mjs --no-captions and cropped 4:3.
+// Rebuild them after a set or cast change in those shots (see feeds/README.md). loadFeed waits for every frame before the set is built.
+export async function loadFeed(name, n) {
+  const one = i => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = new URL(`../feeds/${name}/${String(i).padStart(2, '0')}.jpg`, import.meta.url).href; });
+  const ims = (await Promise.all([...Array(n).keys()].map(one))).filter(Boolean); if (ims.length < n) console.warn(`kit70 loadFeed: ${name} has ${ims.length} of ${n} frames`); return ims;
+}
 // what a TV shows (drawn on its canvas each frame): kind 'lecture' (the actor on the hall stage, arms moving), 'roast' (the cooking show), 'off'
 export function drawTV(g, w, h, kind, t, o = {}) {
   const scan = () => { g.globalAlpha = .12; g.fillStyle = '#000'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1.5); g.globalAlpha = 1; const gr = g.createRadialGradient(w / 2, h / 2, h * .2, w / 2, h / 2, h * .8); gr.addColorStop(0, 'rgba(255,255,255,.08)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
   if (kind === 'off') { g.fillStyle = '#20262a'; g.fillRect(0, 0, w, h); scan(); return; }
+  if (o.feed && o.feed.length) {   // real film frames at 15 fps (every 2nd frame of the source), a CRT look over them: slight bloom, scan lines, rounded vignette
+    const im = o.feed[Math.floor(t * 15) % o.feed.length], k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k;
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'saturate(1.15) contrast(1.05)'; g.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); g.filter = 'none';
+    g.globalAlpha = .1; g.globalCompositeOperation = 'lighter'; g.filter = 'blur(3px)'; g.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); g.filter = 'none'; g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    scan(); return; }
   if (kind === 'lecture') {
     g.fillStyle = '#3a2416'; g.fillRect(0, 0, w, h); const sp = g.createRadialGradient(w * .45, h * .55, 10, w * .45, h * .55, h * .7); sp.addColorStop(0, 'rgba(255,200,120,.95)'); sp.addColorStop(1, 'rgba(255,170,90,0)'); g.fillStyle = sp; g.fillRect(0, 0, w, h);
     g.fillStyle = '#2f5a44'; g.fillRect(w * .52, h * .18, w * .4, h * .34); g.strokeStyle = '#f4f1e6'; g.lineWidth = 4; g.beginPath(); for (let i = 0; i < 60; i++) { const a = i / 60 * 12, r = 4 + i * .9; g.lineTo(w * .74 + Math.cos(a) * r, h * .34 + Math.sin(a) * r * .7); } g.stroke(); g.font = 'bold 30px "DejaVu Sans", sans-serif'; g.fillStyle = '#f4f1e6'; g.fillText('ZEBRA?', w * .55, h * .25);

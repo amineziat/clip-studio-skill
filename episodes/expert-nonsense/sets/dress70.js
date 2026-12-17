@@ -3,6 +3,7 @@
 // sit and walk clear, and keeps the camera stations of build_film.py free (listed per place).
 import { makeProps } from './props70.js';
 import { PAL } from './kit70.js';
+import { drapes, tvTray } from './living_detail.js';
 
 const filmCans = (K, D, x, y, z, n, parent) => { const g = K.grp(x, y, z, K.rr(0, 360), 'film_cans', parent); for (let i = 0; i < n; i++) { const r = K.rr(.16, .19); K.cyl(K.rr(-.015, .015), K.rr(-.015, .015), i * .035, i * .035 + .032, r, D.mat(i % 3 ? '#8a9298' : '#c8a050', { metalness: .55, roughness: .35 }), 'film_can', 'metal', g, r, 26); D.TALLY.add('film_can'); }
   K.decal(0, 0, n * .035 + .001, .14, .05, K.sign(['LECTURE 1970'], 256, 90, { bg: '#f4efe2', px: 34 }), 0, 'can_label', g).parent.rotation.x = -Math.PI / 2; return g; };
@@ -127,10 +128,10 @@ export function dressLiving(K, THREE, ctx, film, LIVING) {
   { const g = K.grp(O - 2.55, 3.2, 0, 90, 'phone_table'); rbox(-.22, .22, -.18, .18, .6, .64, .01, K.M.walnut, 'ptable_top', 'wood', g); for (const a of [-1, 1]) for (const b of [-1, 1]) K.bar([a * .18, b * .14, 0], [a * .16, b * .12, .6], .012, K.M.walnut, 'ptable_leg', 'wood', g); D.TALLY.add('phone_table'); }
   P.phone(O - 2.55, 3.2, .64, 90, '#e8572a'); P.bookStack(O - 2.55, 3.35, 0, 4);
   // the TV tray beside the viewer: an empty TV dinner, a glass; the TV GUIDE on the rug with the chef on the cover (humour), a cat bowl
-  { const g = K.grp(O - .9, 3.55, 0, 10, 'tv_tray'); rbox(-.24, .24, -.17, .17, .62, .65, .01, mat('#c8622a'), 'tray_top', 'metal', g); for (const s of [-1, 1]) { K.bar([s * .2, -.15, 0], [-s * .2, .15, .62], .01, K.M.chrome, 'tray_leg', 'metal', g); } P.tvDinner(0, -.02, .65, g); P.glass(.17, .1, .65, .3, g); D.TALLY.add('tv_tray'); }
+  { const g = tvTray(K, D, THREE, O - .9, 3.55, 10); P.tvDinner(0, -.02, .652, g); P.glass(.17, .1, .652, .3, g); }   // living_detail.js: printed metal tray on gold X legs
   { const g = K.grp(O - .4, 2.45, .02, 25, 'tv_guide'); K.decal(0, 0, 0, .17, .23, K.sign(['TV GUIDE', 'SUPER', 'TASTY', 'TIME'], 170, 230, { bg: '#fbf8ef', ink: '#c8322c', px: 30, border: '#c8322c', bw: 8 }), 0, 'tv_guide', g).parent.rotation.x = -Math.PI / 2; D.TALLY.add('tv_guide'); }
   // curtains at the west window, a macrame plant hanger, plants, a magazine rack, slippers
-  { const g = K.grp(O - 2.95, 2.5, 0, 90, 'curtain_g'); P.curtain(-.95, -.55, 0, .9, 2.25, '#c8622a', g, 6); P.curtain(.55, .95, 0, .9, 2.25, '#c8622a', g, 6); }
+  drapes(K, D, THREE, O - 2.97, 2.5, 90, { win: 1.2, top: 2.3, tie: 1.12 });   // living_detail.js: lined printed drapes, tie-backs, brass rod (CB: no plain orange blocks)
   { const g = K.grp(O - 2.6, 1.6, 1.3, 0, 'macrame_hanger'); for (let i = 0; i < 4; i++) { const a = i / 4 * 6.28; K.bar([Math.cos(a) * .12, Math.sin(a) * .12, 0], [0, 0, 1.2], .004, mat('#e8d8b0'), 'macrame_cord', 'cloth', g); } D.TALLY.add('macrame_hanger'); P.plant(0, 0, 0, 'spider', .6, g); }
   P.plant(O + 2.6, 1.0, 0, 'rubber', 1.1); P.plant(O - 2.6, .5, 0, 'fern', .9);
   { const g = K.grp(O + 2.7, 3.4, 0, -90, 'magazine_rack'); rbox(-.2, .2, -.1, .1, .05, .35, .01, K.M.walnutL, 'rack_body', 'wood', g); for (let i = 0; i < 4; i++) K.decal(-.12 + i * .08, -.02, .32, .07, .2, D.paint(40 + i, [PAL.cream, PAL.orange, PAL.teal]), 0, 'magazine', g); D.TALLY.add('magazine_rack'); D.TALLY.add('magazine', 4); }

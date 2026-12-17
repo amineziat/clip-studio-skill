@@ -23,19 +23,19 @@ for i, (sz, h) in enumerate([("standard", 1.74), ("thin", 1.66), ("fat", 1.7), (
 CS = {"amount": 0, "rim_amount": 0}
 PLACES = {
     "hall": {"set": "hotel", "mode": "hall", "light": "interior", "backdrop": 7, "kit3d": {"pbr": True, "relief": True},
-             "light_over": {"fog_col": "#9a8064", "fog_near": 3, "fog_far": 26, "amb": "#d9bf9a", "ai": 1.55, "hor": "#3a2a20", "tint": "#fff2e2", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "minutes": 0}, "events": []},
+             "light_over": {"fog_col": "#9a8064", "fog_near": 9, "fog_far": 70, "amb": "#d9bf9a", "ai": 1.55, "hor": "#3a2a20", "tint": "#fff2e2", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "minutes": 0}, "events": []},
     "corridor": {"set": "hotel", "mode": "corridor", "light": "interior", "backdrop": 5,
-                 "light_over": {"fog_col": "#b8c4c8", "fog_near": 1.5, "fog_far": 20, "amb": "#c8dcea", "ai": 1.5, "hor": "#2a3036", "tint": "#f2f8ff", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "flicker": 1}, "events": []},
+                 "light_over": {"fog_col": "#b8c4c8", "fog_near": 9, "fog_far": 70, "amb": "#c8dcea", "ai": 1.5, "hor": "#2a3036", "tint": "#f2f8ff", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "flicker": 1}, "events": []},
     "office": {"set": "office", "light": "golden", "backdrop": 4,
-               "light_over": {"fog_col": "#c8a478", "fog_near": 1.2, "fog_far": 14, "amb": "#e8caa0", "ai": 1.5, "hor": "#5a4030", "tint": "#fff0dc", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#c8a478", "fog_near": 9, "fog_far": 70, "amb": "#e8caa0", "ai": 1.5, "hor": "#5a4030", "tint": "#fff0dc", "card_shade": CS}, "state": {}, "events": []},
     "taperoom": {"set": "taperoom", "light": "night", "backdrop": 5,
-                 "light_over": {"fog_col": "#46507a", "fog_near": 1.2, "fog_far": 14, "amb": "#7a8ad0", "ai": 1.6, "hor": "#101830", "tint": "#dfe8ff", "card_shade": CS}, "state": {}, "events": []},
+                 "light_over": {"fog_col": "#46507a", "fog_near": 9, "fog_far": 70, "amb": "#7a8ad0", "ai": 1.6, "hor": "#101830", "tint": "#dfe8ff", "card_shade": CS}, "state": {}, "events": []},
     "classroom": {"set": "classroom", "light": "morning", "backdrop": 6,
-                  "light_over": {"fog_col": "#d8d0bc", "fog_near": 1.5, "fog_far": 16, "amb": "#dce6f0", "ai": 1.6, "hor": "#a8c0d8", "tint": "#fffaf0", "card_shade": CS}, "state": {}, "events": []},
+                  "light_over": {"fog_col": "#d8d0bc", "fog_near": 9, "fog_far": 70, "amb": "#dce6f0", "ai": 1.6, "hor": "#a8c0d8", "tint": "#fffaf0", "card_shade": CS}, "state": {}, "events": []},
     "studio": {"set": "studio", "light": "interior", "backdrop": 6,
-               "light_over": {"fog_col": "#3a3044", "fog_near": 1.2, "fog_far": 15, "amb": "#e8dcf0", "ai": 1.1, "hor": "#18141c", "tint": "#ffffff", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#3a3044", "fog_near": 9, "fog_far": 70, "amb": "#e8dcf0", "ai": 1.1, "hor": "#18141c", "tint": "#ffffff", "card_shade": CS}, "state": {}, "events": []},
     "living": {"set": "living", "light": "night", "backdrop": 4,
-               "light_over": {"fog_col": "#5a3e34", "fog_near": 2, "fog_far": 20, "amb": "#8a8ac8", "ai": 1.5, "hor": "#101830", "tint": "#ffe8d8", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#5a3e34", "fog_near": 9, "fog_far": 70, "amb": "#8a8ac8", "ai": 1.5, "hor": "#101830", "tint": "#ffe8d8", "card_shade": CS}, "state": {}, "events": []},
 }
 def ev(place, f0, f1, obj, a, b):
     PLACES[place]["events"].append({"f0": f0, "f1": f1, "obj": obj, "from": a, "to": b})
@@ -161,7 +161,7 @@ mv("actor", 1555, "heart", face="k:excited")
 mv("actor", T_HALL3, "conduct", view="front", face="k:happy", note="warm voice, big gestures")
 mv("actor", 1795, "point", face="k:wink")
 mv("actor", 1830, "cheer", face="k:excited")
-lib("actor", 1880, "m:walk/A", view="side", dir=-1, face="k:happy", note="leaves the stage after the talk"); act("actor", 1880, pos=[-4.6, 12.4, .45], move_s=4.6, linear=True)
+lib("actor", 1880, "m:walk/A", view="side", dir=1, face="k:happy", note="leaves the stage after the talk"); act("actor", 1880, pos=[-4.6, 12.4, .45], move_s=4.6, linear=True)
 
 # ---- THE RESEARCHER
 act("researcher", 0, pos=[3.75, 12.6, .45], view="34", dir=-1, face="k:smug", note="in the wings with the cash envelope"); mv("researcher", 0, "sfold")
@@ -175,8 +175,8 @@ mv("researcher", 318, "sfold", view="34", dir=-1, face="k:smirk", upright=False)
 tp("researcher", 360, [100.35, 3.4, 0], view="34", dir=-1, face="k:proud"); mv("researcher", 360, "slide", note="slides the name plate across")
 mv("researcher", 398, "present", face="k:smug", note="pulls out the resume: ta-da")
 mv("researcher", 462, "rule", view="front", face="k:smug", note="the rule")
-mv("researcher", 495, "tapclock", view="side", dir=1, face="k:smug", note="taps the clock"); act("researcher", 495, pos=[100.75, 4.55, 0], move_s=.4)
-mv("researcher", 522, "chalk", face="k:concentrate", note="chalks the zero"); act("researcher", 522, pos=[102.3, 2.05, 0], move_s=.35)
+mv("researcher", 495, "tapclock", view="side", dir=-1, face="k:smug", note="taps the clock"); act("researcher", 495, pos=[100.75, 4.55, 0], move_s=.4)
+mv("researcher", 522, "chalk", view="back", dir=1, upright=True, face="k:concentrate", note="chalks the zero: back to us, facing the board"); act("researcher", 522, pos=[102.3, 2.05, 0], move_s=.35)
 tp("researcher", T_CORR, [-1.0, -1.45, 0], view="34", dir=1, face="k:smug"); mv("researcher", T_CORR, "sfold")
 act("researcher", 632, face="k:skeptical", note="looks at the five fingers")
 mv("researcher", 690, "glasses", view="front", face="k:smirk", note="just smiles")
@@ -184,8 +184,15 @@ mv("researcher", 703, "push", view="side", dir=1, face="k:smug", note="pushes th
 tp("researcher", T_HALL2, [6.1, 8.3, 0], view="34", dir=-1, face="k:smug"); mv("researcher", T_HALL2, "sfold", note="by the side door")
 tp("researcher", T_TAPE, PARK)
 tp("researcher", T_HALL3, [5.3, 8.4, 0], view="34", dir=-1, face="k:smug"); mv("researcher", T_HALL3, "sfold")
-lib("researcher", 1880, "m:walk/A", view="side", dir=-1, face="k:happy"); act("researcher", 1880, pos=[3.6, 8.25, 0], move_s=1.6, linear=True)
-mv("researcher", 1930, "handout", view="front", prop="form", hand="R", face="k:happy", note="hands out the survey forms along row one")
+# THE HAND-OUT (CB 2026-12-17 "show him walking and handing them"): he walks the front of row one (y 8.3, the experts face him), stops at
+# each reader, reaches the form down to him (move "give"), and the form changes hands at give + 6: the reader's own form appears then.
+GIVE = [("exp9", 4.6, 1886), ("exp8", 3.0, 1918), ("yes_expert", 1.4, 1950)]
+_px = 5.3
+act("researcher", 1874, prop="form", hand="R")
+for i, (who_, gx, gf) in enumerate(GIVE):
+    w0 = 1874 if i == 0 else GIVE[i - 1][2] + 12
+    lib("researcher", w0, "m:walk/A", view="side", dir=1, face="k:happy"); act("researcher", w0, pos=[gx + .25, 8.3, 0], move_s=round((gf - w0) / 30, 3), linear=True)
+    mv("researcher", gf, "give", view="34", dir=1, face="k:happy", note="hands %s his form" % who_)
 tp("researcher", 1990, [.15, 9.0, 0], view="front", prop=None, face="k:smug", note="LAST FRAME: in the aisle, the board of nonsense behind him, arms folded"); mv("researcher", 1990, "sfold")
 act("researcher", 2050, face="k:glanceCam")
 act("researcher", 2066, face="k:smug")
@@ -233,7 +240,7 @@ tp("chef", T_STUDIO, [400.0, 3.95, 0], view="front", face="k:excited"); mv("chef
 mv("chef", 1646, "thumbs", face="k:laugh", note="thumbs up to the studio camera")
 tp("chef", T_LIVING, PARK)
 tp("viewer", 0, PARK, view="side", dir=1, face="k:happy")
-sit("viewer", T_LIVING, (LIVING_COUCH[0] - .5, LIVING_COUCH[1] + .1, 0, "sofa"), face="k:adore", note="on the couch, leaning in to the TV"); mv("viewer", T_LIVING, "tvlean")   # feet on the floor: he sinks 9 cm into the couch cushion
+sit("viewer", T_LIVING, (LIVING_COUCH[0] - .5, LIVING_COUCH[1] + .1, .09, "sofa"), face="k:adore", note="on the couch, leaning in to the TV"); mv("viewer", T_LIVING, "tvlean")   # lifted 9 cm: hips ON the sofa cushion (.53), at its front edge, feet just off the rug
 mv("viewer", 1720, "tvfork", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
 act("viewer", 1752, face="k:teary")
 sit("viewer", T_HALL3, None); tp("viewer", T_HALL3, PARK)
@@ -242,9 +249,11 @@ sit("viewer", T_HALL3, None); tp("viewer", T_HALL3, PARK)
 for i, who in enumerate(SEAT):
     mv(who, T_HALL3 + (sum(map(ord, who)) % 7), ["listen", "nod", "lean"][i % 3], face="k:happy")
 mv("exp1", 1856, "closebook", face="k:proud", note="closes his notebook: a duck doodle, nothing else")
-for i, who in enumerate(["exp3", "exp1", "yes_expert", "exp9", "exp8"]):
-    mv(who, 1936 + 4 * i, "form", prop="form", hand="R", face="k:concentrate", note="the survey form")
-mv("yes_expert", 2002, "tick", prop="form", hand="R", face="k:concentrate", note="ticks YES")
+for who_, gx, gf in GIVE:                                             # takes it from the Researcher's hand
+    mv(who_, gf + 6, "form", prop="form", hand="R", face="k:concentrate", note="takes the survey form")
+for i, who in enumerate(["exp3", "exp1"]):                            # the far end of the row (off the frame by now)
+    mv(who, 1962 + 4 * i, "form", prop="form", hand="R", face="k:concentrate", note="the survey form")
+mv("yes_expert", 2002, "tick", prop="form", hand="R", face="k:concentrate", note="ticks YES: down-stroke f 2012-16, up-stroke 2016-20 (the check draws with the pen)")
 mv("yes_expert", 2030, "thumb", prop=None, face="k:proud", note="nods proudly, thumb up")
 
 # ---- fill in every nx move: its length = frames until that character's next pose; the keys go to moves/nx_keys.mjs
@@ -301,8 +310,8 @@ TAKES = [
         st(["think"], [5.35, 9.66, 1.3], [4.95, 7.85, 1.15], 32, "exp9", "M", ["exp9"], .4, travel=.8),
     ]},
     {"id": "t5_tape", "place": "taperoom", "stations": [
-        st(T_TAPE, [199.95, 4.2, 1.3], [199.93, 5.4, 1.22], 28, "tape_tv", "O", ["tape_tv"], .1),
-        st(["tape"], [202.4, 3.0, 1.55], [199.6, 4.6, 1.0], 24, "tape_tv", "W", ["tape_tv", "recorder", "exp2", "complainer"], .5, travel=.9),
+        st(T_TAPE, [200.3, 2.2, 2.5], [199.93, 5.03, 1.24], 60, "tape_tv", "O", ["tape_tv"], .1),   # CB 2026-12-17: the pull-out flew THROUGH the complainer's head ("smoke over the face"). Now a long lens over the heads from behind the row: the camera never crosses the row
+        st(["tape"], [202.0, 1.6, 1.95], [199.6, 4.6, 1.0], 24, "tape_tv", "W", ["tape_tv", "recorder", "exp2", "complainer"], .5, travel=.9),
         st(["love"], [202.71, 4.61, 1.45], [199.4, 2.83, 1.0], 18, "exp6", "W", ["exp6", "exp8", "complainer"], .5, travel=1.0, creep=.0012),
         st(["complains"], [202.4, 4.4, 1.45], [200.6, 3.55, 1.1], 28, "complainer", "W", ["complainer"], .6, travel=.6),
     ]},
@@ -321,13 +330,14 @@ TAKES = [
     ]},
     {"id": "t9_living", "place": "living", "stations": [
         st(T_LIVING, [500.1, 4.25, 1.35], [498.95, 1.5, 0.9], 24, "viewer", "W", ["viewer", "living_tv"], .5),   # from beside the TV: the set's back in the foreground, him on the couch in its glow
-        st(["taste"], [500.0, 2.7, 1.2], [498.9, 1.5, 1.0], 27, "viewer", "M", ["viewer", "fork"], .6, travel=.7),
+        st(["taste"], [500.35, 3.2, 1.25], [498.95, 1.9, 0.95], 27, "viewer", "M", ["viewer", "fork"], .6, travel=.7),   # back 0.5 m: he sits on the cushion's front edge now (y ~1.95), not mid-cushion
     ]},
     {"id": "t10_end", "place": "hall", "stations": [
         st(T_HALL3, [-3.45, 10.55, 1.95], [0.4, 11.65, 1.65], 24, "actor", "W", ["actor", "board"], .6),
         st(["learning"], [-2.77, 10.5, 1.65], [-2.39, 7.49, 1.0], 21, "exp1", "W", ["exp1", "exp3"], .4, travel=2.0),
         st(["survey"], [2.1, 11.99, 2.3], [3.01, 7.85, 1.1], 21, "researcher", "W", ["researcher", "yes_expert", "exp9"], .6, travel=1.0),
-        st(["published"], [1.4, 11.0, 1.4], [1.45, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], 1.8, travel=1.3, creep=.0015, purpose="the YES expert with the survey form: he ticks YES"),
+        st(["published"], [1.4, 11.0, 1.4], [1.45, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], .5, travel=1.3, creep=.0015, purpose="the YES expert takes the form and reads the question"),
+        st(["checks"], [1.5, 8.95, 1.3], [1.42, 7.8, .92], 40, "form", "C", ["form", "yes_expert"], .9, travel=.6, purpose="CLOSE on the paper: the pen draws the check in YES"),
     ]},
     {"id": "t11_last", "place": "hall", "stations": [
         st(["expert", 1], [.3, 6.95, 1.55], [.2, 9.0, 1.65], 24, "researcher", "M", ["researcher", "board"], .9, creep=0.002, purpose="LAST FRAME: the Researcher's smug face in the aisle, the board of nonsense behind him"),
@@ -338,7 +348,7 @@ TAKES = [
 ev("hall", 1088, 1104, "house", 0, 1); ev("hall", 1176, 1179, "house", 1, 0)
 ev("hall", 936, 962, "minutes", 0, 60)
 ev("hall", 1020, 1052, "board", 1, 2)
-ev("hall", 1870, 1890, "house", 0, 1); ev("hall", 2013, 2017, "tick", 0, 1)
+ev("hall", 1870, 1890, "house", 0, 1); ev("hall", 2012, 2020, "tick", 0, 1)
 ev("corridor", 703, 722, "doors", 0, 1)
 PLACES["office"]["events"] += [
     {"f0": 250, "f1": 282, "obj": "circle", "from": 0, "to": 1}, {"f0": 292, "f1": 310, "obj": "word", "from": 0, "to": 1},
@@ -384,10 +394,40 @@ FX = [
 ]
 MOODS = [{"at": a, "look": l} for a, l in [(0, "warm"), (94, "warm"), (148, "gold"), (279, "warm"), (383, "gold"), (589, "cold"), (650, "cold"), (722, "warm"), (936, "warm"), (1103, "warm"), (1214, "blue"),
                                              (1308, "cold"), (1345, "warm"), (1439, "gold"), (1532, "spot"), (1655, "warm"), (1700, "warm"), (1751, "blue"), (1772, "warm"), (1927, "spot"), (2020, "gold"), (2079, "warm")]]
-SOUND = [{"at": a, "name": n} for a, n in [(0, "hall_room_tone_murmur"), (16, "envelope_bills_flick"), (148, "magazine_flop_on_desk"), (250, "chalk_squeak_circle"), (292, "chalk_tap_word"),
-    (380, "brass_plate_slide"), (400, "typewriter_ding_and_page_unroll"), (504, "clock_tick"), (531, "chalk_squeak_zero"), (565, "fluorescent_hum"), (713, "door_push_bar_swing"),
-    (720, "hall_murmur_swell"), (908, "audience_laugh"), (936, "clock_spin"), (1103, "applause_big"), (1184, "tape_machine_whirr"), (1241, "soft_applause"), (1336, "classroom_morning_birds"),
-    (1598, "studio_sizzle"), (1655, "sizzle_ding"), (1678, "tv_hum_night"), (1751, "fork_clink_empty"), (1895, "paper_rustle_forms"), (2020, "pen_tick"), (2079, "sting_end")]]
+# SOUND (2026-12-17, CB: "where is the sfx"): an ambience bed under every place from its first frame (a bed word in the name: hall, room
+# tone, office, hum, birds, restaurant, night, crowd ...) and an effect on every visible action, on its frame. Real recordings picked by
+# tools/sfx_pick.py (no music, no synthesis); mixed under the voice to the skill's gates.
+SOUND = [{"at": a, "name": n} for a, n in [
+    # hall, the hook
+    (0, "hotel_hall_room_tone_crowd_murmur"), (16, "envelope_cash_bills_flick"), (40, "chalk_writing_on_blackboard"),
+    # office
+    (121, "office_room_tone_ambience"), (128, "wall_clock_ticking"), (140, "magazine_drop_on_desk"), (152, "paper_page_flip"),
+    (236, "chalk_squeak_blackboard"), (262, "whoosh"), (288, "chalk_writing_on_blackboard"), (300, "bell_ding"),
+    (322, "whoosh"), (333, "whoosh"), (365, "metal_slide"), (398, "paper_unroll_rustle"),
+    (406, "typewriter"), (436, "paper_fall_on_floor"), (497, "knock"), (522, "chalk_squeak_blackboard"),
+    # corridor
+    (584, "fluorescent_light_hum_ambience"), (622, "cloth_rustle"), (703, "cloth_movement"), (709, "stumble"),
+    (713, "door_open"), (718, "footsteps_carpet"),
+    # hall, the lecture
+    (720, "crowd_murmur_ambience"), (793, "hotel_hall_room_tone_crowd_murmur"), (830, "footsteps_wood"), (879, "whoosh"),
+    (904, "crowd_laugh"), (930, "crowd_cheer_short"), (948, "clock_spin_whir"), (976, "crowd_murmur_hands_raised"),
+    (1010, "chalk_writing_on_blackboard"), (1058, "chime"), (1096, "chair_scrape"), (1100, "applause_large_audience"),
+    (1140, "crowd_cheer_short"),
+    # tape room
+    (1180, "tv_static_room_hum_ambience"), (1184, "tape_recorder"), (1214, "tv_static"), (1230, "applause"),
+    (1308, "exhale"),
+    # classroom
+    (1330, "classroom_ambience_birds_outside"), (1376, "pencil_writing_on_paper"), (1439, "chime"),
+    # hall, the brain
+    (1462, "crowd_murmur_ambience"), (1515, "whoosh"), (1555, "crowd_ooh"), (1588, "shimmer"),
+    # studio kitchen
+    (1598, "kitchen_restaurant_ambience"), (1602, "sizzle"), (1630, "knife_chopping_board"), (1655, "timer_ding"),
+    # living room
+    (1678, "living_room_night_tv_hum_ambience"), (1700, "tv_click_on"), (1751, "fork_plate"),
+    # hall, the end
+    (1762, "hotel_hall_room_tone_crowd_murmur"), (1795, "crowd_laugh"), (1830, "crowd_cheer_short"), (1880, "footsteps_wood"),
+    (1885, "footsteps_carpet"), (1930, "paper_rustle_handout"), (1960, "pencil_writing_on_paper"), (2020, "rubber_stamp_on_paper"),
+    (2079, "bell_ding")]]
 
 film = {
     "title": "The Expert Who Said Nothing (rough board)", "fps": 30, "size": [1080, 1920], "words": "voice/words.json", "end": END,
@@ -400,7 +440,7 @@ film = {
     "costume_shade": {"amount": .45, "start": .35, "cool": .15, "smooth": 40, "keep_drawn_light": True},
     "camera_idea": {"name": "One take per room that flies and rests", "why": "CB: fewer cuts; each place is one take", "signature": "the chalkboard of nonsense: it opens the film, it fills, it closes the film behind the smug Researcher"},
     "cast": CAST, "places": PLACES, "props": PROPS, "takes": TAKES, "kicks": [{"at": 150, "amp": .4}, {"at": 908, "amp": .3}, {"at": 2020, "amp": .4}], "transitions": [], "blends": [], "highlights": [],
-    "acts": ACTS, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"} for w in ["researcher", "yes_expert", "exp3", "exp1", "exp9", "exp8"]],
+    "acts": ACTS, "lens_pull": {"viewer": .5}, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "L"}] + [{"who": "researcher", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "box", "anchors": ["grip_left", "grip_right"]} for w in ["yes_expert", "exp3", "exp1", "exp9", "exp8"]],   # the seated readers hold the form IN FRONT of the chest in both fists (CB: "the surveys are behind them, not in their hands")
     "sentences": SENT, "fx": FX, "moods": MOODS, "sound": SOUND, "post": {"dof": .2, "dust": 1, "bloom": 1, "vignette": 1},
 }
 json.dump(film, open(os.path.join(HERE, "film.json"), "w"), indent=1)
@@ -437,11 +477,13 @@ for who in SEATS:
         cx, cy = _cam[f]["pos"][0] - xy[0], _cam[f]["pos"][1] - xy[1]; a = abs(math.degrees(math.atan2(cx, cy)))
         lim = [40, 75, 115]; order = ["front", "34", "side", "back"]
         v = order[sum(a > L for L in lim)]
-        if pv in order:                                             # hysteresis: stay unless clearly past the line
-            k = order.index(pv)
-            lo = lim[k - 1] - 6 if k > 0 else -1; hi = lim[k] + 6 if k < 3 else 999
+        cut = f == 0 or _cam[f - 1]["place"] != pl or math.dist(_cam[f]["pos"][:2], _cam[f - 1]["pos"][:2]) > .25
+        if pv in order:                                             # hysteresis: stay unless clearly past the line; inside one shot (no cut) the
+            k = order.index(pv); m = 6 if cut else 30               # margin is 30 deg (CB 2026-12-17: a slow camera drift flipped the couch guy
+            lo = lim[k - 1] - m if k > 0 else -1; hi = lim[k] + m if k < 3 else 999   # front -> 3/4 mid-shot, mirroring him: the fork jumped hands)
             if lo < a <= hi: v = pv
         d = -1 if cx > 0 else 1
+        if not cut and v == pv and pdir is not None: d = pdir       # nor does his direction flip inside a shot
         ca = math.cos(math.radians(a)); sa = math.sin(math.radians(a))
         # the card stands IN the chair (CB 3D world style: seated cards overlapped by 3D props): 5 cm off the seat centre toward the lens, so the
         # seat cushion's front overlaps the hips and the chair back stays behind the body; from behind, over the seat centre (the back hides it)
@@ -452,15 +494,28 @@ for who in SEATS:
         corners = BACKS.get(xy[3] if len(xy) > 3 else "chair")
         pr = [px * ux + py * uy for px, py in corners]
         o5 = max(.05, max(pr) + .04) if v != "back" else min(0.0, min(pr) - .04)
-        if v in ("front", "34"):                                    # seen from the front: he sits ON the cushion's front edge, legs hanging in
+        if v in ("front", "34"):                                  # seen from the front: he sits ON the cushion's front edge, legs hanging in
             fr = [px * ux + py * uy for px, py in FRONTS.get(xy[3] if len(xy) > 3 else "chair")]   # front of it (never sunk behind the edge)
             o5 = max(o5, max(fr) + .02)
-        pos = [round(xy[0] + o5 * ux, 3), round(xy[1] + o5 * uy, 3), 0]
+        pos = [round(xy[0] + o5 * ux, 3), round(xy[1] + o5 * uy, 3), xy[2] if len(xy) > 2 else 0]   # xy[2]: the seat sits that much higher than a chair (the sofa cushion top .53 vs .44)
         if v != pv or (v in ("34", "side") and d != pdir):
             ACTS.append({"who": who, "at": max(0, f - 1) if ppos is None else f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
         if ppos is None or math.hypot(pos[0] - ppos[0], pos[1] - ppos[1]) > .03:
             ACTS.append({"who": who, "at": max(0, f - 1) if ppos is None else f, "pos": pos, "move_s": .04, "linear": True}); SEAT_ACTS += 1; ppos = pos   # on a cut: in place one frame early, so the first frame is right
-print("seat pass: %d acts" % SEAT_ACTS)
+# ...and the seat pass is the ONLY source of a seated person's view and direction (CB 2026-12-17: "they still face the wrong direction":
+# the classroom setup line said view="front" for every student, which beat the pass's "back" for the camera behind the chairs). Any other
+# act that sets view or dir on a person while he sits in a chair of the place on screen loses those two keys.
+_SP = {id(a) for a in ACTS[len(ACTS) - SEAT_ACTS:]}
+_stripped = 0
+for a in ACTS:
+    if id(a) in _SP or a.get("who") not in SEATS or not ("view" in a or "dir" in a or ("pos" in a and "pose" not in a)): continue
+    xy = _seat_at(a["who"], a["at"])
+    if xy is None: continue
+    pl = _cam[min(int(a["at"]), _n - 1)]["place"]
+    if XR[pl][0] <= xy[0] <= XR[pl][1]:
+        if "view" in a or "dir" in a: a.pop("view", None); a.pop("dir", None); _stripped += 1
+        if "pos" in a and "pose" not in a: a.pop("pos", None); a.pop("move_s", None); a.pop("linear", None)   # and his place on the seat (the sit line put him on the cushion centre: sunk)
+print("seat pass: %d acts (%d view/dir overrides removed)" % (SEAT_ACTS, _stripped))
 for who in _perf:
     prev = None
     for f in range(_n):

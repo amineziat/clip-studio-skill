@@ -42,6 +42,9 @@ function out(view, b, ch, extra = {}) {
 }
 const H = (x, y, bow = .55, o = {}) => Object.assign([x, y, bow], o);
 // legs: seated front = feet planted a little apart, shins down, thighs toward the lens (knees forward); seated side = thighs level forward, shins down
+// the viewer on the deep sofa (cushion top .53, not a chair's .44; his card stands .09 higher): knees wide and bent toward the lens, shins down
+// to the FLOOR in front of the couch (the feet reach .09 below his card's ground line), a classic sitting pose
+const feetSofa = ch => { const dn = -Math.round(.09 / ch.k); return [{ x: -92, kneeK: .9, lift: dn }, { x: 90, kneeK: .9, lift: dn }]; };   // CB 2026-12-17 approved: knees bent out, feet on the floor in front of the couch
 const feetSitF = (kick = 0, spread = 0) => [{ x: -64 - spread, kneeK: .25, lift: kick }, { x: 62 + spread, kneeK: .25, lift: kick * .7 }];
 const feetStandF = (w = 0) => [{ x: -40 - w }, { x: 38 + w }];
 const feetSitS = (ch, m = 1) => [{ x: 118, thigh: 4, mix: m }, { x: 156, thigh: 0, mix: m }];
@@ -54,7 +57,25 @@ const thumb = (x, y) => `<path d="M${x.toFixed(1)},${(y - 8).toFixed(1)} L${x.to
 const finger = (x, y, ang = -90) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(ang + 90).toFixed(1)})"><path d="M0,-6 L0,-52" stroke="${INK}" stroke-width="18" stroke-linecap="round"/></g>`;
 const chalkS = (x, y) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(-30)"><rect x="-6" y="-38" width="14" height="40" rx="5" fill="#f6f3ea" stroke="${INK}" stroke-width="6"/></g>`;
 const pipe = (x, y, ang = 0) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M0,0 L70,0" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M62,-26 h36 v34 a18,18 0 0 1 -36,0 Z" fill="#5a3418" stroke="${INK}" stroke-width="9"/></g>`;
-const mag = (x, y, ang = 0, open = 0) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect x="-44" y="-62" width="88" height="118" rx="4" fill="#f4efe2" stroke="${INK}" stroke-width="8"/><rect x="-36" y="-54" width="72" height="26" fill="#c8622a"/><text x="0" y="-34" font-size="17" font-weight="bold" text-anchor="middle" fill="#f4efe2" font-family="DejaVu Sans">GAME</text><text x="0" y="-12" font-size="15" font-weight="bold" text-anchor="middle" fill="${INK}" font-family="DejaVu Sans">MATH</text><circle cx="0" cy="22" r="18" fill="none" stroke="#2f8f95" stroke-width="6"/></g>`;
+// GAME MATH, the one thin magazine (CB 2026-12-17 'the book of math games looks bad'): a 1970 newsstand cover, 150 x 200 card px.
+// Masthead on a red band, issue line, a drawn cover picture (a game board with dice and a probability curve), two cover lines,
+// a price corner and a curled page edge. turn (0..1) spins it about its long axis: at 1 it is edge-on, a single line (so thin!).
+const mag = (x, y, ang = 0, open = 0, turn = 0) => { const sx = Math.max(.06, Math.abs(Math.cos(turn * Math.PI / 2))), cells = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if ((r + c) % 2) cells.push(`<rect x="${-46 + c * 23}" y="${-12 + r * 15}" width="23" height="15" fill="#2a4a3a"/>`);
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sx.toFixed(3)},1)">`
+  + `<rect x="-75" y="-100" width="150" height="200" rx="5" fill="#f7f1e1" stroke="${INK}" stroke-width="8"/>`
+  + `<rect x="-71" y="-96" width="142" height="44" fill="#c8322c"/>`
+  + `<text x="0" y="-62" font-size="34" font-weight="900" text-anchor="middle" fill="#f7f1e1" font-family="DejaVu Serif" textLength="128" lengthAdjust="spacingAndGlyphs">GAME MATH</text>`
+  + `<text x="-68" y="-40" font-size="10" font-weight="bold" fill="${INK}" font-family="DejaVu Sans">No. 1</text><text x="68" y="-40" font-size="10" font-weight="bold" text-anchor="end" fill="${INK}" font-family="DejaVu Sans">MARCH 1970</text>`
+  + `<rect x="-58" y="-30" width="116" height="84" rx="3" fill="#e8c86a" stroke="${INK}" stroke-width="4"/>`
+  + `<rect x="-46" y="-12" width="92" height="60" fill="#f7f1e1" stroke="${INK}" stroke-width="3"/>` + cells.join('')
+  + `<path d="M-50 -16 C -30 -40, -10 -40, 0 -24 S 30 -8, 52 -28" fill="none" stroke="#2f8f95" stroke-width="4"/>`
+  + `<g transform="translate(30,30) rotate(-14)"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="-5" cy="-5" r="2.6" fill="${INK}"/><circle cx="5" cy="5" r="2.6" fill="${INK}"/><circle cx="0" cy="0" r="2.6" fill="${INK}"/></g>`
+  + `<g transform="translate(-28,36) rotate(10)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="0" cy="0" r="2.4" fill="#c8322c"/></g>`
+  + `<text x="0" y="72" font-size="13" font-weight="900" text-anchor="middle" fill="${INK}" font-family="DejaVu Sans" textLength="128" lengthAdjust="spacingAndGlyphs">WHY YOU ALWAYS LOSE</text>`
+  + `<text x="0" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#c8322c" font-family="DejaVu Sans" textLength="110" lengthAdjust="spacingAndGlyphs">THE THEORY OF PLAY, p. 1</text>`
+  + `<path d="M48 -98 L71 -98 L71 -76 Z" fill="#2f8f95"/><text x="64" y="-84" font-size="8" font-weight="bold" text-anchor="middle" fill="#f7f1e1" font-family="DejaVu Sans">35c</text>`
+  + `<path d="M75 76 L52 100 L75 100 Z" fill="#d8cfb4" stroke="${INK}" stroke-width="4"/></g>`; };
 
 // ================= SEATED ACTING (hall, tape room, classroom) =================
 // every seated move: base = the chair-sit, hands on the thighs; d = frames it has; it returns to base by d (when d allows)
@@ -78,10 +99,12 @@ const SEATED = {
     return { ...B, y: B.y + 16 * k * V.a, shrug: 14 * k, head: hd, hands: [H(-L.W * .42 + 10 * k, L.bot + 18 * k), H(L.W * .42 - 10 * k, L.bot + 18 * k)] }; },
   // TV LEAN (the viewer on his couch, side): leans in toward the TV on the snap, elbows to knees, chin forward, a dreamy sway, then still
   tvlean(f, ch, L, B, V, d) { const k = tr([[0, 0], [3, -.2, 5], [8, 1, 14, 'soft']], f), sw = f > 24 ? 2.5 * sin((f - 24) * PI / 34) : 0;
-    return { ...B, y: B.y + 14 * k, rot: 16 * k + sw, head: 8 * k, shrug: 6 * k, hands: [H(B.hands[0][0] - 20 * k, B.hands[0][1] - 10 * k, .5), H(B.hands[1][0] - 10 * k, B.hands[1][1] - 18 * k, .5)] }; },
+    return { ...B, feet: feetSofa(ch), y: B.y + 14 * k, rot: 16 * k + sw, head: 8 * k, shrug: 6 * k, hands: [H(B.hands[0][0] - 20 * k, B.hands[0][1] - 10 * k, .5), H(B.hands[1][0] - 10 * k, B.hands[1][1] - 18 * k, .5)] }; },
+  // (tvlean / tvfork: the viewer on the sofa front edge, a sitting pose with bent knees and his feet on the floor: feetSofa; the card is lens-pulled, film.json lens_pull)
   // TV FORK (the viewer, seated): lifts his fork to his mouth, bites air on the snap, looks at the empty fork, sags back into the couch
+  // fork arm drawn OVER the body (CB 2026-12-17): in the 3/4 view hand 1 is the far arm and was drawn behind the body, so the fist floated with no arm
   tvfork(f, ch, L, B, V, d) { const k = tr([[0, 0], [2, -.15, 4], [6, 1, 8]], f), bite = dip(f, 14, 1, 6), look = tr([[0, 0], [24, 1, 8]], f), sag = tr([[0, 0], [36, 1, 20, 'soft']], f);
-    return { ...B, y: B.y + 10 * sag, rot: 8 * k - 6 * look - 6 * sag, head: -5 * bite + 6 * look + 10 * sag, shrug: -10 * sag, hands: [B.hands[0], H(B.hands[1][0] + (60 - 20 * look - B.hands[1][0]) * k, B.hands[1][1] + (L.chin - 10 + 40 * look + 50 * sag - B.hands[1][1]) * k, .6)], held: [{ hand: 1, obj: 'fork' }] }; },
+    return { ...B, feet: feetSofa(ch), y: B.y + 10 * sag, rot: 8 * k - 6 * look - 6 * sag, head: -5 * bite + 6 * look + 10 * sag, shrug: -10 * sag, hands: [B.hands[0], H(B.hands[1][0] + (60 - 20 * look - B.hands[1][0]) * k, B.hands[1][1] + (L.chin - 10 + 40 * look + 50 * sag - B.hands[1][1]) * k, .6, { over: true })], held: [{ hand: 1, obj: 'fork' }] }; },
   // NOD: two nods on the beat, the second smaller, then still (agreement while listening)
   nod(f, ch, L, B, V, d) { const s = V.d; return { ...B, y: B.y + dip(f, 4 + s, 10 * V.a, 7) + dip(f, 12 + s, 6 * V.a, 6), head: tr([[0, 0], [2 + s, 3, 6], [20 + s, 0, 10]], f), shrug: dip(f, 4 + s, 5, 7) }; },
   // THINK: notices, the near hand travels on an arc up to the chin, head tilts, two slow strokes of the chin, then holds the thought (dead still)
@@ -222,6 +245,11 @@ const STAND = {
     return { ...B, y: -b + dip(f, 8, 8, 4), shrug: 8 * k + b * .4, hands: [H(B.hands[0][0] + (-L.shx - 20 - B.hands[0][0]) * k, B.hands[0][1] + (L.chest - 20 - B.hands[0][1]) * k, .6, { over: true }), H(B.hands[1][0] + (L.shx + 20 - B.hands[1][0]) * k, B.hands[1][1] + (L.chest - 20 - B.hands[1][1]) * k, .6, { over: true })],
       held: k > .6 ? [{ hand: 0, svg: thumb, over: true }, { hand: 1, svg: thumb, over: true }] : [] }; },
   // HANDOUT (the researcher hands out forms, front): reaches out to a seat, the form leaves the hand, back to the stack on the other arm
+  // GIVE (the Researcher hands ONE survey form to the seated expert in front of him): leans in, the right arm reaches out and down with the
+  // form, holds it there while the expert takes it (the form changes hands at f 6), pulls back, a small satisfied nod (CB 2026-12-17)
+  give(f, ch, L, B, V, d) { const out = tr([[0, 0], [1, 1, 5], [9, 0, 7]], f), nod = dip(f, 11, 1, 5);
+    const hands = [H(-36, L.chest + 50, .7, { over: true }), H(B.hands[1][0] + (L.shx + L.armL * .9 - B.hands[1][0]) * out, B.hands[1][1] + (L.chest + 110 - B.hands[1][1]) * out, .5, { over: true })];
+    return { ...B, rot: 10 * out, y: 14 * out, head: 10 * out + 5 * nod, shrug: 4 * out, hands, held: [{ hand: 1, obj: 'form' }] }; },
   handout(f, ch, L, B, V, d) { const per = 26, ph = (f % per) / per, out = f < d - 14 ? sin(ph * PI) : 0, hands = [H(-40, L.chest + 40, .7, { over: true }), H(B.hands[1][0] + (L.shx + L.armL * .75 * out - B.hands[1][0]) * Math.min(1, f / 8), B.hands[1][1] + (L.chest + 60 * out - B.hands[1][1]) * Math.min(1, f / 8), .5, { over: true })];
     return { ...B, rot: 4 * out, y: 10 * out, head: 6 * out, hands, held: [{ hand: 0, obj: 'form' }] }; },
 };
@@ -254,7 +282,7 @@ const SIDE = {
     return { ...B, rot: 6 - 6 * look + 8 * sag, y: 10 * sag, head: -4 * bite + 6 * look + 10 * sag, shrug: -10 * sag, feet: [{ x: -30, kneeK: .4 }, { x: 26, kneeK: .4 }], hands: [H(-20, L.bot - 30, .6), H(B.hands[1][0] + (100 - 30 * look - B.hands[1][0]) * k, B.hands[1][1] + (L.chin - 10 + 40 * look + 60 * sag - B.hands[1][1]) * k, .6)], held: [{ hand: 1, obj: 'fork' }] }; },
   // MAGAZINE (the actor in the office): holds the thin magazine up to the light, squints, turns it (so thin!)
   magazine(f, ch, L, B, V, d) { const k = tr([[0, 0], [2, 1, 9]], f) - home(d, f), turn = f > 16 ? sin((f - 16) * PI / 16) : 0;
-    return { ...B, rot: -6 * k, head: -10 * k, y: -6 * k, hands: [H(-10, L.bot - 30, .6), H(B.hands[1][0] + (110 - B.hands[1][0]) * k, B.hands[1][1] + (L.shy - 140 - B.hands[1][1]) * k, .45)], held: k > .3 ? [{ hand: 1, svg: (x, y) => mag(x, y - 40, 8 * turn), over: true }] : [] }; },
+    return { ...B, rot: -6 * k, head: -10 * k, y: -6 * k, hands: [H(-10, L.bot - 30, .6), H(B.hands[1][0] + (250 - B.hands[1][0]) * k, B.hands[1][1] + (L.shy - 60 - B.hands[1][1]) * k, .45)], held: k > .3 ? [{ hand: 1, svg: (x, y) => mag(x + 30, y - 70, -6, 0, Math.max(0, turn) * .92), over: true }] : [] }; },
   // DROP (the researcher drops one magazine on the desk at +x): holds it out, lets go on the snap, the hand flicks open, dusts his palms
   drop(f, ch, L, B, V, d) { const k = tr([[0, 0], [2, 1, 9]], f) - home(d, f), go = f > 14, dust = f > 22 && f < 34 ? 10 * sin((f - 22) * PI / 4) : 0;
     return { ...B, rot: 6 * k, head: 6 * k, hands: [H(20 + dust, L.chest + 40, .7, { over: true }), H(B.hands[1][0] + (150 - 40 * (go ? 1 : 0) - B.hands[1][0]) * k, B.hands[1][1] + (L.chest + 30 - dust - B.hands[1][1]) * k, .5)], held: k > .3 && !go ? [{ hand: 1, svg: (x, y) => mag(x, y + 20, 80), over: true }] : [] }; },

@@ -71,16 +71,16 @@ export function makeDetail(K, THREE) {
     const tb = [], mainY = new THREE.BoxGeometry(W, .03, .024), crossX = new THREE.BoxGeometry(.024, .03, D);
     for (let j = 0; j <= ny; j++) if (y0 + j * td <= y1 - .012) tb.push(place(mainY, (x0 + x1) / 2, y0 + j * td, h - .027));   // only inside the room: a bar past the
     for (let i = 0; i <= nx; i++) if (x0 + i * tw <= x1 - .012) tb.push(place(crossX, x0 + i * tw, (y0 + y1) / 2, h - .027));   // last module poked through the wall (the line across the hall clock)
-    finish(tb, std('#f2efe6', { roughness: .4, metalness: .2 }), 'ceiling_tbar', 'metal', g);
+    finish(tb, std('#e6e2d6', { roughness: .75, metalness: 0 }), 'ceiling_tbar', 'metal', g);
     { const [i, j] = odd[1].split(',').map(Number); const sag = new THREE.Mesh(new THREE.BoxGeometry(tw - .03, .016, td - .03), std('#e6dfcc', { roughness: 1 })); sag.position.copy(V(x0 + (i + .5) * tw, y0 + (j + .5) * td, h - .07)); sag.rotation.z = .06; sag.rotation.x = .04; sag.name = 'ceiling_sag_tile'; g.add(sag); }
     // troffers: 2x4 recessed fluorescents, steel frame, prismatic lens (lit), a dead tube in one
     const lensTex = cnv(64, 128, (c, w, hh) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, hh); c.fillStyle = 'rgba(200,200,190,.35)'; for (let y = 0; y < hh; y += 4) for (let x = (y / 4) % 2 * 2; x < w; x += 4) c.fillRect(x, y, 2, 2); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(w * .25, 0, 4, hh); c.fillRect(w * .7, 0, 4, hh); }, true);
-    const lensOn = std('#f4efe2', { map: lensTex, emissive: o.light || '#fff2d8', emissiveMap: lensTex, emissiveIntensity: .75, roughness: .3 }) /* lit, but below the bloom: a lens, not a sun */, lensOff = std('#9a988f', { map: lensTex, roughness: .4 });
+    const lensOn = std('#f4efe2', { map: lensTex, emissive: o.light || '#fff2d8', emissiveMap: lensTex, emissiveIntensity: .5, roughness: .45 }) /* lit, but below the bloom: a lens, not a sun */, lensOff = std('#9a988f', { map: lensTex, roughness: .4 });
     const frm = [], lensA = [], lensB = [];
     (o.troffers || []).forEach(([x, y, rot = 0], i) => { const lw = rot ? td : tw, ld = rot ? tw : td;
       for (const [w2, d2, ox, oy] of [[lw, .03, 0, -ld / 2], [lw, .03, 0, ld / 2], [.03, ld, -lw / 2, 0], [.03, ld, lw / 2, 0]]) frm.push(place(new THREE.BoxGeometry(w2, .05, d2), x + ox, y + oy, h - .035));
       const pl = new THREE.PlaneGeometry(lw - .06, ld - .06); pl.rotateX(Math.PI / 2); pl.translate(x, h - .055, -y); (i === (o.deadTube ?? 2) ? lensB : lensA).push(pl); });
-    finish(frm, std('#e8e6df', { metalness: .4, roughness: .35 }), 'troffer_frame', 'metal', g); finish(lensA, lensOn, 'troffer_lens', 'plastic', g); finish(lensB, lensOff, 'troffer_lens_dead', 'plastic', g);
+    finish(frm, std('#dcd9d0', { metalness: .1, roughness: .6 }), 'troffer_frame', 'metal', g); finish(lensA, lensOn, 'troffer_lens', 'plastic', g); finish(lensB, lensOff, 'troffer_lens_dead', 'plastic', g);
     // sprinklers, smoke detectors, return grilles, ceiling speakers, scattered over the grid (not on lights), in clusters by the walls
     const chrome = new THREE.MeshPhysicalMaterial({ color: '#d8dce0', metalness: 1, roughness: .22 }), sprA = [], sprB = [], det = [], gril = [], spk = [];
     const free = (x, y) => !(o.troffers || []).some(([tx, ty]) => Math.abs(tx - x) < tw * .7 && Math.abs(ty - y) < td * .9);
