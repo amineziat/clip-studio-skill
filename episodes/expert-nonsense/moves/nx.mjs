@@ -76,6 +76,12 @@ const SEATED = {
   // LEAN IN: notice (head tilt), counter (sits up), then sinks forward and down, shoulders up, hands slide to the knees: hooked
   lean(f, ch, L, B, V, d) { const s = V.d, k = tr([[0, 0], [6 + s, -.35, 5], [11 + s, 1, 12]], f), hd = tr([[0, 0], [2 + s, 5 * (V.b > .5 ? 1 : -1), 6], [12 + s, 3 * (V.b > .5 ? 1 : -1), 10]], f);
     return { ...B, y: B.y + 16 * k * V.a, shrug: 14 * k, head: hd, hands: [H(-L.W * .42 + 10 * k, L.bot + 18 * k), H(L.W * .42 - 10 * k, L.bot + 18 * k)] }; },
+  // TV LEAN (the viewer on his couch, side): leans in toward the TV on the snap, elbows to knees, chin forward, a dreamy sway, then still
+  tvlean(f, ch, L, B, V, d) { const k = tr([[0, 0], [3, -.2, 5], [8, 1, 14, 'soft']], f), sw = f > 24 ? 2.5 * sin((f - 24) * PI / 34) : 0;
+    return { ...B, y: B.y + 14 * k, rot: 16 * k + sw, head: 8 * k, shrug: 6 * k, hands: [H(B.hands[0][0] - 20 * k, B.hands[0][1] - 10 * k, .5), H(B.hands[1][0] - 10 * k, B.hands[1][1] - 18 * k, .5)] }; },
+  // TV FORK (the viewer, seated): lifts his fork to his mouth, bites air on the snap, looks at the empty fork, sags back into the couch
+  tvfork(f, ch, L, B, V, d) { const k = tr([[0, 0], [2, -.15, 4], [6, 1, 8]], f), bite = dip(f, 14, 1, 6), look = tr([[0, 0], [24, 1, 8]], f), sag = tr([[0, 0], [36, 1, 20, 'soft']], f);
+    return { ...B, y: B.y + 10 * sag, rot: 8 * k - 6 * look - 6 * sag, head: -5 * bite + 6 * look + 10 * sag, shrug: -10 * sag, hands: [B.hands[0], H(B.hands[1][0] + (60 - 20 * look - B.hands[1][0]) * k, B.hands[1][1] + (L.chin - 10 + 40 * look + 50 * sag - B.hands[1][1]) * k, .6)], held: [{ hand: 1, obj: 'fork' }] }; },
   // NOD: two nods on the beat, the second smaller, then still (agreement while listening)
   nod(f, ch, L, B, V, d) { const s = V.d; return { ...B, y: B.y + dip(f, 4 + s, 10 * V.a, 7) + dip(f, 12 + s, 6 * V.a, 6), head: tr([[0, 0], [2 + s, 3, 6], [20 + s, 0, 10]], f), shrug: dip(f, 4 + s, 5, 7) }; },
   // THINK: notices, the near hand travels on an arc up to the chin, head tilts, two slow strokes of the chin, then holds the thought (dead still)

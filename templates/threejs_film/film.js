@@ -367,7 +367,7 @@ function baseLight(scene, L) {
   const top = new THREE.Color(L.top), hor = new THREE.Color(L.hor), pos = sky.geometry.attributes.position, col = [];
   for (let i = 0; i < pos.count; i++) { const t = Math.max(0, Math.min(1, pos.getY(i) / 400 * 2.2)), c = hor.clone().lerp(top, Math.pow(t, .7)); col.push(c.r, c.g, c.b); }
   sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true; scene.add(sky);
-  scene.fog = new THREE.Fog(L.hor, 30, 260);                                          // fog = horizon colour, so far things sink into the sky
+  scene.fog = new THREE.Fog(L.fog_col || L.hor, L.fog_near ?? 30, L.fog_far ?? 260);   // fog = horizon colour, so far things sink into the sky; interiors set light_over fog_near / fog_far / fog_col (room air: DENSITY_RULES G7 haze)
   scene.add(new THREE.HemisphereLight(L.amb, '#6b6258', L.ai));
   const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = 3; scene.add(sun);

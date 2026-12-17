@@ -2,6 +2,7 @@
 // A 1970 TV on a rolling cart at the front (faces -Y, the rows), playing the tape of the lecture (drawTV 'lecture'); beside it a reel-to-reel video recorder
 // on a table, reels turning. Folding chairs in two rows facing the TV, coffee cups, a dark window with blinds. Light D: blue TV glow #9fc8ff on faces,
 // the rest deep readable blue night.
+import { makeDetail } from './detail70.js';
 import { makeKit, drawTV, PAL } from './kit70.js';
 import { dressTape } from './dress70.js';
 export const TAPE = { O: 200, tv: [200, 5.3], recorder: [201.15, 5.25], rows: [3.7, 2.6], seats: [198.3, 199.1, 199.9, 200.7, 201.5] };
@@ -9,6 +10,8 @@ export const TAPE = { O: 200, tv: [200, 5.3], recorder: [201.15, 5.25], rows: [3
 export async function build(THREE, scene, film, ctx) {
   const pl = ctx.place || {}, K = makeKit(THREE, scene, ctx, 41), { box, bar, cyl, F, M, TEX, TM, V, decal, sign, room, point } = K, O = TAPE.O;
   K.hideSky();
+  makeDetail(K, THREE).tileCeiling({ name: 'tape', x0: O - 3, x1: O + 3, y0: 0, y1: 6.4, h: 2.8, tone: '#c9cfd9', troffers: [], seed: 41 });   // the ceiling's real parts (density gates: the top third)
+  { const DT = makeDetail(K, THREE); DT.wallTrim({ axis: 'y', at: O + 3, side: -1, a0: .05, a1: 6.35, col: '#8a96aa', pr: 2.2 }); DT.wallTrim({ axis: 'y', at: O - 3, side: 1, a0: .05, a1: 6.35, col: '#8a96aa', pr: 2.2 }); DT.wallTrim({ axis: 'x', at: 0, side: 1, a0: O - 2.95, a1: O + 2.95, col: '#8a96aa', pr: 2.2 }); }   // wall trim: wainscot, chair rail, baseboard (density gates: the walls)
   room({ x0: O - 3, x1: O + 3, y0: 0, y1: 6.4, h: 2.8, floor: TM(TEX.carpet('#4a3a5a', '#2e2440', '#6a5a7a'), '#ffffff', 1.4), walls: { all: TM(TEX.plaster('#a8b4c8'), '#ffffff', 2), n: TM(TEX.panels('#5a4a40'), '#ffffff', 1.4) }, ceil: TM(TEX.plaster('#9aa6b8'), '#ffffff', 2) });
   // TV on the cart + the reel-to-reel
   const tv = F.tvCart(TAPE.tv[0], TAPE.tv[1], 0, { scale: 1.15 }); tv.screen.material.color.set('#b4bcc8');

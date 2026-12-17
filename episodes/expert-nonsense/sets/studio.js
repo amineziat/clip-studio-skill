@@ -1,6 +1,7 @@
 // SET P6 STUDIO KITCHEN (expert-nonsense, rough board 2026-12-17): the cooking show "SUPER TASTY TIME". Origin x 400.
 // A pastel kitchen set (tiled wall, counter, stove with the golden roast in a pan) inside a dark studio: studio lights on stands, a studio camera on a
 // tripod, the ON AIR lamp (lit). Light F: bright pastel studio light on the set, the studio around it falls off to dark.
+import { makeDetail } from './detail70.js';
 import { makeKit, PAL } from './kit70.js';
 import { dressStudio } from './dress70.js';
 export const STUDIO = { O: 400, chef: [400, 4.35], roast: [400.45, 4.75, .98], camera: [401.4, 1.6] };
@@ -8,6 +9,7 @@ export const STUDIO = { O: 400, chef: [400, 4.35], roast: [400.45, 4.75, .98], c
 export async function build(THREE, scene, film, ctx) {
   const pl = ctx.place || {}, K = makeKit(THREE, scene, ctx, 61), { box, bar, cyl, F, M, TEX, TM, V, decal, sign, room, point, spot } = K, O = STUDIO.O;
   K.hideSky();
+  makeDetail(K, THREE).gridCeiling({ x0: O - 6, x1: O + 6, y0: -2, y1: 8, h: 5, seed: 71 });   // the ceiling's real parts (density gates: the top third)
   room({ x0: O - 6, x1: O + 6, y0: -2, y1: 8, h: 5, floor: TM(TEX.lino('#3a3438', '#2c282c'), '#ffffff', 1.4), walls: { all: K.toon('#1e1a22') }, ceil: K.toon('#141018') });
   // kitchen set flat: back wall of pastel tiles, side flats, counter with stove
   box(O - 2.6, O + 2.6, 5.4, 5.55, 0, 2.6, TM(TEX.tiles('#cfe8e0', '#9ab8b0', 8, '#f6c8a8'), '#ffffff', 1.0), 'set_tile_wall', 'tile');

@@ -23,19 +23,19 @@ for i, (sz, h) in enumerate([("standard", 1.74), ("thin", 1.66), ("fat", 1.7), (
 CS = {"amount": 0, "rim_amount": 0}
 PLACES = {
     "hall": {"set": "hotel", "mode": "hall", "light": "interior", "backdrop": 7, "kit3d": {"pbr": True, "relief": True},
-             "light_over": {"amb": "#d9bf9a", "ai": 1.55, "hor": "#3a2a20", "tint": "#fff2e2", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "minutes": 0}, "events": []},
+             "light_over": {"fog_col": "#9a8064", "fog_near": 3, "fog_far": 26, "amb": "#d9bf9a", "ai": 1.55, "hor": "#3a2a20", "tint": "#fff2e2", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "minutes": 0}, "events": []},
     "corridor": {"set": "hotel", "mode": "corridor", "light": "interior", "backdrop": 5,
-                 "light_over": {"amb": "#c8dcea", "ai": 1.5, "hor": "#2a3036", "tint": "#f2f8ff", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "flicker": 1}, "events": []},
+                 "light_over": {"fog_col": "#b8c4c8", "fog_near": 1.5, "fog_far": 20, "amb": "#c8dcea", "ai": 1.5, "hor": "#2a3036", "tint": "#f2f8ff", "card_shade": CS}, "state": {"house": 0, "doors": 0, "board": 1, "flicker": 1}, "events": []},
     "office": {"set": "office", "light": "golden", "backdrop": 4,
-               "light_over": {"amb": "#e8caa0", "ai": 1.5, "hor": "#5a4030", "tint": "#fff0dc", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#c8a478", "fog_near": 1.2, "fog_far": 14, "amb": "#e8caa0", "ai": 1.5, "hor": "#5a4030", "tint": "#fff0dc", "card_shade": CS}, "state": {}, "events": []},
     "taperoom": {"set": "taperoom", "light": "night", "backdrop": 5,
-                 "light_over": {"amb": "#7a8ad0", "ai": 1.6, "hor": "#101830", "tint": "#dfe8ff", "card_shade": CS}, "state": {}, "events": []},
+                 "light_over": {"fog_col": "#46507a", "fog_near": 1.2, "fog_far": 14, "amb": "#7a8ad0", "ai": 1.6, "hor": "#101830", "tint": "#dfe8ff", "card_shade": CS}, "state": {}, "events": []},
     "classroom": {"set": "classroom", "light": "morning", "backdrop": 6,
-                  "light_over": {"amb": "#dce6f0", "ai": 1.6, "hor": "#a8c0d8", "tint": "#fffaf0", "card_shade": CS}, "state": {}, "events": []},
+                  "light_over": {"fog_col": "#d8d0bc", "fog_near": 1.5, "fog_far": 16, "amb": "#dce6f0", "ai": 1.6, "hor": "#a8c0d8", "tint": "#fffaf0", "card_shade": CS}, "state": {}, "events": []},
     "studio": {"set": "studio", "light": "interior", "backdrop": 6,
-               "light_over": {"amb": "#e8dcf0", "ai": 1.1, "hor": "#18141c", "tint": "#ffffff", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#3a3044", "fog_near": 1.2, "fog_far": 15, "amb": "#e8dcf0", "ai": 1.1, "hor": "#18141c", "tint": "#ffffff", "card_shade": CS}, "state": {}, "events": []},
     "living": {"set": "living", "light": "night", "backdrop": 4,
-               "light_over": {"amb": "#8a8ac8", "ai": 1.5, "hor": "#101830", "tint": "#ffe8d8", "card_shade": CS}, "state": {}, "events": []},
+               "light_over": {"fog_col": "#5a3e34", "fog_near": 2, "fog_far": 20, "amb": "#8a8ac8", "ai": 1.5, "hor": "#101830", "tint": "#ffe8d8", "card_shade": CS}, "state": {}, "events": []},
 }
 def ev(place, f0, f1, obj, a, b):
     PLACES[place]["events"].append({"f0": f0, "f1": f1, "obj": obj, "from": a, "to": b})
@@ -90,10 +90,12 @@ def lib(who, at, pose, **k): act(who, at, pose=pose, **k)         # a library mo
 # ---- seats: SEATS[who] = [(f0, (x, y) or None)]. A seated person's card sits on the near side of the seat; the view (front / 3/4 / side / back)
 # and that position follow the camera round the chair every frame (second pass), so nobody faces into the chair back or sinks through the seat.
 SEATS = {}
+LIVING_COUCH = (499.4, 1.4)                                   # sets/living.js LIVING.couch (the sofa faces +Y, the TV)
+SEAT_Z = {}                                                    # seat height above SEAT_H .44 (the sofa cushion top is .53)
 def sit(who, f, xy, **k):
     SEATS.setdefault(who, []).append((f, xy))
     if xy is None: tp(who, f, PARK, upright=False, **k); return
-    tp(who, f, [xy[0], xy[1] + .22, 0], upright=True, **k)
+    tp(who, f, [xy[0], xy[1] + .05, xy[2] if len(xy) > 2 else 0], upright=True, **k)
 
 # --- who sits where, when
 for who in ("teach2", "teach3", "exp6", "complainer"): sit(who, 0, None, view="front", face="standard")
@@ -231,10 +233,10 @@ tp("chef", T_STUDIO, [400.0, 4.12, 0], view="front", face="k:excited"); mv("chef
 mv("chef", 1646, "thumbs", face="k:laugh", note="thumbs up to the studio camera")
 tp("chef", T_LIVING, PARK)
 tp("viewer", 0, PARK, view="side", dir=1, face="k:happy")
-tp("viewer", T_LIVING, [499.8, 3.1, 0], view="side", dir=1, face="k:adore", note="nose on the TV glass"); mv("viewer", T_LIVING, "leantv")
-mv("viewer", 1720, "fork", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
+sit("viewer", T_LIVING, (LIVING_COUCH[0] - .5, LIVING_COUCH[1], .09), face="k:adore", note="on the couch, leaning in to the TV"); mv("viewer", T_LIVING, "tvlean")
+mv("viewer", 1720, "tvfork", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
 act("viewer", 1752, face="k:teary")
-tp("viewer", T_HALL3, PARK)
+sit("viewer", T_HALL3, None); tp("viewer", T_HALL3, PARK)
 
 # ---- the return to the hall: room one glowing, the notebook, the survey, the YES
 for i, who in enumerate(SEAT):
@@ -318,8 +320,8 @@ TAKES = [
         st(["chef"], [400.6, 1.75, 1.55], [400.15, 4.35, 1.3], 24, "chef", "W", ["chef", "roast"], .5, travel=.7),
     ]},
     {"id": "t9_living", "place": "living", "stations": [
-        st(T_LIVING, [498.4, 2.2, 1.35], [500.4, 3.75, 1.1], 24, "viewer", "W", ["viewer", "living_tv"], .5),
-        st(["taste"], [499.0, 2.0, 1.4], [500.1, 3.4, 1.15], 24, "viewer", "W", ["viewer", "fork"], .6, travel=.7),
+        st(T_LIVING, [500.1, 4.25, 1.35], [498.95, 1.5, 0.9], 24, "viewer", "W", ["viewer", "living_tv"], .5),   # from beside the TV: the set's back in the foreground, him on the couch in its glow
+        st(["taste"], [500.0, 2.7, 1.2], [498.9, 1.5, 1.0], 32, "viewer", "M", ["viewer", "fork"], .6, travel=.7),
     ]},
     {"id": "t10_end", "place": "hall", "stations": [
         st(T_HALL3, [-3.45, 10.55, 1.95], [0.4, 11.65, 1.65], 24, "actor", "W", ["actor", "board"], .6),
@@ -439,7 +441,10 @@ for who in SEATS:
             if lo < a <= hi: v = pv
         d = -1 if cx > 0 else 1
         ca = math.cos(math.radians(a)); sa = math.sin(math.radians(a))
-        pos = [round(xy[0] + (.26 * sa if cx > 0 else -.26 * sa) * (1 if a < 135 else 0), 3), round(xy[1] + .22 * max(0.0, ca), 3), 0]
+        # the card stands IN the chair (CB 3D world style: seated cards overlapped by 3D props): 5 cm off the seat centre toward the lens, so the
+        # seat cushion's front overlaps the hips and the chair back stays behind the body; from behind, over the seat centre (the back hides it)
+        dn = math.hypot(cx, cy) or 1.0; o5 = .05 if v != "back" else 0.0
+        pos = [round(xy[0] + o5 * cx / dn, 3), round(xy[1] + o5 * cy / dn, 3), xy[2] if len(xy) > 2 else 0]
         if v != pv or (v in ("34", "side") and d != pdir):
             ACTS.append({"who": who, "at": f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
         if ppos is None or math.hypot(pos[0] - ppos[0], pos[1] - ppos[1]) > .03:

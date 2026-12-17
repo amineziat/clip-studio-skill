@@ -1,6 +1,7 @@
 // SET P5 CLASSROOM (expert-nonsense, rough board 2026-12-17): a school classroom the next morning. Origin x 300. Room x 296..304, y 0..8, ceiling 3.2.
 // Tall windows on the WEST wall: light E, clear morning daylight #fff4dc from screen left, beams with chalk dust. Green chalkboard on the north wall,
 // teacher's desk with an apple and a globe, wooden school desks in three rows facing the board, the same TV cart at the front (faces -Y).
+import { makeDetail } from './detail70.js';
 import { makeKit, drawTV, PAL } from './kit70.js';
 import { dressClass } from './dress70.js';
 export const CLASS = { O: 300, tv: [301.4, 6.4], rows: [4.9, 3.7, 2.5], seats: [297.6, 298.9, 301.1, 302.4] };
@@ -8,6 +9,7 @@ export const CLASS = { O: 300, tv: [301.4, 6.4], rows: [4.9, 3.7, 2.5], seats: [
 export async function build(THREE, scene, film, ctx) {
   const pl = ctx.place || {}, K = makeKit(THREE, scene, ctx, 51), { box, bar, cyl, F, M, TEX, TM, V, decal, sign, room, point } = K, O = CLASS.O;
   K.hideSky();
+  makeDetail(K, THREE).tileCeiling({ name: 'class', x0: O - 4, x1: O + 4, y0: 0, y1: 8, h: 3.2, tone: '#efe8d4', troffers: [], seed: 51 });   // the ceiling's real parts (density gates: the top third)
   room({ x0: O - 4, x1: O + 4, y0: 0, y1: 8, h: 3.2, floor: TM(TEX.wood('#b98a52'), '#ffffff', .9), walls: { all: TM(TEX.plaster('#efe2b8'), '#ffffff', 2) }, ceil: TM(TEX.plaster('#f6f0e0'), '#ffffff', 2) });
   // windows west: wall in pieces around three tall windows
   scene.remove(scene.getObjectByName('wall_w')); const wp = TM(TEX.plaster('#efe2b8'), '#ffffff', 2);

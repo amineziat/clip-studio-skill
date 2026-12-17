@@ -15,8 +15,10 @@ for vi, (vw, cp, ca) in enumerate(VIEWS):
         st.append({"at": f0, "pos": cp, "aim": ca, "lens": 30, "subject": "exp1", "framing": "W", "shows": [], "hold": 2.0, "travel": .1, "purpose": mv})
         for i, (who, x) in enumerate(WHO):
             v = (i * 3 + bi) % 10; k = "%s.%s.%d.%d" % (mv, vw, v, L); keys.add(k)
-            off = .22 if vw in "fq" else 0.0                # front / 3/4: the card at the seat's front edge; back: over the seat centre
-            acts.append({"who": who, "at": f0, "pos": [x, 1 + off, 0], "view": {"f": "front", "q": "34", "b": "back"}[vw], "dir": -1 if vw == "q" else 1, "pose": "m:nx/" + k + "+props", "face": "k:laugh" if mv == "laugh" else "k:concentrate", "upright": True})
+            import math, os as _o
+            OFF = float(_o.environ.get("LABOFF", ".22")); dx, dy = cp[0] - x, cp[1] - 1; n = math.hypot(dx, dy)
+            off = OFF if vw in "fq" else 0.0                # front / 3/4: the card moved OFF metres toward the lens; back: over the seat centre
+            acts.append({"who": who, "at": f0, "pos": [round(x + off * dx / n, 3), round(1 + off * dy / n, 3), 0], "view": {"f": "front", "q": "34", "b": "back"}[vw], "dir": -1 if vw == "q" else 1, "pose": "m:nx/" + k + "+props", "face": "k:laugh" if mv == "laugh" else "k:concentrate", "upright": True})
     takes.append({"id": "lab%d" % vi, "place": "lab", "stations": st}); t += len(SEQ) * L
 cast = {w: F["cast"][w] for w, _ in WHO}
 film = {k: F[k] for k in ("title", "fps", "size", "words", "tween", "puppet_pkg", "kit3d", "face_shadow", "faces_ep", "costume_shade", "held3d")}

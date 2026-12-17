@@ -6,6 +6,7 @@
 // CORRIDOR: y -4..0, cool fluorescent #dff3ff, patterned carpet, the double doors with brass push plates and the sign "ROOM 1  LECTURE 8 PM",
 //   a warm bar of stage light under the doors, a fire hose cabinet, a corridor clock. One tube flickers (state "flicker").
 // Modes (places.<name>.mode): "hall" | "corridor": the same building; the mode only sets the light balance.
+import { makeDetail, mergeGeoms } from './detail70.js';
 import { makeKit, drawNonsense, PAL } from './kit70.js';
 import { makeProps } from './props70.js';
 export const HALL = { stage: { y0: 9.6, top: .45 }, podium: [-1.15, 11.25], board: { x: 1.75, y: 12.7, w: 2.7, h: 1.45, zc: 1.78 }, speaker: [.35, 11.65], sideDoor: [7, 8.2], doors: [0, 0], clock: [0, .03, 3.25] };
@@ -14,6 +15,7 @@ export const ROWS = [7.5, 6.5, 5.5, 4.5, 3.5], SEATS_X = [-4.6, -3.8, -3.0, -2.2
 export async function build(THREE, scene, film, ctx) {
   const pl = ctx.place || {}, mode = pl.mode || 'hall', K = makeKit(THREE, scene, ctx, 23), { box, bar, cyl, F, M, TEX, TM, V, decal, sign, room, point, spot } = K;
   K.hideSky();
+  const DT = makeDetail(K, THREE); DT.tileCeiling({ name: 'hall', x0: -7, x1: 7, y0: 0, y1: 14, h: 4.2, tone: '#e4d9c0', troffers: [[-5.4, 1.5], [5.4, 1.5], [-5.4, 5.1], [5.4, 5.1], [-5.4, 8.7], [5.4, 8.7]], stains: 4, seed: 21 }); DT.tileCeiling({ name: 'corridor', x0: -7, x1: 7, y0: -4, y1: 0, h: 3, tone: '#ebe7dc', troffers: [[-4.8, -2.1], [-1.2, -2.1], [2.4, -2.1], [6, -2.1]], deadTube: 1, conduit: false, seed: 23 });   // the ceiling's real parts (density gates: the top third)
   // ---------- shells ----------
   const panels = TM(TEX.panels(PAL.walnut), '#ffffff', 1.6), carpet = TM(TEX.carpet(), '#ffffff', 1.4), ceil = TM(TEX.plaster('#e8dcc2'), '#ffffff', 2);
   room({ x0: -7, x1: 7, y0: 0, y1: 14, h: 4.2, floor: carpet, walls: { all: panels }, ceil });
@@ -33,7 +35,18 @@ export async function build(THREE, scene, film, ctx) {
   // curtains at the stage sides (avocado velvet folds)
   box(-7, 7, 13.4, 14, 3.75, 4.2, K.toon(PAL.avocadoD), 'curtain_valance', 'cloth', scene, false);
   // banner
-  decal(0, 13.95, 3.35, 6.2, .62, sign(['PSYCHIATRY CONFERENCE 1970'], 2048, 205, { bg: PAL.mustard, border: PAL.walnutD, bw: 14, px: 120, ink: PAL.walnutD, spacing: 6 }), 0, 'banner_conference');
+  // the banner: mustard felt on two walnut battens, hung on cords 30 cm in front of the back wall (clear of the valance), a soft sag and ripples,
+  // a stitched border, the society's psi emblem at both ends, the subtitle line
+  { const bt = K.cnv(2048, 256, (g, w, h) => { g.fillStyle = PAL.mustard; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(${K.rnd() < .5 ? '255,240,200' : '120,80,20'},.08)`; g.fillRect(K.rnd() * w, K.rnd() * h, 2, 2); }
+      g.strokeStyle = PAL.walnutD; g.lineWidth = 6; g.setLineDash([14, 8]); g.strokeRect(16, 16, w - 32, h - 32); g.setLineDash([]); g.lineWidth = 3; g.strokeRect(28, 28, w - 56, h - 56);
+      g.fillStyle = PAL.walnutD; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 118px "DejaVu Serif", Georgia, serif'; g.fillText('PSYCHIATRY CONFERENCE 1970', w / 2, h * .44);
+      g.font = 'bold 38px "DejaVu Sans", sans-serif'; g.fillText('ANNUAL MEETING  ·  POSTGRADUATE MEDICAL EDUCATION  ·  BALLROOM B', w / 2, h * .8);
+      for (const cx of [110, w - 110]) { g.lineWidth = 9; g.beginPath(); g.arc(cx, h / 2, 62, 0, 7); g.stroke(); g.font = 'bold 92px "DejaVu Serif", serif'; g.fillText('Ψ', cx, h / 2 + 4); } }, false);
+    const bw = 6.4, bh = .8, geo = new THREE.PlaneGeometry(bw, bh, 64, 6), pa = geo.attributes.position;
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, .025 * Math.sin(x * 2.3) * (.5 - y / bh) + .012 * Math.sin(x * 7.1)); pa.setY(i, y - .05 * (1 - Math.pow(2 * x / bw, 2)) * (.5 - y / bh)); }
+    geo.computeVertexNormals(); const ban = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: bt, roughness: .95, side: THREE.DoubleSide })); ban.position.copy(V(0, 13.62 - .3, 3.08)); ban.name = 'banner_conference'; ban.userData.role = 'cloth'; ban.castShadow = true; scene.add(ban);
+    for (const z of [3.08 + bh / 2 + .01, 3.08 - bh / 2 - .06]) bar([-bw / 2 - .08, 13.32, z], [bw / 2 + .08, 13.32, z], .018, M.walnut, 'banner_batten', 'wood');
+    for (const sx of [-1, 1]) { bar([sx * (bw / 2 - .1), 13.32, 3.08 + bh / 2 + .02], [sx * (bw / 2 - .4), 13.6, 4.2], .004, K.toon('#e8dcc0'), 'banner_cord', 'cloth'); for (const z of [3.08 + bh / 2 + .01, 3.08 - bh / 2 - .06]) cyl(sx * (bw / 2 + .08), 13.32, z - .03, z + .03, .028, M.brass, 'batten_finial', 'metal'); } }
   // the podium and the board of nonsense
   F.podium(HALL.podium[0], HALL.podium[1], st.top, 0);
   const B = HALL.board, stage = pl.state && pl.state.board != null ? pl.state.board : 1;
@@ -112,6 +125,26 @@ function dressHall(K, D, THREE, film, st) {
   // seats someone sits in (any act of the film in the hall within 0.35 m of a chair): props go on the EMPTY seats only
   const taken = new Set(); for (const a of (film.acts || [])) { const p = a.pos; if (!p || p[0] < -7 || p[0] > 7 || p[1] < 3 || p[1] > 8.2) continue; for (const y of ROWS) for (const x of SEATS_X) if (Math.abs(p[0] - x) < .35 && Math.abs(p[1] - y) < .45) taken.add(x + ',' + y); }
   const progTex = K.sign(['PSYCHIATRY', 'CONFERENCE', '1970'], 256, 340, { bg: PAL.cream, ink: PAL.walnutD, px: 40, border: PAL.orange, bw: 10 });
+  // ---- the stage floor (the hook's whole bottom third): worn planks, then the working clutter of a lecture stage
+  { const sp = K.scene.getObjectByName('stage_platform'); if (sp) { const pt = K.cnv(1024, 1024, (g, w, h) => { const bw2 = w / 9; for (let i = 0; i < 9; i++) { let y = 0; while (y < h) { const L = K.rr(180, 520); g.fillStyle = K.jit('#8a5a36', 1.4); g.fillRect(i * bw2, y, bw2, L);
+          g.strokeStyle = 'rgba(40,20,8,.25)'; g.lineWidth = 1.2; for (let k = 0; k < 6; k++) { g.beginPath(); let xx = i * bw2 + K.rr(4, bw2 - 4); g.moveTo(xx, y); for (let yy = y; yy < y + L; yy += 20) { xx += K.rr(-1.5, 1.5); g.lineTo(xx, yy); } g.stroke(); }
+          g.fillStyle = 'rgba(20,10,4,.85)'; g.fillRect(i * bw2, y + L - 3, bw2, 3); for (const nx of [.2, .8]) { g.beginPath(); g.arc(i * bw2 + bw2 * nx, y + 10, 2.4, 0, 7); g.fill(); g.beginPath(); g.arc(i * bw2 + bw2 * nx, y + L - 12, 2.4, 0, 7); g.fill(); } y += L; }
+          g.fillStyle = 'rgba(15,6,2,.9)'; g.fillRect(i * bw2, 0, 3, h); g.fillStyle = 'rgba(255,220,170,.12)'; g.fillRect(i * bw2 + 3, 0, 2, h); }
+        for (let k = 0; k < 40; k++) { g.strokeStyle = `rgba(20,10,4,${K.rr(.12, .3)})`; g.lineWidth = K.rr(2, 6); g.beginPath(); const x = K.rr(0, w), y = K.rr(0, h); g.moveTo(x, y); g.quadraticCurveTo(x + K.rr(-40, 40), y + K.rr(-20, 20), x + K.rr(-90, 90), y + K.rr(-30, 30)); g.stroke(); }   // shoe scuffs
+        for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(230,220,190,${K.rr(.15, .3)})`; g.fillRect(K.rr(0, w), K.rr(0, h), K.rr(20, 60), K.rr(5, 10)); } });   // old tape residue
+      pt.repeat.set(3, 1.2); sp.material = sp.material.clone(); sp.material.map = pt; sp.material.needsUpdate = true; } }
+  { const T = st.top + .002, tapeCol = ['#e8d040', '#f2f2ee', '#3a9ad8', '#e04848'];
+    for (let i = 0; i < 16; i++) { const x = rr(-5, 5), y = rr(9.75, 13), c = mat(tapeCol[i % 4]), g = K.grp(x, y, T, rr(0, 90), 'spike_mark'); for (const a of [45, -45]) { const t = K.box(-.06, .06, -.012, .012, 0, .002, c, 'spike_tape', 'cloth', g, false); t.rotation.y = a * Math.PI / 180; } }
+    for (let i = 0; i < 6; i++) { const x = rr(-4.5, 4.5); K.box(x - .5, x + .5, 9.72, 9.77, T, T + .002, mat('#2a2a2e'), 'gaffer_strip', 'cloth', K.scene, false); }
+    P.cable([[-1.15, 11.2, T], [-1.6, 10.6, T], [-2.4, 10.1, T], [-3.6, 9.9, T], [-5.3, 10.2, T]]); P.cable([[.35, 11.5, T], [.9, 10.7, T], [1.9, 10.2, T], [3.2, 10.05, T], [4.4, 9.9, T], [5.4, 10.3, T]]); P.cable([[-5.3, 13.4, T], [-4, 12.9, T], [-2.2, 13.2, T], [-.6, 12.8, T]], null, '#3a2a1a');
+    for (const [x, yaw] of [[-2.3, 195], [2.7, 168]]) { const g = K.grp(x, 9.85, T, yaw, 'wedge_monitor');   // a floor wedge: base, the sloped baffle facing the speaker (local -Y), grille, corner caps
+      rbox(-.26, .26, -.2, .2, 0, .08, .015, mat('#1e1d22'), 'wedge_base', 'plastic', g); const face = rbox(-.26, .26, -.02, .02, 0, .36, .012, mat('#2a2a30'), 'wedge_baffle', 'plastic', g); face.position.copy(K.V(0, -.1, .06)); face.rotation.x = -.95;
+      const back = rbox(-.26, .26, -.02, .02, 0, .3, .012, mat('#1e1d22'), 'wedge_back', 'plastic', g); back.position.copy(K.V(0, .16, .06)); back.rotation.x = .35;
+      for (let k = 0; k < 7; k++) { const bar2 = K.box(-.23, .23, -.004, .004, 0, .008, mat('#6a6a72'), 'wedge_grille_bar', 'metal', face, false); bar2.position.copy(K.V(0, -.025, .03 + k * .045)); }
+      for (const sx of [-1, 1]) K.cyl(sx * .25, -.18, 0, .03, .02, mat('#3a3a40'), 'wedge_foot', 'plastic', g); D.TALLY.add('wedge_monitor'); }
+    { const g = K.grp(-3.6, 11.9, T, 0, 'cable_coil'); for (let k = 0; k < 7; k++) { const t = K.add(new THREE.TorusGeometry(.17 + k * .006, .007, 5, 28), mat('#1a1a1e'), 'coil_loop', 'plastic', K.V(k * .004, 0, .008 + k * .004), g); t.rotation.x = Math.PI / 2 + K.rr(-.08, .08); } D.TALLY.add('cable_coil'); }
+    for (let i = 0; i < 9; i++) { const g = K.grp(rr(-2.4, 1.2), rr(10.3, 11.9), T + i * .0003, rr(0, 360), 'note_card'); K.box(-.064, .064, -.038, .038, 0, .0012, mat(i % 3 ? '#fbf8ef' : '#f6e7b8'), 'note_card', 'plaster', g, false); D.TALLY.add('note_card'); }
+    P.pencil(-1.9, 10.6, T); P.pencil(.8, 11.0, T); P.cupSaucer(4.6, 10.35, T); P.papers(-4.4, 10.4, T, 4); }
   let hatDone = false;
   for (const y of ROWS) for (const x of SEATS_X) { const k = x + ',' + y, sh = .44; if (taken.has(k)) { if (rr() < .35) P.coatOnChair(x, y, 180, ['#5a4a3a', '#3a4a5a', '#6a5a48', '#4a5a3a'][Math.floor(rr(0, 4))]); if (rr() < .5) P.briefcase(x + (rr() > .5 ? .28 : -.28), y - .05, 0, rr(-20, 20)); continue; }
     const r = rr(); if (r < .45) { const g = K.grp(x + rr(-.06, .06), y + rr(-.05, .05), sh + .002, rr(-30, 30), 'program'); K.decal(0, 0, .002, .16, .22, progTex, 0, 'program_cover', g); g.children[g.children.length - 1].rotation.x = -Math.PI / 2; D.TALLY.add('program'); }
@@ -124,7 +157,7 @@ function dressHall(K, D, THREE, film, st) {
   for (const y of ROWS) for (let i = 0; i < 3; i++) D.P.litter(SEATS_X[Math.floor(rr(0, SEATS_X.length))], y - .35, .3, 8);
   D.P.litter(0, 1.2, 1.0, 30); D.P.litter(-6.2, 6.0, .6, 18); D.P.litter(6.2, 7.0, .6, 18); D.P.litter(0, 8.6, .8, 20); D.P.litter(0, -2.0, .8, 20); D.P.litter(-5.6, 1.4, .8, 16); D.P.litter(5.6, 1.6, .8, 16);
   // ---- the stage ----
-  P.curtain(-7, -5.55, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(5.55, 7, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(-5.5, 5.5, 13.96, 3.2, 3.75, PAL.avocadoD, null, 40);
+  P.curtain(-7, -5.55, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(5.55, 7, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(-5.5, 5.5, 13.62, 3.62, 4.2, PAL.avocadoD, null, 40); { const fr = []; for (let x = -5.45; x <= 5.45; x += .055) { const t = new THREE.CylinderGeometry(.008, .014, .09, 6); t.translate(x, 3.58, -13.58); fr.push(t); } const fm = new THREE.Mesh(mergeGeoms(THREE, fr), new THREE.MeshStandardMaterial({ color: '#c9a03c', metalness: .5, roughness: .45 })); fm.name = 'valance_fringe'; fm.userData.role = 'cloth'; K.scene.add(fm); D.TALLY.add('valance_fringe', fr.length); }   // the pleated valance (clear of the banner) and its gold bullion fringe
   for (let i = 0; i < 18; i++) { const x = -5.2 + i * .61, g = K.grp(x, 9.62, st.top - .02, 0, 'footlight'); rbox(-.12, .12, -.08, .02, 0, .07, .02, mat('#2c2a30'), 'footlight_hood', 'metal', g); K.F.glow([x, 9.55, st.top + .05], .18, '#ffd9a0', .18); D.TALLY.add('footlight'); }
   for (const sx of [1]) { K.bar([sx * 3.7, st.y0 - .9, .9], [sx * 3.7, st.y0, st.top + .9], .02, K.M.brass, 'step_handrail', 'metal'); for (const yy of [st.y0 - .9, st.y0]) K.bar([sx * 3.7, yy, yy < st.y0 ? 0 : st.top], [sx * 3.7, yy, (yy < st.y0 ? .9 : st.top + .9)], .018, K.M.brass, 'handrail_post', 'metal'); }
   // the panel table stage left, front: cloth, pitcher, glasses, name tents, an ashtray, papers, a mic
