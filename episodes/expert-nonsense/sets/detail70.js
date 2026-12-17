@@ -69,8 +69,8 @@ export function makeDetail(K, THREE) {
     const tiles = new THREE.Mesh(new THREE.PlaneGeometry(W, D), std('#ffffff', { map: tex, roughness: .95 })); tiles.rotation.x = Math.PI / 2; tiles.position.copy(V((x0 + x1) / 2, (y0 + y1) / 2, h - .012)); tiles.name = 'ceiling_tiles'; tiles.userData.role = 'plaster'; tiles.receiveShadow = true; g.add(tiles);
     // the T-bar grid (white enamel, 24 mm face, 3 cm web) as real geometry; one sagging tile hangs below the grid
     const tb = [], mainY = new THREE.BoxGeometry(W, .03, .024), crossX = new THREE.BoxGeometry(.024, .03, D);
-    for (let j = 0; j <= ny; j++) tb.push(place(mainY, (x0 + x1) / 2, y0 + j * td, h - .027));
-    for (let i = 0; i <= nx; i++) tb.push(place(crossX, x0 + i * tw, (y0 + y1) / 2, h - .027));
+    for (let j = 0; j <= ny; j++) if (y0 + j * td <= y1 - .012) tb.push(place(mainY, (x0 + x1) / 2, y0 + j * td, h - .027));   // only inside the room: a bar past the
+    for (let i = 0; i <= nx; i++) if (x0 + i * tw <= x1 - .012) tb.push(place(crossX, x0 + i * tw, (y0 + y1) / 2, h - .027));   // last module poked through the wall (the line across the hall clock)
     finish(tb, std('#f2efe6', { roughness: .4, metalness: .2 }), 'ceiling_tbar', 'metal', g);
     { const [i, j] = odd[1].split(',').map(Number); const sag = new THREE.Mesh(new THREE.BoxGeometry(tw - .03, .016, td - .03), std('#e6dfcc', { roughness: 1 })); sag.position.copy(V(x0 + (i + .5) * tw, y0 + (j + .5) * td, h - .07)); sag.rotation.z = .06; sag.rotation.x = .04; sag.name = 'ceiling_sag_tile'; g.add(sag); }
     // troffers: 2x4 recessed fluorescents, steel frame, prismatic lens (lit), a dead tube in one

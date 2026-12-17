@@ -30,7 +30,7 @@ function dressOffice(K, D, THREE) {
   P.bookStack(97.75, 4.55, 0, 7); P.bookStack(98.05, 4.6, 0, 5); P.papers(98.3, 4.4, 0, 5); P.frameArt(O - .55, 5.18, 1.75, 0, .42, .55, 11);
   // the filing corner: two avocado cabinets with a globe, a spider plant and a tray of files on top
   P.cabinet(O + 2.55, 4.78, 0); P.cabinet(O + 2.05, 4.78, 0, PAL.avocado, null, 3); P.globe(O + 2.55, 4.78, 1.32); P.plant(O + 2.02, 4.8, 1.32, 'spider', .6); P.folder(O + 2.1, 4.7, 1.32);
-  P.plant(O + 1.45, 4.85, 0, 'rubber', 1.1); P.umbrella(O + 2.85, 4.2, 14); P.coatRack(97.45, .9, null, ['#6a5a48', '#4a3a30']); P.hat(97.45, .9, 1.62, '#4a4038');
+  P.plant(O + 1.45, 4.85, 0, 'rubber', 1.1); P.umbrella(O + 2.85, 4.2, 14); P.coatRack(97.4, 4.75, null, ['#6a5a48', '#4a3a30']); P.hat(97.4, 4.75, 1.62, '#4a4038');   /* in the far corner: the cameras look in from the south */
   // the window wall: radiator under the blinds, plants on the sill
   P.radiator(O - 2.9, 2.6, 90, 1.6); P.plant(O - 2.9, 1.55, .9, 'spider', .55); P.plant(O - 2.9, 3.7, .9, 'fern', .55); P.mug(O - 2.9, 3.3, .9, '#c8622a');
   // the board wall: cork board with notes, the calendar, a switch; the north wall vent; a sconce
@@ -44,7 +44,7 @@ function dressOffice(K, D, THREE) {
     const m = K.add(new THREE.PlaneGeometry(2.6, 2.0), K.toon('#ffffff', { map: rug }), 'woven_rug', 'cloth', K.V(O, 2.9, .006), K.scene, false); m.rotation.x = -Math.PI / 2; D.TALLY.add('rug'); }
   { const g = K.grp(O - 2.65, 4.3, 0, 90, 'side_table'); rbox(-.25, .25, -.2, .2, .62, .66, .01, K.M.walnut, 'side_table_top', 'wood', g); for (const a of [-1, 1]) for (const b of [-1, 1]) K.bar([a * .2, b * .15, 0], [a * .2, b * .15, .62], .014, K.M.walnut, 'side_table_leg', 'wood', g);
     K.cyl(-.08, 0, .66, .92, .06, K.M.chrome, 'percolator', 'metal', g, .05); P.mug(.08, -.05, .66, '#d0a23a', g); P.mug(.14, .08, .66, '#2f8f95', g); P.sugar(.0, .12, .66, g); D.TALLY.add('side_table'); D.TALLY.add('percolator'); }
-  P.frameArt(O + 1.05, 5.18, 1.15, 0, .32, .26, 21); P.frameArt(O + 2.98, 2.4, 2.55, -90, .5, .3, 5);
+  P.frameArt(O + 1.05, 5.18, 1.15, 0, .32, .26, 21); P.frameArt(O + 2.98, 2.4, 2.55, -90, .56, .34, 6);   // seed 6: landscape over the board
   K.decal(O - 2.98, 4.6, 1.9, .5, .2, K.sign(['GO STATE'], 300, 110, { bg: '#2f6a6c', ink: '#f2e6c8', px: 54 }), 90, 'pennant'); D.TALLY.add('pennant');
   P.bookStack(O - 2.85, 1.0, 0, 6); P.bookStack(O - 2.8, 1.25, 0, 4); P.ashStand(O - 2.6, .45);
   P.litter(98.9, 3.1, .45, 22); P.litter(97.6, 2.4, .5, 14); P.litter(102.4, 4.4, .4, 12); P.litter(O - 2.6, .5, .25, 10);
@@ -84,11 +84,12 @@ export async function build(THREE, scene, film, ctx) {
   { const g = K.grp(D[0] - .74, D[1] - .26, .76, 150, 'desk_fan'); cyl(0, 0, 0, .03, .08, M.black, 'fan_base', 'metal', g); bar([0, 0, .03], [0, 0, .22], .01, M.chrome, 'fan_stem', 'metal', g); const cage = K.add(new THREE.TorusGeometry(.12, .008, 6, 24), M.chrome, 'fan_cage', 'metal', V(0, -.02, .28), g); }
   // the coaching chalkboard on the EAST wall (faces west, -X): redrawn live
   const B = OFF.board; const wb = F.wallBoard(B.x, B.y, B.z, -90, B.w, B.h, null);
-  const drawBoard = (circle, word, zero) => { const c = wb.tex.userData.canvas, g = c.getContext('2d'), W = c.width, H = c.height; const fresh = K.boardTex(null); g.drawImage(fresh.userData.canvas, 0, 0); const C = K.chalk;
-    if (circle > 0) { const N = Math.round(circle * 64), pts = []; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / 64 * 6.1; pts.push([W * .3 + Math.cos(a) * 240, H * .48 + Math.sin(a) * 240]); } C.line(g, pts, 10); if (circle >= 1) { for (const a of [0, 2.1, 4.2]) C.arrowHead(g, W * .3 + Math.cos(a) * 240, H * .48 + Math.sin(a) * 240, a + Math.PI / 2, 34, 10); } }
-    if (word > 0) { const t = 'FLUMMOXIMATION', n = Math.round(word * t.length); C.text(g, t.slice(0, n), W * .58, H * .3, 86, -.03); }
-    if (zero > 0) { const N = Math.round(zero * 60), pts = []; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / 60 * 6.283; pts.push([W * .76 + Math.cos(a) * 110, H * .66 + Math.sin(a) * 160]); } C.line(g, pts, 14); if (zero >= 1) C.line(g, [[W * .62, H * .92], [W * .9, H * .92]], 10); }
-    wb.tex.needsUpdate = true; };
+  const drawBoard = (circle, word, zero) => { const c0 = wb.tex.userData.canvas, g0 = c0.getContext('2d'); const fresh = K.boardTex((g, W, H, C) => {   // seeded slate + grained chalk layer: a redraw changes only the new strokes
+    if (circle > 0) { const N = Math.round(circle * 64), pts = []; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / 64 * 6.1; pts.push([W * .2 + Math.cos(a) * 200, H * .56 + Math.sin(a) * 200]); } C.line(g, pts, 10); if (circle >= 1) { for (const a of [0, 2.1, 4.2]) C.arrowHead(g, W * .2 + Math.cos(a) * 200, H * .56 + Math.sin(a) * 200, a + Math.PI / 2, 34, 10); } }
+    if (word > 0) { const t = 'FLUMMOXIMATION', n = Math.round(word * t.length); g.font = `bold 86px "DejaVu Sans", "Liberation Sans", Arial, sans-serif`; const px = Math.min(86, 86 * W * .52 / g.measureText(t).width), w1 = g.measureText(t).width * px / 86;   // fitted to the board: the whole word sits inside the frame (CB: text cut off)
+      C.text(g, t.slice(0, n), W * .67 - w1 / 2, H * .2, px, -.02); if (word >= 1) C.line(g, [[W * .67 - w1 / 2, H * .3], [W * .67 + w1 / 2, H * .29]], 7); }
+    if (zero > 0) { const N = Math.round(zero * 60), pts = []; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / 60 * 6.283; pts.push([W * .67 + Math.cos(a) * 100, H * .6 + Math.sin(a) * 145]); } C.line(g, pts, 14); if (zero >= 1) C.line(g, [[W * .57, H * .86], [W * .77, H * .86]], 10); }
+    }); g0.drawImage(fresh.userData.canvas, 0, 0); fresh.dispose(); wb.tex.needsUpdate = true; };
   dressOffice(K, makeProps(K, THREE, ctx), THREE);
   const clock = F.clock(OFF.clock[0], OFF.clock[1], OFF.clock[2], 0, .2);
   // ceiling lamp (warm, low) + the sun through the blinds

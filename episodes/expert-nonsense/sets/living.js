@@ -1,6 +1,7 @@
 // SET P7 LIVING ROOM (expert-nonsense, rough board 2026-12-17): night, the Viewer at home. Origin x 500. Room x 497..503, y 0..5, ceiling 2.6.
 // Orange-and-brown 70s wallpaper, a mustard couch, a shag rug, a TV on legs showing the cooking show (drawTV 'roast'), a standard lamp. Light D at home:
 // the warm TV picture glows on his face, the room in blue night with one dim amber lamp.
+import { makeArt } from './art70.js';
 import { makeProps } from './props70.js';
 import { makeDetail } from './detail70.js';
 import { makeKit, drawTV, PAL } from './kit70.js';
@@ -12,7 +13,7 @@ export async function build(THREE, scene, film, ctx) {
   K.hideSky();
   makeDetail(K, THREE).plasterCeiling({ x0: O - 3, x1: O + 3, y0: 0, y1: 5, h: 2.6, tone: '#e6d6b8', trim: '#f0e2c4', medallion: [O, 2.5], seed: 61 });   // the ceiling's real parts (density gates: the top third)
   { const DT = makeDetail(K, THREE); for (const [ax, at, sd, a0, a1] of [['x', 0, 1, O - 2.95, O + 2.95], ['y', O + 3, -1, .05, 4.95], ['y', O - 3, 1, .05, 4.95]]) DT.wallTrim({ axis: ax, at, side: sd, a0, a1, col: '#9a6a3a', h: .95, pr: 2.15 }); }   // wall trim: wainscot, chair rail, baseboard (density gates: the walls)
-  room({ x0: O - 3, x1: O + 3, y0: 0, y1: 5, h: 2.6, floor: TM(TEX.carpet('#6b4429', '#4a2c1a', '#8a5a36'), '#ffffff', 1.2), walls: { all: TM(TEX.wallpaper(), '#ffffff', 1.2) }, ceil: TM(TEX.plaster('#d8c8a8'), '#ffffff', 2) });
+  room({ x0: O - 3, x1: O + 3, y0: 0, y1: 5, h: 2.6, floor: TM(TEX.carpet('#6b4429', '#4a2c1a', '#8a5a36'), '#ffffff', 1.2), walls: { all: TM(TEX.wallpaper('#ecd3a0', '#c8622a', '#7a4a26', 'flower'), '#ffffff', 1.3) }, ceil: TM(TEX.plaster('#d8c8a8'), '#ffffff', 2) });
   // shag rug
   { const shag = K.cnv(512, 512, (g, w, h) => { g.fillStyle = '#b8862c'; g.fillRect(0, 0, w, h); const cols = ['#d0a23a', '#a87e22', '#e0b850', '#8a6418', '#c8622a'];   // long-pile shag: thousands of curled strands, mustard with orange flecks
       for (let i = 0; i < 9000; i++) { const x = K.rnd() * w, y = K.rnd() * h, a = K.rnd() * 6.3, L = 4 + K.rnd() * 7; g.strokeStyle = cols[Math.floor(K.rnd() * (i % 37 ? 4 : 5))]; g.globalAlpha = .55; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 1) * L, y + Math.sin(a + 1) * L, x + Math.cos(a) * L * 1.4, y + Math.sin(a) * L * 1.4); g.stroke(); } g.globalAlpha = 1; }, true); shag.repeat.set(2, 2);
@@ -22,7 +23,7 @@ export async function build(THREE, scene, film, ctx) {
   const tv = F.tvCart(LIVING.tv[0], LIVING.tv[1], 0, { scale: 1.2 });
   // standard lamp, side table with an empty plate, a picture, a plant, a dark window
   { const g = K.grp(O - 2.05, 1.3, 0, 0, 'side_table'); cyl(0, 0, 0, .5, .3, M.walnut, 'stable_top', 'wood', g, .3); cyl(.05, .08, .5, .52, .04, K.toon('#f6efd8'), 'empty_plate', 'plaster', g, .14); }   // beside the couch's west arm, never inside it
-  F.frame(O + 1.8, 4.98, 1.6, 0, .8, .55, TEX.wallpaper('#2f6a6c', '#d0a23a', '#c8622a')); F.plant(O + 2.5, 4.5, 0, 1.0);
+  /* (the picture over the TV wall is dress70's frameArt at O + 1.9: a second frame here hung on top of it and flickered) */ F.plant(O + 2.5, 4.5, 0, 1.0);
   { const m = K.add(new THREE.PlaneGeometry(1.2, 1.0), K.basic('#18203a'), 'night_window', 'glass', V(O - 2.98, 2.5, 1.5), scene, false); m.rotation.y = Math.PI / 2; F.blinds(O - 2.97, 2.5, 1.0, 90, 1.2, 1.0); }
   dressLiving(K, THREE, ctx, film, LIVING);
   // over the couch (the wall the camera sees behind him): a gallery of frames, a macrame owl, a little shelf with a china poodle, a swag lamp on its chain

@@ -2,7 +2,7 @@
 // The package is injected (initPuppets) so its folder is one config value: film.json "puppet_pkg" or --puppets.
 // A new character = a new export in the package's cast.mjs, or a body form; nothing changes in this file.
 import { applyPose } from './poses.mjs';
-export const CARD = { W: 800, H: 1500, CX: 400, GY: 1440 };      // card canvas in rig pixels; GY = the ground line (feet), kept explicit so cards stand on the floor
+export const CARD = { W: 800, H: 1500, CX: 400, GY: 1440, FOOT: 1424 };      // card canvas in rig pixels; GY = the ground line (feet), kept explicit so cards stand on the floor   // FOOT (2026-12-17): the drawing's sole line, 16 px above GY: drawn shoes (outline and toe) reach up to 16 px below the sole line, and the floor hid them (feet read as sunk into the floor)
 let M = null;
 export function initPuppets(mods) { M = mods; }                  // { char2d, memes, memes2, memes3?, bodies, cast, castkit?, castIndex?, grips? (grips.mjs: hands closed round held things, 2026-11-12) }
 
@@ -19,7 +19,7 @@ function baseS(entry, view, dir) {
   else if (p.startsWith('form:') && M.bodies.FORMS[p.slice(5)]) { form = p.slice(5); S = M.bodies.formChar(form, CARD.CX, view, dir); }
   else if (M.cast && typeof M.cast[p] === 'function') S = M.cast[p](CARD.CX, view, dir, 'standard');
   else { warn('unknown puppet "' + p + '", using form:standard'); S = M.bodies.formChar('standard', CARD.CX, view, dir); }
-  S = { ...S, x: CARD.CX, view, dir }; S.dy = CARD.GY - (S.ground ?? 900);       // feet always on the card's ground line
+  S = { ...S, x: CARD.CX, view, dir }; S.dy = CARD.FOOT - (S.ground ?? 900);       // feet always on the card's ground line
   // NO SHADOW ON FACES (CB 2026-11-15, lightning spear final v1): char2d draws a grey face shadow unless S.faceShadow === false. castkit.buildChar used to drop
   // spec.faceShadow, so a sheet's switch never reached the drawing. Off when film.json "face_shadow": false (whole cast), the cast entry's "face_shadow": false,
   // or the sheet spec's faceShadow: false. Default (none of these) = unchanged, the template's own face shadow stays.
@@ -146,7 +146,7 @@ function moveArms(P, ch, xo) {
 }
 // hands of a move in CARD pixels (after lean and mirror) + the angle the move holds its tool at: the film's 3D held prop follows these (ep_kit "hand")
 export function moveHands(entry, st) {
-  const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo), oy = CARD.GY - MG;
+  const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo), oy = CARD.FOOT - MG;
   const hs = (mv.P.held || []).find(x => typeof x.svg === 'function'), am = hs ? /rotate\(([-\d.]+)\)/.exec(hs.svg(0, 0)) : null;
   const obj = mv.props ? (mv.P.held || []).find(x => x.obj) : null;   // kit_patch: a held 3D object (film.json held3d): which hand, lid, flame
   return { hands: A.H.map(h => [mv.mirror ? CARD.CX - h.world[0] : CARD.CX + h.world[0], h.world[1] + oy]), ang: am ? +am[1] * (mv.mirror ? -1 : 1) : 0, mirror: mv.mirror, held_hand: hs ? hs.hand : 1, obj: obj ? { obj: obj.obj, hand: obj.hand, lid: obj.lid ?? 0, fl: obj.fl ?? 0 } : null, view: A.view, handR: 15 };   // kit 2026-11-13: + view, fist radius (data only)
@@ -157,11 +157,11 @@ export function poseHands(entry, st) {
   if (customCard(entry) || /^m:/.test(st.pose || '')) return null;
   const view = st.view || 'front', dir = st.dir || 1, { S, name } = baseS(entry, view, dir), K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78;
   const pose = applyPose(S, { ...st, view, dir }, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip }); if (!pose.hands) return null;
-  const tf = q => { const a = [q[0], q[1] + (S.dy || 0)], b = pose.rot ? rotP(a, pose.rot, [CARD.CX, CARD.GY]) : a; return [b[0], b[1] + (pose.dy || 0)]; };
+  const tf = q => { const a = [q[0], q[1] + (S.dy || 0)], b = pose.rot ? rotP(a, pose.rot, [CARD.CX, CARD.FOOT]) : a; return [b[0], b[1] + (pose.dy || 0)]; };
   return { hands: { R: tf(pose.hands.R), L: tf(pose.hands.L) }, sh: { R: tf(pose.sh.R), L: tf(pose.sh.L) }, far: pose.far, gdir: pose.gdir, handR: pose.handR, view, dir };
 }
 function moveDraw(S, mv) {
-  const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1);
+  const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.FOOT - MG, f = v => (+v + 0).toFixed(1);
   S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = P.head || 0; if (mv.pop) S.headK = (S.headK ?? 1.5) * (1 + mv.pop);   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
   const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11, armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
   const heldSvg = mv.props ? (P.held || []).map(h => h.obj && ((M.held3d || []).includes(h.obj) || typeof h.svg !== 'function') ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool
@@ -235,7 +235,7 @@ function castSvg(entry, st, S, spec, name) {
   if (pose0 && !st.prop) { S.arms = ownArms; S.props = ownProps; }
   const r = M.char2d.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
   const over = pose.over.length && !(pose0 && !st.prop) ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
-  const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.GY})"` : '';
+  const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.FOOT})"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs><g${tf}>${pose.under && pose.under.length ? `<g transform="translate(0,${S.dy || 0})">${pose.under.join('')}</g>` : ''}${body}${over}</g></svg>`;
 }
 
@@ -264,6 +264,6 @@ export function svgFor(entry, st) {
   const r = M.char2d.drawCharacter(S);
   const body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');                             // the rig's flat floor shadow: the 3D scene casts a real one
   const over = pose.over.length ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
-  const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.GY})"` : '';   // lean and bob about the feet
+  const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.FOOT})"` : '';   // lean and bob about the feet
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs><g${tf}>${pose.under && pose.under.length ? `<g transform="translate(0,${S.dy || 0})">${pose.under.join('')}</g>` : ''}${body}${over}</g></svg>`;
 }

@@ -422,6 +422,11 @@ window.heldGLTF = async () => {
     if (E.fists[0]) { const g = E.fists[0].g.clone(true); g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.set(1, 1, 1); g.visible = true; out[E.key + ':fist'] = await new GLTFExporter().parseAsync(g, { binary: false, onlyVisible: false, trs: true }); } }   // kit 2026-11-13: generic held props and the 3D fist
   return out;
 };
+function leanList(pl) {   // LEAN CLEARANCE: the solid set meshes of a place (cached on the place): not the cards, their foot blobs, glass, glows or haze
+  if (pl._leanList) return pl._leanList; const skip = new Set(); for (const c of Object.values(R.cards)) { skip.add(c.mesh); skip.add(c.blob); }
+  const bad = /sky|dome|cone|beam|haze|fog|dust|glow|halo|smoke|spark|cloud|backdrop|mote|rain|snow|glass|glint|shadow|light/i, out = [];
+  pl.scene.traverse(o => { if (!o.isMesh || skip.has(o) || bad.test(o.name || '')) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m && m.transparent && (m.opacity ?? 1) < .6) return; out.push(o); });
+  return (pl._leanList = out); }
 window.renderFrame = async (f, opt = {}) => {
   f = Math.max(0, Math.min(R.end - 1, f)); const c = R.cam[f], pl = R.places[c.place] || Object.values(R.places)[0], t = f / R.fps;
   setCamera(c);
@@ -436,7 +441,27 @@ window.renderFrame = async (f, opt = {}) => {
     card.blob.rotation.set(-Math.PI / 2, 0, 0); card.blob.scale.set(card.m.headPx * card.k * .42, card.m.headPx * card.k * .2, 1);   // lying may slide / turn them: reset each frame
     card.blob.position.set(pos.x, pos.y + .012, pos.z);   // 2026-11-13 lead fix: these three statements had been swallowed by the comment above, so every foot blob sat at the world origin
     card.mesh.rotation.order = 'YXZ'; card.mesh.rotation.y = Math.atan2(R.camera.position.x - pos.x, R.camera.position.z - pos.z);                       // face the lens
-    { const hm = (card.entry.height || 1.7) * .55, hd = Math.hypot(R.camera.position.x - pos.x, R.camera.position.z - pos.z); card.mesh.rotation.x = st.upright ? 0 : -Math.atan2(R.camera.position.y - (pos.y + hm), hd); }   // act "upright": a seated card stays vertical so it never leans into its own chair back
+    { const hm = (card.entry.height || 1.7) * .55, hd = Math.hypot(R.camera.position.x - pos.x, R.camera.position.z - pos.z); card.mesh.rotation.x = st.upright ? 0 : -Math.atan2(R.camera.position.y - (pos.y + hm), hd); }
+    // 2026-12-17 CLEARANCE (CB: "his head piercing through the board", reported three times). A card turns to face the lens AND leans back
+    // toward a high lens; beside a wall or board seen at an angle, the head's far EDGE (not its centre line) goes into the surface and the
+    // head is cut on a slant. Two steps, both against the solid set meshes (leanList; chairs and sofas left out, so sitters stay put):
+    // 1. SIDE: rays from the card's axis out along its own width (chest, eyes, crown); the card is pushed out along the surface normal until
+    //    the whole head width clears it by 4 cm.
+    // 2. LEAN: 20 sample points over the head and upper body (5 across x 4 up) are tested on the LEANED card, each by a ray from the upright
+    //    card's axis at the same height to the point; if any ray meets a surface the lean is cut (bisection) to the most that clears them all.
+    if (!lieOf(st)) { const m = card.mesh, H = card.entry.height || 1.7, sxr = m.scale.x / (CARD.W * card.k), half = card.m.headPx * card.k * .5 * sxr + .03;
+      const list = (pl._clrList ||= leanList(pl).filter(o => !/chair|sofa|couch|seat|cushion|stool|bench|armrest/i.test((o.name || '') + ' ' + (o.parent && o.parent.name || ''))));
+      const ray = R._clrRay ||= new THREE.Raycaster(), P = new THREE.Vector3(), Q = new THREE.Vector3(), d = new THREE.Vector3();
+      const ry = m.rotation.y, rt = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry)), push = new THREE.Vector3();
+      for (const hh of [H * .55, H * .8, H * .98]) for (const sg of [1, -1]) { const dir = rt.clone().multiplyScalar(sg); ray.set(new THREE.Vector3(pos.x, pos.y + hh, pos.z), dir); ray.near = 0; ray.far = half + .04;
+        const hit = ray.intersectObjects(list, false)[0]; if (!hit || !hit.face) continue;
+        const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); n.y = 0; if (n.lengthSq() < 1e-6) continue; n.normalize(); if (n.dot(dir) > 0) n.negate();
+        const need = (half + .04 - hit.distance) * Math.abs(n.dot(dir)) + .01, have = push.dot(n); if (need > have) push.addScaledVector(n, need - have); }
+      if (push.lengthSq() > 0) { m.position.add(push); card.blob.position.x += push.x; card.blob.position.z += push.z; }
+      const blocked = () => { m.updateMatrixWorld(true); for (const hf of [.55, .7, .85, .99]) { const hh = H * hf; Q.set(m.position.x, m.position.y + hh, m.position.z);
+          for (const uf of [-1, -.5, 0, .5, 1]) { P.set(uf * half / m.scale.x, hh / m.scale.y, 0).applyMatrix4(m.matrixWorld); d.subVectors(P, Q); const L = d.length(); if (L < 1e-4) continue;
+            ray.set(Q, d.divideScalar(L)); ray.near = 0; ray.far = L + .05; if (ray.intersectObjects(list, false).length) return true; } } return false; };
+      if (m.rotation.x < 0 && blocked()) { const lean0 = m.rotation.x; m.rotation.x = 0; if (!blocked()) { let lo = 0, hi = lean0; for (let i = 0; i < 8; i++) { const mid = (lo + hi) / 2; m.rotation.x = mid; if (blocked()) hi = mid; else lo = mid; } m.rotation.x = lo; } else m.rotation.x = 0; } }
     { const lie = lieOf(st), D2 = Math.PI / 180; card.mesh.rotation.z = 0;   // LYING (2026-11-12, poses.mjs lieOf): the whole card turns flat, never squashed
       if (lie === 'flat') { card.mesh.rotation.x = -Math.PI / 2; card.mesh.rotation.z = (st.lie_yaw || 0) * D2; card.mesh.position.y += .015; }   // camera above: on the floor, face up
       else if (lie) {   // PERSPECTIVE (CB 2026-11-12 13:39Z): the body lies along a real line on the floor (act key lie_yaw, degrees; 0 = head toward plan -X); lie_cam.mjs picks side / top / feet / head drawing from the camera and turns the card along that line

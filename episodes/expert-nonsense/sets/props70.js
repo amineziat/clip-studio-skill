@@ -1,6 +1,7 @@
 // props70.js: the DETAIL LIBRARY of THE EXPERT WHO SAID NOTHING (CB_RULES Hard Rule 2 + DENSITY_RULES: no plain boxes; every prop is built from its
 // real parts: turned bodies (lathe), bevelled rounded shells, rims, handles, knobs, seams, labels, wear). Plan metres, Z up, front = local -Y (kit70).
 // makeProps(K, THREE, ctx) -> { P: builders, cluster, TALLY }. Every builder counts itself in TALLY (kinds and objects per place, DENSITY_RULES 30+ / 600+).
+import { makeArt } from './art70.js';
 import { PAL } from './kit70.js';
 export function makeProps(K, THREE, ctx) {
   const { V, add, box, bar, cyl, grp, toon, rr, jit, cnv, sign, M, TEX, TM, basic } = K, PI = Math.PI;
@@ -104,8 +105,16 @@ export function makeProps(K, THREE, ctx) {
       panel(0, -.077, .26, .1, .14, sign(['FIRE'], 128, 160, { bg: '#f4efe2', px: 40 }), 0, 'ext_label', g); box(-.05, .05, .05, .09, .2, .3, steel, 'ext_bracket', 'metal', g); TALLY.add('extinguisher'); return g; },
     switchPlate(x, y, z, yaw, parent) { const g = grp(x, y, z, yaw, 'switch_plate', parent); rbox(-.04, .04, -.008, 0, -.06, .06, .008, mat('#f2ead8'), 'switch_plate', 'plastic', g); box(-.008, .008, -.016, -.008, -.015, .015, mat('#e8dcc0'), 'switch_toggle', 'plastic', g); TALLY.add('switch'); return g; },
     vent(x, y, z, yaw, w = .5, h = .25, parent) { const g = grp(x, y, z, yaw, 'air_vent', parent); rbox(-w / 2, w / 2, -.015, 0, -h / 2, h / 2, .01, mat('#e8e0cc'), 'vent_frame', 'metal', g); for (let i = 0; i < 6; i++) { const s = box(-w / 2 + .02, w / 2 - .02, -.02, -.012, -h / 2 + .03 + i * (h - .06) / 5 - .006, -h / 2 + .03 + i * (h - .06) / 5 + .006, mat('#cfc6b0'), 'vent_slat', 'metal', g, false); s.rotation.x = .5; } TALLY.add('vent'); return g; },
-    frameArt(x, y, z, yaw, w, h, seed, parent, pal = [PAL.cream, PAL.orange, PAL.mustard, PAL.avocado, PAL.teal, PAL.walnut]) { const g = grp(x, y, z, yaw, 'framed_art', parent); rbox(-w / 2 - .04, w / 2 + .04, -.03, 0, -h / 2 - .04, h / 2 + .04, .006, mat('#b8903e'), 'art_frame', 'wood', g); box(-w / 2 - .01, w / 2 + .01, -.032, -.03, -h / 2 - .01, h / 2 + .01, mat('#f4ecd8'), 'art_mat', 'plaster', g, false);
-      panel(0, -.034, 0, w - .04, h - .04, paint(seed, pal), 0, 'art_canvas', g); TALLY.add('framed_art'); return g; },
+    // a framed picture (2026-12-17: real paintings from art70.js, chosen by seed: landscape, still life, seascape, abstract, portrait, botanical
+    // plate; abstract and botanical get a slim black or walnut frame, the rest a moulded gilt one: outer moulding, darker inner lip, linen mat).
+    // Depth from the wall: moulding 0..-.034, lip -.04, mat -.042, canvas -.047 (5 mm gaps: never coplanar, no flicker)
+    frameArt(x, y, z, yaw, w, h, seed, parent, pal) { const g = grp(x, y, z, yaw, 'framed_art', parent), ART = (K.ART ||= makeArt(K, THREE)), kind = ART.KINDS[Math.abs(seed) % ART.KINDS.length];
+      const slim = kind === 'abstract' || kind === 'botanical', fc = slim ? (kind === 'abstract' ? '#1e1a1a' : '#6b4429') : '#c8a048', fw = slim ? .025 : .055;
+      rbox(-w / 2 - fw, w / 2 + fw, -.034, 0, -h / 2 - fw, h / 2 + fw, .008, mat(fc), 'art_frame', slim ? 'wood' : 'metal', g);
+      if (!slim) rbox(-w / 2 - .012, w / 2 + .012, -.04, -.034, -h / 2 - .012, h / 2 + .012, .004, mat('#8a6a2a'), 'art_frame_lip', 'metal', g);
+      box(-w / 2 + .002, w / 2 - .002, -.042, -.04, -h / 2 + .002, h / 2 - .002, mat(kind === 'botanical' ? '#f2ead6' : '#e8dcc0'), 'art_mat', 'plaster', g, false);
+      const iw = kind === 'botanical' ? w - .08 : w - .03, ih = kind === 'botanical' ? h - .08 : h - .03;
+      panel(0, -.047, 0, iw, ih, ART.painting(kind, seed, 1024, Math.round(1024 * ih / iw)), 0, 'art_canvas', g); TALLY.add('framed_art'); return g; },
     trashCan(x, y, parent, full = true) { const g = grp(x, y, 0, 0, 'trash_can', parent); lathe([[0, 0], [.12, 0], [.15, .38], [.155, .4], [.145, .4], [.115, .01], [0, .01]], mat('#7d8a80'), 'can_body', 'metal', [0, 0, 0], g, 22);
       if (full) for (let i = 0; i < 6; i++) { const b = add(G.pb ||= new THREE.IcosahedronGeometry(.045, 0), mat('#fbf8ef'), 'paper_ball', 'plaster', V(rr(-.07, .07), rr(-.07, .07), .34 + rr(0, .08)), g); b.rotation.set(rr(0, 3), rr(0, 3), 0); b.scale.setScalar(rr(.8, 1.2)); } TALLY.add('trash_can'); TALLY.add('paper_ball', full ? 6 : 0); return g; },
     // small floor clutter in a loose cluster: cigarette butts, matchbooks, paper scraps, pencil stubs, bottle caps, candy wrappers (each counted)

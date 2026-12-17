@@ -226,6 +226,11 @@ const STAND = {
     return { ...B, rot: 4 * out, y: 10 * out, head: 6 * out, hands, held: [{ hand: 0, obj: 'form' }] }; },
 };
 STAND.sfold = STAND.fold;
+// CHALK, BACK VIEW (2026-12-17, CB: writers faced the lens with the board behind them): his back to us, facing the slate. The writing arm goes
+// up to the board and writes in loops that travel along it, a tap for the full stop, then comes down; the other hand rests on the hip.
+STAND.chalk = (f, ch, L, B, V, d) => { const k = tr([[0, 0], [2, -.15, 4], [6, 1, 8]], f) - home(d, f, 12), w = f > 12 && f < d - 16 ? 1 : 0, a = (f - 12) * .55, along = Math.min(1, Math.max(0, (f - 12) / Math.max(20, d - 30)));
+  const tip = [L.shx + 120 + 28 * sin(a) * w + 50 * along, L.shy - 80 + 20 * cos(a * 1.7) * w + 16 * along], tap = dip(f, Math.max(14, d - 18), 1, 4);
+  return { ...B, rot: -3 * k + 2 * sin(a * .5) * w, y: dip(f, 6, 5, 5), head: (3 + 4 * sin(a * .5) * w) * k, hands: [H(-L.W + 2, L.bot - 40, .55), H(B.hands[1][0] + (tip[0] + 14 * tap - B.hands[1][0]) * k, B.hands[1][1] + (tip[1] - B.hands[1][1]) * k, .5)], held: k > .4 ? [{ hand: 1, svg: chalkS, over: true }] : [] }; };
 // WALK (front or back view): a step every 6 f, body bobs on the passing step, arms swing opposite to the feet
 STAND.walk = (f, ch, L, B, V, d) => { const p = (f % 12) / 12, s = sin(2 * PI * p); return { ...B, y: -8 * Math.abs(sin(2 * PI * p)), rot: 2 * s, feet: [{ x: -36, lift: Math.max(0, s) * 46, kneeK: .35 }, { x: 34, lift: Math.max(0, -s) * 46, kneeK: .35 }], hands: [H(-L.W - 4, L.bot - 18 + 18 * s, .45), H(L.W + 4, L.bot - 18 - 18 * s, .45)] }; };
 // SIDE-VIEW STANDING MOVES (side or 3/4: chalk at the board, the push, the drop, the lean to the TV)

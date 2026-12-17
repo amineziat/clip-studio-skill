@@ -73,11 +73,11 @@ def tp(who, at, pos, **k):                           # teleport (a cut to anothe
 
 HALL_ROW = [7.5, 6.5, 5.5, 4.5, 3.5]
 SEAT = {  # who: (x, row y) in the hall; every chair faces +Y (the stage)
-    "exp3": (-1.4, 7.5), "exp1": (-2.2, 7.5), "exp5": (-3.0, 7.5), "yes_expert": (1.4, 7.5), "exp9": (2.2, 7.5), "exp8": (3.0, 7.5),
-    "exp2": (-1.4, 6.5), "exp4": (-2.2, 6.5), "exp7": (2.2, 6.5), "exp10": (3.0, 6.5),
+    "exp3": (-1.4, 7.5), "exp1": (-2.2, 7.5), "exp5": (-3.0, 7.5), "yes_expert": (1.4, 7.5), "exp9": (4.6, 7.5), "exp8": (3.0, 7.5),   # exp9 on the end seat: his medium ("think") has no neighbour on the frame edge
+    "exp2": (-1.4, 6.5), "exp4": (-2.2, 6.5), "exp7": (-3.8, 6.5), "exp10": (3.0, 6.5),
     "teach1": (-1.4, 5.5), "teach4": (-2.2, 5.5), "teach6": (1.4, 5.5), "teach5": (2.2, 5.5)}
 TAPE = {"complainer": (200.7, 3.7), "exp2": (198.3, 3.7), "exp6": (199.9, 3.7), "exp8": (199.1, 3.7), "exp10": (198.3, 2.6)}
-CLASS = {"teach1": (297.6, 4.9), "teach2": (298.9, 4.9), "teach3": (301.1, 4.9), "teach4": (297.6, 3.7), "teach5": (298.9, 3.7), "teach6": (301.1, 3.7), "exp7": (302.4, 3.7), "exp1": (302.4, 4.9)}
+CLASS = {"teach1": (297.6, 4.9), "teach2": (298.9, 4.9), "teach3": (301.1, 4.9), "teach4": (297.6, 3.7), "teach5": (298.9, 3.7), "teach6": (301.1, 3.7), "exp7": (302.4, 3.7)}   # exp1 stays in the hall: on the near desk he was always half out of the classroom wide
 PARK = [900, 900, 0]                                  # off every set (a character not in the scene)
 
 # shot boundaries (frames): where each take starts
@@ -95,7 +95,7 @@ SEAT_Z = {}                                                    # seat height abo
 def sit(who, f, xy, **k):
     SEATS.setdefault(who, []).append((f, xy))
     if xy is None: tp(who, f, PARK, upright=False, **k); return
-    tp(who, f, [xy[0], xy[1] + .05, xy[2] if len(xy) > 2 else 0], upright=True, **k)
+    tp(who, f, [xy[0], xy[1] + .05, 0], upright=True, **k)
 
 # --- who sits where, when
 for who in ("teach2", "teach3", "exp6", "complainer"): sit(who, 0, None, view="front", face="standard")
@@ -107,7 +107,7 @@ for who in TAPE:
     elif who not in CLASS: sit(who, T_CLASS, None)
 for who, xy in CLASS.items(): sit(who, T_CLASS, xy, view="front")
 for who in CLASS: sit(who, T_BRAIN, SEAT.get(who))
-sit("exp9", T_HALL3, (3.8, 7.5))                     # end: moved one seat along, so the YES expert sits alone in the medium
+# (exp9 sits on the end seat all film, so the YES expert sits alone in his medium at the end)
 
 # --- room one listens to the lecture: small varied acting, never all at once
 LISTEN = ["exp1", "exp3", "exp5", "exp9", "exp8", "yes_expert", "exp2", "exp6", "exp7", "exp10", "teach1", "teach4", "teach6", "teach5"]
@@ -118,8 +118,8 @@ for i, who in enumerate(LISTEN):
 # ---- THE ACTOR
 act("actor", 0, pos=[.35, 11.65, .45], view="front", dir=1, face="k:excited", note="FRAME 0: arms wide in the spot, the board of nonsense behind him"); mv("actor", 0, "conduct")
 act("actor", 22, face="k:slyWink", note="the wink to the Researcher on 'paid'")
-mv("actor", 40, "chalk", view="side", dir=1, face="k:excited", note="lectures at the board")
-mv("actor", 92, "glasses", view="34", dir=1, face="k:proud")
+mv("actor", 40, "chalk", view="side", dir=1, face="k:excited", upright=True, note="lectures at the board (upright: a card leaning back to a high lens pushed his head into the slate)")
+mv("actor", 92, "glasses", view="34", dir=1, face="k:proud", upright=False)
 # office
 tp("actor", T_OFFICE, [99.35, 1.85, 0], view="side", dir=1, face="k:skeptical"); mv("actor", T_OFFICE, "still")
 mv("actor", 150, "magazine", face="k:wow", note="holds the magazine up to the light: thin as a leaf")
@@ -150,8 +150,8 @@ mv("actor", 879, "conduct", view="front", dir=1, face="k:excited", note="waves h
 mv("actor", 902, "point", face="k:wink", note="points at the front row and winks")
 mv("actor", 930, "cheer", face="k:happy")
 mv("actor", 975, "point", face="k:browUp", note="picks a question")
-mv("actor", 1010, "chalk", view="side", dir=1, face="k:concentrate", note="answers on the board"); act("actor", 1010, pos=[.85, 12.05, .45], move_s=.4)
-mv("actor", 1060, "glasses", view="front", face="k:proud")
+mv("actor", 1010, "chalk", view="back", dir=1, face="k:concentrate", upright=True, note="answers on the board: his back to us, facing the slate, 35 cm off it"); act("actor", 1010, pos=[1.3, 12.3, .45], move_s=.4)
+mv("actor", 1060, "glasses", view="front", face="k:proud", upright=False); act("actor", 1060, pos=[.85, 12.05, .45], move_s=.35)
 mv("actor", 1100, "bow", face="k:happy", note="bows to the applause")
 mv("actor", 1140, "cheer", face="k:excited")
 # brain (hall) and the return
@@ -169,9 +169,9 @@ mv("researcher", 40, "thumbs", view="front", face="k:smirk")
 tp("researcher", T_OFFICE, [100.35, 3.4, 0], view="front", face="k:smug"); mv("researcher", T_OFFICE, "still")
 mv("researcher", 140, "drop", view="34", dir=-1, face="k:smug", note="drops one magazine on the desk")
 lib("researcher", 200, "m:shrug/B", view="front", face="k:smirk", note="that's all")
-tp("researcher", 236, [102.45, 2.05, 0], view="side", dir=1, face="k:concentrate"); mv("researcher", 236, "chalk", note="draws the circle of arrows")
+tp("researcher", 236, [102.6, 2.2, 0], view="back", dir=1, face="k:concentrate", upright=True); mv("researcher", 236, "chalk", note="draws the circle of arrows: back to us, facing the board")
 mv("researcher", 288, "chalk", face="k:smug", note="writes FLUMMOXIMATION")
-mv("researcher", 318, "sfold", view="34", dir=-1, face="k:smirk")
+mv("researcher", 318, "sfold", view="34", dir=-1, face="k:smirk", upright=False); act("researcher", 318, pos=[102.45, 2.05, 0], move_s=.3)
 tp("researcher", 360, [100.35, 3.4, 0], view="34", dir=-1, face="k:proud"); mv("researcher", 360, "slide", note="slides the name plate across")
 mv("researcher", 398, "present", face="k:smug", note="pulls out the resume: ta-da")
 mv("researcher", 462, "rule", view="front", face="k:smug", note="the rule")
@@ -229,11 +229,11 @@ mv("exp3", T_BRAIN, "lean", face="k:wow", note="open-mouthed attention, the word
 
 # ---- analogy: chef + viewer
 tp("chef", 0, PARK, view="front", face="k:happy")
-tp("chef", T_STUDIO, [400.0, 4.12, 0], view="front", face="k:excited"); mv("chef", T_STUDIO, "present")
+tp("chef", T_STUDIO, [400.0, 3.95, 0], view="front", face="k:excited"); mv("chef", T_STUDIO, "present")
 mv("chef", 1646, "thumbs", face="k:laugh", note="thumbs up to the studio camera")
 tp("chef", T_LIVING, PARK)
 tp("viewer", 0, PARK, view="side", dir=1, face="k:happy")
-sit("viewer", T_LIVING, (LIVING_COUCH[0] - .5, LIVING_COUCH[1], .09), face="k:adore", note="on the couch, leaning in to the TV"); mv("viewer", T_LIVING, "tvlean")
+sit("viewer", T_LIVING, (LIVING_COUCH[0] - .5, LIVING_COUCH[1] + .1, 0, "sofa"), face="k:adore", note="on the couch, leaning in to the TV"); mv("viewer", T_LIVING, "tvlean")   # feet on the floor: he sinks 9 cm into the couch cushion
 mv("viewer", 1720, "tvfork", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
 act("viewer", 1752, face="k:teary")
 sit("viewer", T_HALL3, None); tp("viewer", T_HALL3, PARK)
@@ -269,7 +269,7 @@ def st(at, pos, aim, lens, subject, framing, shows, hold=.7, **k):
 TAKES = [
     {"id": "t1_hook", "place": "hall", "stations": [
         st(0, [-0.9, 7.94, 1.25], [0.54, 12.32, 1.7], 24, "actor", "W", ["actor", "board", "researcher", "envelope"], .9, purpose="FRAME 0: the actor in the spot, arms wide, the board of nonsense, the Researcher in the wings with the envelope"),
-        st(["experts"], [-1.7, 3.38, 2.1], [0.64, 10.43, 1.3], 28, "rows", "W", ["rows", "actor"], .25, travel=1.0, creep=.0008, purpose="rise back over the rows of experts"),
+        st(["experts"], [-0.2, 3.1, 2.1], [0.45, 10.43, 1.3], 28, "rows", "W", ["rows", "actor"], .25, travel=1.0, creep=.0008, purpose="rise back over the rows of experts"),
         st(["nonsense"], [1.63, 9.47, 2.35], [1.75, 12.65, 2.2], 26, "board", "O", ["board"], 1.0, travel=.7, purpose="CLOSE on the board on 'nonsense'"),
     ]},
     {"id": "t2_office", "place": "office", "stations": [
@@ -283,32 +283,32 @@ TAKES = [
     ]},
     {"id": "t3_corridor", "place": "corridor", "stations": [
         st(["stares"], [2.7, -3.45, 1.45], [-.2, -.75, 1.3], 24, "actor", "W", ["actor", "researcher", "doors", "door_sign"], .6),
-        st(["catch"], [2.31, -2.89, 1.25], [-.38, -1.18, 1.4], 24, "actor", "W", ["actor", "researcher"], .7, travel=.6),
+        st(["catch"], [2.31, -2.89, 1.25], [-.2, -1.0, 1.4], 24, "actor", "W", ["actor", "researcher"], .7, travel=.6),
         st(["sends"], [-0.2, -3.53, 1.25], [-1.27, -0.24, 1.35], 24, "doors", "W", ["doors", "actor", "researcher"], .3, travel=.6, creep=.0015),
-        st(["mind"], [0.3, 1.8, 2.15], [1.5, 8.42, 1.2], 24, "rows", "W", ["rows", "actor"], .5, travel=1.1, lead=8, via=[[.15, -.6, 1.7]], creep=.0015, purpose="through the doors into the hall"),
+        st(["mind"], [0.3, 1.8, 2.15], [1.8, 8.42, 1.2], 24, "rows", "W", ["rows", "actor"], .5, travel=1.1, lead=8, via=[[.15, -.6, 1.7]], creep=.0015, purpose="through the doors into the hall"),
     ]},
     {"id": "t4_lecture", "place": "hall", "stations": [
         st(["confusing"], [-4.9, 10.2, 1.7], [-0.33, 6.6, 0.95], 21, "exp4", "W", ["rows", "exp4", "exp1"], .5, creep=.0012),
         st(["walks"], [-4.7, 9.92, 1.35], [0.4, 11.65, 1.4], 24, "actor", "W", ["actor", "board"], .4, travel=1.5),
         st(["jokes"], [-3.7, 9.7, 1.4], [-1.54, 5.39, 1.2], 24, "exp4", "W", ["exp4", "exp1", "exp3", "rows", "hall_clock"], .24, travel=1.5),
         st(["60"], [-0.2, 5.27, 2.6], [0.4, 0.09, 3.25], 40, "hall_clock", "O", ["hall_clock"], .5, travel=1.0),
-        st(["questions"], [-4.99, 12.56, 2.25], [.73, 5.82, .95], 24, "rows", "W", ["rows", "actor"], .6, travel=1.0, creep=.0015),
+        st(["questions"], [-4.99, 12.56, 2.25], [0.55, 5.67, .95], 24, "rows", "W", ["rows", "actor"], .6, travel=1.0, creep=.0015),
         st(["answer"], [-3.21, 10.43, 2.0], [1.69, 11.95, 1.9], 24, "actor", "W", ["actor", "board"], .4, travel=.8),
         st(["nonsense", 2], [.45, 9.45, 2.0], [1.5, 12.6, 2.1], 24, "board", "O", ["board", "actor"], .6, travel=.6),
     ]},
     {"id": "t4b_applause", "place": "hall", "stations": [
         st(["every", 2], [2.4, 12.5, 2.2], [2.4, 6.0, 1.0], 24, "rows", "W", ["rows"], .6, creep=.0008, purpose="the house lights come up: every expert stands and applauds"),
-        st(["think"], [2.95, 9.66, 1.3], [2.6, 7.52, 1.15], 26, "exp9", "M", ["exp9"], .4, travel=.8),
+        st(["think"], [5.35, 9.66, 1.3], [4.95, 7.85, 1.15], 32, "exp9", "M", ["exp9"], .4, travel=.8),
     ]},
     {"id": "t5_tape", "place": "taperoom", "stations": [
         st(T_TAPE, [199.95, 4.2, 1.3], [199.93, 5.4, 1.22], 28, "tape_tv", "O", ["tape_tv"], .1),
         st(["tape"], [202.4, 3.0, 1.55], [199.6, 4.6, 1.0], 24, "tape_tv", "W", ["tape_tv", "recorder", "exp2", "complainer"], .5, travel=.9),
         st(["love"], [202.71, 4.61, 1.45], [199.4, 2.83, 1.0], 18, "exp6", "W", ["exp6", "exp8", "complainer"], .5, travel=1.0, creep=.0012),
-        st(["complains"], [202.4, 4.4, 1.45], [200.5, 3.8, 1.1], 28, "complainer", "W", ["complainer"], .6, travel=.6),
+        st(["complains"], [202.4, 4.4, 1.45], [200.6, 3.55, 1.1], 28, "complainer", "W", ["complainer"], .6, travel=.6),
     ]},
     {"id": "t6_class", "place": "classroom", "stations": [
         st(T_CLASS, [302.51, 0.45, 1.55], [299.1, 4.73, 1.1], 21, "principal", "W", ["teach1", "principal", "class_tv"], .5),
-        st(["teachers"], [303.73, 0.95, 1.45], [299.83, 5.56, 1.05], 18, "teach2", "W", ["teach2", "teach3", "principal"], .5, travel=.8, creep=.0012),
+        st(["teachers"], [303.73, 0.95, 1.45], [299.5, 5.3, 1.05], 18, "teach2", "W", ["teach2", "teach3", "principal"], .5, travel=.8, creep=.0012),
         st(["articulate"], [300.01, 3.94, 1.3], [299.81, 6.23, 1.45], 24, "principal", "M", ["principal"], .6, travel=.7),
     ]},
     {"id": "t7_brain", "place": "hall", "stations": [
@@ -321,13 +321,13 @@ TAKES = [
     ]},
     {"id": "t9_living", "place": "living", "stations": [
         st(T_LIVING, [500.1, 4.25, 1.35], [498.95, 1.5, 0.9], 24, "viewer", "W", ["viewer", "living_tv"], .5),   # from beside the TV: the set's back in the foreground, him on the couch in its glow
-        st(["taste"], [500.0, 2.7, 1.2], [498.9, 1.5, 1.0], 32, "viewer", "M", ["viewer", "fork"], .6, travel=.7),
+        st(["taste"], [500.0, 2.7, 1.2], [498.9, 1.5, 1.0], 27, "viewer", "M", ["viewer", "fork"], .6, travel=.7),
     ]},
     {"id": "t10_end", "place": "hall", "stations": [
         st(T_HALL3, [-3.45, 10.55, 1.95], [0.4, 11.65, 1.65], 24, "actor", "W", ["actor", "board"], .6),
         st(["learning"], [-2.77, 10.5, 1.65], [-2.39, 7.49, 1.0], 21, "exp1", "W", ["exp1", "exp3"], .4, travel=2.0),
         st(["survey"], [2.1, 11.99, 2.3], [3.01, 7.85, 1.1], 21, "researcher", "W", ["researcher", "yes_expert", "exp9"], .6, travel=1.0),
-        st(["published"], [1.4, 11.0, 1.4], [1.6, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], 1.8, travel=1.3, creep=.0015, purpose="the YES expert with the survey form: he ticks YES"),
+        st(["published"], [1.4, 11.0, 1.4], [1.45, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], 1.8, travel=1.3, creep=.0015, purpose="the YES expert with the survey form: he ticks YES"),
     ]},
     {"id": "t11_last", "place": "hall", "stations": [
         st(["expert", 1], [.3, 6.95, 1.55], [.2, 9.0, 1.65], 24, "researcher", "M", ["researcher", "board"], .9, creep=0.002, purpose="LAST FRAME: the Researcher's smug face in the aisle, the board of nonsense behind him"),
@@ -422,6 +422,8 @@ def _inplace(p, place, f):
 # at the front edge when seen from the front, toward the lens from the side, over the seat centre from behind (the chair back then covers his back).
 import math
 SEAT_ACTS = 0
+BACKS = {"chair": [(.23, -.19), (-.23, -.19), (.23, -.34), (-.23, -.34)], "sofa": [(.45, -.1), (-.45, -.1), (.45, -.42), (-.45, -.42)]}   # seat-local back corners (x, y)
+FRONTS = {"chair": [(.23, .22), (-.23, .22)], "sofa": [(.45, .33), (-.45, .33)]}   # seat-local front corners of the cushion
 def _seat_at(who, f):
     cur = None
     for f0, xy in SEATS.get(who, []):
@@ -431,7 +433,7 @@ for who in SEATS:
     pv, pdir, ppos = None, None, None
     for f in range(_n):
         xy = _seat_at(who, f); pl = _cam[f]["place"]
-        if xy is None or not (XR[pl][0] <= xy[0] <= XR[pl][1]): pv = None; continue
+        if xy is None or not (XR[pl][0] <= xy[0] <= XR[pl][1]): pv = None; ppos = None; continue
         cx, cy = _cam[f]["pos"][0] - xy[0], _cam[f]["pos"][1] - xy[1]; a = abs(math.degrees(math.atan2(cx, cy)))
         lim = [40, 75, 115]; order = ["front", "34", "side", "back"]
         v = order[sum(a > L for L in lim)]
@@ -443,12 +445,21 @@ for who in SEATS:
         ca = math.cos(math.radians(a)); sa = math.sin(math.radians(a))
         # the card stands IN the chair (CB 3D world style: seated cards overlapped by 3D props): 5 cm off the seat centre toward the lens, so the
         # seat cushion's front overlaps the hips and the chair back stays behind the body; from behind, over the seat centre (the back hides it)
-        dn = math.hypot(cx, cy) or 1.0; o5 = .05 if v != "back" else 0.0
-        pos = [round(xy[0] + o5 * cx / dn, 3), round(xy[1] + o5 * cy / dn, 3), xy[2] if len(xy) > 2 else 0]
+        # ... but never with the chair back crossing the card: the back's corners (seat-local, the back at -Y) are projected on the lens direction;
+        # seen from the front half the card stands 4 cm in front of the nearest corner (at least 5 cm off the centre), from behind 4 cm behind
+        # the farthest one, so the back is wholly in front of him (it covers his back) or wholly behind him (frame_checks body_in_mesh)
+        dn = math.hypot(cx, cy) or 1.0; ux, uy = cx / dn, cy / dn
+        corners = BACKS.get(xy[3] if len(xy) > 3 else "chair")
+        pr = [px * ux + py * uy for px, py in corners]
+        o5 = max(.05, max(pr) + .04) if v != "back" else min(0.0, min(pr) - .04)
+        if v in ("front", "34"):                                    # seen from the front: he sits ON the cushion's front edge, legs hanging in
+            fr = [px * ux + py * uy for px, py in FRONTS.get(xy[3] if len(xy) > 3 else "chair")]   # front of it (never sunk behind the edge)
+            o5 = max(o5, max(fr) + .02)
+        pos = [round(xy[0] + o5 * ux, 3), round(xy[1] + o5 * uy, 3), 0]
         if v != pv or (v in ("34", "side") and d != pdir):
-            ACTS.append({"who": who, "at": f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
+            ACTS.append({"who": who, "at": max(0, f - 1) if ppos is None else f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
         if ppos is None or math.hypot(pos[0] - ppos[0], pos[1] - ppos[1]) > .03:
-            ACTS.append({"who": who, "at": f, "pos": pos, "move_s": .04, "linear": True}); SEAT_ACTS += 1; ppos = pos
+            ACTS.append({"who": who, "at": max(0, f - 1) if ppos is None else f, "pos": pos, "move_s": .04, "linear": True}); SEAT_ACTS += 1; ppos = pos   # on a cut: in place one frame early, so the first frame is right
 print("seat pass: %d acts" % SEAT_ACTS)
 for who in _perf:
     prev = None
