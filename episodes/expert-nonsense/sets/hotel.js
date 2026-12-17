@@ -7,6 +7,7 @@
 //   a warm bar of stage light under the doors, a fire hose cabinet, a corridor clock. One tube flickers (state "flicker").
 // Modes (places.<name>.mode): "hall" | "corridor": the same building; the mode only sets the light balance.
 import { makeKit, drawNonsense, PAL } from './kit70.js';
+import { makeProps } from './props70.js';
 export const HALL = { stage: { y0: 9.6, top: .45 }, podium: [-1.15, 11.25], board: { x: 1.75, y: 12.7, w: 2.7, h: 1.45, zc: 1.78 }, speaker: [.35, 11.65], sideDoor: [7, 8.2], doors: [0, 0], clock: [0, .03, 3.25] };
 export const ROWS = [7.5, 6.5, 5.5, 4.5, 3.5], SEATS_X = [-4.6, -3.8, -3.0, -2.2, -1.4, 1.4, 2.2, 3.0, 3.8, 4.6];
 
@@ -30,7 +31,6 @@ export async function build(THREE, scene, film, ctx) {
   const st = HALL.stage; box(-5.5, 5.5, st.y0, 14, 0, st.top, TM(TEX.wood(PAL.walnutL), '#ffffff', .7), 'stage_platform', 'wood'); box(-5.5, 5.5, st.y0 - .02, st.y0, .04, st.top - .04, ctx.toon(PAL.walnutD), 'stage_apron', 'wood');
   for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) box(sx * 4.2 - .5, sx * 4.2 + .5, st.y0 - .3 * (i + 1), st.y0 - .3 * i, 0, st.top - i * .15, TM(TEX.wood(PAL.walnutL), '#ffffff', .7), 'stage_step', 'wood');
   // curtains at the stage sides (avocado velvet folds)
-  for (const sx of [-1, 1]) for (let i = 0; i < 7; i++) { const x = sx * (5.6 + i * .2); cyl(x, 13.7 - i * .02, st.top, 4.2, .13, K.toon(K.jit(PAL.avocadoD, .6)), 'curtain_fold', 'cloth'); }
   box(-7, 7, 13.4, 14, 3.75, 4.2, K.toon(PAL.avocadoD), 'curtain_valance', 'cloth', scene, false);
   // banner
   decal(0, 13.95, 3.35, 6.2, .62, sign(['PSYCHIATRY CONFERENCE 1970'], 2048, 205, { bg: PAL.mustard, border: PAL.walnutD, bw: 14, px: 120, ink: PAL.walnutD, spacing: 6 }), 0, 'banner_conference');
@@ -41,25 +41,24 @@ export async function build(THREE, scene, film, ctx) {
   // overhead projector on a cart at the stage edge + its square of light on the back wall
   { const g = K.grp(3.9, 10.3, st.top, -20, 'overhead_projector'); box(-.25, .25, -.2, .2, 0, .7, M.black, 'ohp_cart', 'metal', g); box(-.2, .2, -.2, .2, .7, .86, ctx.toon('#d8d2c4'), 'ohp_body', 'metal', g); bar([0, .12, .86], [0, .12, 1.25], .02, M.steel, 'ohp_arm', 'metal', g); box(-.08, .08, .02, .2, 1.22, 1.3, M.black, 'ohp_head', 'metal', g); }
   // water jug table, flags of nothing: a plant either side of the stage
-  F.plant(-4.6, 12.8, st.top, 1.2); F.plant(5.0, 12.8, st.top, 1.1);
   // side door (east wall) where the Researcher stands
   { const g = K.grp(6.99, HALL.sideDoor[1], 0, -90, 'side_door'); box(-.55, .55, -.06, .06, 0, 2.25, ctx.toon(PAL.walnutD), 'side_door_frame', 'wood', g); box(-.48, .48, -.07, -.04, 0, 2.18, TM(TEX.wood(PAL.walnutL), '#ffffff', .8), 'side_door_leaf', 'wood', g); box(.3, .4, -.1, -.07, 1.0, 1.05, M.brass, 'side_door_handle', 'metal', g);
     decal(0, -.08, 2.4, .7, .2, sign(['EXIT'], 256, 72, { bg: '#2f8f5a', ink: '#f4f1e6', px: 56 }), 0, 'exit_sign', g, false, 'lamp'); }
   // ---------- audience: 5 rows of mustard chairs facing the stage ----------
   for (const y of HALL_ROWS()) for (const x of SEATS_X) F.chair(x + K.rr(-.03, .03), y, 180 + K.rr(-3, 3));
   function HALL_ROWS() { return ROWS; }
+  const DP = makeProps(K, THREE, ctx); dressHall(K, DP, THREE, film, st); dressCorridor(K, DP, THREE);
+  if (mode === 'hall') DP.TALLY.report('hall + corridor', scene);
   // the double doors (hall side) and the clock above them, facing the stage
   const doors = F.doubleDoor(0, 0, 0, 180, 1.8, 2.3);
   const clock = F.clock(HALL.clock[0], HALL.clock[1] + .02, HALL.clock[2], 180, .34);
   // wall sconces (amber) along the side walls
-  for (const y of [3, 6.5, 10]) for (const sx of [-1, 1]) { const x = sx * 6.9; const g = K.grp(x, y, 2.4, sx > 0 ? -90 : 90, 'sconce'); box(-.12, .12, -.1, 0, -.1, .1, M.brass, 'sconce_plate', 'metal', g); K.add(new THREE.SphereGeometry(.09, 12, 8), K.basic('#ffd08a'), 'sconce_globe', 'lamp', V(0, -.14, 0), g, false); }
   // ceiling: recessed lamps grid (lit by "house")
   const house = []; for (const y of [2.5, 5.5, 8.5]) for (const x of [-4.5, -1.5, 1.5, 4.5]) { const m = K.add(new THREE.CircleGeometry(.16, 20), K.basic('#fff3d8'), 'ceiling_lamp_lens', 'lamp', V(x, y, 4.19), scene, false); m.rotation.x = Math.PI / 2; house.push(m); }
   // ---------- corridor dressing ----------
   decal(1.45, -.135, 1.65, .7, .42, sign(['ROOM 1', 'LECTURE 8 PM'], 512, 300, { bg: '#f4efe2', border: PAL.brass, bw: 16, px: 84, ink: PAL.walnutD }), 0, 'door_sign');
   { const g = K.grp(-3.6, -.13, 1.1, 0, 'fire_hose_cabinet'); box(-.35, .35, -.14, 0, 0, .8, ctx.toon('#c8622a'), 'hose_cabinet', 'metal', g); box(-.3, .3, -.15, -.14, .05, .75, M.glass, 'hose_glass', 'glass', g); K.add(new THREE.TorusGeometry(.18, .05, 8, 20), ctx.toon('#d9c9a4'), 'hose_coil', 'cloth', V(0, -.08, .42), g); }
   const cClock = F.clock(-1.8, -3.98, 2.3, 0, .2);
-  F.plant(5.6, -3.5, 0, 1.1); F.plant(-6.3, -3.5, 0, 1.0);
   for (const x of [-4.2, 3.2]) F.frame(x, -3.99, 1.65, 0, .9, .65, TEX.wallpaper('#c8622a', '#d0a23a', '#2f6a6c'));
   // warm bar of stage light under the closed doors (corridor side), and the fluorescent tubes
   const under = K.add(new THREE.PlaneGeometry(1.7, .5), new THREE.MeshBasicMaterial({ color: '#ffb35a', transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }), 'door_light_bar', 'lamp', V(0, -.25, .006), scene, false); under.rotation.x = -Math.PI / 2; under.userData.noExport = true;
@@ -103,3 +102,76 @@ export function buildForm(THREE, opts = {}) {
   FORMS.push({ g, c, tex }); return { group: grp, grip: new THREE.Vector3(0, .02, 0), tip: new THREE.Vector3(0, .28, 0) };
 }
 export function setFormTick(on) { const t = on ? 1 : 0; if (t === TICK) return; TICK = t; for (const F of FORMS) { drawForm(F.g, F.c.width, F.c.height, TICK); F.tex.needsUpdate = true; } }
+
+// ---------- DETAIL PASS (CB 2026-12-17: "everything should be high details, no plain boxes"; DENSITY_RULES 30+ kinds, 600+ objects) ----------
+// The hall of a 1970 hotel psychiatry conference: what only this place and time would have (ash stands between the rows, a coffee urn and donuts at the
+// back, name tents on the panel table, the slide projector, the flip chart of more nonsense, flags, programs on the empty seats, coats over chair backs),
+// plus humour touches (a program folded into a paper hat on one seat, a donut with one bite on the registration table, the "ego" flip chart).
+function dressHall(K, D, THREE, film, st) {
+  const { P, cluster, mat, rbox } = D, rr = K.rr;
+  // seats someone sits in (any act of the film in the hall within 0.35 m of a chair): props go on the EMPTY seats only
+  const taken = new Set(); for (const a of (film.acts || [])) { const p = a.pos; if (!p || p[0] < -7 || p[0] > 7 || p[1] < 3 || p[1] > 8.2) continue; for (const y of ROWS) for (const x of SEATS_X) if (Math.abs(p[0] - x) < .35 && Math.abs(p[1] - y) < .45) taken.add(x + ',' + y); }
+  const progTex = K.sign(['PSYCHIATRY', 'CONFERENCE', '1970'], 256, 340, { bg: PAL.cream, ink: PAL.walnutD, px: 40, border: PAL.orange, bw: 10 });
+  let hatDone = false;
+  for (const y of ROWS) for (const x of SEATS_X) { const k = x + ',' + y, sh = .44; if (taken.has(k)) { if (rr() < .35) P.coatOnChair(x, y, 180, ['#5a4a3a', '#3a4a5a', '#6a5a48', '#4a5a3a'][Math.floor(rr(0, 4))]); if (rr() < .5) P.briefcase(x + (rr() > .5 ? .28 : -.28), y - .05, 0, rr(-20, 20)); continue; }
+    const r = rr(); if (r < .45) { const g = K.grp(x + rr(-.06, .06), y + rr(-.05, .05), sh + .002, rr(-30, 30), 'program'); K.decal(0, 0, .002, .16, .22, progTex, 0, 'program_cover', g); g.children[g.children.length - 1].rotation.x = -Math.PI / 2; D.TALLY.add('program'); }
+    else if (r < .55) P.hat(x, y, sh, ['#4a4038', '#6a5a48', '#2a2a30'][Math.floor(rr(0, 3))]); else if (r < .62) P.papers(x, y, sh + .002, 3); else if (r < .66 && !hatDone) { hatDone = true; const g = K.grp(x, y, sh, rr(0, 360), 'paper_hat'); for (const s of [-1, 1]) { const m = K.add(new THREE.PlaneGeometry(.22, .14), K.toon('#ffffff', { map: progTex, side: THREE.DoubleSide }), 'paper_hat', 'plaster', K.V(0, s * .03, .07), g, false); m.rotation.x = s * .4; } D.TALLY.add('paper_hat'); }
+    if (rr() < .25) P.umbrella(x + .26, y + .1, rr(8, 16), ['#2a2228', '#3a2a20', '#4a3a5a'][Math.floor(rr(0, 3))]); }
+  // ash stands at the aisle end of every second row, ashtrays on the floor by a few feet
+  for (const y of [7.0, 5.0, 3.0]) for (const sx of [-1, 1]) P.ashStand(sx * .95, y);
+  // the floor after a long lecture: butts and matchbooks round the ash stands, scraps and wrappers under the rows
+  for (const y of [7.0, 5.0, 3.0]) for (const sx of [-1, 1]) D.P.litter(sx * .95, y, .45, 14);
+  for (const y of ROWS) for (let i = 0; i < 3; i++) D.P.litter(SEATS_X[Math.floor(rr(0, SEATS_X.length))], y - .35, .3, 8);
+  D.P.litter(0, 1.2, 1.0, 30); D.P.litter(-6.2, 6.0, .6, 18); D.P.litter(6.2, 7.0, .6, 18); D.P.litter(0, 8.6, .8, 20); D.P.litter(0, -2.0, .8, 20); D.P.litter(-5.6, 1.4, .8, 16); D.P.litter(5.6, 1.6, .8, 16);
+  // ---- the stage ----
+  P.curtain(-7, -5.55, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(5.55, 7, 13.75, st.top, 4.2, PAL.avocadoD, null, 9); P.curtain(-5.5, 5.5, 13.96, 3.2, 3.75, PAL.avocadoD, null, 40);
+  for (let i = 0; i < 18; i++) { const x = -5.2 + i * .61, g = K.grp(x, 9.62, st.top - .02, 0, 'footlight'); rbox(-.12, .12, -.08, .02, 0, .07, .02, mat('#2c2a30'), 'footlight_hood', 'metal', g); K.F.glow([x, 9.55, st.top + .05], .18, '#ffd9a0', .18); D.TALLY.add('footlight'); }
+  for (const sx of [1]) { K.bar([sx * 3.7, st.y0 - .9, .9], [sx * 3.7, st.y0, st.top + .9], .02, K.M.brass, 'step_handrail', 'metal'); for (const yy of [st.y0 - .9, st.y0]) K.bar([sx * 3.7, yy, yy < st.y0 ? 0 : st.top], [sx * 3.7, yy, (yy < st.y0 ? .9 : st.top + .9)], .018, K.M.brass, 'handrail_post', 'metal'); }
+  // the panel table stage left, front: cloth, pitcher, glasses, name tents, an ashtray, papers, a mic
+  P.tableCloth(4.3, 11.0, 1.8, .6, 0, '#e8dcc0'); const T = [4.3, 11.0, .76 + st.top];
+  P.pitcher(T[0] - .7, T[1] + .05, T[2]); P.glass(T[0] - .45, T[1] - .1, T[2], .5); P.glass(T[0] + .15, T[1] - .12, T[2], .8); P.glass(T[0] + .6, T[1] - .1, T[2], .2); P.ashtray(T[0] + .35, T[1] + .1, T[2], true);
+  P.nameTent(T[0] - .45, T[1] - .22, T[2], 'DR. HUME', 180); P.nameTent(T[0] + .2, T[1] - .22, T[2], 'DR. LANE', 180); P.nameTent(T[0] + .75, T[1] - .22, T[2], 'CHAIR', 180); P.papers(T[0] - .2, T[1] + .05, T[2], 5); P.folder(T[0] + .55, T[1] + .12, T[2]); P.pencil(T[0] - .1, T[1] - .05, T[2] + .008);
+  for (const x of [3.6, 4.3, 5.0]) K.F.chair(x, 11.5, 0, '#8a3a2a', null, {});   // panel chairs behind the table, facing the hall
+  // flags at the back corners, PA speakers on stands, the flip chart, the projection screen and the slide projector on its cart
+  P.flag(-5.0, 13.5, 0, 'us', null).position.y += st.top; P.flag(5.0, 13.5, 180, 'ca', null).position.y += st.top;
+  for (const sx of [-1, 1]) { const g = K.grp(sx * 5.25, 10.0, st.top, 0, 'pa_stand'); for (let i = 0; i < 3; i++) { const a = i / 3 * 6.28; K.bar([Math.cos(a) * .3, Math.sin(a) * .3, 0], [0, 0, .5], .014, K.M.black, 'pa_leg', 'metal', g); } K.cyl(0, 0, .5, 1.5, .02, K.M.chrome, 'pa_pole', 'metal', g); P.speaker(sx * 5.25, 10.0, st.top + 1.5, 0); }
+  const fc = K.cnv(512, 680, (g, w, h) => { g.fillStyle = '#fbf8ef'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2f4a8a'; g.lineWidth = 9; g.lineCap = 'round'; g.font = 'bold 54px "DejaVu Sans", sans-serif'; g.fillStyle = '#2f4a8a';
+    g.fillText('EGO', 60, 120); g.fillText('ERGO', 300, 240); g.fillText('EGO?', 80, 420); g.beginPath(); g.moveTo(180, 110); g.quadraticCurveTo(320, 60, 330, 190); g.stroke(); g.beginPath(); g.moveTo(330, 260); g.quadraticCurveTo(260, 420, 220, 400); g.stroke();
+    g.strokeStyle = '#c8322c'; g.beginPath(); g.arc(256, 560, 70, 0, 6); g.stroke(); g.fillStyle = '#c8322c'; g.fillText('= ?', 340, 580); });
+  P.easel(-5.9, 13.0, 25, fc).position.y += st.top; P.screen(4.7, 13.2, -10).position.y += st.top; P.projectorCart(6.2, 4.4, -60);
+  P.micStand(5.6, 12.0, st.top, -30); P.cable([[HALL.podium[0], HALL.podium[1], st.top + .01], [-1.6, 12.4, st.top + .01], [-3.6, 13.3, st.top + .01], [-5.2, 13.5, st.top + .01]], null);
+  P.plant(-6.5, 12.0, st.top, 'rubber', 1.3); P.plant(5.3, 12.4, st.top, 'fern', 1.2); P.glass(HALL.podium[0] + .25, HALL.podium[1] + .1, st.top + 1.08, .7);
+  // ---- the back of the hall: coffee service and registration ----
+  P.tableCloth(-4.6, .75, 2.0, .6, 0, '#f4ecd8'); const C = [-4.6, .75, .76];
+  P.urn(C[0] - .7, C[1] + .05, C[2]); P.cupStack(C[0] - .3, C[1] + .1, C[2], 6); P.cupStack(C[0] - .15, C[1] - .05, C[2], 4); P.saucerStack(C[0] + .05, C[1] + .1, C[2], 9); P.sugar(C[0] + .25, C[1] - .08, C[2]); P.donuts(C[0] + .55, C[1], C[2]);
+  for (let i = 0; i < 4; i++) P.cupSaucer(C[0] - .1 + i * .18, C[1] - .18, C[2]); P.pitcher(C[0] + .85, C[1] + .1, C[2]);
+  P.tableCloth(4.6, .75, 1.8, .6, 0, '#e8dcc0'); const R = [4.6, .75, .76];
+  { const badge = K.sign(['HELLO', 'my name is'], 128, 90, { bg: '#fbf8ef', ink: '#c8322c', px: 26 }); for (let i = 0; i < 14; i++) { const g = K.grp(R[0] - .7 + (i % 7) * .2, R[1] - .15 + Math.floor(i / 7) * .14, R[2] + .002, rr(-8, 8), 'name_badge'); K.decal(0, 0, .001, .09, .065, badge, 0, 'badge', g); g.children[g.children.length - 1].rotation.x = -Math.PI / 2; } D.TALLY.add('name_badge', 14); }
+  P.clipboard(R[0] + .5, R[1] + .12, R[2]); P.penCup(R[0] + .75, R[1] + .15, R[2]); P.papers(R[0] + .2, R[1] + .1, R[2], 8); { const d = P.donuts(R[0] - .1, R[1] + .18, R[2]); d.scale.setScalar(.6); }
+  P.coatRack(-6.3, 1.4); P.coatRack(6.3, 1.5, null, ['#3a3a40', '#7a5a3a', '#4a5a6a']); P.trashCan(-6.4, .5); P.plant(-1.5, .4, 0, 'fern', 1.1); P.plant(1.5, .4, 0, 'fern', 1.1);
+  // ---- walls ----
+  for (const y of [3, 6.5, 10]) for (const sx of [-1, 1]) P.sconce(sx * 6.98, y, 2.4, sx > 0 ? -90 : 90);
+  [[-6.98, 4.7, 90, 11], [-6.98, 8.3, 90, 12], [6.98, 4.7, -90, 13], [6.98, 11.6, -90, 14], [-6.98, 11.6, 90, 15]].forEach(([x, y, yaw, sd]) => P.frameArt(x, y, 1.9, yaw, .9, .62, sd));
+  P.exitSign(0, .02, 2.62, 180); P.extinguisher(-6.96, 2.2, 90); P.extinguisher(6.96, 12.8, -90); P.switchPlate(-1.15, .02, 1.25, 180); P.switchPlate(6.97, 7.3, 1.25, -90); P.switchPlate(1.15, .02, 1.25, 180);
+  for (const y of [2, 5.5, 9]) for (const sx of [-1, 1]) P.vent(sx * 6.98, y, 3.7, sx > 0 ? -90 : 90, .55, .22); for (const sx of [-1, 1]) P.speaker(sx * 6.75, 1.2, 3.2, sx > 0 ? -125 : 125);
+  { const g = K.grp(6.97, 9.6, 1.5, -90, 'thermostat'); rbox(-.06, .06, -.03, 0, -.06, .06, .03, mat('#e8dcc0'), 'thermostat', 'plastic', g); D.TALLY.add('thermostat'); }
+  // ceiling: acoustic tiles grid, crown moulding, drum pendants
+  { const t = K.cnv(256, 256, (g, w, h) => { g.fillStyle = '#efe6d2'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = rr() > .5 ? '#d8ceb8' : '#fbf6ea'; g.fillRect(rr(0, w), rr(0, h), 1.5, 1.5); } g.fillStyle = '#b8ae98'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h); });
+    t.repeat.set(14, 14); const m = K.add(new THREE.PlaneGeometry(14, 14), K.toon('#ffffff', { map: t }), 'ceiling_tiles', 'plaster', K.V(0, 7, 4.17), null, false); m.rotation.x = Math.PI / 2; }
+  for (const [x0, x1, y0, y1] of [[-7, 7, 13.85, 14], [-7, -6.85, 0, 14], [6.85, 7, 0, 14], [-7, 7, 0, .15]]) rbox(x0, x1, y0, y1, 4.05, 4.18, .01, mat(PAL.walnutD), 'crown_moulding', 'wood', null);
+  for (const y of [3.5, 7]) for (const x of [-3, 3]) { const g = K.grp(x, y, 3.5, 0, 'drum_pendant'); K.bar([0, 0, .2], [0, 0, .7], .006, K.M.brass, 'pendant_rod', 'metal', g); D.lathe([[0, 0], [.3, 0], [.3, .22], [0, .22]], mat('#d0a23a', { side: THREE.DoubleSide }), 'drum_shade', 'cloth', [0, 0, 0], g, 28); K.F.glow([x, y, 3.45], .7, '#ffe2b0', .3); D.TALLY.add('pendant'); }
+  // the floor: a dropped program, a crumpled ball, a lost pen
+  for (let i = 0; i < 5; i++) P.paperBall(rr(-6, 6), rr(1.5, 2.8)); P.pen(-.6, 6.0, 0); P.pencil(2.4, 3.1, 0);
+}
+function dressCorridor(K, D, THREE) {
+  const { P, mat, rbox } = D, rr = K.rr;
+  for (const x of [-5.6, 5.6]) P.sconce(x, -3.98, 2.1, 0); P.exitSign(-6.2, -.15, 2.7, 0);
+  { const g = K.grp(-5.3, -3.6, 0, 0, 'corridor_bench'); rbox(-.7, .7, -.2, .2, .42, .47, .02, K.M.walnut, 'bench_seat', 'wood', g); for (const s of [-1, 1]) K.bar([s * .62, 0, 0], [s * .62, 0, .42], .03, K.M.black, 'bench_leg', 'metal', g); P.papers(-.3, 0, .47, 3, g); P.hat(.3, 0, .47, '#4a4038', g); D.TALLY.add('bench'); }
+  P.ashStand(-3.9, -3.7); P.ashStand(3.6, -3.7); P.plant(5.9, -3.55, 0, 'rubber', 1.2); P.plant(-6.4, -3.5, 0, 'fern', 1.0);
+  { const g = K.grp(2.6, -3.85, 0, 0, 'water_fountain'); rbox(-.22, .22, -.18, .1, 0, .95, .04, mat('#c9d2da'), 'fountain_body', 'metal', g); D.lathe([[0, 0], [.18, 0], [.2, .06], [.18, .07], [0, .02]], K.M.chrome, 'fountain_basin', 'metal', [0, -.05, .95], g, 22); K.bar([0, -.05, .97], [.03, -.1, 1.02], .008, K.M.chrome, 'fountain_spout', 'metal', g); D.TALLY.add('water_fountain'); }
+  P.frameArt(-1.8, -3.99, 1.6, 0, .7, .5, 21); P.frameArt(4.3, -3.99, 1.6, 0, .9, .6, 22); P.switchPlate(-1.1, -.14, 1.25, 0); P.vent(-.2, -3.98, 2.7, 0, .5, .2);
+  { const map = K.sign(['HOTEL', 'ROOM 1  ROOM 2  ->', 'LOBBY <-'], 512, 300, { bg: '#2f6a6c', ink: '#f4efe2', px: 50 }); K.decal(-4.2, -3.99, 1.6, .8, .48, map, 0, 'hotel_directory'); D.TALLY.add('directory'); }
+  { const g = K.grp(6.2, -1.5, 0, -90, 'chair_stack'); for (let i = 0; i < 5; i++) K.F.chair(0, 0, 0, PAL.mustard, g).position.y = i * .07; D.TALLY.add('stacked_chair', 5); }
+  { const g = K.grp(-6.0, -1.0, 0, 30, 'luggage_cart'); for (const sx of [-1, 1]) for (const sy of [-1, 1]) D.sphere([sx * .4, sy * .25, .07], .07, K.M.black, 'cart_wheel', 'plastic', g); rbox(-.5, .5, -.3, .3, .1, .14, .02, mat('#a8a090'), 'cart_deck', 'metal', g);
+    for (const sx of [-1, 1]) { K.bar([sx * .45, 0, .14], [sx * .45, 0, 1.6], .02, K.M.brass, 'cart_post', 'metal', g); } D.tube([[-.45, 0, 1.6], [0, 0, 1.75], [.45, 0, 1.6]], .02, K.M.brass, 'cart_arch', 'metal', g); P.briefcase(-.2, 0, .14, 90, '#3a2a20', g); P.briefcase(.2, .05, .14, 90, '#6a4a2a', g); D.TALLY.add('luggage_cart'); }
+}

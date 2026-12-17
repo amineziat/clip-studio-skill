@@ -7,6 +7,7 @@ export const PAL = {
   board: '#2f5a44', boardD: '#24463a', chalk: '#f4f1e6', brass: '#d8a84a', steel: '#8a9298', plaster: '#efe4cc', lino: '#c9b58a',
 };
 const FONT = (w, px) => `${w} ${px}px "Liberation Sans", "DejaVu Sans", Arial, sans-serif`;
+export const SEAT_H = 0.44;   // seat top height of every chair (moves/nx.mjs uses the same number)
 const HAND = px => `bold ${px}px "DejaVu Sans", "Liberation Sans", Arial, sans-serif`;
 
 export function makeKit(THREE, scene, ctx, seed0 = 7) {
@@ -21,12 +22,12 @@ export function makeKit(THREE, scene, ctx, seed0 = 7) {
   // ---------- materials ----------
   const TM = (tex, color = '#ffffff', tile = 1) => { const m = toon(color, { map: tex }); m.userData.tile = tile; return m; };
   const uvBox = (geo, w, h, d, tile) => { const uv = geo.attributes.uv, D = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * D[f][0] / tile, uv.getY(i) * D[f][1] / tile); } return geo; };
-  const add = (geo, mat, name, role, p, parent = scene, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.userData.role = role; if (p) m.position.copy(p); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m; };
+  const add = (geo, mat, name, role, p, parent = scene, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.userData.role = role; if (p) m.position.copy(p); m.castShadow = shadow; m.receiveShadow = true; (parent || scene).add(m); return m; };
   const bgeo = (w, h, d, mat) => { const g = new THREE.BoxGeometry(w, h, d); return mat && mat.userData && mat.userData.tile ? uvBox(g, w, h, d, mat.userData.tile) : g; };
   const box = (x0, x1, y0, y1, z0, z1, mat, name, role = 'wood', parent = scene, shadow = true) => add(bgeo(Math.abs(x1 - x0), Math.abs(z1 - z0), Math.abs(y1 - y0), mat), mat, name, role, V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), parent, shadow);
   const bar = (a, b, r, mat, name, role = 'metal', parent = scene, r2 = r, segs = 10) => { const A = V(...a), Bv = V(...b), d = Bv.clone().sub(A), L = Math.max(d.length(), 1e-4); const m = add(new THREE.CylinderGeometry(r2, r, L, segs), mat, name, role, A.clone().add(d.clone().multiplyScalar(.5)), parent); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
   const cyl = (x, y, z0, z1, r, mat, name, role = 'wood', parent = scene, r2 = r, segs = 20) => add(new THREE.CylinderGeometry(r2, r, Math.max(1e-3, z1 - z0), segs), mat, name, role, V(x, y, (z0 + z1) / 2), parent);
-  const grp = (x, y, z, yawDeg = 0, name = 'group', parent = scene) => { const g = new THREE.Group(); g.name = name; g.position.copy(V(x, y, z)); g.rotation.y = yawDeg * Math.PI / 180; parent.add(g); return g; };
+  const grp = (x, y, z, yawDeg = 0, name = 'group', parent = scene) => { const g = new THREE.Group(); g.name = name; g.position.copy(V(x, y, z)); g.rotation.y = yawDeg * Math.PI / 180; (parent || scene).add(g); return g; };
   // a flat picture on a wall: plane facing local -Y (toward the room when the wall is at +Y), or any normal via yaw
   const plane = (w, h, mat, name, role = 'plaster', parent = scene) => { const m = add(new THREE.PlaneGeometry(w, h), mat, name, role, null, parent, false); return m; };
   const decal = (x, y, z, w, h, tex, yawDeg, name, parent = scene, lit = true, role = 'plaster') => { const g = grp(x, y, z, yawDeg, name + '_g', parent); const mat = lit ? toon('#ffffff', { map: tex, transparent: true }) : basic('#ffffff', { map: tex, transparent: true, toneMapped: false }); const m = plane(w, h, mat, name, role, g); return m; };
@@ -67,10 +68,30 @@ export function makeKit(THREE, scene, ctx, seed0 = 7) {
     cream: toon(PAL.cream), ink: toon('#2a2228'), steel: MET('steel', { color: '#aab4bc', rough: .35, seed: 3, toon: '#8a9298' }), chrome: MET('steel', { color: '#e4eaee', rough: .12, seed: 5, toon: '#c8d0d6' }),
     brass: MET('brass', { seed: 11, toon: PAL.brass }), black: toon('#2c2a30'), glass: new THREE.MeshPhysicalMaterial({ color: '#cfe8ff', roughness: .05, transmission: .6, transparent: true, opacity: .35, thickness: .01 }),
   };
+  // rounded cushion (a bevelled rounded rectangle, extruded) and its piping seam (a tube along the edge); both in the XY plane, thickness along +Z
+  const rrect = (w, h, r) => { const sh = new THREE.Shape(), x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; };
+  const GC = {}; const cushGeo = (w, h, t, bev) => GC['c' + [w, h, t, bev]] ||= new THREE.ExtrudeGeometry(rrect(w - 2 * bev, h - 2 * bev, .04), { depth: t - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 8 }).translate(0, 0, bev);
+  const pipeGeo = (w, h, z) => GC['p' + [w, h, z]] ||= new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rrect(w - .004, h - .004, .06).getSpacedPoints(48).map(p => new THREE.Vector3(p.x, p.y, z)), true), 64, .006, 6, true);
+  const CM = {}; const CUSH = c => CM[c] ||= (() => { const t = cnv(128, 128, (g2, w, h) => { g2.fillStyle = c; g2.fillRect(0, 0, w, h); mottle(g2, w, h, 260, ['#ffffff', '#000000', c], 1, 3, .06); g2.globalAlpha = .08; g2.strokeStyle = '#000'; for (let i = 0; i < w; i += 4) { g2.beginPath(); g2.moveTo(i, 0); g2.lineTo(i, h); g2.stroke(); } g2.globalAlpha = 1; }); t.repeat && t.repeat.set(3, 3); return toon('#ffffff', { map: t }); })();
   const F = {
-    // mustard stacking chair with chrome legs (1970 hotel conference chair)
-    chair(x, y, yaw = 0, col = PAL.mustard, parent = scene) { const g = grp(x, y, 0, yaw, 'chair', parent), m = toon(jit(col, .5)); box(-.23, .23, -.22, .22, .44, .5, m, 'chair_seat', 'cloth', g); box(-.23, .23, .24, .3, .5, .92, m, 'chair_back', 'cloth', g);
-      for (const [a, b] of [[-.2, -.19], [.2, -.19], [-.2, .2], [.2, .2]]) bar([a, b, 0], [a, b, .44], .014, M.chrome, 'chair_leg', 'metal', g); bar([-.2, .21, .44], [-.2, .21, .9], .012, M.chrome, 'chair_post', 'metal', g); bar([.2, .21, .44], [.2, .21, .9], .012, M.chrome, 'chair_post', 'metal', g); return g; },
+    // 1970 hotel conference chair, real parts: padded seat and back (rounded, bevelled cushions with piping seams), chrome tube frame
+    // (4 legs, side rails, front and back stretchers, back posts), plastic glides, black under-shell. Seat TOP at SEAT_H (the seated moves
+    // put the hips there: moves/nx.mjs SEAT_H). Front = local -Y; the back stands at local +Y. o.col cushion colour, o.wear 0..1 (a sag, a scuff).
+    chair(x, y, yaw = 0, col = PAL.mustard, parent = scene, o = {}) { const g = grp(x, y, 0, yaw, 'chair', parent), c = jit(col, .5), cm = CUSH(c), pip = toon(jit(c, .3) && new THREE.Color(c).multiplyScalar(.72).getStyle()), SH = SEAT_H;
+      const seat = add(cushGeo(.46, .44, .07, .03), cm, 'chair_seat', 'cloth', V(0, 0, SH - .07), g); seat.rotation.x = -Math.PI / 2;
+      const ps = add(pipeGeo(.46, .44, .03), pip, 'chair_seat_piping', 'cloth', V(0, 0, SH - .035), g, false); ps.rotation.x = -Math.PI / 2;
+      box(-.21, .21, -.2, .2, SH - .1, SH - .07, M.black, 'chair_seat_shell', 'plastic', g, false);
+      const bk = grp(0, .245, SH + .06, 0, 'chair_back_g', g); bk.rotation.x = -.13;   // the back leans back 7 deg
+      const back = add(cushGeo(.44, .32, .06, .028), cm, 'chair_back', 'cloth', V(0, 0, .2), bk); back.rotation.x = 0; back.position.copy(V(0, .03, .2)); back.rotation.set(0, 0, 0);
+      const pb = add(pipeGeo(.44, .32, .028), pip, 'chair_back_piping', 'cloth', V(0, .0, .2), bk, false);
+      box(-.2, .2, .06, .075, .06, .34, M.black, 'chair_back_shell', 'plastic', bk, false);
+      const T = .011; for (const sx of [-1, 1]) { bar([sx * .2, -.19, 0.012], [sx * .205, -.185, SH - .1], T, M.chrome, 'chair_leg', 'metal', g); bar([sx * .2, .19, .012], [sx * .2, .2, SH - .1], T, M.chrome, 'chair_leg', 'metal', g);
+        bar([sx * .205, -.19, SH - .1], [sx * .205, .2, SH - .1], T, M.chrome, 'chair_rail', 'metal', g); bar([sx * .2, .2, SH - .1], [sx * .2, .29, SH + .4], T, M.chrome, 'chair_post', 'metal', g);
+        bar([sx * .2, -.19, .16], [sx * .2, .19, .16], T * .8, M.chrome, 'chair_side_stretcher', 'metal', g);
+        for (const yy of [-.19, .19]) cyl(sx * .2, yy, 0, .014, .016, M.black, 'chair_glide', 'plastic', g, .014, 10); }
+      bar([-.2, .19, .16], [.2, .19, .16], T * .8, M.chrome, 'chair_back_stretcher', 'metal', g); bar([-.2, -.19, .16], [.2, -.19, .16], T * .8, M.chrome, 'chair_front_stretcher', 'metal', g);
+      if (o.program) { const pr = box(-.09, .07, -.12, .1, SH, SH + .006, toon(o.program), 'chair_program', 'plaster', g, false); pr.rotation.y = rr(-.4, .4); }
+      return g; },
     // wooden lectern with a gooseneck microphone and a water jug + glass
     podium(x, y, z = 0, yaw = 0, parent = scene) { const g = grp(x, y, z, yaw, 'podium', parent); box(-.38, .38, -.26, .26, 0, 1.02, M.walnut, 'podium_body', 'wood', g); box(-.44, .44, -.34, .3, 1.02, 1.08, M.walnutL, 'podium_top', 'wood', g); box(-.3, .3, -.27, -.25, .3, .9, M.walnutL, 'podium_front_panel', 'wood', g);
       const emb = decal(0, -.28, .62, .5, .26, sign(['DR. FOX'], 512, 256, { bg: PAL.cream, border: PAL.brass, bw: 14, px: 96 }), 0, 'podium_namecard', g); bar([-.12, -.1, 1.08], [-.12, -.1, 1.25], .012, M.black, 'mic_stem', 'metal', g); bar([-.12, -.1, 1.25], [-.1, -.28, 1.38], .009, M.chrome, 'mic_gooseneck', 'metal', g);
@@ -127,7 +148,7 @@ export function makeKit(THREE, scene, ctx, seed0 = 7) {
       const tex = cnv(8, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.25, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,.25)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, false);
       const m = new THREE.Mesh(gm, new THREE.MeshBasicMaterial({ color: col, map: tex, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide, toneMapped: false, fog: false })); m.name = name; m.userData.noExport = true; m.position.copy(A); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.normalize()); parent.add(m); return m; },
     glow(p, sz, col, op = .5, parent = scene) { const tex = F._gt || (F._gt = cnv(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }, false));
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false })); sp.position.copy(V(...p)); sp.scale.setScalar(sz); sp.userData.noExport = true; parent.add(sp); return sp; },
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false })); sp.position.copy(V(...p)); sp.scale.setScalar(sz); sp.userData.noExport = true; (parent || scene).add(sp); return sp; },
   };
   // room shell: floor, 4 walls (inside faces), ceiling. o = { x0, x1, y0, y1, h, floor, walls: {n,s,e,w} (materials), ceil }
   const room = (o) => { const t = .12, { x0, x1, y0, y1, h } = o; box(x0 - t, x1 + t, y0 - t, y1 + t, -t, 0, o.floor, 'floor', 'ground', scene, false);
@@ -144,7 +165,7 @@ export function makeKit(THREE, scene, ctx, seed0 = 7) {
     const sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (6 * u - 15) + 10); };
     const val = (k, f) => { const L = by[k]; if (!L) return base[k]; let v = L[0].from ?? base[k]; for (const e of L) { if (f < e.f0) break; if (f >= e.f1) { v = e.to; continue; } const u = e.f1 > e.f0 ? sm((f - e.f0) / (e.f1 - e.f0)) : 1; v = typeof e.from === 'number' ? e.from + (e.to - e.from) * u : (u < .5 ? e.from : e.to); break; } return v; };
     return f => { const o = {}; for (const k of new Set([...Object.keys(base), ...Object.keys(by)])) o[k] = val(k, f); return o; }; };
-  return { V, rnd, rr, jit, cnv, TEX, TM, M, F, add, box, bar, cyl, grp, plane, decal, sign, chalk, boardTex, room, aimSun, hideSky, point, spot, states, basic, toon, REL, MET, PAL };
+  return { scene, V, rnd, rr, jit, cnv, TEX, TM, M, F, add, box, bar, cyl, grp, plane, decal, sign, chalk, boardTex, room, aimSun, hideSky, point, spot, states, basic, toon, REL, MET, PAL };
 }
 
 // the nonsense on the hall board, in stages (0 = clean, 1 = the lecture's board, 2 = after the questions: more loops, "SEE?")

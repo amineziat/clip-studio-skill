@@ -2,6 +2,7 @@
 // Tall windows on the WEST wall: light E, clear morning daylight #fff4dc from screen left, beams with chalk dust. Green chalkboard on the north wall,
 // teacher's desk with an apple and a globe, wooden school desks in three rows facing the board, the same TV cart at the front (faces -Y).
 import { makeKit, drawTV, PAL } from './kit70.js';
+import { dressClass } from './dress70.js';
 export const CLASS = { O: 300, tv: [301.4, 6.4], rows: [4.9, 3.7, 2.5], seats: [297.6, 298.9, 301.1, 302.4] };
 
 export async function build(THREE, scene, film, ctx) {
@@ -21,11 +22,12 @@ export async function build(THREE, scene, film, ctx) {
     K.add(new THREE.SphereGeometry(.05, 14, 10), ctx.toon('#c8322c'.replace('#c8322c', '#7aa83a')), 'apple', 'plaster', V(.35, -.1, .81), g); F.books(-.4, .05, .76, 0, 6, g);
     cyl(.05, .1, .76, .8, .08, M.brass, 'globe_base', 'metal', g); K.add(new THREE.SphereGeometry(.17, 20, 14), ctx.toon('#5fa0c8'), 'globe', 'plaster', V(.05, .1, 1.0), g); }
   // school desks in rows
-  for (const y of CLASS.rows) for (const x of CLASS.seats) { const g = K.grp(x, y + .68, 0, 0, 'school_desk'); box(-.35, .35, -.18, .18, .7, .74, M.walnutL, 'sdesk_top', 'wood', g); for (const sx of [-1, 1]) bar([sx * .3, 0, 0], [sx * .3, 0, .7], .02, M.steel, 'sdesk_leg', 'metal', g); F.chair(x, y, 180, PAL.orange); }
+  for (const y of CLASS.rows) for (const x of CLASS.seats) F.chair(x, y, 180, PAL.orange);
   const tv = F.tvCart(CLASS.tv[0], CLASS.tv[1], 0, { scale: 1.15 });
   // posters, clock, plant, flag of nothing
   const pos = (t, c) => sign(t, 256, 340, { bg: c, ink: PAL.ink, px: 48 }); F.frame(O + 3.2, 7.97, 1.9, 0, .5, .66, pos(['READ!'], PAL.mustard)); F.frame(O + 2.4, 7.97, 1.9, 0, .5, .66, pos(['2+2'], PAL.teal));
   F.clock(O + 3.97, 4, 2.4, -90, .2); F.plant(O + 3.4, .6, 0, 1.2); F.plant(O - 3.4, 7.4, 0, 1.0);
+  dressClass(K, THREE, ctx, film, CLASS);
   // light: daylight from the west windows + beams + a soft room fill
   K.aimSun([O, 4, .5], [-7, 1.5, 4], 9, 3.0, '#fff4dc'); point([O + 1, 3, 2.8], '#fff0d6', 5, 12, false, 'room_fill'); point([O, 6, 2.6], '#fff6e6', 4, 10, false, 'board_fill');
   for (const y of [1.5, 3.8, 6.1]) F.cone([O - 4.3, y, 2.4], [O - 1.2, y + .3, 0], .8, '#fff4dc', .045, 'window_beam');

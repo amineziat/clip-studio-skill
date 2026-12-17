@@ -33,6 +33,8 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
 { const MS = path.join(KIT, '..', 'motion_styles'); if (fs.existsSync(path.join(MS, 'library.mjs'))) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true });
     for (const n of ['library.mjs', 'rig.mjs', 'cloth_live.mjs'].filter(n => fs.existsSync(path.join(MS, n)))) fs.writeFileSync(path.join(CACHE, 'motion', n), fs.readFileSync(path.join(MS, n), 'utf8').replaceAll("'../vector2d_characters/code/", "'../"));
     for (const n of fs.readdirSync(path.join(MS, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(MS, 'moves', n), path.join(CACHE, 'motion', 'moves', n)); } }
+// EPISODE MOVES (CB_RULES s5 "every action is a move"): episodes/<name>/moves/*.mjs are copied next to the library moves, so film.json plays them as m:<file>/<style>
+{ const EM = path.join(EP, 'moves'); if (fs.existsSync(EM)) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true }); for (const n of fs.readdirSync(EM).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(EM, n), path.join(CACHE, 'motion', 'moves', n)); } }
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
 for (const need of ['char2d', 'memes', 'memes2', 'bodies']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 

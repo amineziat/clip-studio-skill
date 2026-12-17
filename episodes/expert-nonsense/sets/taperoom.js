@@ -3,6 +3,7 @@
 // on a table, reels turning. Folding chairs in two rows facing the TV, coffee cups, a dark window with blinds. Light D: blue TV glow #9fc8ff on faces,
 // the rest deep readable blue night.
 import { makeKit, drawTV, PAL } from './kit70.js';
+import { dressTape } from './dress70.js';
 export const TAPE = { O: 200, tv: [200, 5.3], recorder: [201.15, 5.25], rows: [3.7, 2.6], seats: [198.3, 199.1, 199.9, 200.7, 201.5] };
 
 export async function build(THREE, scene, film, ctx) {
@@ -23,6 +24,7 @@ export async function build(THREE, scene, film, ctx) {
   { const g = K.grp(O + 2.3, 1.2, 0, 0, 'coffee_table'); box(-.4, .4, -.25, .25, .7, .74, M.walnut, 'table_top', 'wood', g); for (const sx of [-1, 1]) for (const sy of [-1, 1]) bar([sx * .35, sy * .2, 0], [sx * .35, sy * .2, .7], .02, M.chrome, 'table_leg', 'metal', g); F.mug(-.2, 0, .74, PAL.mustard, g); F.mug(.05, .08, .74, PAL.orange, g); F.mug(.25, -.05, .74, PAL.teal, g);
     cyl(-.05, -.1, .74, .98, .09, M.chrome, 'coffee_pot', 'metal', g, .07); }
   F.frame(O + 1.5, 6.38, 1.7, 0, 1.0, .7, TEX.wallpaper('#2f6a6c', '#d0a23a', '#c8622a'));
+  dressTape(K, THREE, ctx, film, TAPE);
   // light: the TV glow (blue), a dim cool moon fill
   const glow = point([TAPE.tv[0], TAPE.tv[1] - .6, 1.25], '#9fc8ff', 7, 7, false, 'tv_glow');
   point([O, 1.0, 2.4], '#6a7ab8', 2.2, 9, false, 'night_fill'); point([O + 1.5, 5.6, 1.8], '#ffb35a', .8, 3, false, 'recorder_lamp');
