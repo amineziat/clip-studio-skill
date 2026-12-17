@@ -118,7 +118,7 @@ function moveOf(entry, st) {
   const frontal = st.view === 'front' || st.view === '34';
   let v = mod[ex]; if (frontal) v = (ex === 'default' ? mod.front || (M.motion.mods[mn + '_front'] || {}).default : mod[ex.replace(/Side$/, '') + 'Front']) || v;
   const sty = v && v.styles && v.styles.find(s => s.key === style); if (!sty) { warn('move "' + id + '" has no style ' + style); return null; }
-  const ch0 = chK(entry), t = m[2] ? +m[3] : (st.mt || 0) + (m[3] ? +m[3] : 0), flipT = (st.dir || 1) === -1, ch = st.tgt ? { ...ch0, tgt: flipT ? [-st.tgt[0], st.tgt[1]] : st.tgt } : ch0; let P = sty.pose(t, ch);   /* kit_patch: ch.tgt = film.json hand_at, projected on the card (mirrored when the card is) */ const lag = M.motion.cloth && !m[2] ? M.motion.cloth.clothLag(u => sty.pose(u, ch), t, ch) : [0, 0]; /* LIVE CLOTH 2026-11-12: follow-through of long cloth and capes (a frozen pose has none) */ const extra = P.poses ? P : null; if (P.poses) P = P.poses[0];
+  const ch0 = chK(entry), t = m[2] ? +m[3] : (st.mt || 0) + (m[3] ? +m[3] : 0), flipT = (st.dir || 1) === -1, ch = { ...ch0, vw: st.view, ...(st.tgt ? { tgt: flipT ? [-st.tgt[0], st.tgt[1]] : st.tgt } : {}) };   /* kit_patch: ch.vw = the act's view, for moves that draw any view ('auto' keys) */ let P = sty.pose(t, ch);   /* kit_patch: ch.tgt = film.json hand_at, projected on the card (mirrored when the card is) */ const lag = M.motion.cloth && !m[2] ? M.motion.cloth.clothLag(u => sty.pose(u, ch), t, ch) : [0, 0]; /* LIVE CLOTH 2026-11-12: follow-through of long cloth and capes (a frozen pose has none) */ const extra = P.poses ? P : null; if (P.poses) P = P.poses[0];
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
   return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P).back, front: (extra || P).front, mirror: (st.dir || 1) === -1 && view !== 'front' && view !== 'back' };
 }
@@ -147,7 +147,7 @@ function moveArms(P, ch, xo) {
 // hands of a move in CARD pixels (after lean and mirror) + the angle the move holds its tool at: the film's 3D held prop follows these (ep_kit "hand")
 export function moveHands(entry, st) {
   const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo), oy = CARD.GY - MG;
-  const hs = (mv.P.held || [])[0], am = hs ? /rotate\(([-\d.]+)\)/.exec(hs.svg(0, 0)) : null;
+  const hs = (mv.P.held || []).find(x => typeof x.svg === 'function'), am = hs ? /rotate\(([-\d.]+)\)/.exec(hs.svg(0, 0)) : null;
   const obj = mv.props ? (mv.P.held || []).find(x => x.obj) : null;   // kit_patch: a held 3D object (film.json held3d): which hand, lid, flame
   return { hands: A.H.map(h => [mv.mirror ? CARD.CX - h.world[0] : CARD.CX + h.world[0], h.world[1] + oy]), ang: am ? +am[1] * (mv.mirror ? -1 : 1) : 0, mirror: mv.mirror, held_hand: hs ? hs.hand : 1, obj: obj ? { obj: obj.obj, hand: obj.hand, lid: obj.lid ?? 0, fl: obj.fl ?? 0 } : null, view: A.view, handR: 15 };   // kit 2026-11-13: + view, fist radius (data only)
 }
@@ -164,7 +164,7 @@ function moveDraw(S, mv) {
   const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1);
   S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = P.head || 0; if (mv.pop) S.headK = (S.headK ?? 1.5) * (1 + mv.pop);   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
   const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11, armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
-  const heldSvg = mv.props ? (P.held || []).map(h => h.obj && (M.held3d || []).includes(h.obj) ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool
+  const heldSvg = mv.props ? (P.held || []).map(h => h.obj && ((M.held3d || []).includes(h.obj) || typeof h.svg !== 'function') ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool
   // CB 2026-11-15 (references/rick_pose_traces): the limb AWAY from the lens = index farIdx (side 0; 3/4 the screen side behind the facing). The far arm goes
   // BEHIND the body in side and 3/4 (P.farArmFront keeps it in front); hand.behind / P.arms behind still choose it by hand (animator fix 7).
   const farIdx = side ? 0 : view === '34' ? (dir === 1 ? 1 : 0) : -1, overs = H.filter(a => a.over && !a.behind), ownProps = S.props;

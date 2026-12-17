@@ -72,11 +72,10 @@ def tp(who, at, pos, **k):                           # teleport (a cut to anothe
     act(who, at, pos=pos, move_s=0.04, linear=True, **k)
 
 HALL_ROW = [7.5, 6.5, 5.5, 4.5, 3.5]
-SEAT = {  # who: (x, row y) in the hall
+SEAT = {  # who: (x, row y) in the hall; every chair faces +Y (the stage)
     "exp3": (-1.4, 7.5), "exp1": (-2.2, 7.5), "exp5": (-3.0, 7.5), "yes_expert": (1.4, 7.5), "exp9": (2.2, 7.5), "exp8": (3.0, 7.5),
     "exp2": (-1.4, 6.5), "exp4": (-2.2, 6.5), "exp7": (2.2, 6.5), "exp10": (3.0, 6.5),
     "teach1": (-1.4, 5.5), "teach4": (-2.2, 5.5), "teach6": (1.4, 5.5), "teach5": (2.2, 5.5)}
-def hall_seat(who): x, y = SEAT[who]; return [x, y + .2, 0]
 TAPE = {"complainer": (200.7, 3.7), "exp2": (198.3, 3.7), "exp6": (199.9, 3.7), "exp8": (199.1, 3.7), "exp10": (198.3, 2.6)}
 CLASS = {"teach1": (297.6, 4.9), "teach2": (298.9, 4.9), "teach3": (301.1, 4.9), "teach4": (297.6, 3.7), "teach5": (298.9, 3.7), "teach6": (301.1, 3.7), "exp7": (302.4, 3.7), "exp1": (302.4, 4.9)}
 PARK = [900, 900, 0]                                  # off every set (a character not in the scene)
@@ -84,155 +83,183 @@ PARK = [900, 900, 0]                                  # off every set (a charact
 # shot boundaries (frames): where each take starts
 T_OFFICE, T_CORR, T_HALL2, T_TAPE, T_CLASS, T_BRAIN, T_STUDIO, T_LIVING, T_HALL3 = 118, 565, 772, 1180, 1330, 1462, 1598, 1678, 1762
 
-# --- audience in the hall: seated front view (the camera mostly looks from the stage) ---
-for who in ("teach2", "teach3", "exp6"):
-    act(who, 0, pos=PARK, view="front", pose="sit_chair", face="standard")   # classroom only
-for who in SEAT:
-    act(who, 0, pos=hall_seat(who), view="front", pose="sit_chair", face="k:concentrate" if who.startswith("exp") else "standard")
-# room one listens: small varied faces through the lecture
-for i, who in enumerate(["exp1", "exp3", "exp5", "exp9", "exp8", "yes_expert", "exp2", "exp6", "exp7", "exp10"]):
-    act(who, 70 + i * 3, face="k:think" if i % 3 == 0 else "k:wow" if i % 3 == 1 else "k:concentrate")
+# ---- acting: every beat is an episode move (moves/nx.mjs) drawn new each frame, STUDIO MOTION timing. mv() leaves the length open:
+# the post-pass below sets it to the frames until that character's next pose, so every move lands and settles before the next one.
+def mv(who, at, move, **k): act(who, at, pose=("NX", move), **k)
+def lib(who, at, pose, **k): act(who, at, pose=pose, **k)         # a library motion move (shrug, react) where nx has none
+# ---- seats: SEATS[who] = [(f0, (x, y) or None)]. A seated person's card sits on the near side of the seat; the view (front / 3/4 / side / back)
+# and that position follow the camera round the chair every frame (second pass), so nobody faces into the chair back or sinks through the seat.
+SEATS = {}
+def sit(who, f, xy, **k):
+    SEATS.setdefault(who, []).append((f, xy))
+    if xy is None: tp(who, f, PARK, upright=False, **k); return
+    tp(who, f, [xy[0], xy[1] + .22, 0], upright=True, **k)
+
+# --- who sits where, when
+for who in ("teach2", "teach3", "exp6", "complainer"): sit(who, 0, None, view="front", face="standard")
+for i, who in enumerate(SEAT):
+    sit(who, 0, SEAT[who], view="front", face="k:concentrate" if who.startswith("exp") else "standard"); mv(who, 0, "listen")
+for who, xy in TAPE.items(): sit(who, T_TAPE, xy, view="back")
+for who in TAPE:
+    if who in SEAT and who not in CLASS: sit(who, T_CLASS, SEAT[who])
+    elif who not in CLASS: sit(who, T_CLASS, None)
+for who, xy in CLASS.items(): sit(who, T_CLASS, xy, view="front")
+for who in CLASS: sit(who, T_BRAIN, SEAT.get(who))
+sit("exp9", T_HALL3, (3.8, 7.5))                     # end: moved one seat along, so the YES expert sits alone in the medium
+
+# --- room one listens to the lecture: small varied acting, never all at once
+LISTEN = ["exp1", "exp3", "exp5", "exp9", "exp8", "yes_expert", "exp2", "exp6", "exp7", "exp10", "teach1", "teach4", "teach6", "teach5"]
+for i, who in enumerate(LISTEN):
+    if who not in SEAT: continue
+    mv(who, 64 + i * 5, ["think", "lean", "nod", "listen", "write"][i % 5], face=["k:think", "k:wow", "k:concentrate", "k:concentrate", "k:concentrate"][i % 5])
 
 # ---- THE ACTOR
-act("actor", 0, pos=[.35, 11.65, .45], view="front", dir=1, pose="m:cheer/B", face="k:excited", note="FRAME 0: arms wide in the spot, the board of nonsense behind him")
+act("actor", 0, pos=[.35, 11.65, .45], view="front", dir=1, face="k:excited", note="FRAME 0: arms wide in the spot, the board of nonsense behind him"); mv("actor", 0, "conduct")
 act("actor", 22, face="k:slyWink", note="the wink to the Researcher on 'paid'")
-act("actor", 40, face="k:excited", pose="m:board/A", view="side", dir=1, note="lectures at the board")
-act("actor", 94, face="k:proud")
+mv("actor", 40, "chalk", view="side", dir=1, face="k:excited", note="lectures at the board")
+mv("actor", 92, "glasses", view="34", dir=1, face="k:proud")
 # office
-tp("actor", T_OFFICE, [99.35, 1.85, 0], view="side", dir=1, pose="stand", face="k:skeptical")
-act("actor", 150, face="k:wow", pose="hold_out", prop="notebook", hand="R", note="lifts the magazine: thin as a leaf")
-act("actor", 182, face="k:skeptical", pose="hold_up", note="holds it up to the light")
-act("actor", 213, face="k:sour", pose="m:shrug/A", prop=None)
-tp("actor", 236, [101.95, 3.05, 0], view="side", dir=1, pose="stand", face="k:concentrate")
-act("actor", 262, pose="point_up", face="k:concentrate", note="traces the circle in the air")
-act("actor", 300, pose="m:react/idea", view="34", face="k:happy", note="reads the invented word, delighted")
-act("actor", 322, pose="point_out", view="front", dir=-1, face="k:proud", note="points LEFT with conviction")
-act("actor", 333, pose="point_out", dir=1, face="k:proud", note="then RIGHT")
-act("actor", 344, pose="shrug", face="k:confused", note="both at once")
-tp("actor", 360, [99.05, 1.9, 0], view="side", dir=1, pose="stand", face="k:wow")
+tp("actor", T_OFFICE, [99.35, 1.85, 0], view="side", dir=1, face="k:skeptical"); mv("actor", T_OFFICE, "still")
+mv("actor", 150, "magazine", face="k:wow", note="holds the magazine up to the light: thin as a leaf")
+act("actor", 182, face="k:skeptical")
+lib("actor", 213, "m:shrug/A", face="k:sour")
+tp("actor", 236, [101.95, 3.05, 0], view="side", dir=1, face="k:concentrate"); mv("actor", 236, "still")
+mv("actor", 262, "circle", view="34", dir=1, face="k:concentrate", note="traces the circle in the air")
+lib("actor", 300, "m:react/idea", view="34", face="k:happy", note="reads the invented word, delighted")
+mv("actor", 322, "point", view="34", dir=-1, face="k:proud", note="points LEFT with conviction")
+mv("actor", 333, "point", view="34", dir=1, face="k:proud", note="then RIGHT")
+mv("actor", 344, "heart", view="front", face="k:confused", note="both at once")
+tp("actor", 360, [99.05, 1.9, 0], view="side", dir=1, face="k:wow"); mv("actor", 360, "still")
 act("actor", 385, face="k:happy")
-act("actor", 420, pose="hands_hips", face="k:proud", note="puffs out his chest at the long resume")
+mv("actor", 420, "glasses", view="34", dir=1, face="k:proud", note="puffs out his chest at the long resume")
 act("actor", 466, face="k:think")
-act("actor", 535, face="k:nervous")
+mv("actor", 500, "sideburns", view="34", dir=1, face="k:nervous")
 # corridor
-tp("actor", T_CORR, [.45, -.75, 0], view="side", dir=-1, pose="stand", face="k:worried")
+tp("actor", T_CORR, [.45, -.75, 0], view="34", dir=-1, face="k:worried"); mv("actor", T_CORR, "wring")
 act("actor", 589, face="k:scared", note="stares at the Researcher")
-act("actor", 622, pose="finger_up", face="k:nervous", say=[76, 81], note="They'll catch me in five minutes!")
-act("actor", 660, pose="m:wait/B", face="k:scared")
-act("actor", 713, pose="stand", view="back", face="k:scared", note="pushed through the doors")
-act("actor", 716, pos=[.3, 1.6, 0], walk=True, move_s=1.2)
-# hall: lecture
-tp("actor", T_HALL2, [4.3, 11.9, .45], view="side", dir=-1, pose="stand", face="k:nervous")
-act("actor", 852, pos=[.35, 11.65, .45], walk=True, move_s=1.0, face="k:proud", note="walks out on stage, confidence switching on")
-act("actor", 880, pose="m:wave/A", view="front", face="k:excited", note="waves his hands like a conductor")
-act("actor", 902, pose="point_out", dir=-1, face="k:wink", note="points at the front row and winks")
-act("actor", 930, pose="m:cheer/B", face="k:happy")
-act("actor", 975, pose="point_out", dir=-1, face="k:browUp", note="picks a question")
-act("actor", 1010, pos=[.85, 12.05, .45], move_s=.4, pose="m:board/A", view="side", dir=1, face="k:concentrate", note="answers on the board")
-act("actor", 1060, pose="m:cheer/B", view="front", face="k:proud")
-act("actor", 1105, pose="m:wave/A", face="k:happy", note="bows to the applause")
-# brain + return (hall)
-act("actor", T_BRAIN, pos=[.35, 11.65, .45], move_s=.04, linear=True, pose="m:wave/A", view="front", face="k:excited")
-act("actor", T_HALL3, pose="m:cheer/B", face="k:happy", note="warm voice, big gestures")
-act("actor", 1795, face="k:wink")
-act("actor", 1830, face="k:excited", pose="m:wave/A")
-act("actor", 1880, pos=[-4.6, 12.4, .45], walk=True, move_s=1.5, view="side", dir=-1, pose="stand", face="k:happy", note="leaves the stage after the talk")
+mv("actor", 622, "five", face="k:nervous", say=[76, 81], note="They'll catch me in five minutes!")
+mv("actor", 660, "wring", face="k:scared")
+mv("actor", 709, "stumble", view="side", dir=1, face="k:scared", note="pushed toward the doors")
+mv("actor", 718, "walk", view="back", face="k:scared"); act("actor", 718, pos=[.3, 1.6, 0], move_s=1.8, linear=True)
+# hall: the lecture
+tp("actor", T_HALL2, [3.2, 12.0, .45], view="34", dir=-1, face="k:nervous"); mv("actor", T_HALL2, "sideburns")
+lib("actor", 830, "m:walk/B", view="side", dir=-1, face="k:proud", note="struts out on stage, confidence switching on"); act("actor", 830, pos=[.35, 11.65, .45], move_s=1.6, linear=True)
+mv("actor", 879, "conduct", view="front", dir=1, face="k:excited", note="waves his hands like a conductor")
+mv("actor", 902, "point", face="k:wink", note="points at the front row and winks")
+mv("actor", 930, "cheer", face="k:happy")
+mv("actor", 975, "point", face="k:browUp", note="picks a question")
+mv("actor", 1010, "chalk", view="side", dir=1, face="k:concentrate", note="answers on the board"); act("actor", 1010, pos=[.85, 12.05, .45], move_s=.4)
+mv("actor", 1060, "glasses", view="front", face="k:proud")
+mv("actor", 1100, "bow", face="k:happy", note="bows to the applause")
+mv("actor", 1140, "cheer", face="k:excited")
+# brain (hall) and the return
+act("actor", T_BRAIN, pos=[.35, 11.65, .45], move_s=.04, linear=True, view="front", face="k:excited"); mv("actor", T_BRAIN, "conduct")
+mv("actor", 1515, "circle", face="k:happy")
+mv("actor", 1555, "heart", face="k:excited")
+mv("actor", T_HALL3, "conduct", view="front", face="k:happy", note="warm voice, big gestures")
+mv("actor", 1795, "point", face="k:wink")
+mv("actor", 1830, "cheer", face="k:excited")
+lib("actor", 1880, "m:walk/A", view="side", dir=-1, face="k:happy", note="leaves the stage after the talk"); act("actor", 1880, pos=[-4.6, 12.4, .45], move_s=4.6, linear=True)
 
 # ---- THE RESEARCHER
-act("researcher", 0, pos=[3.75, 12.6, .45], view="front", dir=-1, pose="hold_out", prop="notebook", hand="L", face="k:smug", note="in the wings with the cash envelope")
-act("researcher", 40, face="k:smirk", pose="m:thumbs/A", prop=None)
-tp("researcher", T_OFFICE, [100.35, 3.4, 0], view="front", pose="stand", face="k:smug")
-act("researcher", 140, pose="hold_out", face="k:smug", note="drops one magazine on the desk")
-act("researcher", 200, pose="m:shrug/B", face="k:smirk", note="that's all")
-tp("researcher", 236, [102.45, 2.05, 0], view="side", dir=1, pose="m:board/A", face="k:concentrate", note="draws the circle of arrows")
-act("researcher", 288, pose="write", face="k:smug", note="writes FLUMMOXIMATION")
-act("researcher", 320, pose="stand", view="34", face="k:smirk")
-tp("researcher", 360, [100.35, 3.4, 0], view="front", pose="push", face="k:proud", note="slides the name plate across")
-act("researcher", 398, pose="m:write/A", face="k:smug", note="pulls the resume out of the typewriter")
-act("researcher", 462, pose="finger_up", face="k:smug", note="the rule")
-act("researcher", 495, pos=[100.75, 4.55, 0], move_s=.4, view="side", dir=1, pose="point_up", face="k:smug", note="taps the clock")
-act("researcher", 522, pos=[102.3, 2.05, 0], move_s=.35, pose="m:board/A", face="k:concentrate", note="chalks the zero")
-tp("researcher", T_CORR, [-1.0, -1.45, 0], view="side", dir=1, pose="stand", face="k:smug")
+act("researcher", 0, pos=[3.75, 12.6, .45], view="34", dir=-1, face="k:smug", note="in the wings with the cash envelope"); mv("researcher", 0, "sfold")
+mv("researcher", 40, "thumbs", view="front", face="k:smirk")
+tp("researcher", T_OFFICE, [100.35, 3.4, 0], view="front", face="k:smug"); mv("researcher", T_OFFICE, "still")
+mv("researcher", 140, "drop", view="34", dir=-1, face="k:smug", note="drops one magazine on the desk")
+lib("researcher", 200, "m:shrug/B", view="front", face="k:smirk", note="that's all")
+tp("researcher", 236, [102.45, 2.05, 0], view="side", dir=1, face="k:concentrate"); mv("researcher", 236, "chalk", note="draws the circle of arrows")
+mv("researcher", 288, "chalk", face="k:smug", note="writes FLUMMOXIMATION")
+mv("researcher", 318, "sfold", view="34", dir=-1, face="k:smirk")
+tp("researcher", 360, [100.35, 3.4, 0], view="34", dir=-1, face="k:proud"); mv("researcher", 360, "slide", note="slides the name plate across")
+mv("researcher", 398, "present", face="k:smug", note="pulls out the resume: ta-da")
+mv("researcher", 462, "rule", view="front", face="k:smug", note="the rule")
+mv("researcher", 495, "tapclock", view="side", dir=1, face="k:smug", note="taps the clock"); act("researcher", 495, pos=[100.75, 4.55, 0], move_s=.4)
+mv("researcher", 522, "chalk", face="k:concentrate", note="chalks the zero"); act("researcher", 522, pos=[102.3, 2.05, 0], move_s=.35)
+tp("researcher", T_CORR, [-1.0, -1.45, 0], view="34", dir=1, face="k:smug"); mv("researcher", T_CORR, "sfold")
 act("researcher", 632, face="k:skeptical", note="looks at the five fingers")
-act("researcher", 690, face="k:smirk", view="front", note="just smiles")
-act("researcher", 706, pose="push", view="side", dir=1, face="k:smug", note="pushes the doors and the actor")
-act("researcher", T_HALL2, pos=[6.1, 8.3, 0], move_s=.04, linear=True, view="side", dir=-1, pose="stand", face="k:smug", note="by the side door")
-act("researcher", T_TAPE, pos=PARK, move_s=.04, linear=True)
-act("researcher", T_HALL3, pos=[5.3, 8.4, 0], move_s=.04, linear=True, view="side", dir=-1, pose="stand", face="k:smug")
-act("researcher", 1880, pos=[3.6, 8.25, 0], walk=True, move_s=.8, pose="hold_out", prop="form", hand="R", face="k:happy", note="hands out the survey forms along row one")
-act("researcher", 1990, pos=[.15, 9.0, 0], move_s=.04, linear=True, view="front", pose="cool", prop=None, face="k:smug", note="LAST FRAME: in the aisle, the board of nonsense behind him, arms folded")
+mv("researcher", 690, "glasses", view="front", face="k:smirk", note="just smiles")
+mv("researcher", 703, "push", view="side", dir=1, face="k:smug", note="pushes the actor to the doors")
+tp("researcher", T_HALL2, [6.1, 8.3, 0], view="34", dir=-1, face="k:smug"); mv("researcher", T_HALL2, "sfold", note="by the side door")
+tp("researcher", T_TAPE, PARK)
+tp("researcher", T_HALL3, [5.3, 8.4, 0], view="34", dir=-1, face="k:smug"); mv("researcher", T_HALL3, "sfold")
+lib("researcher", 1880, "m:walk/A", view="side", dir=-1, face="k:happy"); act("researcher", 1880, pos=[3.6, 8.25, 0], move_s=1.6, linear=True)
+mv("researcher", 1930, "handout", view="front", prop="form", hand="R", face="k:happy", note="hands out the survey forms along row one")
+tp("researcher", 1990, [.15, 9.0, 0], view="front", prop=None, face="k:smug", note="LAST FRAME: in the aisle, the board of nonsense behind him, arms folded"); mv("researcher", 1990, "sfold")
 act("researcher", 2050, face="k:glanceCam")
 act("researcher", 2066, face="k:smug")
 
 # ---- room one reactions
-act("exp4", 776, face="k:sleepy", pose="sit_chair", note="the dozer, chin down")
-act("exp4", 906, face="k:shocked", note="wakes with a jerk on the joke")
-for i, who in enumerate(["exp1", "exp3", "exp5", "exp9", "yes_expert", "exp8"]):
-    act(who, 906 + 2 * i, face="k:laugh", pose="sit_chair")
-    act(who, 935 + 3 * i, face="k:happy")
-for i, who in enumerate(["exp2", "exp6", "exp7", "exp10", "teach1", "teach4", "teach6", "teach5", "exp1", "exp9", "exp3"]):
-    act(who, 976 + 2 * i, pose="point_up", face="k:excited", note="hands up for questions")
-    act(who, 1018 + 2 * i, pose="sit_chair", face="k:think")
-act("exp3", 1052, face="k:wow", note="the questioner, deeply impressed")
+mv("exp4", 776, "doze", face="k:sleepy", note="the dozer, chin down")
+mv("exp4", 906, "wake", face="k:shocked", note="wakes with a jerk on the joke")
+for i, who in enumerate(["exp1", "exp3", "exp5", "exp9", "yes_expert", "exp8", "teach6"]):
+    mv(who, 904 + 2 * i, "laugh" if i % 3 else "chuckle", face="k:laugh")
+    mv(who, 950 + 3 * i, "listen", face="k:happy")
+for i, who in enumerate(["exp2", "exp7", "exp10", "teach1", "teach4", "teach5", "exp1", "exp9", "exp3"]):
+    mv(who, 976 + 2 * i, "handup", face="k:excited", note="hands up for questions")
+    mv(who, 1018 + 2 * i, "think" if i % 2 else "nod", face="k:think")
+mv("exp3", 1052, "wow", face="k:wow", note="the questioner, deeply impressed")
 for i, who in enumerate(SEAT):
-    act(who, 1098 + (i * 3) % 9, pose="clap", face="k:excited" if i % 2 else "k:happy", note="everyone stands and applauds")
-act("exp6", 1142, pose="sit_chair", face="k:happy", note="sits back down")
-act("exp7", 1144, pose="sit_chair", face="k:happy")
-act("exp9", 1150, pose="finger_up", face="k:think", note="taps his temple: it made him think")
-for who in SEAT:
-    act(who, T_TAPE - 2, pose="sit_chair", face="k:concentrate")
+    mv(who, 1096 + (i * 3) % 9, "clap_rise", face="k:excited" if i % 2 else "k:happy", note="everyone stands and applauds, then sits")
+mv("exp9", 1152, "think", face="k:think", note="it made him think")
 
 # ---- room two (tape room)
-act("complainer", 0, pos=PARK, view="front", pose="sit_chair", face="k:sour")
-for who, (x, y) in TAPE.items():
-    tp(who, T_TAPE, [x, y + .2, 0], view="back", pose="sit_chair", face="k:concentrate")
-for i, who in enumerate(["exp2", "exp6", "exp8", "exp10", "exp5"]):
-    act(who, 1232 + 3 * i, view="front", pose="clap" if i % 2 else "sit_chair", face="k:happy")
-act("complainer", 1232, view="front", face="k:sour", pose="sit_chair")
-act("complainer", 1276, view="side", dir=1, pose="point_out", face="k:skeptical", say=[166, 169], note="Too much gesturing.")
-act("complainer", 1312, pose="sit_chair", face="k:sour")
+mv("complainer", T_TAPE, "fold", face="k:sour")
+for i, who in enumerate(["exp2", "exp6", "exp8", "exp10"]): mv(who, T_TAPE, ["lean", "listen", "lean", "listen"][i], face="k:concentrate")
+for i, who in enumerate(["exp2", "exp6", "exp8", "exp10"]):
+    mv(who, 1230 + 3 * i, ["clap", "nod", "clap", "chuckle"][i], face="k:happy")
+mv("complainer", 1272, "jab", face="k:skeptical", say=[166, 169], note="Too much gesturing.")
+mv("complainer", 1306, "fold", face="k:sour")
 for who in TAPE:
-    if who in SEAT: tp(who, T_CLASS, hall_seat(who), view="front", pose="sit_chair", face="k:concentrate")
-act("complainer", T_CLASS, pos=PARK, move_s=.04, linear=True)
+    if who in SEAT and who not in CLASS: mv(who, T_CLASS, "listen", face="k:concentrate")
 
 # ---- room three (classroom)
-for who, (x, y) in CLASS.items():
-    tp(who, T_CLASS, [x, y + .12, 0], view="front", pose="sit_chair", face="k:concentrate")
-act("principal", 0, pos=PARK, view="front", pose="stand", face="k:happy")
-tp("principal", T_CLASS, [300.2, 6.3, 0], view="front", pose="stand", face="k:happy")
-act("principal", 1415, pose="hand_mouth", face="k:adore", say=[182, 183], note="extremely articulate")
-act("principal", 1442, pose="write", prop="notebook", hand="R", face="k:happy", note="writes it on her form")
+for i, who in enumerate(CLASS): mv(who, T_CLASS, "write" if i % 3 == 0 else "listen", face="k:concentrate")
+tp("principal", 0, PARK, view="front", face="k:happy")
+tp("principal", T_CLASS, [300.2, 6.3, 0], view="front", face="k:happy"); mv("principal", T_CLASS, "still")
+mv("principal", 1413, "adore", face="k:adore", say=[182, 183], note="extremely articulate")
+mv("principal", 1440, "scribble", face="k:happy", note="writes it on her form")
 for i, who in enumerate(CLASS):
-    act(who, 1378 + 3 * i, face="k:happy" if i % 2 else "k:think")
+    mv(who, 1376 + 3 * i, ["nod", "lean", "think", "nod"][i % 4], face="k:happy" if i % 2 else "k:think")
+tp("principal", T_BRAIN, PARK)
 for who in CLASS:
-    if who not in SEAT: tp(who, T_BRAIN, PARK); continue
-    tp(who, T_BRAIN, hall_seat(who), view="front", pose="sit_chair", face="k:concentrate")
-act("principal", T_BRAIN, pos=PARK, move_s=.04, linear=True)
-act("exp3", T_BRAIN, face="k:wow", note="open-mouthed attention, the words float past unread")
-act("exp3", 1552, view="back", note="over his shoulder: his eyes follow the hands")
-act("exp3", T_STUDIO, view="front")
+    if who in SEAT: mv(who, T_BRAIN, "listen", face="k:concentrate")
+mv("exp3", T_BRAIN, "lean", face="k:wow", note="open-mouthed attention, the words float past unread")
 
 # ---- analogy: chef + viewer
-act("chef", 0, pos=PARK, view="front", pose="stand", face="k:happy")
-tp("chef", T_STUDIO, [400.0, 4.12, 0], view="front", pose="m:cheer/A", face="k:excited")
-act("chef", 1648, pose="m:thumbs/B", face="k:laugh", note="thumbs up to the studio camera")
-act("chef", T_LIVING, pos=PARK, move_s=.04, linear=True)
-act("viewer", 0, pos=PARK, view="side", dir=1, pose="stand", face="k:happy")
-tp("viewer", T_LIVING, [499.8, 3.1, 0], view="side", dir=1, pose="lean_in", face="k:adore", note="nose on the TV glass")
-act("viewer", 1722, pose="hold_up", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
+tp("chef", 0, PARK, view="front", face="k:happy")
+tp("chef", T_STUDIO, [400.0, 4.12, 0], view="front", face="k:excited"); mv("chef", T_STUDIO, "present")
+mv("chef", 1646, "thumbs", face="k:laugh", note="thumbs up to the studio camera")
+tp("chef", T_LIVING, PARK)
+tp("viewer", 0, PARK, view="side", dir=1, face="k:happy")
+tp("viewer", T_LIVING, [499.8, 3.1, 0], view="side", dir=1, face="k:adore", note="nose on the TV glass"); mv("viewer", T_LIVING, "leantv")
+mv("viewer", 1720, "fork", prop="fork", hand="R", face="k:sad", note="lifts his fork: empty")
 act("viewer", 1752, face="k:teary")
-act("viewer", T_HALL3, pos=PARK, move_s=.04, linear=True)
-act("exp9", T_HALL3, pos=[3.8, 7.7, 0], move_s=.04, linear=True, note="end: moved one seat along, so the YES expert sits alone in the medium")
+tp("viewer", T_HALL3, PARK)
 
 # ---- the return to the hall: room one glowing, the notebook, the survey, the YES
-for who in SEAT:
-    act(who, T_HALL3 + (sum(map(ord, who)) % 5), face="k:happy", pose="sit_chair")
-act("exp1", 1858, face="k:proud", note="closes his notebook: a duck doodle, nothing else")
+for i, who in enumerate(SEAT):
+    mv(who, T_HALL3 + (sum(map(ord, who)) % 7), ["listen", "nod", "lean"][i % 3], face="k:happy")
+mv("exp1", 1856, "closebook", face="k:proud", note="closes his notebook: a duck doodle, nothing else")
 for i, who in enumerate(["exp3", "exp1", "yes_expert", "exp9", "exp8"]):
-    act(who, 1905 + 4 * i, pose="hold_out", prop="form", hand="R", face="k:concentrate", note="the survey form")
-act("yes_expert", 1956, pose="sit_chair", prop="form", hand="R", face="k:concentrate", note="reads the question on the form")
-act("yes_expert", 1990, pose="sit_chair", prop="form", hand="R", face="k:concentrate")
-act("yes_expert", 2018, face="k:proud", pose="m:thumbs/A", prop=None, note="ticks YES, nods proudly")
+    mv(who, 1936 + 4 * i, "form", prop="form", hand="R", face="k:concentrate", note="the survey form")
+mv("yes_expert", 2002, "tick", prop="form", hand="R", face="k:concentrate", note="ticks YES")
+mv("yes_expert", 2030, "thumb", prop=None, face="k:proud", note="nods proudly, thumb up")
+
+# ---- fill in every nx move: its length = frames until that character's next pose; the keys go to moves/nx_keys.mjs
+NX_KEYS = set()
+def _finish_moves(end):
+    by = {}
+    for a in ACTS:
+        if "pose" in a: by.setdefault(a["who"], []).append(a)
+    for who, L in by.items():
+        L.sort(key=lambda a: a["at"])
+        for i, a in enumerate(L):
+            if not (isinstance(a["pose"], tuple) and a["pose"][0] == "NX"): continue
+            nxt = next((b["at"] for b in L[i + 1:] if b["at"] > a["at"]), end)
+            d = max(12, min(420, nxt - a["at"])); v = (sum(map(ord, who)) * 7 + a["at"]) % 10
+            key = "%s.a.%d.%d" % (a["pose"][1], v, d); NX_KEYS.add(key); a["pose"] = "m:nx/%s+props" % key
+_finish_moves(END)
+open(os.path.join(HERE, "moves", "nx_keys.mjs"), "w").write("// written by build_film.py: every nx move key the film plays\nexport default " + json.dumps(sorted(NX_KEYS)) + ";\n")
 
 # ---------------------------------------------------------------- camera: takes and stations
 def st(at, pos, aim, lens, subject, framing, shows, hold=.7, **k):
@@ -387,6 +414,37 @@ def _inplace(p, place, f):
     if not (x0 <= p[0] <= x1): return False
     if place == "corridor" and p[1] > 0 and f < _into_hall: return False   # the hall audience appears as the camera heads for the doors
     return True
+
+# ---- seat pass: every seated person turns with the camera round his chair (all chairs face +Y). The view comes from the angle between the
+# chair's facing and the lens (front < 40 deg, 3/4 < 75, side < 115, else back, 6 deg of hysteresis); the card sits on the near side of the seat:
+# at the front edge when seen from the front, toward the lens from the side, over the seat centre from behind (the chair back then covers his back).
+import math
+SEAT_ACTS = 0
+def _seat_at(who, f):
+    cur = None
+    for f0, xy in SEATS.get(who, []):
+        if f0 <= f: cur = xy
+    return cur
+for who in SEATS:
+    pv, pdir, ppos = None, None, None
+    for f in range(_n):
+        xy = _seat_at(who, f); pl = _cam[f]["place"]
+        if xy is None or not (XR[pl][0] <= xy[0] <= XR[pl][1]): pv = None; continue
+        cx, cy = _cam[f]["pos"][0] - xy[0], _cam[f]["pos"][1] - xy[1]; a = abs(math.degrees(math.atan2(cx, cy)))
+        lim = [40, 75, 115]; order = ["front", "34", "side", "back"]
+        v = order[sum(a > L for L in lim)]
+        if pv in order:                                             # hysteresis: stay unless clearly past the line
+            k = order.index(pv)
+            lo = lim[k - 1] - 6 if k > 0 else -1; hi = lim[k] + 6 if k < 3 else 999
+            if lo < a <= hi: v = pv
+        d = -1 if cx > 0 else 1
+        ca = math.cos(math.radians(a)); sa = math.sin(math.radians(a))
+        pos = [round(xy[0] + (.26 * sa if cx > 0 else -.26 * sa) * (1 if a < 135 else 0), 3), round(xy[1] + .22 * max(0.0, ca), 3), 0]
+        if v != pv or (v in ("34", "side") and d != pdir):
+            ACTS.append({"who": who, "at": f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
+        if ppos is None or math.hypot(pos[0] - ppos[0], pos[1] - ppos[1]) > .03:
+            ACTS.append({"who": who, "at": f, "pos": pos, "move_s": .04, "linear": True}); SEAT_ACTS += 1; ppos = pos
+print("seat pass: %d acts" % SEAT_ACTS)
 for who in _perf:
     prev = None
     for f in range(_n):

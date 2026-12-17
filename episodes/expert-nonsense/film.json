@@ -1737,8 +1737,10 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
   },
   {
@@ -1749,8 +1751,10 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
   },
   {
@@ -1761,8 +1765,24 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false,
    "view": "front",
-   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "complainer",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false,
+   "view": "front",
    "face": "standard"
   },
   {
@@ -1770,218 +1790,681 @@
    "at": 0,
    "pos": [
     -1.4,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp3",
+   "at": 0,
+   "pose": "m:nx/listen.a.8.69+props"
   },
   {
    "who": "exp1",
    "at": 0,
    "pos": [
     -2.2,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 0,
+   "pose": "m:nx/listen.a.4.64+props"
   },
   {
    "who": "exp5",
    "at": 0,
    "pos": [
     -3.0,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp5",
+   "at": 0,
+   "pose": "m:nx/listen.a.2.74+props"
   },
   {
    "who": "yes_expert",
    "at": 0,
    "pos": [
     1.4,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
+  },
+  {
+   "who": "yes_expert",
+   "at": 0,
+   "pose": "m:nx/listen.a.2.89+props"
   },
   {
    "who": "exp9",
    "at": 0,
    "pos": [
     2.2,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp9",
+   "at": 0,
+   "pose": "m:nx/listen.a.0.79+props"
   },
   {
    "who": "exp8",
    "at": 0,
    "pos": [
     3.0,
-    7.7,
+    7.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp8",
+   "at": 0,
+   "pose": "m:nx/listen.a.3.84+props"
   },
   {
    "who": "exp2",
    "at": 0,
    "pos": [
     -1.4,
-    6.7,
+    6.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 0,
+   "pose": "m:nx/listen.a.1.94+props"
   },
   {
    "who": "exp4",
    "at": 0,
    "pos": [
     -2.2,
-    6.7,
+    6.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp4",
+   "at": 0,
+   "pose": "m:nx/listen.a.5.420+props"
   },
   {
    "who": "exp7",
    "at": 0,
    "pos": [
     2.2,
-    6.7,
+    6.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 0,
+   "pose": "m:nx/listen.a.6.104+props"
   },
   {
    "who": "exp10",
    "at": 0,
    "pos": [
     3.0,
-    6.7,
+    6.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 0,
+   "pose": "m:nx/listen.a.0.109+props"
   },
   {
    "who": "teach1",
    "at": 0,
    "pos": [
     -1.4,
-    5.7,
+    5.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
+  },
+  {
+   "who": "teach1",
+   "at": 0,
+   "pose": "m:nx/listen.a.2.114+props"
   },
   {
    "who": "teach4",
    "at": 0,
    "pos": [
     -2.2,
-    5.7,
+    5.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
+  },
+  {
+   "who": "teach4",
+   "at": 0,
+   "pose": "m:nx/listen.a.3.119+props"
   },
   {
    "who": "teach6",
    "at": 0,
    "pos": [
     1.4,
-    5.7,
+    5.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
+  },
+  {
+   "who": "teach6",
+   "at": 0,
+   "pose": "m:nx/listen.a.7.124+props"
   },
   {
    "who": "teach5",
    "at": 0,
    "pos": [
     2.2,
-    5.7,
+    5.72,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
    "view": "front",
-   "pose": "sit_chair",
    "face": "standard"
   },
   {
+   "who": "teach5",
+   "at": 0,
+   "pose": "m:nx/listen.a.0.129+props"
+  },
+  {
+   "who": "complainer",
+   "at": 1180,
+   "pos": [
+    200.7,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "back"
+  },
+  {
+   "who": "exp2",
+   "at": 1180,
+   "pos": [
+    198.3,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "back"
+  },
+  {
+   "who": "exp6",
+   "at": 1180,
+   "pos": [
+    199.9,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "back"
+  },
+  {
+   "who": "exp8",
+   "at": 1180,
+   "pos": [
+    199.1,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "back"
+  },
+  {
+   "who": "exp10",
+   "at": 1180,
+   "pos": [
+    198.3,
+    2.8200000000000003,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "back"
+  },
+  {
+   "who": "complainer",
+   "at": 1330,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false
+  },
+  {
+   "who": "exp2",
+   "at": 1330,
+   "pos": [
+    -1.4,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp6",
+   "at": 1330,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false
+  },
+  {
+   "who": "exp8",
+   "at": 1330,
+   "pos": [
+    3.0,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp10",
+   "at": 1330,
+   "pos": [
+    3.0,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "teach1",
+   "at": 1330,
+   "pos": [
+    297.6,
+    5.12,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach2",
+   "at": 1330,
+   "pos": [
+    298.9,
+    5.12,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach3",
+   "at": 1330,
+   "pos": [
+    301.1,
+    5.12,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach4",
+   "at": 1330,
+   "pos": [
+    297.6,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach5",
+   "at": 1330,
+   "pos": [
+    298.9,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach6",
+   "at": 1330,
+   "pos": [
+    301.1,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "exp7",
+   "at": 1330,
+   "pos": [
+    302.4,
+    3.9200000000000004,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
    "who": "exp1",
-   "at": 70,
+   "at": 1330,
+   "pos": [
+    302.4,
+    5.12,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true,
+   "view": "front"
+  },
+  {
+   "who": "teach1",
+   "at": 1462,
+   "pos": [
+    -1.4,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "teach2",
+   "at": 1462,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false
+  },
+  {
+   "who": "teach3",
+   "at": 1462,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": false
+  },
+  {
+   "who": "teach4",
+   "at": 1462,
+   "pos": [
+    -2.2,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "teach5",
+   "at": 1462,
+   "pos": [
+    2.2,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "teach6",
+   "at": 1462,
+   "pos": [
+    1.4,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp7",
+   "at": 1462,
+   "pos": [
+    2.2,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp1",
+   "at": 1462,
+   "pos": [
+    -2.2,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "pos": [
+    3.8,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "upright": true
+  },
+  {
+   "who": "exp1",
+   "at": 64,
+   "pose": "m:nx/think.a.8.420+props",
    "face": "k:think"
   },
   {
    "who": "exp3",
-   "at": 73,
+   "at": 69,
+   "pose": "m:nx/lean.a.7.420+props",
    "face": "k:wow"
   },
   {
    "who": "exp5",
-   "at": 76,
+   "at": 74,
+   "pose": "m:nx/nod.a.6.420+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp9",
    "at": 79,
-   "face": "k:think"
-  },
-  {
-   "who": "exp8",
-   "at": 82,
-   "face": "k:wow"
-  },
-  {
-   "who": "yes_expert",
-   "at": 85,
+   "pose": "m:nx/listen.a.9.420+props",
    "face": "k:concentrate"
   },
   {
-   "who": "exp2",
-   "at": 88,
+   "who": "exp8",
+   "at": 84,
+   "pose": "m:nx/write.a.7.420+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "yes_expert",
+   "at": 89,
+   "pose": "m:nx/think.a.1.420+props",
    "face": "k:think"
   },
   {
-   "who": "exp6",
-   "at": 91,
+   "who": "exp2",
+   "at": 94,
+   "pose": "m:nx/lean.a.5.420+props",
    "face": "k:wow"
   },
   {
    "who": "exp7",
-   "at": 94,
+   "at": 104,
+   "pose": "m:nx/listen.a.0.420+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp10",
-   "at": 97,
+   "at": 109,
+   "pose": "m:nx/write.a.9.420+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach1",
+   "at": 114,
+   "pose": "m:nx/think.a.6.420+props",
    "face": "k:think"
+  },
+  {
+   "who": "teach4",
+   "at": 119,
+   "pose": "m:nx/lean.a.2.420+props",
+   "face": "k:wow"
+  },
+  {
+   "who": "teach6",
+   "at": 124,
+   "pose": "m:nx/nod.a.1.420+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach5",
+   "at": 129,
+   "pose": "m:nx/listen.a.9.420+props",
+   "face": "k:concentrate"
   },
   {
    "who": "actor",
@@ -1993,9 +2476,13 @@
    ],
    "view": "front",
    "dir": 1,
-   "pose": "m:cheer/B",
    "face": "k:excited",
    "note": "FRAME 0: arms wide in the spot, the board of nonsense behind him"
+  },
+  {
+   "who": "actor",
+   "at": 0,
+   "pose": "m:nx/conduct.a.9.40+props"
   },
   {
    "who": "actor",
@@ -2006,15 +2493,18 @@
   {
    "who": "actor",
    "at": 40,
-   "face": "k:excited",
-   "pose": "m:board/A",
+   "pose": "m:nx/chalk.a.9.52+props",
    "view": "side",
    "dir": 1,
+   "face": "k:excited",
    "note": "lectures at the board"
   },
   {
    "who": "actor",
-   "at": 94,
+   "at": 92,
+   "pose": "m:nx/glasses.a.1.26+props",
+   "view": "34",
+   "dir": 1,
    "face": "k:proud"
   },
   {
@@ -2029,31 +2519,30 @@
    "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "stand",
    "face": "k:skeptical"
   },
   {
    "who": "actor",
+   "at": 118,
+   "pose": "m:nx/still.a.7.32+props"
+  },
+  {
+   "who": "actor",
    "at": 150,
+   "pose": "m:nx/magazine.a.9.63+props",
    "face": "k:wow",
-   "pose": "hold_out",
-   "prop": "notebook",
-   "hand": "R",
-   "note": "lifts the magazine: thin as a leaf"
+   "note": "holds the magazine up to the light: thin as a leaf"
   },
   {
    "who": "actor",
    "at": 182,
-   "face": "k:skeptical",
-   "pose": "hold_up",
-   "note": "holds it up to the light"
+   "face": "k:skeptical"
   },
   {
    "who": "actor",
    "at": 213,
-   "face": "k:sour",
    "pose": "m:shrug/A",
-   "prop": null
+   "face": "k:sour"
   },
   {
    "who": "actor",
@@ -2067,13 +2556,19 @@
    "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "stand",
    "face": "k:concentrate"
   },
   {
    "who": "actor",
+   "at": 236,
+   "pose": "m:nx/still.a.5.26+props"
+  },
+  {
+   "who": "actor",
    "at": 262,
-   "pose": "point_up",
+   "pose": "m:nx/circle.a.1.38+props",
+   "view": "34",
+   "dir": 1,
    "face": "k:concentrate",
    "note": "traces the circle in the air"
   },
@@ -2088,8 +2583,8 @@
   {
    "who": "actor",
    "at": 322,
-   "pose": "point_out",
-   "view": "front",
+   "pose": "m:nx/point.a.1.12+props",
+   "view": "34",
    "dir": -1,
    "face": "k:proud",
    "note": "points LEFT with conviction"
@@ -2097,7 +2592,8 @@
   {
    "who": "actor",
    "at": 333,
-   "pose": "point_out",
+   "pose": "m:nx/point.a.2.12+props",
+   "view": "34",
    "dir": 1,
    "face": "k:proud",
    "note": "then RIGHT"
@@ -2105,7 +2601,8 @@
   {
    "who": "actor",
    "at": 344,
-   "pose": "shrug",
+   "pose": "m:nx/heart.a.3.16+props",
+   "view": "front",
    "face": "k:confused",
    "note": "both at once"
   },
@@ -2121,8 +2618,12 @@
    "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "stand",
    "face": "k:wow"
+  },
+  {
+   "who": "actor",
+   "at": 360,
+   "pose": "m:nx/still.a.9.60+props"
   },
   {
    "who": "actor",
@@ -2132,7 +2633,9 @@
   {
    "who": "actor",
    "at": 420,
-   "pose": "hands_hips",
+   "pose": "m:nx/glasses.a.9.80+props",
+   "view": "34",
+   "dir": 1,
    "face": "k:proud",
    "note": "puffs out his chest at the long resume"
   },
@@ -2143,7 +2646,10 @@
   },
   {
    "who": "actor",
-   "at": 535,
+   "at": 500,
+   "pose": "m:nx/sideburns.a.9.65+props",
+   "view": "34",
+   "dir": 1,
    "face": "k:nervous"
   },
   {
@@ -2156,10 +2662,14 @@
    ],
    "move_s": 0.04,
    "linear": true,
-   "view": "side",
+   "view": "34",
    "dir": -1,
-   "pose": "stand",
    "face": "k:worried"
+  },
+  {
+   "who": "actor",
+   "at": 565,
+   "pose": "m:nx/wring.a.4.57+props"
   },
   {
    "who": "actor",
@@ -2170,7 +2680,7 @@
   {
    "who": "actor",
    "at": 622,
-   "pose": "finger_up",
+   "pose": "m:nx/five.a.1.38+props",
    "face": "k:nervous",
    "say": [
     76,
@@ -2181,85 +2691,112 @@
   {
    "who": "actor",
    "at": 660,
-   "pose": "m:wait/B",
+   "pose": "m:nx/wring.a.9.49+props",
    "face": "k:scared"
   },
   {
    "who": "actor",
-   "at": 713,
-   "pose": "stand",
-   "view": "back",
+   "at": 709,
+   "pose": "m:nx/stumble.a.8.12+props",
+   "view": "side",
+   "dir": 1,
    "face": "k:scared",
-   "note": "pushed through the doors"
+   "note": "pushed toward the doors"
   },
   {
    "who": "actor",
-   "at": 716,
+   "at": 718,
+   "pose": "m:nx/walk.a.7.54+props",
+   "view": "back",
+   "face": "k:scared"
+  },
+  {
+   "who": "actor",
+   "at": 718,
    "pos": [
     0.3,
     1.6,
     0
    ],
-   "walk": true,
-   "move_s": 1.2
+   "move_s": 1.8,
+   "linear": true
   },
   {
    "who": "actor",
    "at": 772,
    "pos": [
-    4.3,
-    11.9,
+    3.2,
+    12.0,
     0.45
    ],
    "move_s": 0.04,
    "linear": true,
-   "view": "side",
+   "view": "34",
    "dir": -1,
-   "pose": "stand",
    "face": "k:nervous"
   },
   {
    "who": "actor",
-   "at": 852,
+   "at": 772,
+   "pose": "m:nx/sideburns.a.1.58+props"
+  },
+  {
+   "who": "actor",
+   "at": 830,
+   "pose": "m:walk/B",
+   "view": "side",
+   "dir": -1,
+   "face": "k:proud",
+   "note": "struts out on stage, confidence switching on"
+  },
+  {
+   "who": "actor",
+   "at": 830,
    "pos": [
     0.35,
     11.65,
     0.45
    ],
-   "walk": true,
-   "move_s": 1.0,
-   "face": "k:proud",
-   "note": "walks out on stage, confidence switching on"
+   "move_s": 1.6,
+   "linear": true
   },
   {
    "who": "actor",
-   "at": 880,
-   "pose": "m:wave/A",
+   "at": 879,
+   "pose": "m:nx/conduct.a.8.23+props",
    "view": "front",
+   "dir": 1,
    "face": "k:excited",
    "note": "waves his hands like a conductor"
   },
   {
    "who": "actor",
    "at": 902,
-   "pose": "point_out",
-   "dir": -1,
+   "pose": "m:nx/point.a.1.28+props",
    "face": "k:wink",
    "note": "points at the front row and winks"
   },
   {
    "who": "actor",
    "at": 930,
-   "pose": "m:cheer/B",
+   "pose": "m:nx/cheer.a.9.45+props",
    "face": "k:happy"
   },
   {
    "who": "actor",
    "at": 975,
-   "pose": "point_out",
-   "dir": -1,
+   "pose": "m:nx/point.a.4.35+props",
    "face": "k:browUp",
    "note": "picks a question"
+  },
+  {
+   "who": "actor",
+   "at": 1010,
+   "pose": "m:nx/chalk.a.9.50+props",
+   "view": "side",
+   "dir": 1,
+   "face": "k:concentrate",
+   "note": "answers on the board"
   },
   {
    "who": "actor",
@@ -2269,26 +2806,27 @@
     12.05,
     0.45
    ],
-   "move_s": 0.4,
-   "pose": "m:board/A",
-   "view": "side",
-   "dir": 1,
-   "face": "k:concentrate",
-   "note": "answers on the board"
+   "move_s": 0.4
   },
   {
    "who": "actor",
    "at": 1060,
-   "pose": "m:cheer/B",
+   "pose": "m:nx/glasses.a.9.40+props",
    "view": "front",
    "face": "k:proud"
   },
   {
    "who": "actor",
-   "at": 1105,
-   "pose": "m:wave/A",
+   "at": 1100,
+   "pose": "m:nx/bow.a.9.40+props",
    "face": "k:happy",
    "note": "bows to the applause"
+  },
+  {
+   "who": "actor",
+   "at": 1140,
+   "pose": "m:nx/cheer.a.9.322+props",
+   "face": "k:excited"
   },
   {
    "who": "actor",
@@ -2300,27 +2838,54 @@
    ],
    "move_s": 0.04,
    "linear": true,
-   "pose": "m:wave/A",
    "view": "front",
    "face": "k:excited"
   },
   {
    "who": "actor",
+   "at": 1462,
+   "pose": "m:nx/conduct.a.1.53+props"
+  },
+  {
+   "who": "actor",
+   "at": 1515,
+   "pose": "m:nx/circle.a.4.40+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "actor",
+   "at": 1555,
+   "pose": "m:nx/heart.a.4.207+props",
+   "face": "k:excited"
+  },
+  {
+   "who": "actor",
    "at": 1762,
-   "pose": "m:cheer/B",
+   "pose": "m:nx/conduct.a.1.33+props",
+   "view": "front",
    "face": "k:happy",
    "note": "warm voice, big gestures"
   },
   {
    "who": "actor",
    "at": 1795,
+   "pose": "m:nx/point.a.4.35+props",
    "face": "k:wink"
   },
   {
    "who": "actor",
    "at": 1830,
-   "face": "k:excited",
-   "pose": "m:wave/A"
+   "pose": "m:nx/cheer.a.9.50+props",
+   "face": "k:excited"
+  },
+  {
+   "who": "actor",
+   "at": 1880,
+   "pose": "m:walk/A",
+   "view": "side",
+   "dir": -1,
+   "face": "k:happy",
+   "note": "leaves the stage after the talk"
   },
   {
    "who": "actor",
@@ -2330,13 +2895,8 @@
     12.4,
     0.45
    ],
-   "walk": true,
-   "move_s": 1.5,
-   "view": "side",
-   "dir": -1,
-   "pose": "stand",
-   "face": "k:happy",
-   "note": "leaves the stage after the talk"
+   "move_s": 4.6,
+   "linear": true
   },
   {
    "who": "researcher",
@@ -2346,20 +2906,22 @@
     12.6,
     0.45
    ],
-   "view": "front",
+   "view": "34",
    "dir": -1,
-   "pose": "hold_out",
-   "prop": "notebook",
-   "hand": "L",
    "face": "k:smug",
    "note": "in the wings with the cash envelope"
   },
   {
    "who": "researcher",
+   "at": 0,
+   "pose": "m:nx/sfold.a.0.40+props"
+  },
+  {
+   "who": "researcher",
    "at": 40,
-   "face": "k:smirk",
-   "pose": "m:thumbs/A",
-   "prop": null
+   "pose": "m:nx/thumbs.a.0.78+props",
+   "view": "front",
+   "face": "k:smirk"
   },
   {
    "who": "researcher",
@@ -2372,13 +2934,19 @@
    "move_s": 0.04,
    "linear": true,
    "view": "front",
-   "pose": "stand",
    "face": "k:smug"
   },
   {
    "who": "researcher",
+   "at": 118,
+   "pose": "m:nx/still.a.8.22+props"
+  },
+  {
+   "who": "researcher",
    "at": 140,
-   "pose": "hold_out",
+   "pose": "m:nx/drop.a.0.60+props",
+   "view": "34",
+   "dir": -1,
    "face": "k:smug",
    "note": "drops one magazine on the desk"
   },
@@ -2386,6 +2954,7 @@
    "who": "researcher",
    "at": 200,
    "pose": "m:shrug/B",
+   "view": "front",
    "face": "k:smirk",
    "note": "that's all"
   },
@@ -2401,22 +2970,27 @@
    "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "m:board/A",
-   "face": "k:concentrate",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "researcher",
+   "at": 236,
+   "pose": "m:nx/chalk.a.6.52+props",
    "note": "draws the circle of arrows"
   },
   {
    "who": "researcher",
    "at": 288,
-   "pose": "write",
+   "pose": "m:nx/chalk.a.8.30+props",
    "face": "k:smug",
    "note": "writes FLUMMOXIMATION"
   },
   {
    "who": "researcher",
-   "at": 320,
-   "pose": "stand",
+   "at": 318,
+   "pose": "m:nx/sfold.a.8.42+props",
    "view": "34",
+   "dir": -1,
    "face": "k:smirk"
   },
   {
@@ -2429,24 +3003,39 @@
    ],
    "move_s": 0.04,
    "linear": true,
-   "view": "front",
-   "pose": "push",
-   "face": "k:proud",
+   "view": "34",
+   "dir": -1,
+   "face": "k:proud"
+  },
+  {
+   "who": "researcher",
+   "at": 360,
+   "pose": "m:nx/slide.a.0.38+props",
    "note": "slides the name plate across"
   },
   {
    "who": "researcher",
    "at": 398,
-   "pose": "m:write/A",
+   "pose": "m:nx/present.a.8.64+props",
    "face": "k:smug",
-   "note": "pulls the resume out of the typewriter"
+   "note": "pulls out the resume: ta-da"
   },
   {
    "who": "researcher",
    "at": 462,
-   "pose": "finger_up",
+   "pose": "m:nx/rule.a.2.33+props",
+   "view": "front",
    "face": "k:smug",
    "note": "the rule"
+  },
+  {
+   "who": "researcher",
+   "at": 495,
+   "pose": "m:nx/tapclock.a.5.27+props",
+   "view": "side",
+   "dir": 1,
+   "face": "k:smug",
+   "note": "taps the clock"
   },
   {
    "who": "researcher",
@@ -2456,12 +3045,14 @@
     4.55,
     0
    ],
-   "move_s": 0.4,
-   "view": "side",
-   "dir": 1,
-   "pose": "point_up",
-   "face": "k:smug",
-   "note": "taps the clock"
+   "move_s": 0.4
+  },
+  {
+   "who": "researcher",
+   "at": 522,
+   "pose": "m:nx/chalk.a.2.43+props",
+   "face": "k:concentrate",
+   "note": "chalks the zero"
   },
   {
    "who": "researcher",
@@ -2471,10 +3062,7 @@
     2.05,
     0
    ],
-   "move_s": 0.35,
-   "pose": "m:board/A",
-   "face": "k:concentrate",
-   "note": "chalks the zero"
+   "move_s": 0.35
   },
   {
    "who": "researcher",
@@ -2486,10 +3074,14 @@
    ],
    "move_s": 0.04,
    "linear": true,
-   "view": "side",
+   "view": "34",
    "dir": 1,
-   "pose": "stand",
    "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 565,
+   "pose": "m:nx/sfold.a.5.125+props"
   },
   {
    "who": "researcher",
@@ -2500,18 +3092,19 @@
   {
    "who": "researcher",
    "at": 690,
-   "face": "k:smirk",
+   "pose": "m:nx/glasses.a.0.13+props",
    "view": "front",
+   "face": "k:smirk",
    "note": "just smiles"
   },
   {
    "who": "researcher",
-   "at": 706,
-   "pose": "push",
+   "at": 703,
+   "pose": "m:nx/push.a.3.69+props",
    "view": "side",
    "dir": 1,
    "face": "k:smug",
-   "note": "pushes the doors and the actor"
+   "note": "pushes the actor to the doors"
   },
   {
    "who": "researcher",
@@ -2523,10 +3116,14 @@
    ],
    "move_s": 0.04,
    "linear": true,
-   "view": "side",
+   "view": "34",
    "dir": -1,
-   "pose": "stand",
-   "face": "k:smug",
+   "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 772,
+   "pose": "m:nx/sfold.a.2.420+props",
    "note": "by the side door"
   },
   {
@@ -2550,10 +3147,22 @@
    ],
    "move_s": 0.04,
    "linear": true,
+   "view": "34",
+   "dir": -1,
+   "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 1762,
+   "pose": "m:nx/sfold.a.2.118+props"
+  },
+  {
+   "who": "researcher",
+   "at": 1880,
+   "pose": "m:walk/A",
    "view": "side",
    "dir": -1,
-   "pose": "stand",
-   "face": "k:smug"
+   "face": "k:happy"
   },
   {
    "who": "researcher",
@@ -2563,9 +3172,14 @@
     8.25,
     0
    ],
-   "walk": true,
-   "move_s": 0.8,
-   "pose": "hold_out",
+   "move_s": 1.6,
+   "linear": true
+  },
+  {
+   "who": "researcher",
+   "at": 1930,
+   "pose": "m:nx/handout.a.0.60+props",
+   "view": "front",
    "prop": "form",
    "hand": "R",
    "face": "k:happy",
@@ -2582,10 +3196,14 @@
    "move_s": 0.04,
    "linear": true,
    "view": "front",
-   "pose": "cool",
    "prop": null,
    "face": "k:smug",
    "note": "LAST FRAME: in the aisle, the board of nonsense behind him, arms folded"
+  },
+  {
+   "who": "researcher",
+   "at": 1990,
+   "pose": "m:nx/sfold.a.0.120+props"
   },
   {
    "who": "researcher",
@@ -2600,563 +3218,388 @@
   {
    "who": "exp4",
    "at": 776,
+   "pose": "m:nx/doze.a.1.130+props",
    "face": "k:sleepy",
-   "pose": "sit_chair",
    "note": "the dozer, chin down"
   },
   {
    "who": "exp4",
    "at": 906,
+   "pose": "m:nx/wake.a.1.193+props",
    "face": "k:shocked",
    "note": "wakes with a jerk on the joke"
   },
   {
    "who": "exp1",
-   "at": 906,
-   "face": "k:laugh",
-   "pose": "sit_chair"
+   "at": 904,
+   "pose": "m:nx/chuckle.a.8.46+props",
+   "face": "k:laugh"
   },
   {
    "who": "exp1",
-   "at": 935,
-   "face": "k:happy"
-  },
-  {
-   "who": "exp3",
-   "at": 908,
-   "face": "k:laugh",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "exp3",
-   "at": 938,
-   "face": "k:happy"
-  },
-  {
-   "who": "exp5",
-   "at": 910,
-   "face": "k:laugh",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "exp5",
-   "at": 941,
-   "face": "k:happy"
-  },
-  {
-   "who": "exp9",
-   "at": 912,
-   "face": "k:laugh",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "exp9",
-   "at": 944,
-   "face": "k:happy"
-  },
-  {
-   "who": "yes_expert",
-   "at": 914,
-   "face": "k:laugh",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "yes_expert",
-   "at": 947,
-   "face": "k:happy"
-  },
-  {
-   "who": "exp8",
-   "at": 916,
-   "face": "k:laugh",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "exp8",
    "at": 950,
+   "pose": "m:nx/listen.a.4.38+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp3",
+   "at": 906,
+   "pose": "m:nx/laugh.a.4.47+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "exp3",
+   "at": 953,
+   "pose": "m:nx/listen.a.1.39+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp5",
+   "at": 908,
+   "pose": "m:nx/laugh.a.0.48+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "exp5",
+   "at": 956,
+   "pose": "m:nx/listen.a.8.146+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp9",
+   "at": 910,
+   "pose": "m:nx/chuckle.a.0.49+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "exp9",
+   "at": 959,
+   "pose": "m:nx/listen.a.9.31+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "yes_expert",
+   "at": 912,
+   "pose": "m:nx/laugh.a.4.50+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "yes_expert",
+   "at": 962,
+   "pose": "m:nx/listen.a.4.134+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp8",
+   "at": 914,
+   "pose": "m:nx/laugh.a.7.51+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "exp8",
+   "at": 965,
+   "pose": "m:nx/listen.a.8.137+props",
+   "face": "k:happy"
+  },
+  {
+   "who": "teach6",
+   "at": 916,
+   "pose": "m:nx/chuckle.a.3.52+props",
+   "face": "k:laugh"
+  },
+  {
+   "who": "teach6",
+   "at": 968,
+   "pose": "m:nx/listen.a.5.128+props",
    "face": "k:happy"
   },
   {
    "who": "exp2",
    "at": 976,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.7.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
    "who": "exp2",
    "at": 1018,
-   "pose": "sit_chair",
+   "pose": "m:nx/nod.a.9.78+props",
    "face": "k:think"
   },
   {
-   "who": "exp6",
+   "who": "exp7",
    "at": 978,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.4.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "exp6",
+   "who": "exp7",
    "at": 1020,
-   "pose": "sit_chair",
+   "pose": "m:nx/think.a.6.82+props",
    "face": "k:think"
   },
   {
-   "who": "exp7",
+   "who": "exp10",
    "at": 980,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.0.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "exp7",
+   "who": "exp10",
    "at": 1022,
-   "pose": "sit_chair",
+   "pose": "m:nx/nod.a.2.74+props",
    "face": "k:think"
   },
   {
-   "who": "exp10",
+   "who": "teach1",
    "at": 982,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.4.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "exp10",
+   "who": "teach1",
    "at": 1024,
-   "pose": "sit_chair",
+   "pose": "m:nx/think.a.6.75+props",
    "face": "k:think"
   },
   {
-   "who": "teach1",
+   "who": "teach4",
    "at": 984,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.7.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "teach1",
+   "who": "teach4",
    "at": 1026,
-   "pose": "sit_chair",
+   "pose": "m:nx/nod.a.9.76+props",
    "face": "k:think"
   },
   {
-   "who": "teach4",
+   "who": "teach5",
    "at": 986,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.6.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "teach4",
+   "who": "teach5",
    "at": 1028,
-   "pose": "sit_chair",
+   "pose": "m:nx/think.a.8.71+props",
    "face": "k:think"
   },
   {
-   "who": "teach6",
+   "who": "exp1",
    "at": 988,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.2.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "teach6",
+   "who": "exp1",
    "at": 1030,
-   "pose": "sit_chair",
+   "pose": "m:nx/nod.a.4.69+props",
    "face": "k:think"
   },
   {
-   "who": "teach5",
+   "who": "exp9",
    "at": 990,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.0.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "teach5",
+   "who": "exp9",
    "at": 1032,
-   "pose": "sit_chair",
+   "pose": "m:nx/think.a.2.67+props",
    "face": "k:think"
   },
   {
-   "who": "exp1",
+   "who": "exp3",
    "at": 992,
-   "pose": "point_up",
+   "pose": "m:nx/handup.a.0.42+props",
    "face": "k:excited",
    "note": "hands up for questions"
   },
   {
-   "who": "exp1",
+   "who": "exp3",
    "at": 1034,
-   "pose": "sit_chair",
-   "face": "k:think"
-  },
-  {
-   "who": "exp9",
-   "at": 994,
-   "pose": "point_up",
-   "face": "k:excited",
-   "note": "hands up for questions"
-  },
-  {
-   "who": "exp9",
-   "at": 1036,
-   "pose": "sit_chair",
-   "face": "k:think"
-  },
-  {
-   "who": "exp3",
-   "at": 996,
-   "pose": "point_up",
-   "face": "k:excited",
-   "note": "hands up for questions"
-  },
-  {
-   "who": "exp3",
-   "at": 1038,
-   "pose": "sit_chair",
+   "pose": "m:nx/nod.a.2.18+props",
    "face": "k:think"
   },
   {
    "who": "exp3",
    "at": 1052,
+   "pose": "m:nx/wow.a.0.44+props",
    "face": "k:wow",
    "note": "the questioner, deeply impressed"
   },
   {
    "who": "exp3",
-   "at": 1098,
-   "pose": "clap",
+   "at": 1096,
+   "pose": "m:nx/clap_rise.a.4.366+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp1",
-   "at": 1101,
-   "pose": "clap",
+   "at": 1099,
+   "pose": "m:nx/clap_rise.a.3.231+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp5",
-   "at": 1104,
-   "pose": "clap",
+   "at": 1102,
+   "pose": "m:nx/clap_rise.a.4.420+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "yes_expert",
-   "at": 1098,
-   "pose": "clap",
+   "at": 1096,
+   "pose": "m:nx/clap_rise.a.8.420+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp9",
-   "at": 1101,
-   "pose": "clap",
+   "at": 1099,
+   "pose": "m:nx/clap_rise.a.9.53+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp8",
-   "at": 1104,
-   "pose": "clap",
+   "at": 1102,
+   "pose": "m:nx/clap_rise.a.5.78+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp2",
-   "at": 1098,
-   "pose": "clap",
+   "at": 1096,
+   "pose": "m:nx/clap_rise.a.7.84+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp4",
-   "at": 1101,
-   "pose": "clap",
+   "at": 1099,
+   "pose": "m:nx/clap_rise.a.4.420+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp7",
-   "at": 1104,
-   "pose": "clap",
+   "at": 1102,
+   "pose": "m:nx/clap_rise.a.8.228+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp10",
-   "at": 1098,
-   "pose": "clap",
+   "at": 1096,
+   "pose": "m:nx/clap_rise.a.6.84+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "teach1",
-   "at": 1101,
-   "pose": "clap",
+   "at": 1099,
+   "pose": "m:nx/clap_rise.a.1.231+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "teach4",
-   "at": 1104,
-   "pose": "clap",
+   "at": 1102,
+   "pose": "m:nx/clap_rise.a.5.228+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "teach6",
-   "at": 1098,
-   "pose": "clap",
+   "at": 1096,
+   "pose": "m:nx/clap_rise.a.3.234+props",
    "face": "k:happy",
-   "note": "everyone stands and applauds"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "teach5",
-   "at": 1101,
-   "pose": "clap",
+   "at": 1099,
+   "pose": "m:nx/clap_rise.a.9.231+props",
    "face": "k:excited",
-   "note": "everyone stands and applauds"
-  },
-  {
-   "who": "exp6",
-   "at": 1142,
-   "pose": "sit_chair",
-   "face": "k:happy",
-   "note": "sits back down"
-  },
-  {
-   "who": "exp7",
-   "at": 1144,
-   "pose": "sit_chair",
-   "face": "k:happy"
+   "note": "everyone stands and applauds, then sits"
   },
   {
    "who": "exp9",
-   "at": 1150,
-   "pose": "finger_up",
+   "at": 1152,
+   "pose": "m:nx/think.a.2.420+props",
    "face": "k:think",
-   "note": "taps his temple: it made him think"
-  },
-  {
-   "who": "exp3",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp1",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp5",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "yes_expert",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp9",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp8",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp2",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp4",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp7",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp10",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach1",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach4",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach6",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach5",
-   "at": 1178,
-   "pose": "sit_chair",
-   "face": "k:concentrate"
+   "note": "it made him think"
   },
   {
    "who": "complainer",
-   "at": 0,
-   "pos": [
-    900,
-    900,
-    0
-   ],
-   "view": "front",
-   "pose": "sit_chair",
+   "at": 1180,
+   "pose": "m:nx/fold.a.2.92+props",
    "face": "k:sour"
   },
   {
-   "who": "complainer",
-   "at": 1180,
-   "pos": [
-    200.7,
-    3.9000000000000004,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
    "who": "exp2",
    "at": 1180,
-   "pos": [
-    198.3,
-    3.9000000000000004,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
+   "pose": "m:nx/lean.a.1.50+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp6",
    "at": 1180,
-   "pos": [
-    199.9,
-    3.9000000000000004,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.9.53+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp8",
    "at": 1180,
-   "pos": [
-    199.1,
-    3.9000000000000004,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
+   "pose": "m:nx/lean.a.3.56+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp10",
    "at": 1180,
-   "pos": [
-    198.3,
-    2.8000000000000003,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "back",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.0.59+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp2",
-   "at": 1232,
-   "view": "front",
-   "pose": "sit_chair",
+   "at": 1230,
+   "pose": "m:nx/clap.a.1.100+props",
    "face": "k:happy"
   },
   {
    "who": "exp6",
-   "at": 1235,
-   "view": "front",
-   "pose": "clap",
+   "at": 1233,
+   "pose": "m:nx/nod.a.2.420+props",
    "face": "k:happy"
   },
   {
    "who": "exp8",
-   "at": 1238,
-   "view": "front",
-   "pose": "sit_chair",
+   "at": 1236,
+   "pose": "m:nx/clap.a.9.94+props",
    "face": "k:happy"
   },
   {
    "who": "exp10",
-   "at": 1241,
-   "view": "front",
-   "pose": "clap",
-   "face": "k:happy"
-  },
-  {
-   "who": "exp5",
-   "at": 1244,
-   "view": "front",
-   "pose": "sit_chair",
+   "at": 1239,
+   "pose": "m:nx/chuckle.a.9.91+props",
    "face": "k:happy"
   },
   {
    "who": "complainer",
-   "at": 1232,
-   "view": "front",
-   "face": "k:sour",
-   "pose": "sit_chair"
-  },
-  {
-   "who": "complainer",
-   "at": 1276,
-   "view": "side",
-   "dir": 1,
-   "pose": "point_out",
+   "at": 1272,
+   "pose": "m:nx/jab.a.4.34+props",
    "face": "k:skeptical",
    "say": [
     166,
@@ -3166,173 +3609,74 @@
   },
   {
    "who": "complainer",
-   "at": 1312,
-   "pose": "sit_chair",
+   "at": 1306,
+   "pose": "m:nx/fold.a.8.420+props",
    "face": "k:sour"
   },
   {
    "who": "exp2",
    "at": 1330,
-   "pos": [
-    -1.4,
-    6.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.1.420+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp8",
    "at": 1330,
-   "pos": [
-    3.0,
-    7.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.3.420+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp10",
    "at": 1330,
-   "pos": [
-    3.0,
-    6.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.0.420+props",
    "face": "k:concentrate"
-  },
-  {
-   "who": "complainer",
-   "at": 1330,
-   "pos": [
-    900,
-    900,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true
   },
   {
    "who": "teach1",
    "at": 1330,
-   "pos": [
-    297.6,
-    5.0200000000000005,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/write.a.2.46+props",
    "face": "k:concentrate"
   },
   {
    "who": "teach2",
    "at": 1330,
-   "pos": [
-    298.9,
-    5.0200000000000005,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.9.49+props",
    "face": "k:concentrate"
   },
   {
    "who": "teach3",
    "at": 1330,
-   "pos": [
-    301.1,
-    5.0200000000000005,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.6.52+props",
    "face": "k:concentrate"
   },
   {
    "who": "teach4",
    "at": 1330,
-   "pos": [
-    297.6,
-    3.8200000000000003,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/write.a.3.55+props",
    "face": "k:concentrate"
   },
   {
    "who": "teach5",
    "at": 1330,
-   "pos": [
-    298.9,
-    3.8200000000000003,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.0.58+props",
    "face": "k:concentrate"
   },
   {
    "who": "teach6",
    "at": 1330,
-   "pos": [
-    301.1,
-    3.8200000000000003,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.7.61+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp7",
    "at": 1330,
-   "pos": [
-    302.4,
-    3.8200000000000003,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/write.a.6.64+props",
    "face": "k:concentrate"
   },
   {
    "who": "exp1",
    "at": 1330,
-   "pos": [
-    302.4,
-    5.0200000000000005,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
+   "pose": "m:nx/listen.a.4.67+props",
    "face": "k:concentrate"
   },
   {
@@ -3343,8 +3687,9 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
    "view": "front",
-   "pose": "stand",
    "face": "k:happy"
   },
   {
@@ -3358,13 +3703,17 @@
    "move_s": 0.04,
    "linear": true,
    "view": "front",
-   "pose": "stand",
    "face": "k:happy"
   },
   {
    "who": "principal",
-   "at": 1415,
-   "pose": "hand_mouth",
+   "at": 1330,
+   "pose": "m:nx/still.a.4.83+props"
+  },
+  {
+   "who": "principal",
+   "at": 1413,
+   "pose": "m:nx/adore.a.7.27+props",
    "face": "k:adore",
    "say": [
     182,
@@ -3374,158 +3723,58 @@
   },
   {
    "who": "principal",
-   "at": 1442,
-   "pose": "write",
-   "prop": "notebook",
-   "hand": "R",
+   "at": 1440,
+   "pose": "m:nx/scribble.a.4.420+props",
    "face": "k:happy",
    "note": "writes it on her form"
   },
   {
    "who": "teach1",
-   "at": 1378,
+   "at": 1376,
+   "pose": "m:nx/nod.a.8.86+props",
    "face": "k:think"
   },
   {
    "who": "teach2",
-   "at": 1381,
+   "at": 1379,
+   "pose": "m:nx/lean.a.8.420+props",
    "face": "k:happy"
   },
   {
    "who": "teach3",
-   "at": 1384,
+   "at": 1382,
+   "pose": "m:nx/think.a.8.420+props",
    "face": "k:think"
   },
   {
    "who": "teach4",
-   "at": 1387,
+   "at": 1385,
+   "pose": "m:nx/nod.a.8.77+props",
    "face": "k:happy"
   },
   {
    "who": "teach5",
-   "at": 1390,
+   "at": 1388,
+   "pose": "m:nx/nod.a.8.74+props",
    "face": "k:think"
   },
   {
    "who": "teach6",
-   "at": 1393,
+   "at": 1391,
+   "pose": "m:nx/lean.a.8.71+props",
    "face": "k:happy"
   },
   {
    "who": "exp7",
-   "at": 1396,
+   "at": 1394,
+   "pose": "m:nx/think.a.0.68+props",
    "face": "k:think"
   },
   {
    "who": "exp1",
-   "at": 1399,
+   "at": 1397,
+   "pose": "m:nx/nod.a.1.65+props",
    "face": "k:happy"
-  },
-  {
-   "who": "teach1",
-   "at": 1462,
-   "pos": [
-    -1.4,
-    5.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach2",
-   "at": 1462,
-   "pos": [
-    900,
-    900,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true
-  },
-  {
-   "who": "teach3",
-   "at": 1462,
-   "pos": [
-    900,
-    900,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true
-  },
-  {
-   "who": "teach4",
-   "at": 1462,
-   "pos": [
-    -2.2,
-    5.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach5",
-   "at": 1462,
-   "pos": [
-    2.2,
-    5.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "teach6",
-   "at": 1462,
-   "pos": [
-    1.4,
-    5.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp7",
-   "at": 1462,
-   "pos": [
-    2.2,
-    6.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "exp1",
-   "at": 1462,
-   "pos": [
-    -2.2,
-    7.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "view": "front",
-   "pose": "sit_chair",
-   "face": "k:concentrate"
   },
   {
    "who": "principal",
@@ -3539,21 +3788,47 @@
    "linear": true
   },
   {
+   "who": "teach1",
+   "at": 1462,
+   "pose": "m:nx/listen.a.4.306+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach4",
+   "at": 1462,
+   "pose": "m:nx/listen.a.5.302+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach5",
+   "at": 1462,
+   "pose": "m:nx/listen.a.2.303+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach6",
+   "at": 1462,
+   "pose": "m:nx/listen.a.9.304+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 1462,
+   "pose": "m:nx/listen.a.8.303+props",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 1462,
+   "pose": "m:nx/listen.a.6.304+props",
+   "face": "k:concentrate"
+  },
+  {
    "who": "exp3",
    "at": 1462,
+   "pose": "m:nx/lean.a.0.306+props",
    "face": "k:wow",
    "note": "open-mouthed attention, the words float past unread"
-  },
-  {
-   "who": "exp3",
-   "at": 1552,
-   "view": "back",
-   "note": "over his shoulder: his eyes follow the hands"
-  },
-  {
-   "who": "exp3",
-   "at": 1598,
-   "view": "front"
   },
   {
    "who": "chef",
@@ -3563,8 +3838,9 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
    "view": "front",
-   "pose": "stand",
    "face": "k:happy"
   },
   {
@@ -3578,13 +3854,17 @@
    "move_s": 0.04,
    "linear": true,
    "view": "front",
-   "pose": "m:cheer/A",
    "face": "k:excited"
   },
   {
    "who": "chef",
-   "at": 1648,
-   "pose": "m:thumbs/B",
+   "at": 1598,
+   "pose": "m:nx/present.a.0.48+props"
+  },
+  {
+   "who": "chef",
+   "at": 1646,
+   "pose": "m:nx/thumbs.a.8.420+props",
    "face": "k:laugh",
    "note": "thumbs up to the studio camera"
   },
@@ -3607,9 +3887,10 @@
     900,
     0
    ],
+   "move_s": 0.04,
+   "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "stand",
    "face": "k:happy"
   },
   {
@@ -3624,14 +3905,18 @@
    "linear": true,
    "view": "side",
    "dir": 1,
-   "pose": "lean_in",
    "face": "k:adore",
    "note": "nose on the TV glass"
   },
   {
    "who": "viewer",
-   "at": 1722,
-   "pose": "hold_up",
+   "at": 1678,
+   "pose": "m:nx/leantv.a.4.42+props"
+  },
+  {
+   "who": "viewer",
+   "at": 1720,
+   "pose": "m:nx/fork.a.6.390+props",
    "prop": "fork",
    "hand": "R",
    "face": "k:sad",
@@ -3654,111 +3939,100 @@
    "linear": true
   },
   {
-   "who": "exp9",
-   "at": 1762,
-   "pos": [
-    3.8,
-    7.7,
-    0
-   ],
-   "move_s": 0.04,
-   "linear": true,
-   "note": "end: moved one seat along, so the YES expert sits alone in the medium"
-  },
-  {
    "who": "exp3",
-   "at": 1766,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1768,
+   "pose": "m:nx/listen.a.6.168+props",
+   "face": "k:happy"
   },
   {
    "who": "exp1",
-   "at": 1764,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1766,
+   "pose": "m:nx/nod.a.0.90+props",
+   "face": "k:happy"
   },
   {
    "who": "exp5",
    "at": 1763,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "pose": "m:nx/lean.a.5.347+props",
+   "face": "k:happy"
   },
   {
    "who": "yes_expert",
-   "at": 1763,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1766,
+   "pose": "m:nx/listen.a.8.178+props",
+   "face": "k:happy"
   },
   {
    "who": "exp9",
-   "at": 1762,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1767,
+   "pose": "m:nx/nod.a.7.181+props",
+   "face": "k:happy"
   },
   {
    "who": "exp8",
    "at": 1766,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "pose": "m:nx/lean.a.9.186+props",
+   "face": "k:happy"
   },
   {
    "who": "exp2",
-   "at": 1765,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1767,
+   "pose": "m:nx/listen.a.8.343+props",
+   "face": "k:happy"
   },
   {
    "who": "exp4",
    "at": 1762,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "pose": "m:nx/nod.a.7.348+props",
+   "face": "k:happy"
   },
   {
    "who": "exp7",
    "at": 1765,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "pose": "m:nx/lean.a.1.345+props",
+   "face": "k:happy"
   },
   {
    "who": "exp10",
-   "at": 1762,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1765,
+   "pose": "m:nx/listen.a.5.345+props",
+   "face": "k:happy"
   },
   {
    "who": "teach1",
-   "at": 1763,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1768,
+   "pose": "m:nx/nod.a.0.342+props",
+   "face": "k:happy"
   },
   {
    "who": "teach4",
-   "at": 1766,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1764,
+   "pose": "m:nx/lean.a.7.346+props",
+   "face": "k:happy"
   },
   {
    "who": "teach6",
-   "at": 1763,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1766,
+   "pose": "m:nx/listen.a.3.344+props",
+   "face": "k:happy"
   },
   {
    "who": "teach5",
-   "at": 1762,
-   "face": "k:happy",
-   "pose": "sit_chair"
+   "at": 1765,
+   "pose": "m:nx/nod.a.5.345+props",
+   "face": "k:happy"
   },
   {
    "who": "exp1",
-   "at": 1858,
+   "at": 1856,
+   "pose": "m:nx/closebook.a.0.84+props",
    "face": "k:proud",
    "note": "closes his notebook: a duck doodle, nothing else"
   },
   {
    "who": "exp3",
-   "at": 1905,
-   "pose": "hold_out",
+   "at": 1936,
+   "pose": "m:nx/form.a.4.174+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
@@ -3766,8 +4040,8 @@
   },
   {
    "who": "exp1",
-   "at": 1909,
-   "pose": "hold_out",
+   "at": 1940,
+   "pose": "m:nx/form.a.4.170+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
@@ -3775,8 +4049,8 @@
   },
   {
    "who": "yes_expert",
-   "at": 1913,
-   "pose": "hold_out",
+   "at": 1944,
+   "pose": "m:nx/form.a.6.58+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
@@ -3784,8 +4058,8 @@
   },
   {
    "who": "exp9",
-   "at": 1917,
-   "pose": "hold_out",
+   "at": 1948,
+   "pose": "m:nx/form.a.8.162+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
@@ -3793,8 +4067,8 @@
   },
   {
    "who": "exp8",
-   "at": 1921,
-   "pose": "hold_out",
+   "at": 1952,
+   "pose": "m:nx/form.a.5.158+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
@@ -3802,28 +4076,9872 @@
   },
   {
    "who": "yes_expert",
-   "at": 1956,
-   "pose": "sit_chair",
+   "at": 2002,
+   "pose": "m:nx/tick.a.4.28+props",
    "prop": "form",
    "hand": "R",
    "face": "k:concentrate",
-   "note": "reads the question on the form"
+   "note": "ticks YES"
   },
   {
    "who": "yes_expert",
-   "at": 1990,
-   "pose": "sit_chair",
-   "prop": "form",
-   "hand": "R",
-   "face": "k:concentrate"
-  },
-  {
-   "who": "yes_expert",
-   "at": 2018,
-   "face": "k:proud",
-   "pose": "m:thumbs/A",
+   "at": 2030,
+   "pose": "m:nx/thumb.a.2.80+props",
    "prop": null,
-   "note": "ticks YES, nods proudly"
+   "face": "k:proud",
+   "note": "nods proudly, thumb up"
+  },
+  {
+   "who": "teach2",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach2",
+   "at": 1330,
+   "pos": [
+    298.9,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach2",
+   "at": 1355,
+   "pos": [
+    299.084,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach2",
+   "at": 1461,
+   "pos": [
+    298.9,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach3",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach3",
+   "at": 1330,
+   "pos": [
+    301.1,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach3",
+   "at": 1432,
+   "pos": [
+    300.909,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1180,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp6",
+   "at": 1180,
+   "pos": [
+    199.926,
+    3.919,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1187,
+   "pos": [
+    199.969,
+    3.912,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1188,
+   "pos": [
+    200.002,
+    3.902,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1189,
+   "pos": [
+    200.043,
+    3.884,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1190,
+   "pos": [
+    200.086,
+    3.853,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1191,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp6",
+   "at": 1191,
+   "pos": [
+    200.122,
+    3.815,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1192,
+   "pos": [
+    200.144,
+    3.776,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1193,
+   "pos": [
+    200.155,
+    3.743,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1194,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp6",
+   "at": 1195,
+   "pos": [
+    200.16,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1231,
+   "pos": [
+    200.156,
+    3.738,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1235,
+   "pos": [
+    200.148,
+    3.767,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp6",
+   "at": 1307,
+   "pos": [
+    200.156,
+    3.738,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1180,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "complainer",
+   "at": 1180,
+   "pos": [
+    200.484,
+    3.822,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1191,
+   "pos": [
+    200.51,
+    3.85,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1192,
+   "pos": [
+    200.539,
+    3.873,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1193,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "complainer",
+   "at": 1193,
+   "pos": [
+    200.652,
+    3.916,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1194,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "complainer",
+   "at": 1194,
+   "pos": [
+    200.928,
+    3.806,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1195,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "complainer",
+   "at": 1195,
+   "pos": [
+    200.96,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1230,
+   "pos": [
+    200.957,
+    3.733,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1232,
+   "pos": [
+    200.947,
+    3.769,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1233,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "complainer",
+   "at": 1322,
+   "pos": [
+    200.956,
+    3.74,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "complainer",
+   "at": 1328,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 0,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 0,
+   "pos": [
+    -1.205,
+    7.645,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 4,
+   "pos": [
+    -1.182,
+    7.62,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 9,
+   "pos": [
+    -1.165,
+    7.594,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 17,
+   "pos": [
+    -1.152,
+    7.566,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 32,
+   "pos": [
+    -1.144,
+    7.537,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 33,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 36,
+   "pos": [
+    -1.14,
+    7.505,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 40,
+   "pos": [
+    -1.17,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 41,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 42,
+   "pos": [
+    -1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 79,
+   "pos": [
+    -1.169,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 80,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 81,
+   "pos": [
+    -1.142,
+    7.526,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 82,
+   "pos": [
+    -1.151,
+    7.563,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 83,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 84,
+   "pos": [
+    -1.169,
+    7.601,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 584,
+   "pos": [
+    -1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp3",
+   "at": 793,
+   "pos": [
+    -1.606,
+    7.634,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 907,
+   "pos": [
+    -1.584,
+    7.655,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 919,
+   "pos": [
+    -1.62,
+    7.617,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 920,
+   "pos": [
+    -1.649,
+    7.564,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 921,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp3",
+   "at": 921,
+   "pos": [
+    -1.621,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 922,
+   "pos": [
+    -1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 957,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp3",
+   "at": 957,
+   "pos": [
+    -1.638,
+    7.588,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 958,
+   "pos": [
+    -1.582,
+    7.657,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 961,
+   "pos": [
+    -1.557,
+    7.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1010,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp3",
+   "at": 1038,
+   "pos": [
+    -1.528,
+    7.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1041,
+   "pos": [
+    -1.487,
+    7.707,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1043,
+   "pos": [
+    -1.428,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1044,
+   "pos": [
+    -1.389,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1045,
+   "pos": [
+    -1.348,
+    7.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1046,
+   "pos": [
+    -1.31,
+    7.706,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1047,
+   "pos": [
+    -1.278,
+    7.694,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1049,
+   "pos": [
+    -1.239,
+    7.673,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1060,
+   "pos": [
+    -1.215,
+    7.654,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1063,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 1091,
+   "pos": [
+    -1.193,
+    7.633,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1098,
+   "pos": [
+    -1.243,
+    7.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1143,
+   "pos": [
+    -1.214,
+    7.654,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1147,
+   "pos": [
+    -1.191,
+    7.631,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1152,
+   "pos": [
+    -1.171,
+    7.605,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1462,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 1462,
+   "pos": [
+    -1.156,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1539,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 1544,
+   "pos": [
+    -1.186,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1595,
+   "pos": [
+    -1.156,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp3",
+   "at": 1762,
+   "pos": [
+    -1.545,
+    7.683,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1839,
+   "pos": [
+    -1.517,
+    7.696,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1875,
+   "pos": [
+    -1.481,
+    7.709,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1877,
+   "pos": [
+    -1.443,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1879,
+   "pos": [
+    -1.383,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1880,
+   "pos": [
+    -1.351,
+    7.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1882,
+   "pos": [
+    -1.298,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1884,
+   "pos": [
+    -1.265,
+    7.688,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1891,
+   "pos": [
+    -1.239,
+    7.673,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1920,
+   "pos": [
+    -1.215,
+    7.654,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1923,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 2040,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp3",
+   "at": 2040,
+   "pos": [
+    -1.153,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 0,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 0,
+   "pos": [
+    -1.954,
+    7.571,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 16,
+   "pos": [
+    -1.945,
+    7.541,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 22,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 36,
+   "pos": [
+    -1.94,
+    7.503,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 42,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 42,
+   "pos": [
+    -1.979,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 44,
+   "pos": [
+    -2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 78,
+   "pos": [
+    -1.982,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 79,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 80,
+   "pos": [
+    -1.941,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 82,
+   "pos": [
+    -1.946,
+    7.548,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 84,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 84,
+   "pos": [
+    -1.959,
+    7.582,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 584,
+   "pos": [
+    -2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp1",
+   "at": 793,
+   "pos": [
+    -2.384,
+    7.656,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 891,
+   "pos": [
+    -2.359,
+    7.674,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 904,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp1",
+   "at": 914,
+   "pos": [
+    -2.333,
+    7.689,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 918,
+   "pos": [
+    -2.302,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 919,
+   "pos": [
+    -2.254,
+    7.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 920,
+   "pos": [
+    -2.027,
+    7.664,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 921,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 921,
+   "pos": [
+    -1.962,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 922,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 922,
+   "pos": [
+    -1.995,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 924,
+   "pos": [
+    -2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 952,
+   "pos": [
+    -2.014,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 956,
+   "pos": [
+    -1.959,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 957,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 957,
+   "pos": [
+    -1.946,
+    7.545,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 958,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 958,
+   "pos": [
+    -2.115,
+    7.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 959,
+   "pos": [
+    -2.231,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 960,
+   "pos": [
+    -2.273,
+    7.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 962,
+   "pos": [
+    -2.304,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1037,
+   "pos": [
+    -2.274,
+    7.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1040,
+   "pos": [
+    -2.236,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1042,
+   "pos": [
+    -2.179,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1043,
+   "pos": [
+    -2.143,
+    7.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1044,
+   "pos": [
+    -2.106,
+    7.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1045,
+   "pos": [
+    -2.073,
+    7.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1046,
+   "pos": [
+    -2.046,
+    7.677,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1048,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 1048,
+   "pos": [
+    -2.011,
+    7.651,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1055,
+   "pos": [
+    -1.99,
+    7.629,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1098,
+   "pos": [
+    -2.024,
+    7.662,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1143,
+   "pos": [
+    -1.998,
+    7.639,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1148,
+   "pos": [
+    -1.975,
+    7.61,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1160,
+   "pos": [
+    -1.96,
+    7.584,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 1330,
+   "pos": [
+    302.4,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1427,
+   "pos": [
+    302.21,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1429,
+   "pos": [
+    302.176,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1459,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp1",
+   "at": 1462,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 1462,
+   "pos": [
+    -1.947,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp1",
+   "at": 1762,
+   "pos": [
+    -2.299,
+    7.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1826,
+   "pos": [
+    -2.27,
+    7.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1866,
+   "pos": [
+    -2.24,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1876,
+   "pos": [
+    -2.2,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1878,
+   "pos": [
+    -2.152,
+    7.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1880,
+   "pos": [
+    -2.1,
+    7.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1882,
+   "pos": [
+    -2.061,
+    7.686,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1885,
+   "pos": [
+    -2.031,
+    7.667,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 1900,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 1909,
+   "pos": [
+    -2.007,
+    7.648,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp1",
+   "at": 2040,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp1",
+   "at": 2040,
+   "pos": [
+    -1.946,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 0,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 0,
+   "pos": [
+    -2.746,
+    7.545,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 34,
+   "pos": [
+    -2.741,
+    7.514,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 43,
+   "pos": [
+    -2.772,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 44,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 45,
+   "pos": [
+    -2.802,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 46,
+   "pos": [
+    -3.0,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 77,
+   "pos": [
+    -2.79,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 79,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 79,
+   "pos": [
+    -2.748,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 82,
+   "pos": [
+    -2.744,
+    7.539,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 84,
+   "pos": [
+    -2.753,
+    7.568,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 86,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 584,
+   "pos": [
+    -3.0,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 793,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp5",
+   "at": 793,
+   "pos": [
+    -3.15,
+    7.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 885,
+   "pos": [
+    -3.121,
+    7.695,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 893,
+   "pos": [
+    -3.092,
+    7.706,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 912,
+   "pos": [
+    -3.062,
+    7.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 916,
+   "pos": [
+    -3.012,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 917,
+   "pos": [
+    -2.971,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 918,
+   "pos": [
+    -2.899,
+    7.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 919,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 919,
+   "pos": [
+    -2.803,
+    7.643,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 920,
+   "pos": [
+    -2.745,
+    7.542,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 921,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 921,
+   "pos": [
+    -2.743,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 924,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 924,
+   "pos": [
+    -2.779,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 956,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 956,
+   "pos": [
+    -2.746,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 958,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 958,
+   "pos": [
+    -2.777,
+    7.613,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 959,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 959,
+   "pos": [
+    -2.866,
+    7.689,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 960,
+   "pos": [
+    -2.949,
+    7.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 961,
+   "pos": [
+    -3.002,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 962,
+   "pos": [
+    -3.034,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 964,
+   "pos": [
+    -3.068,
+    7.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1015,
+   "pos": [
+    -3.036,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1033,
+   "pos": [
+    -3.006,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1040,
+   "pos": [
+    -2.958,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1042,
+   "pos": [
+    -2.903,
+    7.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1043,
+   "pos": [
+    -2.874,
+    7.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1044,
+   "pos": [
+    -2.847,
+    7.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1046,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 1046,
+   "pos": [
+    -2.807,
+    7.648,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1048,
+   "pos": [
+    -2.786,
+    7.625,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1072,
+   "pos": [
+    -2.769,
+    7.6,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1098,
+   "pos": [
+    -2.809,
+    7.649,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1143,
+   "pos": [
+    -2.787,
+    7.626,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1148,
+   "pos": [
+    -2.767,
+    7.598,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1462,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 1462,
+   "pos": [
+    -2.744,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp5",
+   "at": 1762,
+   "pos": [
+    -3.038,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1792,
+   "pos": [
+    -3.008,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1862,
+   "pos": [
+    -2.977,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1876,
+   "pos": [
+    -2.935,
+    7.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1878,
+   "pos": [
+    -2.897,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1880,
+   "pos": [
+    -2.86,
+    7.685,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1882,
+   "pos": [
+    -2.833,
+    7.669,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 1885,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 1886,
+   "pos": [
+    -2.809,
+    7.649,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 2035,
+   "pos": [
+    -2.788,
+    7.627,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp5",
+   "at": 2040,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp5",
+   "at": 2040,
+   "pos": [
+    -2.744,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 0,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 0,
+   "pos": [
+    1.145,
+    7.541,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 36,
+   "pos": [
+    1.14,
+    7.506,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 42,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 42,
+   "pos": [
+    1.179,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 46,
+   "pos": [
+    1.213,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 47,
+   "pos": [
+    1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 77,
+   "pos": [
+    1.215,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 79,
+   "pos": [
+    1.178,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 80,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 80,
+   "pos": [
+    1.148,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 81,
+   "pos": [
+    1.154,
+    7.572,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 82,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 82,
+   "pos": [
+    1.256,
+    7.683,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 83,
+   "pos": [
+    1.342,
+    7.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 84,
+   "pos": [
+    1.387,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 86,
+   "pos": [
+    1.422,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 102,
+   "pos": [
+    1.453,
+    7.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "yes_expert",
+   "at": 584,
+   "pos": [
+    1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 793,
+   "pos": [
+    1.161,
+    7.587,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 918,
+   "pos": [
+    1.147,
+    7.551,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 919,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 920,
+   "pos": [
+    1.14,
+    7.512,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 924,
+   "pos": [
+    1.173,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 925,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 926,
+   "pos": [
+    1.212,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 927,
+   "pos": [
+    1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 952,
+   "pos": [
+    1.214,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 954,
+   "pos": [
+    1.17,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 955,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 957,
+   "pos": [
+    1.14,
+    7.508,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 958,
+   "pos": [
+    1.144,
+    7.539,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 960,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 960,
+   "pos": [
+    1.158,
+    7.581,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 963,
+   "pos": [
+    1.178,
+    7.614,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1044,
+   "pos": [
+    1.204,
+    7.644,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1047,
+   "pos": [
+    1.238,
+    7.672,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1049,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 1049,
+   "pos": [
+    1.265,
+    7.688,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1057,
+   "pos": [
+    1.293,
+    7.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1073,
+   "pos": [
+    1.323,
+    7.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1087,
+   "pos": [
+    1.353,
+    7.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1098,
+   "pos": [
+    1.451,
+    7.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1144,
+   "pos": [
+    1.482,
+    7.709,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1148,
+   "pos": [
+    1.513,
+    7.698,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1152,
+   "pos": [
+    1.542,
+    7.684,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1462,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 1462,
+   "pos": [
+    1.158,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1534,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 1538,
+   "pos": [
+    1.19,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1550,
+   "pos": [
+    1.4,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 1762,
+   "pos": [
+    1.18,
+    7.617,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1876,
+   "pos": [
+    1.203,
+    7.643,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1879,
+   "pos": [
+    1.244,
+    7.676,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1880,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 1881,
+   "pos": [
+    1.296,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1882,
+   "pos": [
+    1.326,
+    7.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1883,
+   "pos": [
+    1.356,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1885,
+   "pos": [
+    1.404,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1888,
+   "pos": [
+    1.437,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1904,
+   "pos": [
+    1.468,
+    7.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1921,
+   "pos": [
+    1.498,
+    7.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1942,
+   "pos": [
+    1.468,
+    7.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1948,
+   "pos": [
+    1.438,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 1956,
+   "pos": [
+    1.406,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 2040,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "yes_expert",
+   "at": 2040,
+   "pos": [
+    1.167,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "yes_expert",
+   "at": 2083,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 0,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 0,
+   "pos": [
+    1.943,
+    7.531,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 37,
+   "pos": [
+    1.94,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 44,
+   "pos": [
+    1.975,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 45,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 50,
+   "pos": [
+    2.008,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 53,
+   "pos": [
+    2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 73,
+   "pos": [
+    2.015,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 78,
+   "pos": [
+    1.973,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 80,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 80,
+   "pos": [
+    1.943,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 81,
+   "pos": [
+    1.943,
+    7.535,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 82,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 82,
+   "pos": [
+    1.973,
+    7.607,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 83,
+   "pos": [
+    2.02,
+    7.659,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 84,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 84,
+   "pos": [
+    2.064,
+    7.687,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 85,
+   "pos": [
+    2.094,
+    7.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 87,
+   "pos": [
+    2.123,
+    7.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 103,
+   "pos": [
+    2.154,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 119,
+   "pos": [
+    2.184,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp9",
+   "at": 584,
+   "pos": [
+    2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 793,
+   "pos": [
+    1.957,
+    7.578,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 918,
+   "pos": [
+    1.945,
+    7.543,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 919,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 920,
+   "pos": [
+    1.94,
+    7.51,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 925,
+   "pos": [
+    1.972,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 926,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 928,
+   "pos": [
+    2.003,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 941,
+   "pos": [
+    2.2,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 949,
+   "pos": [
+    2.015,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 952,
+   "pos": [
+    1.985,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 955,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 955,
+   "pos": [
+    1.947,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 958,
+   "pos": [
+    1.943,
+    7.531,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 960,
+   "pos": [
+    1.953,
+    7.569,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 961,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 963,
+   "pos": [
+    1.97,
+    7.602,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 972,
+   "pos": [
+    1.987,
+    7.627,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1032,
+   "pos": [
+    1.97,
+    7.602,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1045,
+   "pos": [
+    1.989,
+    7.629,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1049,
+   "pos": [
+    2.016,
+    7.655,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1067,
+   "pos": [
+    2.041,
+    7.674,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1079,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 1087,
+   "pos": [
+    2.067,
+    7.689,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1098,
+   "pos": [
+    2.21,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1146,
+   "pos": [
+    2.241,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1151,
+   "pos": [
+    2.271,
+    7.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1177,
+   "pos": [
+    2.3,
+    7.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1462,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 1462,
+   "pos": [
+    1.947,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1549,
+   "pos": [
+    1.977,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1550,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "pos": [
+    3.56,
+    7.585,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1878,
+   "pos": [
+    3.578,
+    7.615,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1881,
+   "pos": [
+    3.609,
+    7.649,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1883,
+   "pos": [
+    3.642,
+    7.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1884,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 1885,
+   "pos": [
+    3.676,
+    7.693,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1888,
+   "pos": [
+    3.705,
+    7.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1904,
+   "pos": [
+    3.734,
+    7.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1919,
+   "pos": [
+    3.764,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1940,
+   "pos": [
+    3.734,
+    7.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1945,
+   "pos": [
+    3.704,
+    7.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1951,
+   "pos": [
+    3.673,
+    7.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 2010,
+   "pos": [
+    3.646,
+    7.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 2040,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp9",
+   "at": 2040,
+   "pos": [
+    3.543,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 0,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 0,
+   "pos": [
+    2.742,
+    7.525,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 44,
+   "pos": [
+    2.763,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 47,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 51,
+   "pos": [
+    2.794,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 78,
+   "pos": [
+    2.76,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 79,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 82,
+   "pos": [
+    2.754,
+    7.571,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 83,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 83,
+   "pos": [
+    2.776,
+    7.612,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 84,
+   "pos": [
+    2.802,
+    7.642,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 86,
+   "pos": [
+    2.839,
+    7.673,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 92,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 99,
+   "pos": [
+    2.865,
+    7.688,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 118,
+   "pos": [
+    2.893,
+    7.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 584,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 584,
+   "pos": [
+    3.0,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 793,
+   "pos": [
+    2.754,
+    7.571,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 918,
+   "pos": [
+    2.744,
+    7.537,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 919,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 921,
+   "pos": [
+    2.74,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 927,
+   "pos": [
+    2.777,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 928,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 954,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 955,
+   "pos": [
+    2.745,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 959,
+   "pos": [
+    2.745,
+    7.545,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 962,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 962,
+   "pos": [
+    2.76,
+    7.584,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 967,
+   "pos": [
+    2.776,
+    7.612,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1057,
+   "pos": [
+    2.796,
+    7.636,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1091,
+   "pos": [
+    2.818,
+    7.657,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1098,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 1098,
+   "pos": [
+    2.969,
+    7.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1164,
+   "pos": [
+    2.999,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1180,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp8",
+   "at": 1180,
+   "pos": [
+    199.324,
+    3.812,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1189,
+   "pos": [
+    199.343,
+    3.778,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1192,
+   "pos": [
+    199.357,
+    3.735,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1193,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp8",
+   "at": 1195,
+   "pos": [
+    199.36,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1232,
+   "pos": [
+    199.356,
+    3.739,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1462,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 1462,
+   "pos": [
+    2.744,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 1762,
+   "pos": [
+    2.765,
+    7.594,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1878,
+   "pos": [
+    2.789,
+    7.628,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1880,
+   "pos": [
+    2.813,
+    7.653,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1882,
+   "pos": [
+    2.85,
+    7.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1883,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 1884,
+   "pos": [
+    2.893,
+    7.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1886,
+   "pos": [
+    2.928,
+    7.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1895,
+   "pos": [
+    2.959,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1909,
+   "pos": [
+    2.989,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1924,
+   "pos": [
+    3.02,
+    7.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1939,
+   "pos": [
+    2.987,
+    7.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1944,
+   "pos": [
+    2.957,
+    7.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1949,
+   "pos": [
+    2.926,
+    7.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 1957,
+   "pos": [
+    2.896,
+    7.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp8",
+   "at": 2040,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp8",
+   "at": 2040,
+   "pos": [
+    2.745,
+    7.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 0,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 0,
+   "pos": [
+    -1.315,
+    6.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 6,
+   "pos": [
+    -1.282,
+    6.696,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 12,
+   "pos": [
+    -1.253,
+    6.682,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 19,
+   "pos": [
+    -1.227,
+    6.664,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 24,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 27,
+   "pos": [
+    -1.204,
+    6.644,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 37,
+   "pos": [
+    -1.18,
+    6.617,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 39,
+   "pos": [
+    -1.162,
+    6.588,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 41,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 41,
+   "pos": [
+    -1.142,
+    6.527,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 43,
+   "pos": [
+    -1.16,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 44,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 44,
+   "pos": [
+    -1.2,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 45,
+   "pos": [
+    -1.4,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 77,
+   "pos": [
+    -1.208,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 78,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 78,
+   "pos": [
+    -1.149,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 79,
+   "pos": [
+    -1.143,
+    6.531,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 80,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 80,
+   "pos": [
+    -1.16,
+    6.584,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 81,
+   "pos": [
+    -1.177,
+    6.613,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 83,
+   "pos": [
+    -1.199,
+    6.64,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 584,
+   "pos": [
+    -1.4,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp2",
+   "at": 793,
+   "pos": [
+    -1.579,
+    6.66,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 896,
+   "pos": [
+    -1.554,
+    6.677,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 910,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp2",
+   "at": 920,
+   "pos": [
+    -1.522,
+    6.694,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 922,
+   "pos": [
+    -1.423,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 923,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 923,
+   "pos": [
+    -1.143,
+    6.533,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 924,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 924,
+   "pos": [
+    -1.177,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 926,
+   "pos": [
+    -1.209,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 928,
+   "pos": [
+    -1.4,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 937,
+   "pos": [
+    -1.216,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 953,
+   "pos": [
+    -1.177,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 954,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 955,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 955,
+   "pos": [
+    -1.183,
+    6.622,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 956,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 956,
+   "pos": [
+    -1.38,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 957,
+   "pos": [
+    -1.459,
+    6.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 958,
+   "pos": [
+    -1.49,
+    6.706,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 961,
+   "pos": [
+    -1.519,
+    6.695,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1039,
+   "pos": [
+    -1.491,
+    6.706,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1042,
+   "pos": [
+    -1.444,
+    6.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1044,
+   "pos": [
+    -1.392,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1046,
+   "pos": [
+    -1.336,
+    6.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1048,
+   "pos": [
+    -1.293,
+    6.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1051,
+   "pos": [
+    -1.264,
+    6.688,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1080,
+   "pos": [
+    -1.238,
+    6.672,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1148,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 1148,
+   "pos": [
+    -1.209,
+    6.65,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1163,
+   "pos": [
+    -1.188,
+    6.628,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1180,
+   "pos": [
+    198.549,
+    3.764,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1191,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 1191,
+   "pos": [
+    198.557,
+    3.731,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1195,
+   "pos": [
+    198.56,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1232,
+   "pos": [
+    198.557,
+    3.732,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1462,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 1462,
+   "pos": [
+    -1.153,
+    6.569,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1533,
+   "pos": [
+    -1.144,
+    6.537,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1534,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 1539,
+   "pos": [
+    -1.14,
+    6.507,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp2",
+   "at": 1762,
+   "pos": [
+    -1.517,
+    6.696,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1841,
+   "pos": [
+    -1.489,
+    6.707,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1876,
+   "pos": [
+    -1.45,
+    6.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1878,
+   "pos": [
+    -1.411,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1880,
+   "pos": [
+    -1.361,
+    6.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1882,
+   "pos": [
+    -1.317,
+    6.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1884,
+   "pos": [
+    -1.286,
+    6.698,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1892,
+   "pos": [
+    -1.258,
+    6.684,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1922,
+   "pos": [
+    -1.232,
+    6.668,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 1953,
+   "pos": [
+    -1.258,
+    6.684,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 2040,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 2040,
+   "pos": [
+    -1.149,
+    6.556,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp2",
+   "at": 2091,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp2",
+   "at": 2104,
+   "pos": [
+    -1.16,
+    6.584,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 0,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 0,
+   "pos": [
+    -2.026,
+    6.663,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 9,
+   "pos": [
+    -2.002,
+    6.643,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 21,
+   "pos": [
+    -1.981,
+    6.619,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 36,
+   "pos": [
+    -1.963,
+    6.59,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 39,
+   "pos": [
+    -1.949,
+    6.558,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 41,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 41,
+   "pos": [
+    -1.941,
+    6.516,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 45,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 45,
+   "pos": [
+    -1.98,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 47,
+   "pos": [
+    -2.2,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 76,
+   "pos": [
+    -2.009,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 77,
+   "pos": [
+    -1.967,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 78,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 79,
+   "pos": [
+    -1.941,
+    6.52,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 80,
+   "pos": [
+    -1.95,
+    6.56,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 81,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 82,
+   "pos": [
+    -1.971,
+    6.605,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 85,
+   "pos": [
+    -1.99,
+    6.629,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 584,
+   "pos": [
+    -2.2,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 793,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp4",
+   "at": 793,
+   "pos": [
+    -2.353,
+    6.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 889,
+   "pos": [
+    -2.326,
+    6.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 914,
+   "pos": [
+    -2.296,
+    6.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 918,
+   "pos": [
+    -2.253,
+    6.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 919,
+   "pos": [
+    -2.22,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 920,
+   "pos": [
+    -2.163,
+    6.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 921,
+   "pos": [
+    -2.068,
+    6.689,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 922,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 922,
+   "pos": [
+    -1.97,
+    6.603,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 923,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 923,
+   "pos": [
+    -1.94,
+    6.508,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 927,
+   "pos": [
+    -1.972,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 929,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 953,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 954,
+   "pos": [
+    -1.942,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 955,
+   "pos": [
+    -1.945,
+    6.543,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 956,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 956,
+   "pos": [
+    -1.993,
+    6.634,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 957,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 957,
+   "pos": [
+    -2.087,
+    6.698,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 958,
+   "pos": [
+    -2.166,
+    6.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 959,
+   "pos": [
+    -2.216,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 960,
+   "pos": [
+    -2.247,
+    6.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 962,
+   "pos": [
+    -2.279,
+    6.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 970,
+   "pos": [
+    -2.308,
+    6.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1014,
+   "pos": [
+    -2.277,
+    6.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1039,
+   "pos": [
+    -2.24,
+    6.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1041,
+   "pos": [
+    -2.208,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1043,
+   "pos": [
+    -2.159,
+    6.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1045,
+   "pos": [
+    -2.106,
+    6.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1047,
+   "pos": [
+    -2.064,
+    6.687,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1050,
+   "pos": [
+    -2.032,
+    6.668,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1076,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 1084,
+   "pos": [
+    -2.008,
+    6.649,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1098,
+   "pos": [
+    -2.042,
+    6.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1144,
+   "pos": [
+    -2.014,
+    6.653,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1149,
+   "pos": [
+    -1.991,
+    6.631,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1462,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 1462,
+   "pos": [
+    -1.946,
+    6.545,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1536,
+   "pos": [
+    -1.941,
+    6.514,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp4",
+   "at": 1762,
+   "pos": [
+    -2.277,
+    6.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1831,
+   "pos": [
+    -2.247,
+    6.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1875,
+   "pos": [
+    -2.213,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1877,
+   "pos": [
+    -2.183,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1879,
+   "pos": [
+    -2.141,
+    6.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1881,
+   "pos": [
+    -2.1,
+    6.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1883,
+   "pos": [
+    -2.07,
+    6.691,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1887,
+   "pos": [
+    -2.043,
+    6.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 1920,
+   "pos": [
+    -2.018,
+    6.657,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp4",
+   "at": 2040,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp4",
+   "at": 2040,
+   "pos": [
+    -1.944,
+    6.539,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 0,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 0,
+   "pos": [
+    1.964,
+    6.593,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 29,
+   "pos": [
+    1.981,
+    6.618,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 37,
+   "pos": [
+    1.96,
+    6.585,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 39,
+   "pos": [
+    1.948,
+    6.553,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 40,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 41,
+   "pos": [
+    1.94,
+    6.512,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 48,
+   "pos": [
+    1.97,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 50,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 77,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 79,
+   "pos": [
+    1.941,
+    6.523,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 80,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 80,
+   "pos": [
+    1.96,
+    6.585,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 81,
+   "pos": [
+    1.999,
+    6.64,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 82,
+   "pos": [
+    2.045,
+    6.677,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 83,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 83,
+   "pos": [
+    2.084,
+    6.697,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 85,
+   "pos": [
+    2.13,
+    6.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 96,
+   "pos": [
+    2.16,
+    6.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 120,
+   "pos": [
+    2.19,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp7",
+   "at": 584,
+   "pos": [
+    2.2,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 793,
+   "pos": [
+    1.969,
+    6.602,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 919,
+   "pos": [
+    1.955,
+    6.572,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 922,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 922,
+   "pos": [
+    1.942,
+    6.524,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 928,
+   "pos": [
+    1.963,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 956,
+   "pos": [
+    1.944,
+    6.54,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 958,
+   "pos": [
+    1.957,
+    6.579,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 959,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 961,
+   "pos": [
+    1.977,
+    6.613,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 967,
+   "pos": [
+    1.998,
+    6.638,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1045,
+   "pos": [
+    2.02,
+    6.659,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1048,
+   "pos": [
+    2.047,
+    6.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1049,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 1060,
+   "pos": [
+    2.074,
+    6.693,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1085,
+   "pos": [
+    2.102,
+    6.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1098,
+   "pos": [
+    2.209,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1148,
+   "pos": [
+    2.24,
+    6.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1176,
+   "pos": [
+    2.27,
+    6.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "exp7",
+   "at": 1330,
+   "pos": [
+    302.4,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1425,
+   "pos": [
+    302.188,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1427,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 1427,
+   "pos": [
+    302.145,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1462,
+   "pos": [
+    1.946,
+    6.547,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1536,
+   "pos": [
+    1.941,
+    6.516,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 1762,
+   "pos": [
+    1.989,
+    6.628,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1877,
+   "pos": [
+    2.017,
+    6.656,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1879,
+   "pos": [
+    2.042,
+    6.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1880,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 1881,
+   "pos": [
+    2.081,
+    6.696,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1883,
+   "pos": [
+    2.126,
+    6.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1885,
+   "pos": [
+    2.164,
+    6.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1889,
+   "pos": [
+    2.195,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1907,
+   "pos": [
+    2.225,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1947,
+   "pos": [
+    2.192,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 1955,
+   "pos": [
+    2.162,
+    6.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp7",
+   "at": 2040,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp7",
+   "at": 2040,
+   "pos": [
+    1.947,
+    6.551,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 0,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 0,
+   "pos": [
+    2.756,
+    6.576,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 39,
+   "pos": [
+    2.744,
+    6.54,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 40,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 41,
+   "pos": [
+    2.74,
+    6.509,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 51,
+   "pos": [
+    2.772,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 53,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 77,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 78,
+   "pos": [
+    2.741,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 80,
+   "pos": [
+    2.75,
+    6.561,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 81,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 81,
+   "pos": [
+    2.771,
+    6.604,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 82,
+   "pos": [
+    2.799,
+    6.64,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 83,
+   "pos": [
+    2.828,
+    6.665,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 85,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 85,
+   "pos": [
+    2.87,
+    6.69,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 95,
+   "pos": [
+    2.898,
+    6.702,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 584,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 584,
+   "pos": [
+    3.0,
+    6.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 793,
+   "pos": [
+    2.765,
+    6.593,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 919,
+   "pos": [
+    2.751,
+    6.563,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 922,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 922,
+   "pos": [
+    2.741,
+    6.52,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 957,
+   "pos": [
+    2.747,
+    6.551,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 959,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 959,
+   "pos": [
+    2.758,
+    6.581,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 962,
+   "pos": [
+    2.774,
+    6.609,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 971,
+   "pos": [
+    2.793,
+    6.633,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1048,
+   "pos": [
+    2.817,
+    6.656,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1069,
+   "pos": [
+    2.841,
+    6.674,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1086,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 1098,
+   "pos": [
+    2.974,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1173,
+   "pos": [
+    3.004,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1180,
+   "pos": [
+    198.487,
+    2.753,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1184,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp10",
+   "at": 1190,
+   "pos": [
+    198.509,
+    2.731,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1193,
+   "pos": [
+    198.53,
+    2.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1196,
+   "pos": [
+    198.546,
+    2.672,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1200,
+   "pos": [
+    198.555,
+    2.641,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1202,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "exp10",
+   "at": 1231,
+   "pos": [
+    198.544,
+    2.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1232,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "exp10",
+   "at": 1462,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 1462,
+   "pos": [
+    2.743,
+    6.534,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1539,
+   "pos": [
+    2.74,
+    6.504,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 1762,
+   "pos": [
+    2.78,
+    6.617,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1877,
+   "pos": [
+    2.802,
+    6.642,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1880,
+   "pos": [
+    2.836,
+    6.671,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1882,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 1882,
+   "pos": [
+    2.873,
+    6.692,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1884,
+   "pos": [
+    2.911,
+    6.707,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1886,
+   "pos": [
+    2.941,
+    6.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1898,
+   "pos": [
+    2.972,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1916,
+   "pos": [
+    3.003,
+    6.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1943,
+   "pos": [
+    2.971,
+    6.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1949,
+   "pos": [
+    2.941,
+    6.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 1982,
+   "pos": [
+    2.911,
+    6.707,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp10",
+   "at": 2040,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "exp10",
+   "at": 2040,
+   "pos": [
+    2.744,
+    6.536,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 0,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 0,
+   "pos": [
+    -1.348,
+    5.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 8,
+   "pos": [
+    -1.318,
+    5.709,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 17,
+   "pos": [
+    -1.288,
+    5.698,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 27,
+   "pos": [
+    -1.258,
+    5.684,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 40,
+   "pos": [
+    -1.228,
+    5.665,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 42,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 43,
+   "pos": [
+    -1.188,
+    5.627,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 44,
+   "pos": [
+    -1.164,
+    5.593,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 45,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 45,
+   "pos": [
+    -1.142,
+    5.528,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 46,
+   "pos": [
+    -1.155,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 47,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 47,
+   "pos": [
+    -1.4,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 76,
+   "pos": [
+    -1.171,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 77,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 77,
+   "pos": [
+    -1.143,
+    5.535,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 78,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 78,
+   "pos": [
+    -1.173,
+    5.607,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 79,
+   "pos": [
+    -1.197,
+    5.637,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 81,
+   "pos": [
+    -1.223,
+    5.661,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 584,
+   "pos": [
+    -1.4,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 793,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach1",
+   "at": 793,
+   "pos": [
+    -1.555,
+    5.676,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 894,
+   "pos": [
+    -1.529,
+    5.691,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 918,
+   "pos": [
+    -1.498,
+    5.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 921,
+   "pos": [
+    -1.447,
+    5.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 922,
+   "pos": [
+    -1.407,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 923,
+   "pos": [
+    -1.341,
+    5.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 924,
+   "pos": [
+    -1.25,
+    5.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 925,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 925,
+   "pos": [
+    -1.175,
+    5.61,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 926,
+   "pos": [
+    -1.145,
+    5.543,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 927,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 927,
+   "pos": [
+    -1.14,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 952,
+   "pos": [
+    -1.147,
+    5.551,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 953,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 953,
+   "pos": [
+    -1.18,
+    5.617,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 954,
+   "pos": [
+    -1.25,
+    5.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 955,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 955,
+   "pos": [
+    -1.331,
+    5.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 956,
+   "pos": [
+    -1.392,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 957,
+   "pos": [
+    -1.432,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 959,
+   "pos": [
+    -1.475,
+    5.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 963,
+   "pos": [
+    -1.506,
+    5.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1039,
+   "pos": [
+    -1.474,
+    5.711,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1042,
+   "pos": [
+    -1.434,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1044,
+   "pos": [
+    -1.394,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1046,
+   "pos": [
+    -1.351,
+    5.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1048,
+   "pos": [
+    -1.316,
+    5.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1056,
+   "pos": [
+    -1.287,
+    5.698,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1091,
+   "pos": [
+    -1.259,
+    5.685,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1148,
+   "pos": [
+    -1.231,
+    5.667,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1155,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 1330,
+   "pos": [
+    297.793,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1422,
+   "pos": [
+    297.825,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1462,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 1462,
+   "pos": [
+    -1.219,
+    5.658,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1535,
+   "pos": [
+    -1.195,
+    5.635,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1544,
+   "pos": [
+    -1.174,
+    5.609,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach1",
+   "at": 1762,
+   "pos": [
+    -1.498,
+    5.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1850,
+   "pos": [
+    -1.469,
+    5.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1877,
+   "pos": [
+    -1.427,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1879,
+   "pos": [
+    -1.389,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1881,
+   "pos": [
+    -1.348,
+    5.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1883,
+   "pos": [
+    -1.314,
+    5.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1886,
+   "pos": [
+    -1.285,
+    5.697,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1912,
+   "pos": [
+    -1.257,
+    5.684,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 2040,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach1",
+   "at": 2040,
+   "pos": [
+    -1.202,
+    5.643,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 0,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 0,
+   "pos": [
+    -2.078,
+    5.694,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 10,
+   "pos": [
+    -2.051,
+    5.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 22,
+   "pos": [
+    -2.025,
+    5.663,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 30,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 37,
+   "pos": [
+    -2.002,
+    5.642,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 41,
+   "pos": [
+    -1.977,
+    5.612,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 43,
+   "pos": [
+    -1.956,
+    5.577,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 45,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 45,
+   "pos": [
+    -1.94,
+    5.513,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 48,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 48,
+   "pos": [
+    -1.982,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 49,
+   "pos": [
+    -2.013,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 50,
+   "pos": [
+    -2.2,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 75,
+   "pos": [
+    -1.984,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 76,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 76,
+   "pos": [
+    -1.947,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 78,
+   "pos": [
+    -1.953,
+    5.57,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 79,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 79,
+   "pos": [
+    -1.97,
+    5.602,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 81,
+   "pos": [
+    -1.995,
+    5.635,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 86,
+   "pos": [
+    -2.018,
+    5.657,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 584,
+   "pos": [
+    -2.2,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 793,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach4",
+   "at": 793,
+   "pos": [
+    -2.33,
+    5.691,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 889,
+   "pos": [
+    -2.301,
+    5.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 915,
+   "pos": [
+    -2.269,
+    5.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 918,
+   "pos": [
+    -2.235,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 920,
+   "pos": [
+    -2.18,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 921,
+   "pos": [
+    -2.134,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 922,
+   "pos": [
+    -2.076,
+    5.693,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 923,
+   "pos": [
+    -2.016,
+    5.655,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 924,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 924,
+   "pos": [
+    -1.971,
+    5.605,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 925,
+   "pos": [
+    -1.949,
+    5.558,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 926,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 926,
+   "pos": [
+    -1.941,
+    5.523,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 953,
+   "pos": [
+    -1.952,
+    5.566,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 954,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 954,
+   "pos": [
+    -1.977,
+    5.614,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 955,
+   "pos": [
+    -2.023,
+    5.661,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 956,
+   "view": "front",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 956,
+   "pos": [
+    -2.081,
+    5.696,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 957,
+   "pos": [
+    -2.136,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 958,
+   "pos": [
+    -2.179,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 959,
+   "pos": [
+    -2.211,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 961,
+   "pos": [
+    -2.251,
+    5.716,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 965,
+   "pos": [
+    -2.284,
+    5.708,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1018,
+   "pos": [
+    -2.254,
+    5.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1040,
+   "pos": [
+    -2.221,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1042,
+   "pos": [
+    -2.188,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1044,
+   "pos": [
+    -2.147,
+    5.715,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1046,
+   "pos": [
+    -2.107,
+    5.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1048,
+   "pos": [
+    -2.077,
+    5.694,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1060,
+   "pos": [
+    -2.05,
+    5.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1146,
+   "pos": [
+    -2.023,
+    5.661,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1149,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 1153,
+   "pos": [
+    -2.0,
+    5.64,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 1330,
+   "pos": [
+    297.817,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1422,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 1423,
+   "pos": [
+    297.85,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1454,
+   "pos": [
+    297.858,
+    3.729,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1462,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 1462,
+   "pos": [
+    -1.983,
+    5.621,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1537,
+   "pos": [
+    -1.965,
+    5.595,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1553,
+   "pos": [
+    -1.953,
+    5.567,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1762,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach4",
+   "at": 1762,
+   "pos": [
+    -2.262,
+    5.714,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1841,
+   "pos": [
+    -2.232,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1876,
+   "pos": [
+    -2.2,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1878,
+   "pos": [
+    -2.17,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1880,
+   "pos": [
+    -2.133,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1882,
+   "pos": [
+    -2.1,
+    5.703,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1885,
+   "pos": [
+    -2.069,
+    5.69,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 1908,
+   "pos": [
+    -2.043,
+    5.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach4",
+   "at": 2040,
+   "view": "34",
+   "dir": -1
+  },
+  {
+   "who": "teach4",
+   "at": 2040,
+   "pos": [
+    -1.975,
+    5.61,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 0,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 0,
+   "pos": [
+    1.222,
+    5.66,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 16,
+   "pos": [
+    1.248,
+    5.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 20,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 28,
+   "pos": [
+    1.275,
+    5.693,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 38,
+   "pos": [
+    1.236,
+    5.671,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 40,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 40,
+   "pos": [
+    1.203,
+    5.643,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 42,
+   "pos": [
+    1.167,
+    5.598,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 43,
+   "pos": [
+    1.153,
+    5.569,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 44,
+   "pos": [
+    1.144,
+    5.538,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 45,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 46,
+   "pos": [
+    1.141,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 52,
+   "pos": [
+    1.172,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 54,
+   "view": "back",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 75,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 77,
+   "pos": [
+    1.141,
+    5.517,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 78,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 78,
+   "pos": [
+    1.161,
+    5.587,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 79,
+   "pos": [
+    1.212,
+    5.652,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 80,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 80,
+   "pos": [
+    1.272,
+    5.691,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 81,
+   "pos": [
+    1.321,
+    5.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 82,
+   "pos": [
+    1.356,
+    5.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 84,
+   "pos": [
+    1.394,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 99,
+   "pos": [
+    1.424,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach6",
+   "at": 584,
+   "pos": [
+    1.4,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 793,
+   "pos": [
+    1.192,
+    5.632,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 922,
+   "pos": [
+    1.167,
+    5.598,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 924,
+   "pos": [
+    1.151,
+    5.564,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 926,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 926,
+   "pos": [
+    1.141,
+    5.52,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 953,
+   "pos": [
+    1.148,
+    5.555,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 955,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 955,
+   "pos": [
+    1.167,
+    5.598,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 957,
+   "pos": [
+    1.186,
+    5.625,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 961,
+   "pos": [
+    1.21,
+    5.65,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1041,
+   "pos": [
+    1.236,
+    5.671,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1044,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1044,
+   "pos": [
+    1.263,
+    5.687,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1047,
+   "pos": [
+    1.302,
+    5.704,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1050,
+   "pos": [
+    1.332,
+    5.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1074,
+   "pos": [
+    1.362,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1098,
+   "pos": [
+    1.437,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1147,
+   "pos": [
+    1.467,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1170,
+   "pos": [
+    1.496,
+    5.705,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach6",
+   "at": 1330,
+   "pos": [
+    301.1,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1427,
+   "pos": [
+    300.913,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1428,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1428,
+   "pos": [
+    300.849,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1431,
+   "pos": [
+    300.844,
+    3.738,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1462,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1462,
+   "pos": [
+    1.223,
+    5.661,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1540,
+   "pos": [
+    1.199,
+    5.639,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1575,
+   "pos": [
+    1.223,
+    5.661,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1583,
+   "pos": [
+    1.248,
+    5.678,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1586,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1591,
+   "pos": [
+    1.275,
+    5.693,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1762,
+   "pos": [
+    1.22,
+    5.659,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1876,
+   "pos": [
+    1.25,
+    5.68,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1877,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach6",
+   "at": 1879,
+   "pos": [
+    1.289,
+    5.699,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1881,
+   "pos": [
+    1.329,
+    5.712,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1883,
+   "pos": [
+    1.37,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1885,
+   "pos": [
+    1.403,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1894,
+   "pos": [
+    1.434,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1916,
+   "pos": [
+    1.464,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1946,
+   "pos": [
+    1.433,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 1957,
+   "pos": [
+    1.403,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach6",
+   "at": 2040,
+   "pos": [
+    1.243,
+    5.675,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 0,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 0,
+   "pos": [
+    1.996,
+    5.636,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 22,
+   "pos": [
+    2.018,
+    5.657,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 38,
+   "pos": [
+    1.996,
+    5.636,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 40,
+   "pos": [
+    1.974,
+    5.609,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 42,
+   "pos": [
+    1.954,
+    5.571,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 44,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 44,
+   "pos": [
+    1.942,
+    5.528,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 50,
+   "pos": [
+    1.954,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 78,
+   "pos": [
+    1.95,
+    5.56,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 79,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 79,
+   "pos": [
+    1.976,
+    5.611,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 80,
+   "pos": [
+    2.014,
+    5.654,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 81,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 81,
+   "pos": [
+    2.055,
+    5.682,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 82,
+   "pos": [
+    2.09,
+    5.699,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 84,
+   "pos": [
+    2.136,
+    5.713,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 92,
+   "pos": [
+    2.166,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 584,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach5",
+   "at": 584,
+   "pos": [
+    2.2,
+    5.5,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 793,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 793,
+   "pos": [
+    1.983,
+    5.621,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 921,
+   "pos": [
+    1.963,
+    5.591,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 924,
+   "pos": [
+    1.946,
+    5.549,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 925,
+   "view": "side",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 926,
+   "pos": [
+    1.941,
+    5.514,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 954,
+   "pos": [
+    1.95,
+    5.559,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 956,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 956,
+   "pos": [
+    1.964,
+    5.593,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 959,
+   "pos": [
+    1.986,
+    5.624,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 964,
+   "pos": [
+    2.006,
+    5.647,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1044,
+   "pos": [
+    2.037,
+    5.671,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1046,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 1047,
+   "pos": [
+    2.066,
+    5.688,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1052,
+   "pos": [
+    2.094,
+    5.701,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1083,
+   "pos": [
+    2.123,
+    5.71,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1098,
+   "pos": [
+    2.207,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1150,
+   "pos": [
+    2.238,
+    5.718,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1330,
+   "view": "back",
+   "dir": -1
+  },
+  {
+   "who": "teach5",
+   "at": 1330,
+   "pos": [
+    299.093,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1363,
+   "pos": [
+    299.124,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1425,
+   "view": "side",
+   "dir": -1
+  },
+  {
+   "who": "teach5",
+   "at": 1427,
+   "pos": [
+    299.156,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1431,
+   "pos": [
+    299.157,
+    3.732,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1451,
+   "pos": [
+    299.149,
+    3.762,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1462,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 1462,
+   "pos": [
+    1.985,
+    5.623,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1540,
+   "pos": [
+    1.967,
+    5.598,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1584,
+   "pos": [
+    1.985,
+    5.624,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1597,
+   "pos": [
+    2.007,
+    5.647,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1762,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 1877,
+   "pos": [
+    2.038,
+    5.672,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1879,
+   "view": "front",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 1880,
+   "pos": [
+    2.08,
+    5.695,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1882,
+   "pos": [
+    2.118,
+    5.709,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1884,
+   "pos": [
+    2.155,
+    5.717,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1887,
+   "pos": [
+    2.189,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1906,
+   "pos": [
+    2.22,
+    5.719,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 1948,
+   "pos": [
+    2.19,
+    5.72,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach5",
+   "at": 2040,
+   "view": "34",
+   "dir": 1
+  },
+  {
+   "who": "teach5",
+   "at": 2040,
+   "pos": [
+    1.993,
+    5.633,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
   },
   {
    "who": "actor",

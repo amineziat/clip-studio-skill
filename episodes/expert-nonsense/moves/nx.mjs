@@ -35,7 +35,10 @@ const lapF = (L, s) => [s * (L.W * .52), L.bot + 6];
 function out(view, b, ch, extra = {}) {
   const P = { view: view === 'q' ? '34' : view === 'b' ? 'back' : view === 's' ? 'side' : 'front', dir: 1, x: b.x || 0, y: b.y || 0, rot: b.rot || 0, head: b.head || 0,
     shrug: b.shrug || 0, feet: b.feet, hands: b.hands.map(h => h && { lx: h[0], ly: h[1], bow: h[2] ?? .55, over: !!h.over, behind: !!h.behind }), ...extra };
-  if (b.held) P.held = b.held; if (b.legW) P.legW = b.legW; if (b.farArmFront) P.farArmFront = true; if (b.legsBehind) P.legsBehind = true; return P;
+  // a hand raised into the head's circle (side, 3/4, front alike) would vanish under the big head: it is drawn over it (Rick: the fist in front of the face)
+  { const L = LM(ch), cx = view === 's' ? 30 : view === 'q' ? 16 : 0; P.hands.forEach(h => { if (h && !h.behind && h.ly < L.chin + 10 && Math.hypot(h.lx - cx, h.ly - L.hy) < L.hr * 1.15) h.over = true; }); }
+  if (b.held) P.held = b.held.map(e => e.hand != null && P.hands[e.hand] && P.hands[e.hand].over ? { ...e, over: true } : e);
+  if (b.legW) P.legW = b.legW; if (b.farArmFront) P.farArmFront = true; if (b.legsBehind) P.legsBehind = true; return P;
 }
 const H = (x, y, bow = .55, o = {}) => Object.assign([x, y, bow], o);
 // legs: seated front = feet planted a little apart, shins down, thighs toward the lens (knees forward); seated side = thighs level forward, shins down
@@ -216,6 +219,9 @@ const STAND = {
   handout(f, ch, L, B, V, d) { const per = 26, ph = (f % per) / per, out = f < d - 14 ? sin(ph * PI) : 0, hands = [H(-40, L.chest + 40, .7, { over: true }), H(B.hands[1][0] + (L.shx + L.armL * .75 * out - B.hands[1][0]) * Math.min(1, f / 8), B.hands[1][1] + (L.chest + 60 * out - B.hands[1][1]) * Math.min(1, f / 8), .5, { over: true })];
     return { ...B, rot: 4 * out, y: 10 * out, head: 6 * out, hands, held: [{ hand: 0, obj: 'form' }] }; },
 };
+STAND.sfold = STAND.fold;
+// WALK (front or back view): a step every 6 f, body bobs on the passing step, arms swing opposite to the feet
+STAND.walk = (f, ch, L, B, V, d) => { const p = (f % 12) / 12, s = sin(2 * PI * p); return { ...B, y: -8 * Math.abs(sin(2 * PI * p)), rot: 2 * s, feet: [{ x: -36, lift: Math.max(0, s) * 46, kneeK: .35 }, { x: 34, lift: Math.max(0, -s) * 46, kneeK: .35 }], hands: [H(-L.W - 4, L.bot - 18 + 18 * s, .45), H(L.W + 4, L.bot - 18 - 18 * s, .45)] }; };
 // SIDE-VIEW STANDING MOVES (side or 3/4: chalk at the board, the push, the drop, the lean to the TV)
 const SIDE = {
   still(f, ch, L, B, V, d) { return { ...B, rot: tr([[0, 0], [2, -2, 8]], f), y: tr([[0, 0], [2, 4, 6], [8, 0, 10]], f) }; },
@@ -253,17 +259,20 @@ const SIDE = {
 };
 
 // ---------- build the styles the film uses (moves/nx_keys.mjs, written by build_film.py) ----------
+// key = <move>.<view>.<variation>.<frames>; view f|b|q|s, or 'a' (auto): the act's own view (film.json act view), so a seated person turns
+// front / 3/4 / side / back as the camera goes round the chair without the move restarting
+const VW = { front: 'f', back: 'b', '34': 'q', side: 's' };
 function make(key) {
-  const [mv, view = 'f', v = '0', d = '60'] = key.split('.'), V = VR(+v), dur = +d;
-  const seated = SEATED[mv] && !(mv in STAND && view === 'x'), side = view === 's' || view === 'q';
-  let fn, base;
-  if (SEATED[mv]) { fn = SEATED[mv]; base = (ch, L) => seatBase(ch, L, view); }
-  else if (side && SIDE[mv]) { fn = SIDE[mv]; base = (ch, L) => standBase(ch, L, 's'); }
-  else if (STAND[mv]) { fn = STAND[mv]; base = (ch, L) => standBase(ch, L, view === 'b' ? 'f' : view); }
-  else if (SIDE[mv]) { fn = SIDE[mv]; base = (ch, L) => standBase(ch, L, 's'); }
-  else throw new Error('nx.mjs: unknown move ' + mv);
-  const isSeat = !!SEATED[mv], sideDraw = !isSeat && (side && SIDE[mv] || (!STAND[mv] && SIDE[mv]));
+  const [mv, view0 = 'f', v = '0', d = '60'] = key.split('.'), V = VR(+v), dur = +d;
+  if (!SEATED[mv] && !STAND[mv] && !SIDE[mv]) throw new Error('nx.mjs: unknown move ' + mv);
+  const isSeat = !!SEATED[mv];
   return { key, name: key, pose: (t, ch) => {
+    const view = view0 === 'a' ? (VW[ch.vw] || 'f') : view0, side = view === 's' || view === 'q';
+    let fn, base, sideDraw = false;
+    if (isSeat) { fn = SEATED[mv]; base = (c, L) => seatBase(c, L, view); }
+    else if (side && SIDE[mv]) { fn = SIDE[mv]; base = (c, L) => standBase(c, L, 's'); sideDraw = true; }
+    else if (STAND[mv]) { fn = STAND[mv]; base = (c, L) => standBase(c, L, view === 'b' ? 'f' : view); }
+    else { fn = SIDE[mv]; base = (c, L) => standBase(c, L, 's'); sideDraw = true; }
     const f = Math.round(t * 30 * 100) / 100, L = LM(ch), B = base(ch, L), b = fn(Math.max(0, f), ch, L, B, V, dur);
     const vw = sideDraw ? (view === 'q' ? 'q' : 's') : view;
     if (isSeat) return seatOut(vw, b, ch);

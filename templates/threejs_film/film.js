@@ -278,6 +278,7 @@ window.held3dAll = f => {   // every generic held prop on frame f in plan metres
       anchors, fists: P.fists.map(x => ({ who: x.who, hand: x.hand, at: h3P(x.p), px: (project(x.p) || []).map(v => +v.toFixed(4)), r: +x.r.toFixed(4), far: x.far, gap: x.gap })) }); }
   return out;
 };
+window.cardSvg = (who, f) => { const c = R.cards[who]; if (!c) return null; const r = svgFor(c.entry, tweened(who, f)); return typeof r === 'string' ? r : JSON.stringify(Object.keys(r || {})); };   // debug: the card's SVG on frame f
 window.moveHand = (who, f, i = 1) => { const c = R.cards[who]; if (!c) return null; const st = tweened(who, f), h = moveHands(c.entry, st); if (!h) return null; const p = h.hands[i] || h.hands[0]; return { u: (p[0] - CARD.CX) * c.k, v: (CARD.GY - p[1]) * c.k, ang: h.ang, mirror: h.mirror }; };
 const NOPOP = fc => { const n = /^k:/.test(fc || '') ? fc.slice(2) : null; return !!(n && R.film.faces_ep && R.film.faces_ep[n] && R.film.faces_ep[n].nopop); };   // kit_patch: a blink face (faces_ep nopop) is not a face change: no head pop
 function tweened0(who, f) {
