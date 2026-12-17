@@ -1,0 +1,4625 @@
+{
+ "title": "The Expert Who Said Nothing (rough board)",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "end": 2110,
+ "tween": {
+  "frames": 6,
+  "ease": "out",
+  "face_frames": 0,
+  "ones": true
+ },
+ "auto_view": false,
+ "puppet_pkg": [
+  "cast",
+  "../../templates/vector2d_characters/code"
+ ],
+ "kit3d": {
+  "pbr": true,
+  "relief": true
+ },
+ "face_shadow": true,
+ "faces_ep": {
+  "wow": {
+   "eyes": "wideXL",
+   "brows": [
+    [
+     18,
+     -2,
+     9,
+     1.1
+    ],
+    [
+     20,
+     -2,
+     9,
+     1.1
+    ]
+   ],
+   "mouth": "gaspXL"
+  },
+  "adore": {
+   "eyes": "closed",
+   "brows": [
+    [
+     6,
+     -4,
+     5
+    ],
+    [
+     6,
+     -4,
+     5
+    ]
+   ],
+   "mouth": "smileSmall"
+  },
+  "sour": {
+   "eyes": "lidHalf",
+   "brows": [
+    [
+     -6,
+     6,
+     0,
+     1.15
+    ],
+    [
+     -5,
+     7,
+     0,
+     1.15
+    ]
+   ],
+   "mouth": "flatXL"
+  }
+ },
+ "costume_shade": {
+  "amount": 0.45,
+  "start": 0.35,
+  "cool": 0.15,
+  "smooth": 40,
+  "keep_drawn_light": true
+ },
+ "camera_idea": {
+  "name": "One take per room that flies and rests",
+  "why": "CB: fewer cuts; each place is one take",
+  "signature": "the chalkboard of nonsense: it opens the film, it fills, it closes the film behind the smug Researcher"
+ },
+ "cast": {
+  "actor": {
+   "puppet": "cast:nonsense/actor",
+   "height": 1.76,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "researcher": {
+   "puppet": "cast:nonsense/researcher",
+   "height": 1.74,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "complainer": {
+   "puppet": "cast:nonsense/complainer",
+   "height": 1.8,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "principal": {
+   "puppet": "cast:nonsense/principal",
+   "height": 1.66,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "yes_expert": {
+   "puppet": "cast:nonsense/yes_expert",
+   "height": 1.7,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "chef": {
+   "puppet": "cast:nonsense/chef",
+   "height": 1.82,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "viewer": {
+   "puppet": "cast:nonsense/viewer",
+   "height": 1.74,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "exp1": {
+   "puppet": "cast:nonsense/exp1",
+   "height": 1.78,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "exp2": {
+   "puppet": "cast:nonsense/exp2",
+   "height": 1.72,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "exp3": {
+   "puppet": "cast:nonsense/exp3",
+   "height": 1.75,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "exp4": {
+   "puppet": "cast:nonsense/exp4",
+   "height": 1.77,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "exp5": {
+   "puppet": "cast:nonsense/exp5",
+   "height": 1.74,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "exp6": {
+   "puppet": "cast:nonsense/exp6",
+   "height": 1.76,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "exp7": {
+   "puppet": "cast:nonsense/exp7",
+   "height": 1.8,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "exp8": {
+   "puppet": "cast:nonsense/exp8",
+   "height": 1.66,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "exp9": {
+   "puppet": "cast:nonsense/exp9",
+   "height": 1.79,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "exp10": {
+   "puppet": "cast:nonsense/exp10",
+   "height": 1.68,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "teach1": {
+   "puppet": "cast:nonsense/teach1",
+   "height": 1.74,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "teach2": {
+   "puppet": "cast:nonsense/teach2",
+   "height": 1.66,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "teach3": {
+   "puppet": "cast:nonsense/teach3",
+   "height": 1.7,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  },
+  "teach4": {
+   "puppet": "cast:nonsense/teach4",
+   "height": 1.76,
+   "heads_tall": 2.95,
+   "walk_speed": 1.0
+  },
+  "teach5": {
+   "puppet": "cast:nonsense/teach5",
+   "height": 1.68,
+   "heads_tall": 3.1,
+   "walk_speed": 1.0
+  },
+  "teach6": {
+   "puppet": "cast:nonsense/teach6",
+   "height": 1.78,
+   "heads_tall": 2.8,
+   "walk_speed": 1.0
+  }
+ },
+ "places": {
+  "hall": {
+   "set": "hotel",
+   "mode": "hall",
+   "light": "interior",
+   "backdrop": 7,
+   "kit3d": {
+    "pbr": true,
+    "relief": true
+   },
+   "light_over": {
+    "amb": "#d9bf9a",
+    "ai": 1.55,
+    "hor": "#3a2a20",
+    "tint": "#fff2e2",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {
+    "house": 0,
+    "doors": 0,
+    "board": 1,
+    "minutes": 0
+   },
+   "events": [
+    {
+     "f0": 1088,
+     "f1": 1104,
+     "obj": "house",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 1176,
+     "f1": 1179,
+     "obj": "house",
+     "from": 1,
+     "to": 0
+    },
+    {
+     "f0": 936,
+     "f1": 962,
+     "obj": "minutes",
+     "from": 0,
+     "to": 60
+    },
+    {
+     "f0": 1020,
+     "f1": 1052,
+     "obj": "board",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "f0": 1870,
+     "f1": 1890,
+     "obj": "house",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 2013,
+     "f1": 2017,
+     "obj": "tick",
+     "from": 0,
+     "to": 1
+    }
+   ]
+  },
+  "corridor": {
+   "set": "hotel",
+   "mode": "corridor",
+   "light": "interior",
+   "backdrop": 5,
+   "light_over": {
+    "amb": "#c8dcea",
+    "ai": 1.5,
+    "hor": "#2a3036",
+    "tint": "#f2f8ff",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {
+    "house": 0,
+    "doors": 0,
+    "board": 1,
+    "flicker": 1
+   },
+   "events": [
+    {
+     "f0": 703,
+     "f1": 722,
+     "obj": "doors",
+     "from": 0,
+     "to": 1
+    }
+   ]
+  },
+  "office": {
+   "set": "office",
+   "light": "golden",
+   "backdrop": 4,
+   "light_over": {
+    "amb": "#e8caa0",
+    "ai": 1.5,
+    "hor": "#5a4030",
+    "tint": "#fff0dc",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {},
+   "events": [
+    {
+     "f0": 250,
+     "f1": 282,
+     "obj": "circle",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 292,
+     "f1": 310,
+     "obj": "word",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 372,
+     "f1": 386,
+     "obj": "plate",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 400,
+     "f1": 436,
+     "obj": "resume",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "f0": 526,
+     "f1": 552,
+     "obj": "zero",
+     "from": 0,
+     "to": 1
+    }
+   ]
+  },
+  "taperoom": {
+   "set": "taperoom",
+   "light": "night",
+   "backdrop": 5,
+   "light_over": {
+    "amb": "#7a8ad0",
+    "ai": 1.6,
+    "hor": "#101830",
+    "tint": "#dfe8ff",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {},
+   "events": []
+  },
+  "classroom": {
+   "set": "classroom",
+   "light": "morning",
+   "backdrop": 6,
+   "light_over": {
+    "amb": "#dce6f0",
+    "ai": 1.6,
+    "hor": "#a8c0d8",
+    "tint": "#fffaf0",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {},
+   "events": []
+  },
+  "studio": {
+   "set": "studio",
+   "light": "interior",
+   "backdrop": 6,
+   "light_over": {
+    "amb": "#e8dcf0",
+    "ai": 1.1,
+    "hor": "#18141c",
+    "tint": "#ffffff",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {},
+   "events": []
+  },
+  "living": {
+   "set": "living",
+   "light": "night",
+   "backdrop": 4,
+   "light_over": {
+    "amb": "#8a8ac8",
+    "ai": 1.5,
+    "hor": "#101830",
+    "tint": "#ffe8d8",
+    "card_shade": {
+     "amount": 0,
+     "rim_amount": 0
+    }
+   },
+   "state": {},
+   "events": []
+  }
+ },
+ "props": {
+  "board": {
+   "pos": [
+    1.75,
+    12.65,
+    2.2
+   ],
+   "h": 1.45,
+   "kind": "the chalkboard of nonsense"
+  },
+  "podium": {
+   "pos": [
+    -1.15,
+    11.25,
+    1.0
+   ],
+   "h": 1.1,
+   "kind": "the podium, DR. FOX card"
+  },
+  "rows": {
+   "pos": [
+    0,
+    5.5,
+    0.9
+   ],
+   "h": 1.0,
+   "kind": "the rows of experts"
+  },
+  "hall_clock": {
+   "pos": [
+    0,
+    0.05,
+    3.25
+   ],
+   "h": 0.7,
+   "kind": "the hall clock over the doors"
+  },
+  "doors": {
+   "pos": [
+    0,
+    0,
+    1.2
+   ],
+   "h": 2.3,
+   "kind": "the double doors"
+  },
+  "door_sign": {
+   "pos": [
+    1.45,
+    -0.14,
+    1.65
+   ],
+   "h": 0.42,
+   "kind": "ROOM 1 LECTURE 8 PM"
+  },
+  "envelope": {
+   "pos": [
+    3.75,
+    12.35,
+    1.45
+   ],
+   "h": 0.2,
+   "kind": "the cash envelope"
+  },
+  "magazine": {
+   "pos": [
+    99.75,
+    2.45,
+    0.78
+   ],
+   "h": 0.3,
+   "kind": "GAME MATH, one thin magazine"
+  },
+  "office_board": {
+   "pos": [
+    102.95,
+    2.4,
+    1.55
+   ],
+   "h": 1.05,
+   "kind": "the coaching board"
+  },
+  "plate": {
+   "pos": [
+    100.25,
+    2.2,
+    0.8
+   ],
+   "h": 0.1,
+   "kind": "the DR. FOX name plate"
+  },
+  "resume": {
+   "pos": [
+    100.55,
+    2.25,
+    0.5
+   ],
+   "h": 0.8,
+   "kind": "the long resume"
+  },
+  "office_clock": {
+   "pos": [
+    100.9,
+    5.12,
+    2.25
+   ],
+   "h": 0.4,
+   "kind": "the office clock"
+  },
+  "tape_tv": {
+   "pos": [
+    199.93,
+    5.03,
+    1.24
+   ],
+   "h": 0.6,
+   "kind": "the TV playing the tape"
+  },
+  "recorder": {
+   "pos": [
+    201.15,
+    5.15,
+    1.1
+   ],
+   "h": 0.4,
+   "kind": "the reel-to-reel"
+  },
+  "class_tv": {
+   "pos": [
+    301.33,
+    6.13,
+    1.24
+   ],
+   "h": 0.6,
+   "kind": "the TV in the classroom"
+  },
+  "roast": {
+   "pos": [
+    400.45,
+    4.75,
+    1.1
+   ],
+   "h": 0.3,
+   "kind": "the golden roast"
+  },
+  "onair": {
+   "pos": [
+    402.2,
+    5.17,
+    2.9
+   ],
+   "h": 0.24,
+   "kind": "ON AIR"
+  },
+  "living_tv": {
+   "pos": [
+    500.42,
+    3.6,
+    1.3
+   ],
+   "h": 0.6,
+   "kind": "the TV with the roast"
+  },
+  "fork": {
+   "pos": [
+    500.2,
+    3.25,
+    1.25
+   ],
+   "h": 0.2,
+   "kind": "the empty fork"
+  },
+  "form": {
+   "pos": [
+    1.55,
+    7.2,
+    0.78
+   ],
+   "h": 0.3,
+   "kind": "the survey form"
+  }
+ },
+ "takes": [
+  {
+   "id": "t1_hook",
+   "place": "hall",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.9,
+      7.94,
+      1.25
+     ],
+     "aim": [
+      1.08,
+      12.06,
+      1.7
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "board",
+      "researcher",
+      "envelope"
+     ],
+     "hold": 0.9,
+     "purpose": "FRAME 0: the actor in the spot, arms wide, the board of nonsense, the Researcher in the wings with the envelope"
+    },
+    {
+     "at": [
+      "experts"
+     ],
+     "pos": [
+      -1.19,
+      3.69,
+      2.6
+     ],
+     "aim": [
+      0.1,
+      10.56,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "rows",
+     "framing": "W",
+     "shows": [
+      "rows",
+      "actor"
+     ],
+     "hold": 0.25,
+     "travel": 1.0,
+     "creep": 0.0008,
+     "purpose": "rise back over the rows of experts"
+    },
+    {
+     "at": [
+      "nonsense"
+     ],
+     "pos": [
+      1.63,
+      9.47,
+      2.35
+     ],
+     "aim": [
+      1.75,
+      12.65,
+      2.2
+     ],
+     "lens": 26,
+     "subject": "board",
+     "framing": "O",
+     "shows": [
+      "board"
+     ],
+     "hold": 1.0,
+     "travel": 0.7,
+     "purpose": "CLOSE on the board on 'nonsense'"
+    }
+   ]
+  },
+  {
+   "id": "t2_office",
+   "place": "office",
+   "stations": [
+    {
+     "at": [
+      "actor",
+      2
+     ],
+     "pos": [
+      98.55,
+      0.8,
+      1.5
+     ],
+     "aim": [
+      99.8,
+      2.5,
+      0.95
+     ],
+     "lens": 24,
+     "subject": "magazine",
+     "framing": "W",
+     "shows": [
+      "magazine",
+      "actor",
+      "researcher"
+     ],
+     "hold": 0.5,
+     "purpose": "the one thin magazine lands on the desk"
+    },
+    {
+     "at": [
+      "math"
+     ],
+     "pos": [
+      97.72,
+      0.49,
+      1.25
+     ],
+     "aim": [
+      100.31,
+      2.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "researcher",
+      "magazine"
+     ],
+     "hold": 0.6,
+     "travel": 0.7
+    },
+    {
+     "at": [
+      "coaches"
+     ],
+     "pos": [
+      100.07,
+      0.5,
+      1.2
+     ],
+     "aim": [
+      102.6,
+      2.6,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "researcher",
+     "framing": "W",
+     "shows": [
+      "researcher",
+      "actor",
+      "office_board"
+     ],
+     "hold": 0.6,
+     "travel": 1.0
+    },
+    {
+     "at": [
+      "contradict"
+     ],
+     "pos": [
+      99.55,
+      0.85,
+      1.45
+     ],
+     "aim": [
+      102.1,
+      2.65,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "office_board"
+     ],
+     "hold": 0.6,
+     "travel": 0.6
+    },
+    {
+     "at": [
+      "name"
+     ],
+     "pos": [
+      100.55,
+      0.7,
+      1.5
+     ],
+     "aim": [
+      100.43,
+      2.42,
+      0.9
+     ],
+     "lens": 26,
+     "subject": "plate",
+     "framing": "W",
+     "shows": [
+      "plate",
+      "resume",
+      "actor"
+     ],
+     "hold": 0.5,
+     "travel": 0.7
+    },
+    {
+     "at": [
+      "impressive"
+     ],
+     "pos": [
+      98.08,
+      0.75,
+      1.15
+     ],
+     "aim": [
+      99.7,
+      2.72,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "resume",
+     "framing": "W",
+     "shows": [
+      "resume",
+      "actor",
+      "researcher"
+     ],
+     "hold": 0.5,
+     "travel": 0.6
+    },
+    {
+     "at": [
+      "hour"
+     ],
+     "pos": [
+      100.65,
+      1.5,
+      1.6
+     ],
+     "aim": [
+      102.95,
+      3.05,
+      1.85
+     ],
+     "lens": 24,
+     "subject": "office_clock",
+     "framing": "W",
+     "shows": [
+      "office_clock",
+      "office_board",
+      "researcher"
+     ],
+     "hold": 1.0,
+     "travel": 0.9
+    }
+   ]
+  },
+  {
+   "id": "t3_corridor",
+   "place": "corridor",
+   "stations": [
+    {
+     "at": [
+      "stares"
+     ],
+     "pos": [
+      2.7,
+      -3.45,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      -0.75,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "researcher",
+      "doors",
+      "door_sign"
+     ],
+     "hold": 0.6
+    },
+    {
+     "at": [
+      "catch"
+     ],
+     "pos": [
+      2.31,
+      -2.89,
+      1.25
+     ],
+     "aim": [
+      -0.38,
+      -1.18,
+      1.4
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "researcher"
+     ],
+     "hold": 0.7,
+     "travel": 0.6
+    },
+    {
+     "at": [
+      "sends"
+     ],
+     "pos": [
+      0.26,
+      -3.72,
+      1.25
+     ],
+     "aim": [
+      -0.69,
+      -0.09,
+      1.35
+     ],
+     "lens": 24,
+     "subject": "doors",
+     "framing": "W",
+     "shows": [
+      "doors",
+      "actor",
+      "researcher"
+     ],
+     "hold": 0.3,
+     "travel": 0.6,
+     "creep": 0.0015
+    },
+    {
+     "at": [
+      "mind"
+     ],
+     "pos": [
+      0.15,
+      1.2,
+      2.15
+     ],
+     "aim": [
+      0.7,
+      8.49,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "rows",
+     "framing": "W",
+     "shows": [
+      "rows",
+      "actor"
+     ],
+     "hold": 0.5,
+     "travel": 1.1,
+     "lead": 8,
+     "via": [
+      [
+       0.15,
+       -0.6,
+       1.7
+      ]
+     ],
+     "creep": 0.0015,
+     "purpose": "through the doors into the hall"
+    }
+   ]
+  },
+  {
+   "id": "t4_lecture",
+   "place": "hall",
+   "stations": [
+    {
+     "at": [
+      "confusing"
+     ],
+     "pos": [
+      -4.9,
+      10.2,
+      1.7
+     ],
+     "aim": [
+      -0.6,
+      6.3,
+      0.95
+     ],
+     "lens": 24,
+     "subject": "exp4",
+     "framing": "W",
+     "shows": [
+      "rows",
+      "exp4",
+      "exp1"
+     ],
+     "hold": 0.5
+    },
+    {
+     "at": [
+      "walks"
+     ],
+     "pos": [
+      -4.7,
+      9.92,
+      1.35
+     ],
+     "aim": [
+      0.4,
+      11.65,
+      1.4
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "board"
+     ],
+     "hold": 0.4,
+     "travel": 1.5
+    },
+    {
+     "at": [
+      "jokes"
+     ],
+     "pos": [
+      -3.7,
+      9.7,
+      1.4
+     ],
+     "aim": [
+      -1.54,
+      5.39,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "exp4",
+     "framing": "W",
+     "shows": [
+      "exp4",
+      "exp1",
+      "exp3",
+      "rows",
+      "hall_clock"
+     ],
+     "hold": 0.3,
+     "travel": 1.5
+    },
+    {
+     "at": [
+      "60"
+     ],
+     "pos": [
+      -0.2,
+      5.27,
+      3.25
+     ],
+     "aim": [
+      0.4,
+      0.09,
+      3.25
+     ],
+     "lens": 40,
+     "subject": "hall_clock",
+     "framing": "O",
+     "shows": [
+      "hall_clock"
+     ],
+     "hold": 0.5,
+     "travel": 1.0
+    },
+    {
+     "at": [
+      "questions"
+     ],
+     "pos": [
+      -4.99,
+      12.56,
+      2.25
+     ],
+     "aim": [
+      0.73,
+      5.82,
+      0.95
+     ],
+     "lens": 24,
+     "subject": "rows",
+     "framing": "W",
+     "shows": [
+      "rows",
+      "actor"
+     ],
+     "hold": 0.6,
+     "travel": 1.0,
+     "creep": 0.0015
+    },
+    {
+     "at": [
+      "answer"
+     ],
+     "pos": [
+      -3.21,
+      10.43,
+      2.0
+     ],
+     "aim": [
+      1.69,
+      11.95,
+      1.9
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "board"
+     ],
+     "hold": 0.4,
+     "travel": 0.8
+    },
+    {
+     "at": [
+      "nonsense",
+      2
+     ],
+     "pos": [
+      0.45,
+      9.45,
+      2.0
+     ],
+     "aim": [
+      1.5,
+      12.6,
+      2.1
+     ],
+     "lens": 24,
+     "subject": "board",
+     "framing": "O",
+     "shows": [
+      "board",
+      "actor"
+     ],
+     "hold": 0.6,
+     "travel": 0.6
+    }
+   ]
+  },
+  {
+   "id": "t4b_applause",
+   "place": "hall",
+   "stations": [
+    {
+     "at": [
+      "every",
+      2
+     ],
+     "pos": [
+      0.4,
+      12.7,
+      2.05
+     ],
+     "aim": [
+      -0.6,
+      4.63,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rows",
+     "framing": "W",
+     "shows": [
+      "rows"
+     ],
+     "hold": 0.6,
+     "creep": 0.0008,
+     "purpose": "the house lights come up: every expert stands and applauds"
+    },
+    {
+     "at": [
+      "think"
+     ],
+     "pos": [
+      2.95,
+      9.66,
+      1.3
+     ],
+     "aim": [
+      2.6,
+      7.52,
+      1.15
+     ],
+     "lens": 26,
+     "subject": "exp9",
+     "framing": "M",
+     "shows": [
+      "exp9"
+     ],
+     "hold": 0.4,
+     "travel": 0.8
+    }
+   ]
+  },
+  {
+   "id": "t5_tape",
+   "place": "taperoom",
+   "stations": [
+    {
+     "at": 1180,
+     "pos": [
+      199.95,
+      4.2,
+      1.3
+     ],
+     "aim": [
+      199.93,
+      5.4,
+      1.22
+     ],
+     "lens": 28,
+     "subject": "tape_tv",
+     "framing": "O",
+     "shows": [
+      "tape_tv"
+     ],
+     "hold": 0.1
+    },
+    {
+     "at": [
+      "tape"
+     ],
+     "pos": [
+      202.4,
+      3.0,
+      1.55
+     ],
+     "aim": [
+      199.6,
+      4.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "tape_tv",
+     "framing": "W",
+     "shows": [
+      "tape_tv",
+      "recorder",
+      "exp2",
+      "complainer"
+     ],
+     "hold": 0.5,
+     "travel": 0.9
+    },
+    {
+     "at": [
+      "love"
+     ],
+     "pos": [
+      202.5,
+      4.95,
+      1.45
+     ],
+     "aim": [
+      199.3,
+      3.0,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "exp6",
+     "framing": "W",
+     "shows": [
+      "exp6",
+      "exp8",
+      "complainer"
+     ],
+     "hold": 0.5,
+     "travel": 1.0
+    },
+    {
+     "at": [
+      "complains"
+     ],
+     "pos": [
+      201.16,
+      4.96,
+      1.15
+     ],
+     "aim": [
+      199.3,
+      3.7,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "complainer",
+     "framing": "W",
+     "shows": [
+      "complainer"
+     ],
+     "hold": 0.6,
+     "travel": 0.6
+    }
+   ]
+  },
+  {
+   "id": "t6_class",
+   "place": "classroom",
+   "stations": [
+    {
+     "at": 1330,
+     "pos": [
+      302.51,
+      0.45,
+      1.55
+     ],
+     "aim": [
+      299.48,
+      4.96,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "principal",
+     "framing": "W",
+     "shows": [
+      "teach1",
+      "principal",
+      "class_tv"
+     ],
+     "hold": 0.5
+    },
+    {
+     "at": [
+      "teachers"
+     ],
+     "pos": [
+      303.49,
+      0.77,
+      1.45
+     ],
+     "aim": [
+      299.93,
+      5.63,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "teach2",
+     "framing": "W",
+     "shows": [
+      "teach2",
+      "teach3",
+      "principal"
+     ],
+     "hold": 0.5,
+     "travel": 0.8
+    },
+    {
+     "at": [
+      "articulate"
+     ],
+     "pos": [
+      300.01,
+      3.94,
+      1.3
+     ],
+     "aim": [
+      299.81,
+      6.23,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "principal",
+     "framing": "M",
+     "shows": [
+      "principal"
+     ],
+     "hold": 0.6,
+     "travel": 0.7
+    }
+   ]
+  },
+  {
+   "id": "t7_brain",
+   "place": "hall",
+   "stations": [
+    {
+     "at": 1462,
+     "pos": [
+      0.3,
+      6.85,
+      1.35
+     ],
+     "aim": [
+      -1.4,
+      7.6,
+      1.2
+     ],
+     "lens": 26,
+     "subject": "exp3",
+     "framing": "M",
+     "shows": [
+      "exp3"
+     ],
+     "hold": 0.6
+    },
+    {
+     "at": [
+      "how"
+     ],
+     "pos": [
+      -0.2,
+      6.0,
+      1.6
+     ],
+     "aim": [
+      0.2,
+      11.4,
+      1.7
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "exp3",
+      "actor"
+     ],
+     "hold": 0.6,
+     "travel": 1.6
+    }
+   ]
+  },
+  {
+   "id": "t8_studio",
+   "place": "studio",
+   "stations": [
+    {
+     "at": 1598,
+     "pos": [
+      403.0,
+      0.9,
+      1.75
+     ],
+     "aim": [
+      400.2,
+      4.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "chef",
+     "framing": "W",
+     "shows": [
+      "chef",
+      "roast",
+      "onair"
+     ],
+     "hold": 0.5
+    },
+    {
+     "at": [
+      "chef"
+     ],
+     "pos": [
+      400.6,
+      1.75,
+      1.55
+     ],
+     "aim": [
+      400.15,
+      4.35,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "chef",
+     "framing": "W",
+     "shows": [
+      "chef",
+      "roast"
+     ],
+     "hold": 0.5,
+     "travel": 0.7
+    }
+   ]
+  },
+  {
+   "id": "t9_living",
+   "place": "living",
+   "stations": [
+    {
+     "at": 1678,
+     "pos": [
+      498.4,
+      2.2,
+      1.35
+     ],
+     "aim": [
+      500.4,
+      3.75,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "viewer",
+     "framing": "W",
+     "shows": [
+      "viewer",
+      "living_tv"
+     ],
+     "hold": 0.5
+    },
+    {
+     "at": [
+      "taste"
+     ],
+     "pos": [
+      499.0,
+      2.0,
+      1.4
+     ],
+     "aim": [
+      500.1,
+      3.4,
+      1.15
+     ],
+     "lens": 24,
+     "subject": "viewer",
+     "framing": "W",
+     "shows": [
+      "viewer",
+      "fork"
+     ],
+     "hold": 0.6,
+     "travel": 0.7
+    }
+   ]
+  },
+  {
+   "id": "t10_end",
+   "place": "hall",
+   "stations": [
+    {
+     "at": 1762,
+     "pos": [
+      -3.45,
+      10.55,
+      1.6
+     ],
+     "aim": [
+      0.4,
+      11.65,
+      1.65
+     ],
+     "lens": 24,
+     "subject": "actor",
+     "framing": "W",
+     "shows": [
+      "actor",
+      "board"
+     ],
+     "hold": 0.6
+    },
+    {
+     "at": [
+      "learning"
+     ],
+     "pos": [
+      -3.24,
+      10.66,
+      1.65
+     ],
+     "aim": [
+      -2.2,
+      7.55,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "exp1",
+     "framing": "W",
+     "shows": [
+      "exp1",
+      "exp3"
+     ],
+     "hold": 0.4,
+     "travel": 2.0
+    },
+    {
+     "at": [
+      "survey"
+     ],
+     "pos": [
+      2.2,
+      11.6,
+      2.3
+     ],
+     "aim": [
+      3.2,
+      7.9,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "researcher",
+     "framing": "W",
+     "shows": [
+      "researcher",
+      "yes_expert",
+      "exp9"
+     ],
+     "hold": 0.6,
+     "travel": 1.0
+    },
+    {
+     "at": [
+      "published"
+     ],
+     "pos": [
+      1.4,
+      10.6,
+      1.4
+     ],
+     "aim": [
+      1.4,
+      7.5,
+      1.0
+     ],
+     "lens": 45,
+     "subject": "yes_expert",
+     "framing": "M",
+     "shows": [
+      "form",
+      "yes_expert"
+     ],
+     "hold": 1.8,
+     "travel": 1.3,
+     "creep": 0.0015,
+     "purpose": "the YES expert with the survey form: he ticks YES"
+    }
+   ]
+  },
+  {
+   "id": "t11_last",
+   "place": "hall",
+   "stations": [
+    {
+     "at": [
+      "expert",
+      1
+     ],
+     "pos": [
+      0.3,
+      6.95,
+      1.55
+     ],
+     "aim": [
+      0.2,
+      9.0,
+      1.65
+     ],
+     "lens": 24,
+     "subject": "researcher",
+     "framing": "M",
+     "shows": [
+      "researcher",
+      "board"
+     ],
+     "hold": 0.9,
+     "creep": 0.002,
+     "purpose": "LAST FRAME: the Researcher's smug face in the aisle, the board of nonsense behind him"
+    }
+   ]
+  }
+ ],
+ "kicks": [
+  {
+   "at": 150,
+   "amp": 0.4
+  },
+  {
+   "at": 908,
+   "amp": 0.3
+  },
+  {
+   "at": 2020,
+   "amp": 0.4
+  }
+ ],
+ "transitions": [],
+ "blends": [],
+ "highlights": [],
+ "acts": [
+  {
+   "who": "exp3",
+   "at": 0,
+   "pos": [
+    -1.4,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 0,
+   "pos": [
+    -2.2,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp5",
+   "at": 0,
+   "pos": [
+    -3.0,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "yes_expert",
+   "at": 0,
+   "pos": [
+    1.4,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "exp9",
+   "at": 0,
+   "pos": [
+    2.2,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp8",
+   "at": 0,
+   "pos": [
+    3.0,
+    7.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 0,
+   "pos": [
+    -1.4,
+    6.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp4",
+   "at": 0,
+   "pos": [
+    -2.2,
+    6.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp6",
+   "at": 0,
+   "pos": [
+    1.4,
+    6.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 0,
+   "pos": [
+    2.2,
+    6.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 0,
+   "pos": [
+    3.0,
+    6.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach1",
+   "at": 0,
+   "pos": [
+    -1.4,
+    5.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach4",
+   "at": 0,
+   "pos": [
+    -2.2,
+    5.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach6",
+   "at": 0,
+   "pos": [
+    1.4,
+    5.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach5",
+   "at": 0,
+   "pos": [
+    2.2,
+    5.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach2",
+   "at": 0,
+   "pos": [
+    -1.4,
+    4.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "teach3",
+   "at": 0,
+   "pos": [
+    1.4,
+    4.55,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "standard"
+  },
+  {
+   "who": "exp1",
+   "at": 70,
+   "face": "k:think"
+  },
+  {
+   "who": "exp3",
+   "at": 73,
+   "face": "k:wow"
+  },
+  {
+   "who": "exp5",
+   "at": 76,
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp9",
+   "at": 79,
+   "face": "k:think"
+  },
+  {
+   "who": "exp8",
+   "at": 82,
+   "face": "k:wow"
+  },
+  {
+   "who": "yes_expert",
+   "at": 85,
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 88,
+   "face": "k:think"
+  },
+  {
+   "who": "exp6",
+   "at": 91,
+   "face": "k:wow"
+  },
+  {
+   "who": "exp7",
+   "at": 94,
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 97,
+   "face": "k:think"
+  },
+  {
+   "who": "actor",
+   "at": 0,
+   "pos": [
+    0.35,
+    11.65,
+    0.45
+   ],
+   "view": "front",
+   "dir": 1,
+   "pose": "m:cheer/B",
+   "face": "k:excited",
+   "note": "FRAME 0: arms wide in the spot, the board of nonsense behind him"
+  },
+  {
+   "who": "actor",
+   "at": 22,
+   "face": "k:slyWink",
+   "note": "the wink to the Researcher on 'paid'"
+  },
+  {
+   "who": "actor",
+   "at": 40,
+   "face": "k:excited",
+   "pose": "m:board/A",
+   "view": "side",
+   "dir": 1,
+   "note": "lectures at the board"
+  },
+  {
+   "who": "actor",
+   "at": 94,
+   "face": "k:proud"
+  },
+  {
+   "who": "actor",
+   "at": 118,
+   "pos": [
+    99.35,
+    1.85,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:skeptical"
+  },
+  {
+   "who": "actor",
+   "at": 150,
+   "face": "k:wow",
+   "pose": "hold_out",
+   "prop": "notebook",
+   "hand": "R",
+   "note": "lifts the magazine: thin as a leaf"
+  },
+  {
+   "who": "actor",
+   "at": 182,
+   "face": "k:skeptical",
+   "pose": "hold_up",
+   "note": "holds it up to the light"
+  },
+  {
+   "who": "actor",
+   "at": 213,
+   "face": "k:sour",
+   "pose": "m:shrug/A",
+   "prop": null
+  },
+  {
+   "who": "actor",
+   "at": 236,
+   "pos": [
+    101.95,
+    3.05,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "actor",
+   "at": 262,
+   "pose": "point_up",
+   "face": "k:concentrate",
+   "note": "traces the circle in the air"
+  },
+  {
+   "who": "actor",
+   "at": 300,
+   "pose": "m:react/idea",
+   "view": "34",
+   "face": "k:happy",
+   "note": "reads the invented word, delighted"
+  },
+  {
+   "who": "actor",
+   "at": 322,
+   "pose": "point_out",
+   "view": "front",
+   "dir": -1,
+   "face": "k:proud",
+   "note": "points LEFT with conviction"
+  },
+  {
+   "who": "actor",
+   "at": 333,
+   "pose": "point_out",
+   "dir": 1,
+   "face": "k:proud",
+   "note": "then RIGHT"
+  },
+  {
+   "who": "actor",
+   "at": 344,
+   "pose": "shrug",
+   "face": "k:confused",
+   "note": "both at once"
+  },
+  {
+   "who": "actor",
+   "at": 360,
+   "pos": [
+    99.05,
+    1.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:wow"
+  },
+  {
+   "who": "actor",
+   "at": 385,
+   "face": "k:happy"
+  },
+  {
+   "who": "actor",
+   "at": 420,
+   "pose": "hands_hips",
+   "face": "k:proud",
+   "note": "puffs out his chest at the long resume"
+  },
+  {
+   "who": "actor",
+   "at": 466,
+   "face": "k:think"
+  },
+  {
+   "who": "actor",
+   "at": 535,
+   "face": "k:nervous"
+  },
+  {
+   "who": "actor",
+   "at": 565,
+   "pos": [
+    0.45,
+    -0.75,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": -1,
+   "pose": "stand",
+   "face": "k:worried"
+  },
+  {
+   "who": "actor",
+   "at": 589,
+   "face": "k:scared",
+   "note": "stares at the Researcher"
+  },
+  {
+   "who": "actor",
+   "at": 622,
+   "pose": "finger_up",
+   "face": "k:nervous",
+   "say": [
+    76,
+    81
+   ],
+   "note": "They'll catch me in five minutes!"
+  },
+  {
+   "who": "actor",
+   "at": 660,
+   "pose": "m:wait/B",
+   "face": "k:scared"
+  },
+  {
+   "who": "actor",
+   "at": 713,
+   "pose": "stand",
+   "view": "back",
+   "face": "k:scared",
+   "note": "pushed through the doors"
+  },
+  {
+   "who": "actor",
+   "at": 716,
+   "pos": [
+    0.3,
+    1.6,
+    0
+   ],
+   "walk": true,
+   "move_s": 1.2
+  },
+  {
+   "who": "actor",
+   "at": 772,
+   "pos": [
+    4.3,
+    11.9,
+    0.45
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": -1,
+   "pose": "stand",
+   "face": "k:nervous"
+  },
+  {
+   "who": "actor",
+   "at": 852,
+   "pos": [
+    0.35,
+    11.65,
+    0.45
+   ],
+   "walk": true,
+   "move_s": 1.0,
+   "face": "k:proud",
+   "note": "walks out on stage, confidence switching on"
+  },
+  {
+   "who": "actor",
+   "at": 880,
+   "pose": "m:wave/A",
+   "view": "front",
+   "face": "k:excited",
+   "note": "waves his hands like a conductor"
+  },
+  {
+   "who": "actor",
+   "at": 902,
+   "pose": "point_out",
+   "dir": -1,
+   "face": "k:wink",
+   "note": "points at the front row and winks"
+  },
+  {
+   "who": "actor",
+   "at": 930,
+   "pose": "m:cheer/B",
+   "face": "k:happy"
+  },
+  {
+   "who": "actor",
+   "at": 975,
+   "pose": "point_out",
+   "dir": -1,
+   "face": "k:browUp",
+   "note": "picks a question"
+  },
+  {
+   "who": "actor",
+   "at": 1010,
+   "pos": [
+    0.85,
+    12.05,
+    0.45
+   ],
+   "move_s": 0.4,
+   "pose": "m:board/A",
+   "view": "side",
+   "dir": 1,
+   "face": "k:concentrate",
+   "note": "answers on the board"
+  },
+  {
+   "who": "actor",
+   "at": 1060,
+   "pose": "m:cheer/B",
+   "view": "front",
+   "face": "k:proud"
+  },
+  {
+   "who": "actor",
+   "at": 1105,
+   "pose": "m:wave/A",
+   "face": "k:happy",
+   "note": "bows to the applause"
+  },
+  {
+   "who": "actor",
+   "at": 1462,
+   "pos": [
+    0.35,
+    11.65,
+    0.45
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "pose": "m:wave/A",
+   "view": "front",
+   "face": "k:excited"
+  },
+  {
+   "who": "actor",
+   "at": 1762,
+   "pose": "m:cheer/B",
+   "face": "k:happy",
+   "note": "warm voice, big gestures"
+  },
+  {
+   "who": "actor",
+   "at": 1795,
+   "face": "k:wink"
+  },
+  {
+   "who": "actor",
+   "at": 1830,
+   "face": "k:excited",
+   "pose": "m:wave/A"
+  },
+  {
+   "who": "actor",
+   "at": 1880,
+   "pos": [
+    -4.6,
+    12.4,
+    0.45
+   ],
+   "walk": true,
+   "move_s": 1.5,
+   "view": "side",
+   "dir": -1,
+   "pose": "stand",
+   "face": "k:happy",
+   "note": "leaves the stage after the talk"
+  },
+  {
+   "who": "researcher",
+   "at": 0,
+   "pos": [
+    3.75,
+    12.6,
+    0.45
+   ],
+   "view": "front",
+   "dir": -1,
+   "pose": "hold_out",
+   "prop": "notebook",
+   "hand": "L",
+   "face": "k:smug",
+   "note": "in the wings with the cash envelope"
+  },
+  {
+   "who": "researcher",
+   "at": 40,
+   "face": "k:smirk",
+   "pose": "m:thumbs/A",
+   "prop": null
+  },
+  {
+   "who": "researcher",
+   "at": 118,
+   "pos": [
+    100.35,
+    3.4,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "stand",
+   "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 140,
+   "pose": "hold_out",
+   "face": "k:smug",
+   "note": "drops one magazine on the desk"
+  },
+  {
+   "who": "researcher",
+   "at": 200,
+   "pose": "m:shrug/B",
+   "face": "k:smirk",
+   "note": "that's all"
+  },
+  {
+   "who": "researcher",
+   "at": 236,
+   "pos": [
+    102.45,
+    2.05,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "m:board/A",
+   "face": "k:concentrate",
+   "note": "draws the circle of arrows"
+  },
+  {
+   "who": "researcher",
+   "at": 288,
+   "pose": "write",
+   "face": "k:smug",
+   "note": "writes FLUMMOXIMATION"
+  },
+  {
+   "who": "researcher",
+   "at": 320,
+   "pose": "stand",
+   "view": "34",
+   "face": "k:smirk"
+  },
+  {
+   "who": "researcher",
+   "at": 360,
+   "pos": [
+    100.35,
+    3.4,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "push",
+   "face": "k:proud",
+   "note": "slides the name plate across"
+  },
+  {
+   "who": "researcher",
+   "at": 398,
+   "pose": "m:write/A",
+   "face": "k:smug",
+   "note": "pulls the resume out of the typewriter"
+  },
+  {
+   "who": "researcher",
+   "at": 462,
+   "pose": "finger_up",
+   "face": "k:smug",
+   "note": "the rule"
+  },
+  {
+   "who": "researcher",
+   "at": 495,
+   "pos": [
+    100.75,
+    4.55,
+    0
+   ],
+   "move_s": 0.4,
+   "view": "side",
+   "dir": 1,
+   "pose": "point_up",
+   "face": "k:smug",
+   "note": "taps the clock"
+  },
+  {
+   "who": "researcher",
+   "at": 522,
+   "pos": [
+    102.45,
+    2.05,
+    0
+   ],
+   "move_s": 0.35,
+   "pose": "m:board/A",
+   "face": "k:concentrate",
+   "note": "chalks the zero"
+  },
+  {
+   "who": "researcher",
+   "at": 565,
+   "pos": [
+    -1.0,
+    -1.45,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 632,
+   "face": "k:skeptical",
+   "note": "looks at the five fingers"
+  },
+  {
+   "who": "researcher",
+   "at": 690,
+   "face": "k:smirk",
+   "view": "front",
+   "note": "just smiles"
+  },
+  {
+   "who": "researcher",
+   "at": 706,
+   "pose": "push",
+   "view": "side",
+   "dir": 1,
+   "face": "k:smug",
+   "note": "pushes the doors and the actor"
+  },
+  {
+   "who": "researcher",
+   "at": 772,
+   "pos": [
+    6.1,
+    8.3,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": -1,
+   "pose": "stand",
+   "face": "k:smug",
+   "note": "by the side door"
+  },
+  {
+   "who": "researcher",
+   "at": 1180,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "researcher",
+   "at": 1762,
+   "pos": [
+    4.6,
+    9.0,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": -1,
+   "pose": "stand",
+   "face": "k:smug"
+  },
+  {
+   "who": "researcher",
+   "at": 1880,
+   "pos": [
+    3.6,
+    8.25,
+    0
+   ],
+   "walk": true,
+   "move_s": 0.8,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:happy",
+   "note": "hands out the survey forms along row one"
+  },
+  {
+   "who": "researcher",
+   "at": 1990,
+   "pos": [
+    0.15,
+    9.0,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "cool",
+   "prop": null,
+   "face": "k:smug",
+   "note": "LAST FRAME: in the aisle, the board of nonsense behind him, arms folded"
+  },
+  {
+   "who": "researcher",
+   "at": 2050,
+   "face": "k:glanceCam"
+  },
+  {
+   "who": "researcher",
+   "at": 2066,
+   "face": "k:smug"
+  },
+  {
+   "who": "exp4",
+   "at": 776,
+   "face": "k:sleepy",
+   "pose": "sit_chair",
+   "note": "the dozer, chin down"
+  },
+  {
+   "who": "exp4",
+   "at": 906,
+   "face": "k:shocked",
+   "note": "wakes with a jerk on the joke"
+  },
+  {
+   "who": "exp1",
+   "at": 906,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp1",
+   "at": 935,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp3",
+   "at": 908,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp3",
+   "at": 938,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp5",
+   "at": 910,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp5",
+   "at": 941,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp9",
+   "at": 912,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp9",
+   "at": 944,
+   "face": "k:happy"
+  },
+  {
+   "who": "yes_expert",
+   "at": 914,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "yes_expert",
+   "at": 947,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp8",
+   "at": 916,
+   "face": "k:laugh",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp8",
+   "at": 950,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp2",
+   "at": 976,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp2",
+   "at": 1018,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp6",
+   "at": 978,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp6",
+   "at": 1020,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp7",
+   "at": 980,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp7",
+   "at": 1022,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp10",
+   "at": 982,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp10",
+   "at": 1024,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "teach1",
+   "at": 984,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "teach1",
+   "at": 1026,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "teach4",
+   "at": 986,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "teach4",
+   "at": 1028,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "teach6",
+   "at": 988,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "teach6",
+   "at": 1030,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "teach5",
+   "at": 990,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "teach5",
+   "at": 1032,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp1",
+   "at": 992,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp1",
+   "at": 1034,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp9",
+   "at": 994,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp9",
+   "at": 1036,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp3",
+   "at": 996,
+   "pose": "point_up",
+   "face": "k:excited",
+   "note": "hands up for questions"
+  },
+  {
+   "who": "exp3",
+   "at": 1038,
+   "pose": "sit_chair",
+   "face": "k:think"
+  },
+  {
+   "who": "exp3",
+   "at": 1052,
+   "face": "k:wow",
+   "note": "the questioner, deeply impressed"
+  },
+  {
+   "who": "exp3",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp1",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp5",
+   "at": 1104,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp9",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp8",
+   "at": 1104,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp2",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp4",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp6",
+   "at": 1104,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp7",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp10",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach1",
+   "at": 1104,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach4",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach6",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach5",
+   "at": 1104,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach2",
+   "at": 1098,
+   "pose": "clap",
+   "face": "k:excited",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "teach3",
+   "at": 1101,
+   "pose": "clap",
+   "face": "k:happy",
+   "note": "everyone stands and applauds"
+  },
+  {
+   "who": "exp9",
+   "at": 1150,
+   "pose": "finger_up",
+   "face": "k:think",
+   "note": "taps his temple: it made him think"
+  },
+  {
+   "who": "exp3",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp5",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp9",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp8",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp4",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp6",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach1",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach4",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach6",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach5",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach2",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach3",
+   "at": 1178,
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "complainer",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:sour"
+  },
+  {
+   "who": "complainer",
+   "at": 1180,
+   "pos": [
+    199.1,
+    3.75,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 1180,
+   "pos": [
+    198.3,
+    3.75,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp6",
+   "at": 1180,
+   "pos": [
+    199.9,
+    3.75,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp8",
+   "at": 1180,
+   "pos": [
+    200.7,
+    3.75,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 1180,
+   "pos": [
+    198.3,
+    2.65,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp5",
+   "at": 1180,
+   "pos": [
+    199.9,
+    2.65,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp9",
+   "at": 1180,
+   "pos": [
+    200.7,
+    2.65,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "back",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp2",
+   "at": 1232,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp6",
+   "at": 1235,
+   "view": "front",
+   "pose": "clap",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp8",
+   "at": 1238,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp10",
+   "at": 1241,
+   "view": "front",
+   "pose": "clap",
+   "face": "k:happy"
+  },
+  {
+   "who": "exp5",
+   "at": 1244,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:happy"
+  },
+  {
+   "who": "complainer",
+   "at": 1232,
+   "view": "front",
+   "face": "k:sour",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "complainer",
+   "at": 1276,
+   "view": "side",
+   "dir": 1,
+   "pose": "point_out",
+   "face": "k:skeptical",
+   "say": [
+    166,
+    169
+   ],
+   "note": "Too much gesturing."
+  },
+  {
+   "who": "complainer",
+   "at": 1312,
+   "pose": "sit_chair",
+   "face": "k:sour"
+  },
+  {
+   "who": "exp2",
+   "at": 1330,
+   "pos": [
+    -1.4,
+    6.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp6",
+   "at": 1330,
+   "pos": [
+    1.4,
+    6.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp8",
+   "at": 1330,
+   "pos": [
+    3.0,
+    7.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp10",
+   "at": 1330,
+   "pos": [
+    3.0,
+    6.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp5",
+   "at": 1330,
+   "pos": [
+    -3.0,
+    7.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp9",
+   "at": 1330,
+   "pos": [
+    2.2,
+    7.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "complainer",
+   "at": 1330,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "teach1",
+   "at": 1330,
+   "pos": [
+    297.6,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach2",
+   "at": 1330,
+   "pos": [
+    298.9,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach3",
+   "at": 1330,
+   "pos": [
+    301.1,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach4",
+   "at": 1330,
+   "pos": [
+    297.6,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach5",
+   "at": 1330,
+   "pos": [
+    298.9,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach6",
+   "at": 1330,
+   "pos": [
+    301.1,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 1330,
+   "pos": [
+    302.4,
+    3.7,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 1330,
+   "pos": [
+    302.4,
+    4.9,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "principal",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "stand",
+   "face": "k:happy"
+  },
+  {
+   "who": "principal",
+   "at": 1330,
+   "pos": [
+    300.2,
+    6.3,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "stand",
+   "face": "k:happy"
+  },
+  {
+   "who": "principal",
+   "at": 1415,
+   "pose": "hand_mouth",
+   "face": "k:adore",
+   "say": [
+    182,
+    183
+   ],
+   "note": "extremely articulate"
+  },
+  {
+   "who": "principal",
+   "at": 1442,
+   "pose": "write",
+   "prop": "notebook",
+   "hand": "R",
+   "face": "k:happy",
+   "note": "writes it on her form"
+  },
+  {
+   "who": "teach1",
+   "at": 1378,
+   "face": "k:think"
+  },
+  {
+   "who": "teach2",
+   "at": 1381,
+   "face": "k:happy"
+  },
+  {
+   "who": "teach3",
+   "at": 1384,
+   "face": "k:think"
+  },
+  {
+   "who": "teach4",
+   "at": 1387,
+   "face": "k:happy"
+  },
+  {
+   "who": "teach5",
+   "at": 1390,
+   "face": "k:think"
+  },
+  {
+   "who": "teach6",
+   "at": 1393,
+   "face": "k:happy"
+  },
+  {
+   "who": "exp7",
+   "at": 1396,
+   "face": "k:think"
+  },
+  {
+   "who": "exp1",
+   "at": 1399,
+   "face": "k:happy"
+  },
+  {
+   "who": "teach1",
+   "at": 1462,
+   "pos": [
+    -1.4,
+    5.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach2",
+   "at": 1462,
+   "pos": [
+    -1.4,
+    4.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach3",
+   "at": 1462,
+   "pos": [
+    1.4,
+    4.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach4",
+   "at": 1462,
+   "pos": [
+    -2.2,
+    5.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach5",
+   "at": 1462,
+   "pos": [
+    2.2,
+    5.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "teach6",
+   "at": 1462,
+   "pos": [
+    1.4,
+    5.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp7",
+   "at": 1462,
+   "pos": [
+    2.2,
+    6.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "exp1",
+   "at": 1462,
+   "pos": [
+    -2.2,
+    7.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "sit_chair",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "principal",
+   "at": 1462,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp3",
+   "at": 1462,
+   "face": "k:wow",
+   "note": "open-mouthed attention, the words float past unread"
+  },
+  {
+   "who": "exp3",
+   "at": 1552,
+   "view": "back",
+   "note": "over his shoulder: his eyes follow the hands"
+  },
+  {
+   "who": "exp3",
+   "at": 1598,
+   "view": "front"
+  },
+  {
+   "who": "chef",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "front",
+   "pose": "stand",
+   "face": "k:happy"
+  },
+  {
+   "who": "chef",
+   "at": 1598,
+   "pos": [
+    400.0,
+    4.3,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "front",
+   "pose": "m:cheer/A",
+   "face": "k:excited"
+  },
+  {
+   "who": "chef",
+   "at": 1648,
+   "pose": "m:thumbs/B",
+   "face": "k:laugh",
+   "note": "thumbs up to the studio camera"
+  },
+  {
+   "who": "chef",
+   "at": 1678,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "viewer",
+   "at": 0,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "view": "side",
+   "dir": 1,
+   "pose": "stand",
+   "face": "k:happy"
+  },
+  {
+   "who": "viewer",
+   "at": 1678,
+   "pos": [
+    500.0,
+    3.35,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "view": "side",
+   "dir": 1,
+   "pose": "lean_in",
+   "face": "k:adore",
+   "note": "nose on the TV glass"
+  },
+  {
+   "who": "viewer",
+   "at": 1722,
+   "pose": "hold_up",
+   "prop": "fork",
+   "hand": "R",
+   "face": "k:sad",
+   "note": "lifts his fork: empty"
+  },
+  {
+   "who": "viewer",
+   "at": 1752,
+   "face": "k:teary"
+  },
+  {
+   "who": "viewer",
+   "at": 1762,
+   "pos": [
+    900,
+    900,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "pos": [
+    3.8,
+    7.55,
+    0
+   ],
+   "move_s": 0.04,
+   "linear": true,
+   "note": "end: moved one seat along, so the YES expert sits alone in the medium"
+  },
+  {
+   "who": "exp3",
+   "at": 1766,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp1",
+   "at": 1764,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp5",
+   "at": 1763,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1763,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp9",
+   "at": 1762,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp8",
+   "at": 1766,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp2",
+   "at": 1765,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp4",
+   "at": 1762,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp6",
+   "at": 1764,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp7",
+   "at": 1765,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp10",
+   "at": 1762,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach1",
+   "at": 1763,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach4",
+   "at": 1766,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach6",
+   "at": 1763,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach5",
+   "at": 1762,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach2",
+   "at": 1764,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "teach3",
+   "at": 1765,
+   "face": "k:happy",
+   "pose": "sit_chair"
+  },
+  {
+   "who": "exp1",
+   "at": 1858,
+   "face": "k:proud",
+   "note": "closes his notebook: a duck doodle, nothing else"
+  },
+  {
+   "who": "exp3",
+   "at": 1905,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "the survey form"
+  },
+  {
+   "who": "exp1",
+   "at": 1909,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "the survey form"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1913,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "the survey form"
+  },
+  {
+   "who": "exp9",
+   "at": 1917,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "the survey form"
+  },
+  {
+   "who": "exp8",
+   "at": 1921,
+   "pose": "hold_out",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "the survey form"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1956,
+   "pose": "sit_chair",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate",
+   "note": "reads the question on the form"
+  },
+  {
+   "who": "yes_expert",
+   "at": 1990,
+   "pose": "sit_chair",
+   "prop": "form",
+   "hand": "R",
+   "face": "k:concentrate"
+  },
+  {
+   "who": "yes_expert",
+   "at": 2018,
+   "face": "k:proud",
+   "pose": "m:thumbs/A",
+   "prop": null,
+   "note": "ticks YES, nods proudly"
+  }
+ ],
+ "hand_at": [],
+ "held3d": [
+  {
+   "who": "viewer",
+   "obj": "fork",
+   "module": "sets/living.js",
+   "builder": "buildFork",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "researcher",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "yes_expert",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "exp3",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "exp1",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "exp9",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  },
+  {
+   "who": "exp8",
+   "obj": "form",
+   "module": "sets/hotel.js",
+   "builder": "buildForm",
+   "grip": "raise",
+   "hand": "R"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A researcher paid an actor to lecture a room of experts in total nonsense.",
+   "words": [
+    0,
+    13
+   ],
+   "subject": "actor",
+   "nouns": [
+    {
+     "word": "researcher",
+     "show": "researcher"
+    },
+    {
+     "word": "actor",
+     "show": "actor"
+    },
+    {
+     "word": "experts",
+     "show": "rows"
+    },
+    {
+     "word": "nonsense",
+     "show": "board"
+    }
+   ]
+  },
+  {
+   "text": "The actor gets one magazine article about the math of games, and that's it.",
+   "words": [
+    14,
+    27
+   ],
+   "subject": "actor",
+   "nouns": [
+    {
+     "word": "magazine",
+     "show": "magazine"
+    }
+   ]
+  },
+  {
+   "text": "So the researcher coaches him to talk in circles, invent words, and contradict himself.",
+   "words": [
+    28,
+    41
+   ],
+   "subject": "researcher",
+   "nouns": [
+    {
+     "word": "circles",
+     "show": "office_board"
+    },
+    {
+     "word": "words",
+     "show": "office_board"
+    }
+   ]
+  },
+  {
+   "text": "He even gets a fake name and a fake resume that sounds super impressive.",
+   "words": [
+    42,
+    55
+   ],
+   "subject": "actor",
+   "nouns": [
+    {
+     "word": "name",
+     "show": "plate"
+    },
+    {
+     "word": "resume",
+     "show": "resume"
+    }
+   ]
+  },
+  {
+   "text": "The rule is simple. One hour of talking and zero real meaning.",
+   "words": [
+    56,
+    67
+   ],
+   "subject": "researcher",
+   "nouns": [
+    {
+     "word": "hour",
+     "show": "office_clock"
+    },
+    {
+     "word": "zero",
+     "show": "office_board"
+    }
+   ]
+  },
+  {
+   "text": "But the actor stares at him and says, they'll catch me in five minutes.",
+   "words": [
+    68,
+    81
+   ],
+   "subject": "actor",
+   "nouns": []
+  },
+  {
+   "text": "The researcher just smiles and sends him into a room of experts on the mind.",
+   "words": [
+    82,
+    96
+   ],
+   "subject": "researcher",
+   "nouns": [
+    {
+     "word": "room",
+     "show": "doors"
+    }
+   ]
+  },
+  {
+   "text": "These people listen to confusing talk all day long.",
+   "words": [
+    97,
+    105
+   ],
+   "subject": "rows",
+   "nouns": []
+  },
+  {
+   "text": "So the actor walks out, waves his hands, cracks jokes, and talks for 60 minutes.",
+   "words": [
+    106,
+    120
+   ],
+   "subject": "actor",
+   "nouns": [
+    {
+     "word": "60",
+     "show": "hall_clock"
+    }
+   ]
+  },
+  {
+   "text": "Then he takes questions for 30 more, and every answer is even more nonsense.",
+   "words": [
+    121,
+    134
+   ],
+   "subject": "actor",
+   "nouns": [
+    {
+     "word": "nonsense",
+     "show": "board"
+    }
+   ]
+  },
+  {
+   "text": "At the end, every single person in room one says he made them think.",
+   "words": [
+    135,
+    148
+   ],
+   "subject": "rows",
+   "nouns": []
+  },
+  {
+   "text": "Then room two watches a tape, and most of them love it too.",
+   "words": [
+    149,
+    161
+   ],
+   "subject": "tape_tv",
+   "nouns": [
+    {
+     "word": "tape",
+     "show": "tape_tv"
+    }
+   ]
+  },
+  {
+   "text": "One of them even complains too much gesturing.",
+   "words": [
+    162,
+    169
+   ],
+   "subject": "complainer",
+   "nouns": []
+  },
+  {
+   "text": "Then room three, a class of teachers and school bosses, calls him extremely articulate.",
+   "words": [
+    170,
+    183
+   ],
+   "subject": "principal",
+   "nouns": [
+    {
+     "word": "teachers",
+     "show": "teach2"
+    }
+   ]
+  },
+  {
+   "text": "You see, your brain can't always check what someone is saying.",
+   "words": [
+    184,
+    194
+   ],
+   "subject": "exp3",
+   "nouns": []
+  },
+  {
+   "text": "So it checks how they're saying it instead.",
+   "words": [
+    195,
+    202
+   ],
+   "subject": "exp3",
+   "nouns": []
+  },
+  {
+   "text": "It's like a cooking show with a super happy chef.",
+   "words": [
+    203,
+    212
+   ],
+   "subject": "chef",
+   "nouns": [
+    {
+     "word": "chef",
+     "show": "chef"
+    }
+   ]
+  },
+  {
+   "text": "You're sure the food is amazing, but you never taste a single bite.",
+   "words": [
+    213,
+    225
+   ],
+   "subject": "viewer",
+   "nouns": [
+    {
+     "word": "food",
+     "show": "living_tv"
+    },
+    {
+     "word": "bite",
+     "show": "fork"
+    }
+   ]
+  },
+  {
+   "text": "A warm voice, big gestures, and a few jokes feel exactly like learning.",
+   "words": [
+    226,
+    238
+   ],
+   "subject": "actor",
+   "nouns": []
+  },
+  {
+   "text": "But then the survey asks one little question.",
+   "words": [
+    239,
+    246
+   ],
+   "subject": "researcher",
+   "nouns": []
+  },
+  {
+   "text": "Have you read his published work?",
+   "words": [
+    247,
+    252
+   ],
+   "subject": "yes_expert",
+   "nouns": []
+  },
+  {
+   "text": "And one person checks yes for an expert who doesn't even exist.",
+   "words": [
+    253,
+    264
+   ],
+   "subject": "yes_expert",
+   "nouns": []
+  }
+ ],
+ "fx": [
+  {
+   "at": 96,
+   "kind": "dust",
+   "on": "board"
+  },
+  {
+   "at": 150,
+   "kind": "stamp",
+   "on": "magazine"
+  },
+  {
+   "at": 384,
+   "kind": "glint",
+   "on": "plate"
+  },
+  {
+   "at": 436,
+   "kind": "paper",
+   "on": "resume"
+  },
+  {
+   "at": 536,
+   "kind": "dust",
+   "on": "office_board"
+  },
+  {
+   "at": 630,
+   "kind": "sweat",
+   "pos": [
+    0.45,
+    -0.75,
+    1.65
+   ]
+  },
+  {
+   "at": 720,
+   "kind": "glow",
+   "on": "doors"
+  },
+  {
+   "at": 908,
+   "kind": "spark",
+   "pos": [
+    -2.2,
+    6.55,
+    1.15
+   ]
+  },
+  {
+   "at": 948,
+   "kind": "glint",
+   "on": "hall_clock"
+  },
+  {
+   "at": 1058,
+   "kind": "spark",
+   "on": "board"
+  },
+  {
+   "at": 1108,
+   "kind": "paper",
+   "on": "rows"
+  },
+  {
+   "at": 1162,
+   "kind": "glint",
+   "pos": [
+    2.2,
+    6.55,
+    1.75
+   ]
+  },
+  {
+   "at": 1214,
+   "kind": "glow",
+   "on": "tape_tv"
+  },
+  {
+   "at": 1308,
+   "kind": "smoke",
+   "pos": [
+    199.25,
+    3.7,
+    1.45
+   ]
+  },
+  {
+   "at": 1439,
+   "kind": "glint",
+   "pos": [
+    299.3,
+    6.15,
+    1.5
+   ]
+  },
+  {
+   "at": 1588,
+   "kind": "glow",
+   "pos": [
+    0.35,
+    11.65,
+    1.85
+   ]
+  },
+  {
+   "at": 1655,
+   "kind": "steam",
+   "on": "roast"
+  },
+  {
+   "at": 1700,
+   "kind": "glow",
+   "on": "living_tv"
+  },
+  {
+   "at": 1772,
+   "kind": "glow",
+   "pos": [
+    0.35,
+    11.65,
+    1.9
+   ]
+  },
+  {
+   "at": 2020,
+   "kind": "stamp",
+   "pos": [
+    1.45,
+    7.35,
+    1.0
+   ]
+  }
+ ],
+ "moods": [
+  {
+   "at": 0,
+   "look": "warm"
+  },
+  {
+   "at": 94,
+   "look": "warm"
+  },
+  {
+   "at": 148,
+   "look": "gold"
+  },
+  {
+   "at": 279,
+   "look": "warm"
+  },
+  {
+   "at": 383,
+   "look": "gold"
+  },
+  {
+   "at": 589,
+   "look": "cold"
+  },
+  {
+   "at": 650,
+   "look": "cold"
+  },
+  {
+   "at": 722,
+   "look": "warm"
+  },
+  {
+   "at": 936,
+   "look": "warm"
+  },
+  {
+   "at": 1103,
+   "look": "warm"
+  },
+  {
+   "at": 1214,
+   "look": "blue"
+  },
+  {
+   "at": 1308,
+   "look": "cold"
+  },
+  {
+   "at": 1345,
+   "look": "warm"
+  },
+  {
+   "at": 1439,
+   "look": "gold"
+  },
+  {
+   "at": 1532,
+   "look": "spot"
+  },
+  {
+   "at": 1655,
+   "look": "warm"
+  },
+  {
+   "at": 1700,
+   "look": "warm"
+  },
+  {
+   "at": 1751,
+   "look": "blue"
+  },
+  {
+   "at": 1772,
+   "look": "warm"
+  },
+  {
+   "at": 1927,
+   "look": "spot"
+  },
+  {
+   "at": 2020,
+   "look": "gold"
+  },
+  {
+   "at": 2079,
+   "look": "warm"
+  }
+ ],
+ "sound": [
+  {
+   "at": 0,
+   "name": "hall_room_tone_murmur"
+  },
+  {
+   "at": 16,
+   "name": "envelope_bills_flick"
+  },
+  {
+   "at": 148,
+   "name": "magazine_flop_on_desk"
+  },
+  {
+   "at": 250,
+   "name": "chalk_squeak_circle"
+  },
+  {
+   "at": 292,
+   "name": "chalk_tap_word"
+  },
+  {
+   "at": 380,
+   "name": "brass_plate_slide"
+  },
+  {
+   "at": 400,
+   "name": "typewriter_ding_and_page_unroll"
+  },
+  {
+   "at": 504,
+   "name": "clock_tick"
+  },
+  {
+   "at": 531,
+   "name": "chalk_squeak_zero"
+  },
+  {
+   "at": 565,
+   "name": "fluorescent_hum"
+  },
+  {
+   "at": 713,
+   "name": "door_push_bar_swing"
+  },
+  {
+   "at": 720,
+   "name": "hall_murmur_swell"
+  },
+  {
+   "at": 908,
+   "name": "audience_laugh"
+  },
+  {
+   "at": 936,
+   "name": "clock_spin"
+  },
+  {
+   "at": 1103,
+   "name": "applause_big"
+  },
+  {
+   "at": 1184,
+   "name": "tape_machine_whirr"
+  },
+  {
+   "at": 1241,
+   "name": "soft_applause"
+  },
+  {
+   "at": 1336,
+   "name": "classroom_morning_birds"
+  },
+  {
+   "at": 1598,
+   "name": "studio_sizzle"
+  },
+  {
+   "at": 1655,
+   "name": "sizzle_ding"
+  },
+  {
+   "at": 1678,
+   "name": "tv_hum_night"
+  },
+  {
+   "at": 1751,
+   "name": "fork_clink_empty"
+  },
+  {
+   "at": 1895,
+   "name": "paper_rustle_forms"
+  },
+  {
+   "at": 2020,
+   "name": "pen_tick"
+  },
+  {
+   "at": 2079,
+   "name": "sting_end"
+  }
+ ],
+ "post": {
+  "dof": 0.2,
+  "dust": 1,
+  "bloom": 1,
+  "vignette": 1
+ }
+}
