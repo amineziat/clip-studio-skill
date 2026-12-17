@@ -159,9 +159,17 @@ const SEATED = {
     const hands = [H(B.hands[0][0] + (-48 - B.hands[0][0]) * u, B.hands[0][1] + (L.chest + 40 - B.hands[0][1]) * u, .7), H(B.hands[1][0] + (52 - B.hands[1][0]) * u, B.hands[1][1] + (L.chest + 30 - B.hands[1][1]) * u, .7, { over: true })];
     return { ...B, head: 5 * u + read, shrug: 6 * u, y: B.y + 6 * u + dip(f, 44 + s, 6, 7), hands, held: [{ hand: 1, obj: 'form' }] }; },
   // TICK YES (the YES expert): pen on the form, a big confident tick (down-up stroke on the snap), the pen flicks off, proud chest
-  tick(f, ch, L, B, V, d) { const strokeD = tr([[0, 0], [10, 1, 4]], f), strokeU = tr([[0, 0], [14, 1, 4]], f), flick = tr([[0, 0], [20, 1, 5], [34, 0, 10]], f);
-    const fp = [52, L.chest + 30], hands = [H(-48, L.chest + 40 - 30 * flick, .7, { over: true }), H(fp[0] - 80 + 26 * strokeD + 70 * strokeU, fp[1] - 50 + 40 * strokeD - 90 * strokeU - 60 * flick, .6, { over: true })];
-    return { ...B, y: B.y + 6 - 10 * flick + dip(f, 14, 6, 4), shrug: 6 - 12 * flick, head: 5 - 9 * flick + ring(f, 18, 3), hands, held: [{ hand: 0, obj: 'form' }, { hand: 1, svg: (x, y) => penS(x, y, -60 - 40 * strokeU), over: true }] }; },
+  tick(f, ch, L, B, V, d) {   // CB 2026-12-17 "show the paper ... the guy putting the check in YES": the form held up in hand 0 (held3d grip raise, f0 2002), the pen tip
+    // in hand 1 travels to the YES box (f 0-10), draws the check along the same path the paper paints (hall state "tick" 2012-2020: down-stroke, then the long up-stroke), lifts off, proud
+    const fh = [10, L.chest + 70], k = ch.k || .0035, P = (cx, cy) => [fh[0] + (cx / 384 - .5) * .21 / k, fh[1] - ((1 - cy / 500) * .28 - .02) / k];   // a point of the form canvas in card px
+    const A = P(44, 274), Bm = P(62, 300), C = P(98, 248), u = Math.min(1, Math.max(0, (f - 10) / 8)), s1 = 31.6 / 94.8;
+    const tip0 = [fh[0] - 140, L.chest + 20], go = tr([[0, 0], [1, 1, 8, 'soft']], f), lift = tr([[0, 0], [19, 1, 6]], f), proud = tr([[0, 0], [24, 1, 8, 'soft']], f);
+    let tip = u <= s1 ? [A[0] + (Bm[0] - A[0]) * u / s1, A[1] + (Bm[1] - A[1]) * u / s1] : [Bm[0] + (C[0] - Bm[0]) * (u - s1) / (1 - s1), Bm[1] + (C[1] - Bm[1]) * (u - s1) / (1 - s1)];
+    if (f < 10) tip = [tip0[0] + (A[0] - tip0[0]) * go, tip0[1] + (A[1] - 18 - tip0[1]) * go + 18 * go * go];   // the approach, the nib lands on the start of the stroke
+    tip = [tip[0] - 40 * lift, tip[1] - 46 * lift + 30 * proud];
+    const nib = .071 / k, hand0 = [tip[0] - .5 * nib, tip[1] - .866 * nib];   // the 3D pen in the near-left hand (held3d R, angle -60 mirrored): the nib sits down-right of the fist
+    const hands = [H(hand0[0], hand0[1], .3, { over: true }), H(fh[0], fh[1], .7, { over: true })];   // he writes from the LEFT: the arm reaches the YES box (the paper's left edge) without crossing the paper
+    return { ...B, y: B.y + 4 + dip(f, 12, 4, 4) - 6 * proud, shrug: 4 - 8 * proud, head: 9 - 4 * u - 12 * proud, hands, held: [{ hand: 1, obj: 'form' }, { hand: 0, obj: 'pen' }] }; },
   // THUMB (seated thumbs up, the YES expert): counter-dip, the thumb snaps up toward the camera, one proud nod, holds it (dead still)
   thumb(f, ch, L, B, V, d) { const u = tr([[0, 0], [3, -.1, 4], [7, 1, 7]], f) - home(d, f), hands = B.hands.slice(); hands[1] = H(B.hands[1][0] + (L.shx + 40 - B.hands[1][0]) * u, B.hands[1][1] + (L.chest - 30 - B.hands[1][1]) * u, .7, { over: true });
     hands[0] = H(B.hands[0][0], B.hands[0][1] - 20 * u, .55, { over: true });

@@ -94,7 +94,7 @@ export async function build(THREE, scene, film, ctx) {
   const stateAt = K.states(pl, { house: 0, doors: 0, flicker: 0, minutes: 0, board: stage, spot: 1, tick: 0 });
   let lastBoard = stage;
   const update = (f, t) => { const s = stateAt(f); const h = s.house; houseL.forEach(l => l.intensity = h * 9); house.forEach(m => m.material.color.set(h > .1 ? '#fff6e0' : '#9a8a70')); if (hemi) hemi.intensity = hemi0 * (.55 + .6 * h); spotL.intensity = (hall ? 70 : 40) * s.spot * (1 - .5 * h);
-    doors.open(s.doors); setFormTick(s.tick > .5); spill.intensity = (hall ? 0 : 3) * (1 + 3 * s.doors); clock.set(8 * 60 + 2 + s.minutes, (t * 60) % 60); cClock.set(7 * 60 + 58, (t * 60) % 60);
+    doors.open(s.doors); setFormTick(s.tick); spill.intensity = (hall ? 0 : 3) * (1 + 3 * s.doors); clock.set(8 * 60 + 2 + s.minutes, (t * 60) % 60); cClock.set(7 * 60 + 58, (t * 60) % 60);
     const fl = s.flicker > 0 && (Math.sin(t * 23) + Math.sin(t * 7.3)) > 1.1 ? .25 : 1; if (tubes[2]) tubes[2].material.color.set(fl < 1 ? '#7c8a90' : '#eefaff'); corL[2].intensity = (hall ? 1.2 : 2.6) * fl;
     for (const k of smoke) { k.sp.position.set(k.p0.x + Math.sin(t * .4 + k.ph) * .25, k.p0.y + ((t * .08 + k.ph) % 1) * .4, k.p0.z); }
     { const q = Math.round(s.board * 30) / 30; if (q !== lastBoard) { lastBoard = q; const old = board.mesh.material.map; board.mesh.material.map = K.boardTex((g2, w, h2, C) => drawNonsense(g2, w, h2, C, q)); board.mesh.material.needsUpdate = true; if (old && old !== board.tex) old.dispose(); } } };   // seeded redraw: only the new strokes change
@@ -108,14 +108,25 @@ const FORMS = []; let TICK = 0;
 const drawForm = (g, w, h, tick) => { g.fillStyle = '#fbf8ef'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a1a1f'; g.textAlign = 'left'; g.font = 'bold 30px "Liberation Sans", "DejaVu Sans", Arial, sans-serif'; g.fillText('LECTURE SURVEY', 28, 50); g.fillRect(28, 64, w - 56, 4);
   g.font = 'bold 34px "Liberation Sans", "DejaVu Sans", Arial, sans-serif'; ['HAVE YOU READ', 'HIS PUBLISHED', 'WORK?'].forEach((t, i) => g.fillText(t, 28, 130 + i * 44));
   for (const [i, t] of [[0, 'YES'], [1, 'NO']]) { const x = 40 + i * 190, y = 300; g.lineWidth = 5; g.strokeStyle = '#2a1a1f'; g.strokeRect(x, y - 34, 44, 44); g.fillText(t, x + 60, y); }
-  if (tick) { g.strokeStyle = '#1f3f8a'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(44, 274); g.lineTo(62, 300); g.lineTo(98, 248); g.stroke(); } g.fillStyle = 'rgba(42,26,31,.4)'; for (let y = 350; y < h - 20; y += 26) g.fillRect(28, y, w - 56 - (y % 3) * 40, 6); };
+  if (tick > 0) { const u = Math.min(1, tick), s1 = 31.6 / 94.8; g.strokeStyle = '#1f3f8a'; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(44, 274);   // drawn as far as the pen has got (0..1)
+    if (u <= s1) g.lineTo(44 + 18 * u / s1, 274 + 26 * u / s1); else { const v = (u - s1) / (1 - s1); g.lineTo(62, 300); g.lineTo(62 + 36 * v, 300 - 52 * v); } g.stroke(); } g.fillStyle = 'rgba(42,26,31,.4)'; for (let y = 350; y < h - 20; y += 26) g.fillRect(28, y, w - 56 - (y % 3) * 40, 6); };
 export function buildForm(THREE, opts = {}) {
   const c = document.createElement('canvas'); c.width = 384; c.height = 500; const g = c.getContext('2d'); drawForm(g, c.width, c.height, TICK);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const grp = new THREE.Group(); grp.name = 'survey_form';
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.21, .28), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false })); m.position.set(0, .14, 0); m.name = 'form_paper'; m.userData.role = 'plaster'; grp.add(m);
   FORMS.push({ g, c, tex }); return { group: grp, grip: new THREE.Vector3(0, .02, 0), tip: new THREE.Vector3(0, .28, 0), grip_left: new THREE.Vector3(-.1, .09, 0), grip_right: new THREE.Vector3(.1, .09, 0) };   // side edges, low: both fists hold it at the chest
 }
-export function setFormTick(on) { const t = on ? 1 : 0; if (t === TICK) return; TICK = t; for (const F of FORMS) { drawForm(F.g, F.c.width, F.c.height, TICK); F.tex.needsUpdate = true; } }
+// held3d builder: the YES expert's ballpoint (teal barrel, chrome clip and nib, ink outline). Grip at the origin, the nib 7 cm down -y: tip = the nib.
+export function buildPen(THREE) {
+  const g = new THREE.Group(); g.name = 'ballpoint'; const ink = new THREE.MeshBasicMaterial({ color: '#2a1a1f', toneMapped: false }), teal = new THREE.MeshToonMaterial({ color: '#2f8f95' }), chrome = new THREE.MeshToonMaterial({ color: '#d8dcdc', emissive: '#404448' });
+  const cyl = (r0, r1, h, y, m, name) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 16), m); c.position.y = y; c.name = name; c.userData.role = 'plastic'; g.add(c); return c; };
+  cyl(.0062, .0062, .15, .005, ink, 'pen_outline'); cyl(.0048, .0048, .14, .005, teal, 'pen_barrel');                       // barrel -0.065 .. 0.075, outlined
+  cyl(.0062, .0018, .012, -.064, ink, 'pen_cone_outline'); cyl(.0048, .0012, .011, -.064, chrome, 'pen_cone');              // the cone to the nib
+  const nib = new THREE.Mesh(new THREE.SphereGeometry(.0018, 8, 6), ink); nib.position.y = -.071; nib.name = 'pen_nib'; g.add(nib);
+  cyl(.0052, .0052, .012, .072, chrome, 'pen_cap_band'); const clip = new THREE.Mesh(new THREE.BoxGeometry(.0025, .045, .003), chrome); clip.position.set(0, .05, .0058); clip.name = 'pen_clip'; g.add(clip);
+  return { group: g, grip: new THREE.Vector3(0, 0, 0), tip: new THREE.Vector3(0, -.071, 0) };
+}
+export function setFormTick(on) { const t = Math.round(Math.min(1, Math.max(0, +on || 0)) * 40) / 40; if (t === TICK) return; TICK = t; for (const F of FORMS) { drawForm(F.g, F.c.width, F.c.height, TICK); F.tex.needsUpdate = true; } }
 
 // ---------- DETAIL PASS (CB 2026-12-17: "everything should be high details, no plain boxes"; DENSITY_RULES 30+ kinds, 600+ objects) ----------
 // The hall of a 1970 hotel psychiatry conference: what only this place and time would have (ash stands between the rows, a coffee urn and donuts at the
