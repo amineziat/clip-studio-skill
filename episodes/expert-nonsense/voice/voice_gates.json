@@ -1,0 +1,26 @@
+{
+ "duration_s": 70.01,
+ "words": 265,
+ "words_per_s_overall": 3.78,
+ "words_per_s_talking": 4.55,
+ "sentence_gap_median": 0.34,
+ "longest_gap": 0.52,
+ "gaps_over_0_5": 1,
+ "pause_share_pct": 16.2,
+ "tempo": 1.219,
+ "loudness": {
+  "input_lufs": -19.5,
+  "input_true_peak_dbtp": 0.2,
+  "output_lufs": -12.5,
+  "output_true_peak_dbtp": -1.5,
+  "limiter_max_db": [
+   11.65,
+   8.2
+  ],
+  "pause_noise_in_dbfs": -97.4,
+  "pause_noise_out_dbfs": -85.0,
+  "speech_to_noise_in_db": 83.7,
+  "speech_to_noise_out_db": 76.2
+ },
+ "transcript": "A researcher paid an actor to lecture a room of experts in total nonsense. The actor gets one magazine article about the math of games, and that's it. So the researcher coaches him to talk in circles, invent words, and contradict himself. He even gets a fake name and a fake resume that sounds super impressive. The rule is simple. One hour of talking and zero real meaning. But the actor stares at him and says, they'll catch me in five minutes. The researcher just smiles and sends him into a room of experts on the mind. These people listen to confusing talk all day long. So the actor walks out, waves his hands, cracks jokes, and talks for 60 minutes. Then he takes questions for 30 more, and every answer is even more nonsense. At the end, every single person in room one says he made them think. Then room two watches a tape, and most of them love it too. One of them even complains too much gesturing. Then room three, a class of teachers and school bosses, calls him extremely articulate. You see, your brain can't always check what someone is saying. So it checks how they're saying it instead. It's like a cooking show with a super happy chef. You're sure the food is amazing, but you never taste a single bite. A warm voice, big gestures, and a few jokes feel exactly like learning. But then the survey asks one little question. Have you read his published work? And one person checks yes for an expert who doesn't even exist."
+}
