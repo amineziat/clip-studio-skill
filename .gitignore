@@ -8,6 +8,8 @@
 *.gif
 frames/
 **/frames/
+# ...but keep the reference frames (stills from the style reference)
+!references/frames/
 renders/
 **/renders/
 episodes/*/out/
