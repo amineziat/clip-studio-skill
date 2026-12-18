@@ -31,5 +31,5 @@ c. Time: S1 whole stretch 36-39 s (168 frames checked, scan 22-24 s); S5 dawn 10
 
 ## Open
 - Lead: decide the two S1 flags (f184-205, f47-62): fix the frame, or accept and note it.
-- Run on the other four stretches, then put the command into the builder's one-command cycle (CB_RULES 11d says "owed tool": the rule text can now name `node tools/frame_checks/check.mjs`).
+- Run on the other four stretches, then put the command into the builder's one-command cycle (USER_RULES 11d says "owed tool": the rule text can now name `node tools/frame_checks/check.mjs`).
 - Possible next: character-covers-character, a `--allow who:check:frames` list for accepted edge figures, the GPU slot lock (`gpu_slot_1`) if runs must queue behind full renders (this tool's card use is a few quarter-size frames).

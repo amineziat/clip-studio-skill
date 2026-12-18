@@ -1,4 +1,4 @@
-// OUTFITS 301-400: WORLD CULTURES AND HISTORY (CB 2026-11-12 04:32, library of 500). Traditional dress, named by its own name; use it where the story is set.
+// OUTFITS 301-400: WORLD CULTURES AND HISTORY (the user, 2026-11-12 04:32, library of 500). Traditional dress, named by its own name; use it where the story is set.
 import { O, SK, skPat, cape, wings, GOLD, STEEL, LEATHER, WHITE, BLACK, RED, SKIN } from './outfit_lib.mjs';
 import { NAVY, CREAM, BROWN, TAN, GREEN, OLIVE, GREY, PINK, PURPLE, SKY, ORANGE, TEAL, MAROON, MAIL, BRONZE, DENIM, KHAKI, YELLOW, LIME, MINT, LILAC, CORAL, MUSTARD, SAGE, CHARCOAL, BLUE, ROSE, PEACH, WINE, FOREST, SAND, ICE, HOT, CYAN, INDIGO, RUST, SILVER, INKC, BEIGE, LEAF, sd, tn, K } from './outfit_cols.mjs';
 let G = 'Africa';
@@ -102,14 +102,14 @@ O('elizabethan', 'Elizabethan lady', G, 'f', [sd(GREEN, .75), GOLD, WHITE], [['d
 O('cavalier', 'Cavalier', G, 'm', [sd(BLUE, .7), WHITE, GOLD], [['usekh', [WHITE, WHITE, WHITE]], ['zig', WHITE, .34, 12, 4, 3], ['sash', RED, 'c'], ['buttons', 6, 'c', .4, .95], ['belt', BROWN, 'sq', .82, 'c']], { metal: 1, skirt: K('mini', 'a', P => ({ hem: P.c, flare: 1.3 })), behind: P => cape(sd(P.a, .7), 400, RED) });
 O('rococo', 'Rococo court gown', G, 'f', [tn(SKY, .4), PINK, WHITE], [['offShoulder', .2], ['trimV', 'c', 0, .3], ['bow', 'b', .34, .14], ['bow', 'b', .5, .12], ['bow', 'b', .64, .1], ['ruffle', WHITE, .2, .28], ['scatter', 'flower', 'b', 7, [[-.62, .4], [.62, .4], [-.62, .66], [.62, .66]]]].filter(p => p[0] !== 'ruffle'), { skirt: K('ankle', 'a', P => ({ pat: skPat.front(P.c, 50, P.b), pat2: skPat.floral(P.b, WHITE), flare: 2.3, folds: 6, hem: P.b })) });
 O('regencyGent', 'Regency gentleman', G, 'm', [sd(GREEN, .65), CREAM, GOLD], [['lapels', 'a', WHITE, 'cravat', WHITE], ['vest', 'b', .02, .3], ['buttons', 3, 'c', .62, .84, .16], ['low', 'b', .88], ['chain', 'c', .84, .5], ['seams']].sort((x, y) => (x[0] === 'vest' ? -1 : 0) - (y[0] === 'vest' ? -1 : 0)), { behind: P => cape(P.a, 330, sd(P.a, .7)) });
-// 1840s WAISTCOAT, HIGH COLLAR AND BLACK STOCK (CB 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): a short costume of the 1830s-1850s merchant or clerk.
+// 1840s WAISTCOAT, HIGH COLLAR AND BLACK STOCK (the user, 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): a short costume of the 1830s-1850s merchant or clerk.
 // Cream shirt (a) with a high collar, a black silk neck stock wrapped round the collar and tied in a bow with short tails, a waistcoat (b) over it, metal buttons (m),
 // two welt pockets (a dark see-through welt, so it sits on any waistcoat colour), a watch chain (c) into the left pocket, trousers at the hip. Back: the waistcoat back panel
 // with its seam, the stock band and the collar. Palette: dress(S, 'stockVest1840', { a: shirt, b: waistcoat, c: chain, m: buttons }).
-// 1840s STORE CLERK (CB 2026-11-14, goldrush Clerk): a band-collar work shirt with faded ticking stripes (the detachable collar left off), button-on braces,
+// 1840s STORE CLERK (the user, 2026-11-14, goldrush Clerk): a band-collar work shirt with faded ticking stripes (the detachable collar left off), button-on braces,
 // a canvas waist apron, and a price tag tied to his LEFT apron string. Palette: a shirt, b apron, c tag, m stripes, l braces.
 O('clerk1840', 'Store clerk: striped band-collar shirt, braces, canvas apron (1840s)', G, 'm', ['#e3ded0', '#7a5a3a', '#b8262e'], [['stripesV', 'm', 9, .28], ['mandarin', 'a'], ['buttons', 3, WHITE, .2, .44], ['suspenders', 'l'], ['apron', 'b', false], ['priceTag', 'c', .55, .58]]);
-// 1849 FORTY-NINER (CB 2026-11-14, goldrush Miner): the red flannel bib-front shirt of the diggings (two rows of bone buttons, small collar), button-on braces,
+// 1849 FORTY-NINER (the user, 2026-11-14, goldrush Miner): the red flannel bib-front shirt of the diggings (two rows of bone buttons, small collar), button-on braces,
 // a leather belt with a brass buckle, a tin cup hanging at his right hip, trousers. (Bib overalls are 1890s: not used.) Palette: a shirt, b trousers, c cup, l braces/belt.
 O('miner1849', 'Forty-niner: red flannel bib-front shirt, braces, belt, tin cup (1849)', G, 'm', ['#a5574a', '#6a4a32', STEEL], [['low', 'b', .78], ['shirtCollar', 'a'], ['buttons', 4, '#e8dcc0', .24, .6, .26], ['suspenders', 'l'], ['belt', 'l', 'sq', .72, GOLD], ['tinCup', 'c', -.62, .8], ['seams']]);
 // 1840s NIGHTSHIRT TUCKED IN (2026-11-14, goldrush Rival Seller): a man pulled out of bed: a long linen nightshirt with a band collar and an open placket,
@@ -124,7 +124,7 @@ O('suffragette', 'Suffragette', G, 'f', [WHITE, PURPLE, GREEN], [['mandarin', WH
 O('ww2Soldier', 'World War Two soldier', G, 'm', [sd(OLIVE, .9), sd(KHAKI, .8), BROWN], [['shirtCollar', 'a'], ['buttons', 4, 'c', .3, .7], ['pocket', .46, .36, { c: sd(OLIVE, .8), st: KHAKI, flap: 1, btn: BROWN }], ['pocket', -.46, .36, { c: sd(OLIVE, .8), st: KHAKI, flap: 1, btn: BROWN }], ['straps', 'b'], ['toolBelt', 'b', .78]]);
 O('zootSuit', 'Zoot suit', G, 'm', [PURPLE, YELLOW, WHITE], [['pin', WHITE, 9, .4], ['lapels', sd(PURPLE, .85), 'b', 'tie', ORANGE], ['pauldrons', 'a'], ['chain', GOLD, .7, .8], ['buttons', 2, GOLD, .66, .8, .2], ['pocket', .54, .4, { c: PURPLE, st: WHITE, hankie: YELLOW }]], { skirt: K('mini', 'a', P => ({ pat: skPat.vstripes('#ffffff55', 9, 3), folds: 1 })) });
 O('mod', 'Sixties mod', G, 'f', [WHITE, BLACK, RED], [['splitV', 'b'], ['emblem', 'circle', 'c', .46, 40], ['emblem', 'circle', WHITE, .46, 26], ['emblem', 'circle', BLUE, .46, 13], ['peterPan', WHITE], ['hem', 'c', .05]], { skirt: K('mini', 'a', P => ({ pat: skPat.checks(P.b, 30), flare: 1.3, folds: 0, hem: P.c })) });
-// ---- added 2026-11-13 (moonrakers, CB "Yes, add all four"): ENGLISH SMOCK-FROCK, the farm labourer's overgarment of the 1700s-1800s.
+// ---- added 2026-11-13 (moonrakers, the user "Yes, add all four"): ENGLISH SMOCK-FROCK, the farm labourer's overgarment of the 1700s-1800s.
 // The peasant shape, SHORT (mini skirt to mid-thigh), honeycomb smocking rows across the chest AND the back (real smocks were smocked both sides),
 // a neckerchief, a patch pocket, a darker hem band. Cuffs: the vector cast has ink arms (no sleeves), so the cuff smocking cannot show in any view.
 // Palette: a = smock cloth (default drab olive-green), b = smocking thread, c = neckerchief.

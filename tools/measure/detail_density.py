@@ -1,4 +1,4 @@
-"""Detail density (added 2026-11-05 for Night Witches, CB: "more detailed quality").
+"""Detail density (added 2026-11-05 for Night Witches, the user: "more detailed quality").
 
 Two numbers per frame, both computed at 540x960 with the burned-in caption band (62-78 % of height) masked:
   edge_density  share of pixels whose Sobel gradient magnitude on luma exceeds 0.08 (painted detail, props, lines)

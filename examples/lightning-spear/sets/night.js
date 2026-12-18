@@ -63,7 +63,7 @@ export async function build(THREE, scene, film, ctx) {
   // v2: HEAVY night storm (kit clouds): towering dark blue masses, lit from inside by every flash (uniforms driven in update); the group rides with the camera like the dome
   const KC = { top: '#16246a', mid: '#2a3f9a', hor: '#5674cc', lit: '#98ace8', shade: '#4e5eb8', rim: '#a0b4ec', sun: '#c4d4ff' };
   for (const o of scene.children.filter(o => o.name === 'kit_clouds')) o.visible = false;   // tower_top's dusk clouds are not this scene's sky
-  // FINAL PASS 2026-11-15 (CB "the sky looks weired"): the kit's HEAVY night storm painted per pixel on its own dome (anvil deck, storm wall with dark cores
+  // FINAL PASS 2026-11-15 (the user "the sky looks weired"): the kit's HEAVY night storm painted per pixel on its own dome (anvil deck, storm wall with dark cores
   // and lit rims, rain curtains, fast scud), in LOOK H's blue; lit from inside near every bolt by ctx.sky.flash (update). The old sprite layers are gone.
   const SKYC = (pl.s5 && pl.s5.sky) || { top: '#33489a', mid: '#4d68c0', hor: '#86a2ea', sun: '#c4d4ff', core: '#1a2662', body: '#3e56ac', slit: '#9fb6f4', srim: '#d4e0ff', under: '#c09070', scud: '#22306e', rain: '#5a6eb0', flash: '#eef4ff' };
   const kitClouds = ctx.sky && ctx.sky.on && !SKIP.includes('clouds') ? ctx.sky.clouds({ kind: 'night-storm', seed: 23, sunDir: [-.35, .45, .3], colors: SKYC }) : null;
@@ -283,7 +283,7 @@ export async function build(THREE, scene, film, ctx) {
   const flashTex = cTex(128, 128, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.3, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
   const groundFlash = add(new THREE.PlaneGeometry(3.4, 3.4), basic(COLD, { map: flashTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), 'ground_flash', 'fx', V(FOOT[0], FOOT[1] - .4, G + .03)); groundFlash.rotation.x = -Math.PI / 2; groundFlash.userData.noExport = true;
   const wallFlash = add(new THREE.PlaneGeometry(3.2, 2.4), basic(COLD, { map: flashTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), 'wall_flash', 'fx', V(FOOT[0], -1.83, G + .6)); wallFlash.userData.noExport = true;
-  // ================= FINAL PASS 2026-11-15 (CB "make the thunder bolt much better"): EVERY bolt is the kit's ctx.fx.bolt (fx_bolt.mjs), same frames as before =================
+  // ================= FINAL PASS 2026-11-15 (the user "make the thunder bolt much better"): EVERY bolt is the kit's ctx.fx.bolt (fx_bolt.mjs), same frames as before =================
   // The old tube bolts above stay built (so every random layout after them is unchanged) but are never shown.
   for (const b of [boltA, ...brA, ...twigs, boltB, ...twB, ...burst.map(x => x.b)]) b.set(0, 0); cloudGlowA.visible = cloudGlowB.visible = false;
   const FX = ctx.fx && ctx.fx.bolt ? ctx.fx : null, fxB = {};

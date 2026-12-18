@@ -2,14 +2,14 @@
 // Joined by sets/airfield.js in its light section (guarded: if this file is missing or throws, the set renders as before).
 //   export async function buildLight(THREE, scene, film, ctx, world) -> { update(f, t, state), anchors }
 //   world = { TIME, placeName, place, B2T, stateAt, lanternBase(state, f), LAN_H, skip: [Object3D...] (movers that get no baked contact patch) }
-// What it does, all in the coded frame (CB: light and brightness are FINISHED here, Blender keeps them):
+// What it does, all in the coded frame (the user: light and brightness are FINISHED here, Blender keeps them):
 //   1 SKY      the kit's dome gets a painted sky: deep above, pale at the horizon, soft clouds lit from the key side (layered noise, no cards),
 //              a warm band at dusk and dawn. Colours: light_over.top / light_over.hor (so sky and fog always agree) + place.sky { mid, cloud, ... }.
 //   2 HAZE     two far haze steps (soft rings at 150 m and 300 m in the horizon colour) on top of the scene fog: the far field lifts in steps.
 //   3 SHADOWS  every character card throws ONE hard, full-figure shadow from the key: a hidden copy of the card turned to the key casts it
-//              (CB_RULES 6b SHADOW PASS; the card itself faces the lens and would cast a sliver). The copy is never drawn in a camera pass.
+//              (USER_RULES 6b SHADOW PASS; the card itself faces the lens and would cast a sliver). The copy is never drawn in a camera pass.
 //   4 CONTACT  a tight dark patch under every sole (read from the drawing: whatever touches the ground line), and a baked soft patch under
-//              every prop, wheel, chock, crate leg and along wall-floor lines (CB_RULES 3 CONTACT SHADOW). Never a big grey oval.
+//              every prop, wheel, chock, crate leg and along wall-floor lines (USER_RULES 3 CONTACT SHADOW). Never a big grey oval.
 //   5 LANTERN  the signature light: a soft warm pool on the ground under the lantern, and when the Chief carries it (performance plan:
 //              prop "lantern") the light walks with him. anchors.lantern_light feeds the kit's card_shade, so the warm side lands on the FACES.
 // Measured on Rick (refs B2b.2 railroads, B1.4 cannon, B2a.1 horse race): the shadow at the foot is 0.40-0.50 of the lit ground's brightness,
@@ -72,7 +72,7 @@ export async function buildLight(THREE, scene, film, ctx, world) {
     for (const [r, hgt, a] of [[150, 16, K[0]], [300, 34, K[1]]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, hgt, 72, 1, true), new THREE.MeshBasicMaterial({ map: hz, color: hc, side: THREE.BackSide, transparent: true, opacity: a * hk, depthWrite: false, fog: false })); m.position.set(20, hgt / 2 - .5, -30); m.name = 'haze_step'; m.userData.noExport = true; m.renderOrder = -2; scene.add(m); }
   }
 
-  // ------------------------------------------------------------------ 2b AIR VEIL: the haze that lifts the darkest tones of the WORLD (CB_RULES 6b: darkest 1 % at 0.08-0.15, never crushed black).
+  // ------------------------------------------------------------------ 2b AIR VEIL: the haze that lifts the darkest tones of the WORLD (USER_RULES 6b: darkest 1 % at 0.08-0.15, never crushed black).
   // The kit's tone curve pulls dark tones toward zero; this adds a faint layer of the air's colour over the set only: it is drawn before the character cards, so their ink stays crisp.
   // v3 (2026-11-13): by day and dawn the veil is a SCREEN blend (dark tones take all of it, bright tones almost none) and twice as strong and bluer: the kit's tone curve has a toe that pulls anything under 0.03 (linear) to black,
   // so the v2 veil left tyres and blades at 0.03-0.05 and the day shade warm. Measured target: darkest 1 % 0.08-0.15, dark-zone b* -9 to -15 (Rick's day frames). Night and dusk keep the v2 veil (the judge: night blue and readable).
@@ -101,7 +101,7 @@ export async function buildLight(THREE, scene, film, ctx, world) {
     for (const b of GB || []) { const l = new THREE.PointLight(b.color || '#ffd7a2', b.i ?? 4, b.range ?? 12, b.decay ?? 1.5); l.position.copy(B2T(b.at)); l.castShadow = false; l.name = 'ground_bounce_light'; l.userData.noExport = true; l.userData.ld_bounce = true; scene.add(l); } }
 
   // ------------------------------------------------------------------ 2c FOREGROUND SHADE: a soft cloud shadow lies over the empty camera strip (plan y below about 2), so the lit subject stands behind a darker,
-  // cooler foreground (CB_RULES: 'dark roofs and shadow areas next to bright sunlit ground, not every surface bright'; depth: darker near, pale far). Day and dawn only; it drifts slowly with the clouds.
+  // cooler foreground (USER_RULES: 'dark roofs and shadow areas next to bright sunlit ground, not every surface bright'; depth: darker near, pale far). Day and dawn only; it drifts slowly with the clouds.
   let fgMat = null; { const A = pl.fg_shade ?? { day: .5, dawn: .44, dusk: 0, night: 0 }[TIME];
     if (A > 0) { fgMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -.25, polygonOffsetUnits: -3, toneMapped: false,
         uniforms: { c: { value: col(pl.fg_shade_color || (TIME === 'dawn' ? '#3a2f5c' : '#27325e')) }, A: { value: A }, t: { value: 0 }, y0: { value: pl.fg_shade_y ?? 2.5 } },
@@ -115,7 +115,7 @@ export async function buildLight(THREE, scene, film, ctx, world) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(200, 16).rotateX(-PI / 2), fgMat); m.position.copy(B2T([30, -2.5, .011])); m.name = 'cloud_shadow_foreground'; m.userData.noExport = true; m.renderOrder = 2; m.castShadow = m.receiveShadow = false; scene.add(m); } }
 
   // ------------------------------------------------------------------ 6 GLINTS: metal and glass answer the key and the lantern with a real highlight (a tight glint and a soft sheen, from the light's direction,
-  // the surface normal and the lens), so about 1-2 % of the frame carries small bright accents (CB_RULES RICK FINISH). The kit's toon material has no highlight of its own; this adds one to the set's metal and glass.
+  // the surface normal and the lens), so about 1-2 % of the frame carries small bright accents (USER_RULES RICK FINISH). The kit's toon material has no highlight of its own; this adds one to the set's metal and glass.
   let nSpec = 0; if (cfg.glints !== false) { const K = pl.glint ?? { day: 1, dawn: 1.1, dusk: .8, night: .8 }[TIME], seen = new Set();
     scene.traverse(o => { if (!o.isMesh || !o.material || !o.material.isMeshToonMaterial) return; const role = o.userData.role, mt = String(o.userData.mat || ''); if (role !== 'metal' && role !== 'glass' && !/alumin|chrome|steel|brass|enamel|glass|paint_gloss|glaz|ceramic|porcelain/.test(mt)) return;
       const m = o.material; if (seen.has(m)) return; seen.add(m); const glaze = /glaz|ceramic|porcelain/.test(mt), glass = !glaze && (role === 'glass' || /glass|chrome|polished/.test(mt)), bare = /bare_alumin|polished|chrome|steel|brass|copper|enamel|glaz|ceramic/.test(mt), lum = m.color ? (m.color.r * .2126 + m.color.g * .7152 + m.color.b * .0722) : .5, RK = pl.rim_glint ?? { day: 1, dawn: 1.1, dusk: .7, night: .7 }[TIME],

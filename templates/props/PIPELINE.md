@@ -1,4 +1,4 @@
-# Blender pipeline (CB rule 2026-11-04: props AND textures AND effects)
+# Blender pipeline (the user's rule 2026-11-04: props AND textures AND effects)
 
 Blender serves three jobs in every episode, all through the same headless path:
 

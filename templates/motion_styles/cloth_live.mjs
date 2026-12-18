@@ -1,8 +1,8 @@
-// LIVE CLOTH for the motion library (2026-11-12, CB: "we need to work on the character motion again since we add long cloth to it").
+// LIVE CLOTH for the motion library (2026-11-12, the user: "we need to work on the character motion again since we add long cloth to it").
 // The rig draws its own legs (S.noLegs), so char2d never saw them and a long cloth stayed a stiff tube. This passes the rig's legs to char2d
 // (S.legsLive in body coords) with world-down (S.clothG), the floor (S.clothFloor) and a follow-through offset (S.clothLag).
 // clothLag is stateless: it looks back 14 frames at the hips' world motion through a damped spring, so the cloth trails a move, overshoots a little,
-// settles in about 8-12 frames and is DEAD STILL in a hold (CB_RULES 5: cloth moves only during a move and its settle).
+// settles in about 8-12 frames and is DEAD STILL in a hold (USER_RULES 5: cloth moves only during a move and its settle).
 const rotP = (p, deg, c) => { const r = deg * Math.PI / 180, s = Math.sin(r), k = Math.cos(r), dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * k - dy * s, c[1] + dx * s + dy * k]; };
 export const hipWorld = (P, ch) => { const x = P.x || 0, y = P.y || 0, piv = P.pivot || [x, ch.hipY + y]; return rotP([x, ch.hipY + y], P.rot || 0, piv); };
 export function clothLag(poseAt, t, ch, { fps = 30, n = 14, damp = .3, freq = .45, gain = 1, max = 34, dc = .25, gainY = .35 } = {}) {

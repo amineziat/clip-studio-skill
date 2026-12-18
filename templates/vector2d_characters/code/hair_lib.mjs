@@ -1,4 +1,4 @@
-// HAIR LIBRARY v1 (CB 2026-11-12 02:33 Bangkok: "create more hair styles they can later also have head pcs or accessoires sitting on")
+// HAIR LIBRARY v1 (the user, 2026-11-12 02:33 Bangkok: "create more hair styles they can later also have head pcs or accessoires sitting on")
 // Built from Rick's hair grammar (reference board: cart army, memory shop, pink prison, cashier, horse race):
 //  - hair is a CAP that hugs the head, thick ink outline like the head, ends at the brow line, never covers the eyes
 //  - three hard tones (light crown band, base, dark underside) + dark strand lines that follow the flow + one light streak on the lit side
@@ -36,12 +36,12 @@ export function headEdge(a, shape = 'rick') {
 const edge = (a, push = 0, shape) => { const [x, y] = headEdge(a, shape), l = Math.hypot(x, y); return [x + x / l * push, y + y / l * push]; };
 
 // three hard tones, like the template's hairFill
-function tones(col, y0, y1, lite = .2, dark = .82) {   // CB 2026-11-12 02:50: soft shading like Rick, not hard bands: light crown -> base -> a little darker low
+function tones(col, y0, y1, lite = .2, dark = .82) {   // the user, 2026-11-12 02:50: soft shading like Rick, not hard bands: light crown -> base -> a little darker low
   const id = 'hl' + (UID++), lt = tint(col, lite), dk = shade(col, .66, 1), lo = shade(col, dark, 1);
   return { id, def: `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(y0)}" x2="0" y2="${f(y1)}"><stop offset="0" stop-color="${lt}"/><stop offset=".42" stop-color="${col}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs>`, lt, dk };
 }
 const BLUR = () => { const id = 'hb' + (UID++); return { id, def: `<defs><filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>` }; };
-const OUT = 9.5, IN = 7.5;   // CB 2026-11-12 02:50: "all have little thicker outer hair line" (head ink is about 7.8 in head space)
+const OUT = 9.5, IN = 7.5;   // the user, 2026-11-12 02:50: "all have little thicker outer hair line" (head ink is about 7.8 in head space)
 
 // ---------------- the cap: outer edge (volume + texture) and inner edge (hairline) per view ----------------
 function volAt(st, a) {   // a in radians, y-down; top = -90 deg
@@ -144,7 +144,7 @@ function locks(st, view, T, shape, a0, a1) {
 
 // ---------------- the styles ----------------
 // top/side = volume over the head; edge = silhouette texture; fr = fringe line; long = hair below the head; extra = buns, tufts, tails
-// era = where the style belongs (CB: hair must match the character's era and time)
+// era = where the style belongs (the user: hair must match the character's era and time)
 const BROWN = '#7a4a2e', DARK = '#3b2a22', BLACKH = '#2c2630', GINGER = '#d8692e', BLOND = '#e4b85a', GREY = '#c9c6d2', AUBURN = '#9a3f24', CHESTNUT = '#8a5232';
 export const HAIR_STYLES = {
   // ---- men / anyone ----
@@ -183,11 +183,11 @@ export const HAIR_STYLES = {
   geisha:     { label: 'Shimada updo', era: 'old Japan: geisha, maiko', col: '#1d1a24', top: 22, side: 20, fr: [-60, -68, -72, -68, -60], sideIn: 82, sideLow: 10, shine: 10, extra: 'shimada' },
   doubleBun:  { label: 'Double buns', era: 'old China: girl, dancer; today', col: BLACKH, top: 12, side: 7, fr: [-46, -56, -60, -56, -46], sideIn: 84, extra: 'twinBuns' },
 
-  // ======== v3 (CB 2026-11-12 03:01: "create more different age differen era, ethic, nationality, culture") ========
+  // ======== v3 (the user, 2026-11-12 03:01: "create more different age differen era, ethic, nationality, culture") ========
   // ---- ages ----
   babyWisp:   { label: 'Baby wisp', age: 'baby', era: 'babies, any era', col: '#c9873a', top: 0, side: 0, bald: true, extra: 'wisp' },
   toddlerCurls:{ label: 'Toddler curls', age: 'toddler', era: 'toddlers, any era', col: '#e0a84e', top: 10, side: 4, edge: { type: 'curly', n: 9, r: 15 }, fr: [-62, -68, -70, -68, -62], sideIn: 88, sideLow: -20 },
-  // 1840s CENTRE PART (CB 2026-11-14, goldrush Clerk, period fix): short hair parted in the middle and slicked flat with oil (macassar), combed down over the
+  // 1840s CENTRE PART (the user, 2026-11-14, goldrush Clerk, period fix): short hair parted in the middle and slicked flat with oil (macassar), combed down over the
   // tops of the ears, as clerks and young men wore it in the 1830s-1850s. The library's other centre parts are labelled 1990s / today.
   centrePart1840: { label: 'Centre part, oiled flat', age: 'adult', era: '1830s-1850s: clerk, shop boy, young gentleman', col: '#4a3b30', top: 10, side: 7, fr: [-54, -66, -82, -66, -54], sideIn: 86, sideLow: 16, lines: 7, shine: 10, flow: 0, extra: 'centrePart', sd: { front: -56 } },
   curtains90: { label: 'Curtain bangs', age: 'teen', era: '1990s teen, boy band', col: '#8a5a30', top: 14, side: 8, fr: [-48, -62, -80, -62, -48], sideIn: 84, sideLow: 10, extra: 'centrePart', sd: { front: -44 } },
@@ -219,7 +219,7 @@ export const HAIR_STYLES = {
   maoriTopknot:{ label: 'Warrior topknot', age: 'adult', era: 'Maori (tikitiki), Polynesia', col: '#2a201c', top: 10, side: 6, fr: [-70, -78, -80, -78, -70], sideIn: 86, extra: 'tikitiki', sd: { front: -60 } },
   mexicanBraids:{ label: 'Crown braids', age: 'adult', era: 'Mexico (Frida-style), Ukraine, Alps', col: '#1f1c26', top: 14, side: 8, fr: [-50, -62, -74, -62, -50], sideIn: 82, sideLow: 0, extra: 'crownBraid', shine: 9 },
 
-  // ======== v4 modern (CB 2026-11-12 03:08: "create more modern hair style") ========
+  // ======== v4 modern (the user, 2026-11-12 03:08: "create more modern hair style") ========
   quiffFade:  { label: 'Quiff + fade', age: 'adult', era: 'today: footballer, influencer', col: '#6a4428', top: 36, side: 2, p: 2.6, sweep: -.12, fr: [-72, -80, -82, -80, -72], sideIn: 88, extra: 'fadeSides', sd: { front: -64 } },
   texturedCrop:{ label: 'Textured crop', age: 'adult', era: 'today: student, gamer, barber classic', col: '#4a3326', top: 14, side: 2, edge: { type: 'spiky', n: 10, len: 8 }, fr: [-52, -56, -58, -56, -52], sideIn: 86, sideLow: -30, extra: 'fadeSides', sd: { front: -40 } },
   slickUnder: { label: 'Slick-back undercut', age: 'adult', era: 'today: bartender, tech boss', col: '#2c2630', top: 16, side: 2, p: 2, fr: [-74, -82, -86, -82, -74], sideIn: 88, extra: 'fadeSides', shine: 10, sd: { front: -66 } },

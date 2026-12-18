@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check.mjs: automatic frame checks (CB_RULES 11d). Numbers, not looking.
+// check.mjs: automatic frame checks (USER_RULES 11d). Numbers, not looking.
 //   node tools/frame_checks/check.mjs <film.json> [--frames a-b] [--puppets dir,dir] [--out dir] [--crops 12] [--scale 0.25] [--all-frames] [--rest-thr 0.01] [--rest-min 8] [--body-step 2] [--no-body] [--seat regex] [--debug]
 // On every frame of a camera rest (plus frame 0 and the last frame), for every character in frame:
 //   head_cut      head with hat partly outside the frame                          FAIL

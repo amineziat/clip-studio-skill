@@ -1,10 +1,10 @@
-# CINEMATOGRAPHY: action shots, camera rigs, staging (CB 2026-11-09)
+# CINEMATOGRAPHY: action shots, camera rigs, staging (the user, 2026-11-09)
 
 > **2026-11-09 pipeline audit.** This file is the rule book for ACTION beats (anything that flies, falls, races or crashes) and for the `blender_cine` rigs. The camera of the whole film (where it rests, how it travels, which word it lands on) is written once in `film.json` by the `camera-director` agent (`agents/camera-director.md`), proven before any render with `python tools/film_plan.py check`, and measured after render with `python tools/check_film.py`. Where this file and SKILL.md "THE PIPELINE" disagree, THE PIPELINE wins.
 
-Part of the main skill. CB: "the cinematic shots like air plane make looping and camera catch it. like a cinematographer."
+Part of the main skill. The user: "the cinematic shots like air plane make looping and camera catch it. like a cinematographer."
 Measured, then turned into rules and Blender rigs. Package: `templates/blender_cine/cine.py`. Proof shot: `episodes/_test_cine_loop/`.
-**Universal (CB 2026-11-09: "the skill need to apply for anything in scene thats can use cinematic action").** These rules apply to
+**Universal (the user, 2026-11-09: "the skill need to apply for anything in scene thats can use cinematic action").** These rules apply to
 every moving thing in every episode: vehicles, animals, people, thrown or falling objects, water, crowds. The plane loop is only
 the test. Any animated object becomes a subject path with `cine.object_path(obj, f0, f1)`; section 4 says which shot to use.
 
@@ -13,7 +13,7 @@ Instrument: `references/remeasure/cine_2026-11-09/scripts/cine_raw.py` + `cine_s
 The motion.md camera fit plus a 6x8 block grid that sees the subject separately from the background. Validated on a synthetic
 pan with a locked subject (grid reads 4.0 px around, 0.0 on the subject). px/f at 720x1280, 30 fps.
 
-| Measure | Rick, 24 videos (median, range) | CB's example (61 s, action montage) |
+| Measure | Rick, 24 videos (median, range) | the user's example (61 s, action montage) |
 |---|---|---|
 | Hard cuts per 10 s | **0.4** (0-2.5) | 5.9 |
 | Median shot length | **17.5 s** | 1.4 s |
@@ -31,9 +31,9 @@ pan with a locked subject (grid reads 4.0 px around, 0.0 on the subject). px/f a
 
 **Reading:** Rick films one travelling camera that keeps re-catching moving things in short bursts, almost never cuts, rolls and
 re-scales all the time. The example is an action montage: one idea per 1.4 s shot. **We take the example's action ideas and stage
-them inside Rick-length moving takes.** That also matches CB's standing rule: fewer cuts.
+them inside Rick-length moving takes.** That also matches the user's standing rule: fewer cuts.
 
-### Action devices seen in CB's example (5 fps sheets; ideas only, never its shots)
+### Action devices seen in the user's example (5 fps sheets; ideas only, never its shots)
 - **Fly-through wipe** (0.0-0.5 s): the plane flies at the lens and fills the frame; the cut hides inside the pass.
 - **Loop caught on a bright disc** (0.5-1.4 s): smoke trails draw the loop, the camera tilts and rolls with it, the move ends with
   the plane as a silhouette on the moon. The "catch" = the subject lands on the brightest shape in frame.
@@ -61,7 +61,7 @@ them inside Rick-length moving takes.** That also matches CB's standing rule: fe
 | Hand-off | one rig becomes the next with no cut | `Shot.add(f, rig, blend=14-30)` |
 
 ## 3. Rules (binding for every action beat)
-1. **Long takes.** 3-4 shots per 30 s (CB). Inside one shot the camera changes rig 2-4 times through blended hand-offs (14-30 f,
+1. **Long takes.** 3-4 shots per 30 s (the user). Inside one shot the camera changes rig 2-4 times through blended hand-offs (14-30 f,
    smootherstep). Cut only on a place or time jump, and hide it: a foreground wipe (subject fills the lens), a blurred whip (~8 f) or
    a flash on an impact word.
 2. **Always moving.** >= 2/3 of frames moving, holds <= 10 % and every hold pushes in. Enter a shot moving, land it settled.
@@ -113,14 +113,14 @@ shot.add(f_pass - 26, cine.catch(pass_point, P, lead=.32, lens=lambda f: 18 + 30
 shot.shake(f_pass - 1, 1.6); shot.roll(f_loop, f_loop + 40, -6)
 print(shot.bake(aim_lag=.08))       # prints rotation-speed peaks: check the fast frames are the pass, nothing else
 ```
-Order inside the workflow (CB 2026-11-09): the camera plan (subject paths + rigs) is written at the shot plan. **Stage 1**
+Order inside the workflow (the user, 2026-11-09): the camera plan (subject paths + rigs) is written at the shot plan. **Stage 1**
 builds the whole scene in Python and polishes it to the round 2 toon look (ink, painted textures, real prop detail, grass, haze,
-every density gate passing); the action shots are blocked there with these same rigs and shown to CB as a quick low-res animatic
-(25 % size, 8 samples, ~1 s per frame) with the stills. Only after CB's check does **Stage 2** convert that same scene to Blender
+every density gate passing); the action shots are blocked there with these same rigs and shown to the user as a quick low-res animatic
+(25 % size, 8 samples, ~1 s per frame) with the stills. Only after the user's check does **Stage 2** convert that same scene to Blender
 materials and lighting; the baked cameras carry over unchanged. Then render and measure:
 `python references/remeasure/cine_2026-11-09/scripts/cine_raw.py <outdir> film.mp4` then `cine_stats.py <outdir>/film.npz`.
 The proof shot `episodes/_test_cine_loop/` is a camera test only: it went straight to the Stage 2 look to prove the rigs.
-Hero models and props (CB 2026-11-09): CB has BlenderKit in Blender. Use it for the hero vehicle/creature and for props
+Hero models and props (the user, 2026-11-09): the user has BlenderKit in Blender. Use it for the hero vehicle/creature and for props
 whenever it gives a better or faster result than a hand-built model. Before rigging, check the asset: apply scale, put its
 origin at the centre of mass with +Y forward and +Z up (the paths assume this), parent it under one empty and bake the path
 onto that empty; keep moving parts (prop, wheels, rotor) as separate children so they can be keyed. Keep the poly count
@@ -139,9 +139,9 @@ One 7.3 s take, 1440x2560, EEVEE 64 samples, ~3.5 s per frame on the RTX 2070 Su
 Fixed on the way: the catch lead pointed past the lens at the fly-by (now sideways only, capped); the pilot card lost its seat
 when parented (set the local offset with an identity parent inverse).
 
-## 6. Camera flow in every scene (CB 2026-11-10)
+## 6. Camera flow in every scene (the user, 2026-11-10)
 
-CB after the baboon film: "the camera movements really depends on the scene and situation but we should make it more cinematic like his". So the scene picks the move, and the numbers are bands that warn, not laws. What was measured (same instrument, `references/remeasure/compare_2026-11-10/`):
+The user after the baboon film: "the camera movements really depends on the scene and situation but we should make it more cinematic like his". So the scene picks the move, and the numbers are bands that warn, not laws. What was measured (same instrument, `references/remeasure/compare_2026-11-10/`):
 
 | Film | Rests per 10 s | Long travels (p90), s | Frames pushing in | What the scenes are |
 |---|---|---|---|---|

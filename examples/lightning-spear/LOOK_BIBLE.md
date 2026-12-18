@@ -1,6 +1,6 @@
 # LOOK BIBLE: Why The Safest Tower Had A Spear On Top (owned by the lead; every helper reads it, none edits it; requests go to the lead)
-v1 2026-11-15. Script: `SCRIPT.md` (23 rows, CB "confirm" 2026-11-15). Voice: `voice/voice.wav` + `voice/words.json` (the recorded voiceover). Cast: `cast/` (sheet module, `cast/CAST_KEYS.json`). Plan: `PICTURE_PLAN.md` (every row is a must).
-CB asked for this film: "visuals at max, many places, colors". So: 9 places, 8 lights, each a clearly different colour world.
+v1 2026-11-15. Script: `SCRIPT.md` (23 rows, the user "confirm" 2026-11-15). Voice: `voice/voice.wav` + `voice/words.json` (the recorded voiceover). Cast: `cast/` (sheet module, `cast/CAST_KEYS.json`). Plan: `PICTURE_PLAN.md` (every row is a must).
+The user asked for this film: "visuals at max, many places, colors". So: 9 places, 8 lights, each a clearly different colour world.
 
 ## Story world: ONE connected world
 A hill town in northern Italy, about 1765, no real name on screen. Two hills facing each other across a vineyard ridge and a white road.
@@ -16,7 +16,7 @@ World X axis runs from the near hill to the far hill. Shared set files live in `
 - The rival's colours: WHITE and GOLD (tower, angel, his coat). Gold appears nowhere on the near hill.
 - IRON is dark blue-black (spear, bracket, wire, staples), never brown, so it reads against sky and stone.
 - The ONE loud accent of the film = the COLD BLUE-WHITE of lightning on iron (below). Fire orange is its opposite at the end.
-- Numbers, ungraded (CB_RULES 11c): saturation at least 0.36 for the film and 0.30 by day; distance between light kinds at least 18; night frames never under mean brightness 0.31; faces white by day; darkest 1 % lifted to 0.08-0.15.
+- Numbers, ungraded (USER_RULES 11c): saturation at least 0.36 for the film and 0.30 by day; distance between light kinds at least 18; night frames never under mean brightness 0.31; faces white by day; darkest 1 % lifted to 0.08-0.15.
 
 ## SIGNATURE CONSTANT LIGHT
 One cold blue-white glint on the iron spear tip (#bfe6ff, soft bloom, never clipped): a tiny spark at dusk (row 1), a cold drop in spring (row 12), the whole wire lit in the night (rows 17-19). It is the only cold light in the warm scenes and the brightest thing in the night ones.
@@ -34,7 +34,7 @@ One cold blue-white glint on the iron spear tip (#bfe6ff, soft bloom, never clip
 | 15-21 | P2 night, road, P8 sky, P1, P7, P4 | H blue night storm | cool blue moon-storm light, evenly lit and readable (mean at least 0.31), white bolts | lantern points warm | orange fire only on the marble tower's roof (row 21) |
 | 22-23 | P9 church yard | A2 rose dawn after the storm | low rose-gold sun | washed blue | wet roofs shine; the sky behind the tower already turns purple for the loop |
 
-## Faces and cast (CB 2026-11-15, binding)
+## Faces and cast (the user, 2026-11-15, binding)
 - Faces clean white with only the template's own soft shade. NO coloured light rim on a face: `card_shade.rim_amount` 0 and no `far` light, in every place. The warm or blue light shows on costume, props and set.
 - `"costume_shade": { "amount": 0.45, "start": 0.35, "cool": 0.15, "smooth": 40 }` (smooth removes horizontal streaks in hair). Copy the keys from `cast/CAST_KEYS.json`.
 - Hands are round fists ON the object. No shoes. Nobody cut by a frame edge on a rest. Feet on a visible surface.

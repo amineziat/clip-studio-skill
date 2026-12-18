@@ -9,7 +9,7 @@
 x is float samples at 48 kHz, mono (n,) or multichannel (n, ch). Used by tools/sfx_library.py (clip loudness for the
 index), tools/sfx_pick.py (levels each effect against the voice, masters the mix) and meant for tools/voice_prep.py,
 whose limiter and meter these are (moved here 2026-12-16 so the voice and the mix are measured and limited the same way).
-Targets (CB_RULES "NO MUSIC"): -12 LUFS integrated, true peak below -1 dBTP; the limiter ceiling sits 0.5 dB under it so
+Targets (USER_RULES "NO MUSIC"): -12 LUFS integrated, true peak below -1 dBTP; the limiter ceiling sits 0.5 dB under it so
 a platform's re-encode stays below -1 dBTP too."""
 import re, subprocess
 import numpy as np

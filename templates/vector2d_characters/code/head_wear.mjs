@@ -1,4 +1,4 @@
-// HEAD WEAR v1: more hats and head pieces for the vector cast (CB 2026-11-12 03:54 Bangkok: "next create more hats and head peices").
+// HEAD WEAR v1: more hats and head pieces for the vector cast (the user, 2026-11-12 03:54 Bangkok: "next create more hats and head peices").
 // Use with hair_lib withHair / head_gear withGear / face_gear withFace:
 //   withHair(spec, 'sidePart', { hat: HATS2.tricorn, pieces: [PIECES2.feather] })      (a function is accepted wherever a key is)
 //   or by key through wear(spec, hairKey, { hat: 'tricorn', pieces: ['feather'] }) which looks in this file first, then in hair_lib.
@@ -8,7 +8,7 @@
 import { INK, shade, tint, brush } from './char2d.mjs';
 import { withHair, HATS, PIECES } from './hair_lib.mjs';
 const f = v => (+v).toFixed(1);
-export const HAT_INK = 1.25; // CB 2026-11-12 04:05 "the lines little more thicker": outline width x1.25 on every filled hat/piece shape (v1 = 1)
+export const HAT_INK = 1.25; // the user, 2026-11-12 04:05 "the lines little more thicker": outline width x1.25 on every filled hat/piece shape (v1 = 1)
 let GID = 0;
 const vol = c => { if (!/^#[0-9a-fA-F]{6}$/.test(c)) return ['', c]; const id = 'hw' + (GID++); return [`<defs><linearGradient id="${id}" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="${tint(c, .34)}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, .74)}"/></linearGradient></defs>`, `url(#${id})`]; };
 // TEX: on big shapes, 3 soft cloth creases rising from the bottom edge + one near-white shine streak on the lit upper left (like the hair v2 shine line).
@@ -17,7 +17,7 @@ const TEX = (d, fill, extra = '') => { if (/data-flat/.test(extra)) return ''; c
   if (xs.length < 4) return ''; const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w = x1 - x0, h = y1 - y0; if (w < 80 || h < 40) return '';
   const cr = [.3, .55, .76].map((u, i) => `<path d="M${f(x0 + w * u)},${f(y1 - 6)} Q${f(x0 + w * (u + .04))},${f(y1 - h * .3)} ${f(x0 + w * (u + (i - 1) * .03))},${f(y1 - h * (.42 + i * .05))}" fill="none" stroke="${shade(fill, .62)}" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>`).join('');
   return cr + `<path d="M${f(x0 + w * .2)},${f(y0 + h * .62)} Q${f(x0 + w * .19)},${f(y0 + h * .3)} ${f(x0 + w * .36)},${f(y0 + h * .16)}" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`; };
-// v3 (CB 04:09 "they looks to flat add more details. high lights lines"): every filled shape gets a bevel inside its own outline:
+// v3 (the user, 04:09 "they looks to flat add more details. high lights lines"): every filled shape gets a bevel inside its own outline:
 // a light rim along the lit top-left edge, a darker rim along the bottom-right, then the ink outline on top. Small parts get a thinner bevel.
 const P = (d, fill, sw = 7, extra = '') => { const [df, fl] = vol(fill); if (fill === 'none' || !/^#[0-9a-fA-F]{6}$/.test(fill)) return df + `<path d="${d}" fill="${fl}" stroke="${INK}" stroke-width="${f(sw * HAT_INK)}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
   const id = 'hc' + (GID++), k = sw < 5 ? .55 : 1;
@@ -43,7 +43,7 @@ const CROWN = {
 const brimAround = (w, y, b, c, { sag = 22, rise = 16, up = 0, sw = 6 } = {}) => P(`M${f(-w - b)},${f(y + 6 - up)} Q${f(-w * .5)},${f(y + sag + 8)} 0,${f(y + sag)} Q${f(w * .5)},${f(y + sag + 8)} ${f(w + b)},${f(y + 6 - up)} Q0,${f(y - rise)} ${f(-w - b)},${f(y + 6 - up)} Z`, c, sw);
 const peak = (view, w, y, len, c, sw = 5.5) => view === 'back' ? [] : view === 'side' ? [P(`M${f(w - 14)},${f(y - 12)} L${f(w + len)},${f(y - 2)} Q${f(w + len + 4)},${f(y + 8)} ${f(w + len - 6)},${f(y + 10)} L${f(w - 14)},${f(y + 4)} Z`, c, sw)] : [P(`M${f(-w + 4)},${f(y - 4)} Q0,${f(y + len * 1.25)} ${f(w - 4)},${f(y - 4)} Q0,${f(y + 6)} ${f(-w + 4)},${f(y - 4)} Z`, c, sw), L(`M${f(-w * .6)},${f(y + len * .3)} Q0,${f(y + len * .55)} ${f(w * .6)},${f(y + len * .3)}`, 2.4, tint(c, .35), .7)];
 const band = (w, y, h, c, sw = 4.5) => P(`M${f(-w)},${f(y - h)} Q0,${f(y - h + 9)} ${f(w)},${f(y - h)} L${f(w)},${f(y)} Q0,${f(y + 10)} ${f(-w)},${f(y)} Z`, c, sw) + (h >= 12 ? `<path d="M${f(-w + 8)},${f(y - h / 2)} Q0,${f(y - h / 2 + 9.5)} ${f(w - 8)},${f(y - h / 2)}" fill="none" stroke="${tint(c, .5)}" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" opacity=".8"/>` : '');
-const G = (PP, dy = 0, dw = 6, h = 44) => ({ v: PP.view, y: PP.brimY + dy, w: PP.widthAt(PP.brimY + dy) + Math.min(dw, 2), top: PP.crownY - h });   // v3: crown fits the head (CB 04:09 "some are bigger than the head")
+const G = (PP, dy = 0, dw = 6, h = 44) => ({ v: PP.view, y: PP.brimY + dy, w: PP.widthAt(PP.brimY + dy) + Math.min(dw, 2), top: PP.crownY - h });   // v3: crown fits the head (the user, 04:09 "some are bigger than the head")
 
 const H = {};
 const hat = (key, label, era, fn, extra = {}) => { H[key] = Object.assign(fn, { label, era }, extra); };
@@ -70,7 +70,7 @@ hat('fedora', 'Fedora', '1930s-50s: detective, gangster, reporter', PP => { cons
   return [brimAround(w, y, v === 'side' ? 38 : 40, c, { sag: 18, rise: 12 }), P(CROWN.pinch(w * .9, y, top), c, 7), band(w * .9, y, 18, BLACK), ...(v === 'back' ? [] : [P(`M${f(w * .5)},${f(y - 18)} l6,-30 l12,4 l-6,26 Z`, '#c8322c', 3)]), shine(-w * .62, y - 26, -w * .66, top + 18, -w * .4, top + 6, 5, tint(c, .5))]; });
 hat('bowler', 'Bowler', '1890s-1920s: banker, butler, silent comic', PP => { const { v, y, w, top } = G(PP, 0, -2, 50), c = PP.wearCol || '#2e2a30';
   return [brimAround(w, y, 26, c, { sag: 14, rise: 10, up: 6 }), P(CROWN.dome(w * .9, y, top), c, 7), band(w * .9, y, 14, '#4a4650'), shine(-w * .6, y - 22, -w * .62, top + 14, -w * .28, top - 4, 6, '#8a8694')]; });
-// STOVEPIPE (CB 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): the tall 1840s top hat. Crown about 1.5 head radii tall, flaring a little toward the top
+// STOVEPIPE (the user, 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): the tall 1840s top hat. Crown about 1.5 head radii tall, flaring a little toward the top
 // (concave sides), flat top with a light rim; narrow brim curled up at both sides; stitched band (bandCol); colour option wearCol; library finish (bevel rims, TEX creases and
 // its one shine streak through P). Crown base 0.84 and top 0.92 of the head width: never wider than the head (VIEW_RULES 30, 33). Round hat, so the same shape in every view.
 hat('stovepipe', 'Stovepipe top hat', '1830s-1860s: merchant, gentleman, banker, gold-rush storekeeper, undertaker', PP => { const { v, y, w } = G(PP, 0, -2, 0), c = PP.wearCol || '#26232b', bc = PP.bandCol || shade(c, .62);
@@ -78,7 +78,7 @@ hat('stovepipe', 'Stovepipe top hat', '1830s-1860s: merchant, gentleman, banker,
   const crown = `M${f(-wb)},${f(y)} Q${f(-wb * .93)},${f(mid)} ${f(-wt)},${f(top)} Q0,${f(top - 9)} ${f(wt)},${f(top)} Q${f(wb * .93)},${f(mid)} ${f(wb)},${f(y)} Q0,${f(y + 10)} ${f(-wb)},${f(y)} Z`;
   return [brimAround(wb, y, 26, c, { sag: 11, rise: 8, up: 9, sw: 6 }), P(crown, c, 7), L(`M${f(-wt + 8)},${f(top + 6)} Q0,${f(top - 2)} ${f(wt - 8)},${f(top + 6)}`, 3, tint(c, .42), .8),
     band(wb, y, 22, bc), L(`M${f(wb * .55)},${f(y - 36)} Q${f(wb * .6)},${f(mid)} ${f(wt * .62)},${f(top + 16)}`, 2.6, shade(c, .5), .7)]; });
-// SLOUCH HAT (CB 2026-11-14, goldrush Miner, period fix): the wide-brim soft felt hat of the 1849 diggings (the creased cowboy hat came in the 1860s-70s).
+// SLOUCH HAT (the user, 2026-11-14, goldrush Miner, period fix): the wide-brim soft felt hat of the 1849 diggings (the creased cowboy hat came in the 1860s-70s).
 // A low round crown with a dent along the top, a wide soft brim that droops at both ends, a plain band. Options: wearCol (felt), bandCol, and PP.notch = a bite-shaped
 // notch torn out of the FRONT edge of the brim (front / 3/4: the lower brim edge a little to his left, kept there when the head is mirrored; side: the brim's front tip; back: on the far edge, not seen).
 hat('slouch', 'Slouch hat (wide soft felt brim)', '1840s-1860s: forty-niner, farmer, frontiersman, soldier in the field', PP => { const { v, y, w } = G(PP, 0, -2, 0), c = PP.wearCol || '#6b4a32', bc = PP.bandCol || shade(c, .58);
@@ -107,9 +107,9 @@ hat('boater', 'Straw boater', '1900s-1920s: barbershop, rower, candy seller', PP
   return [brimAround(w, y, 44, c, { sag: 12, rise: 10 }), P(CROWN.cyl(w * .9, y, top, .98), c, 7), band(w * .9, y, 18, '#c8322c'), L(`M${f(-w * .9)},${f(y - 9)} Q0,${f(y)} ${f(w * .9)},${f(y - 9)}`, 4, NAVY)]; });
 hat('witch', 'Witch hat', 'fairy tale, Halloween', PP => { const { v, y, w, top } = G(PP, 0, -2, 150), c = PP.wearCol || '#3a2d52';
   return [brimAround(w, y, 62, c, { sag: 20, rise: 14 }), P(CROWN.cone(w * .9, y, top, v === 'side' ? -40 : 34, v === 'side' ? -30 : 26), c, 7), band(w * .9, y, 20, '#7a3fa0'), ...(v === 'back' ? [] : [`<rect x="-13" y="${f(y - 20)}" width="26" height="22" rx="3" fill="none" stroke="${GOLD}" stroke-width="5"/>`])]; });
-hat('sunHat', 'Wide sun hat', 'summer, garden, beach lady', PP => { const { v, y, w, top } = G(PP, 0, -2, 34), c = PP.wearCol || '#f1e2b8', bc = PP.bandCol || '#e8466a';   // bandCol: colour option for the band and back ribbon (moonrakers 2026-11-13, CB MIX AND MATCH)
+hat('sunHat', 'Wide sun hat', 'summer, garden, beach lady', PP => { const { v, y, w, top } = G(PP, 0, -2, 34), c = PP.wearCol || '#f1e2b8', bc = PP.bandCol || '#e8466a';   // bandCol: colour option for the band and back ribbon (moonrakers 2026-11-13, THE USER MIX AND MATCH)
   return [brimAround(w, y, 86, c, { sag: 30, rise: 6 }), P(CROWN.dome(w * .9, y, top), c, 7), band(w * .9, y, 16, bc), ...(v === 'back' ? [P(`M-8,${f(y - 8)} L-26,${f(y + 30)} L-8,${f(y + 26)} Z M8,${f(y - 8)} L26,${f(y + 30)} L8,${f(y + 26)} Z`, bc, 4)] : [])]; });
-// FARM STRAW HAT (moonrakers 2026-11-13, CB "Yes, add all four"): a soft working straw hat with a MEDIUM brim (about 1.45x the head width, Rick's band of brims),
+// FARM STRAW HAT (moonrakers 2026-11-13, the user "Yes, add all four"): a soft working straw hat with a MEDIUM brim (about 1.45x the head width, Rick's band of brims),
 // a low round crown that fits the head, woven straw rings on the crown and the brim, a stitched band in any colour (bandCol), a darker underside edge
 // on the brim (ON the hat, never a shadow on the face), a band knot at the back. wearCol = straw, bandCol = band.
 const domeRing = (w, y, top, t) => { const T = top - (y - top) * .32, yy = y + (T - y) * 3 * t * (1 - t), xx = w * Math.abs(-((1 - t) ** 3) - 3 * t * (1 - t) ** 2 + 3 * t * t * (1 - t) + t ** 3); return [xx, yy]; };
@@ -214,7 +214,7 @@ pc('antlers', 'Reindeer antlers', Pp => { const one = (x, y, s) => { const d = `
   if (Pp.view === 'side') { const [x, y] = Pp.onHair(-96, -4); return one(x, y, -1); } const a = Pp.onHair(-122, -4), b = Pp.onHair(-58, -4); return [...one(a[0], a[1], -1), ...one(b[0], b[1], 1)]; });
 pc('unicornHorn', 'Unicorn horn', Pp => { const [x, y] = Pp.view === 'side' ? Pp.onHair(-64, -4) : Pp.onHair(-90, -4), lean = Pp.view === 'side' ? 24 : 0;
   return Pp.view === 'back' ? [] : [P(`M${f(x - 15)},${f(y + 10)} L${f(x + lean)},${f(y - 84)} L${f(x + 15)},${f(y + 10)} Z`, '#fbe9a6', 6), ...[0, 1, 2].map(k => L(`M${f(x - 12 + k * 4 + lean * k * .1)},${f(y - 8 - k * 24)} l${f(22 - k * 6)},-10`, 3, '#e2b84a'))]; });
-pc('feather', 'Feather', Pp => { const [x, y] = at(Pp, -132, -150, -48, -6), fc = Pp.wearCol || '#e8466a';   // wearCol = colour option (moonrakers 2026-11-13, CB MIX AND MATCH)
+pc('feather', 'Feather', Pp => { const [x, y] = at(Pp, -132, -150, -48, -6), fc = Pp.wearCol || '#e8466a';   // wearCol = colour option (moonrakers 2026-11-13, THE USER MIX AND MATCH)
   return [P(`M${f(x + 4)},${f(y + 16)} C${f(x - 44)},${f(y - 30)} ${f(x - 40)},${f(y - 90)} ${f(x - 6)},${f(y - 116)} C${f(x + 18)},${f(y - 80)} ${f(x + 24)},${f(y - 30)} ${f(x + 4)},${f(y + 16)} Z`, fc, 5.5), L(`M${f(x + 4)},${f(y + 20)} Q${f(x - 12)},${f(y - 50)} ${f(x - 6)},${f(y - 108)}`, 3, '#f6f4f0'), L(`M${f(x - 20)},${f(y - 40)} l12,10 M${f(x - 22)},${f(y - 64)} l14,10 M${f(x + 12)},${f(y - 44)} l-12,8`, 2.4, shade(fc, .7))]; });
 // MALLARD FEATHER (moonrakers 2026-11-13): a duck's wing feather, brown-grey vane (wearCol), the blue speculum patch (accentCol) edged white then black,
 // white quill, barb lines, darker tip. Tucked in the band like 'feather'. Reads as a feather, never as a leaf.
@@ -239,7 +239,7 @@ pc('antenna', 'Alien antennae', Pp => { const one = (x, y, s) => [L(`M${f(x)},${
 pc('arrow', 'Arrow through the head (joke)', Pp => Pp.view === 'side' ? [ring(-30, -70, 9, '#8a5a34', 4)] : [L(`M-150,${f(Pp.crownY + 34)} L-104,${f(Pp.crownY + 30)} M104,${f(Pp.crownY + 22)} L160,${f(Pp.crownY + 18)}`, 13, INK), L(`M-150,${f(Pp.crownY + 34)} L-104,${f(Pp.crownY + 30)} M104,${f(Pp.crownY + 22)} L160,${f(Pp.crownY + 18)}`, 6, '#a8743c'), P(`M160,${f(Pp.crownY + 2)} L196,${f(Pp.crownY + 16)} L162,${f(Pp.crownY + 34)} Z`, '#9aa0ae', 5), P(`M-150,${f(Pp.crownY + 34)} l-26,-18 l10,18 l-10,18 Z`, '#d8473c', 4)]);
 pc('sleepMask', 'Sleep mask pushed up', Pp => { if (Pp.view === 'back') return []; const [x, y] = Pp.view === 'side' ? Pp.onHair(-50, -16) : Pp.onHair(-90, -20), w = Pp.view === 'side' ? 26 : 58;
   return [P(`M${f(x - w)},${f(y - 14)} Q${f(x)},${f(y - 24)} ${f(x + w)},${f(y - 14)} Q${f(x + w + 6)},${f(y + 16)} ${f(x + w * .5)},${f(y + 18)} Q${f(x)},${f(y + 4)} ${f(x - w * .5)},${f(y + 18)} Q${f(x - w - 6)},${f(y + 16)} ${f(x - w)},${f(y - 14)} Z`, '#7a3fa0', 5.5), ...(Pp.view === 'side' ? [] : [L(`M${f(x - 36)},${f(y)} q10,8 20,0 M${f(x + 16)},${f(y)} q10,8 20,0`, 3, '#e0c8f4')])]; });
-// EAR PENCIL (CB 2026-11-14, goldrush Clerk: "Approve, pencil behind his ear"): a short pencil stub tucked behind the wearer's RIGHT ear, sharpened point forward.
+// EAR PENCIL (the user, 2026-11-14, goldrush Clerk: "Approve, pencil behind his ear"): a short pencil stub tucked behind the wearer's RIGHT ear, sharpened point forward.
 // The library pencil shape (hair_lib PIECES.pencil) at 0.74 size, re-coloured: wearCol = wood (default unpainted cedar), accentCol = the shaved point.
 // Front and 3/4: on the hair over his right ear (screen-left), the point down and out, clear of the face. Side facing right (the near, right side): along the hair just
 // behind the ear, the point forward-down ending at the hairline. Side facing left: the right ear is the far side, so the pencil is hidden by the head. Back: over his
@@ -255,8 +255,8 @@ export const PIECES2 = Q;
 // HAT SIZE (Rick: hats sit lower and bigger on the head): scale about the brim line, drop = px lower toward the brows. {scale:1, drop:0} = v1 size.
 ['nemes', 'headscarf', 'hood'].forEach(k => { if (H[k]) H[k].wraps = true; }); // these wrap the whole head: never scaled
 export const HAT_SIZE = { scale: 1, drop: 2 }; // v2 proposal 2026-11-12; v1 was { scale: 1, drop: 0 }
-// NO BRIM SHADOW ON FACES (CB 2026-11-12 18:55 Bangkok, roller coaster film: remove the hat and hair shadow from every face, then "update this rule for all. other threads that working on chracter"):
-// the soft shadow under the brim made a grey band over the eyes, so it is off. 0 = off (rule); the old v3 look was .28. Do not turn it back on without CB.
+// NO BRIM SHADOW ON FACES (the user, 2026-11-12 18:55 Bangkok, roller coaster film: remove the hat and hair shadow from every face, then "update this rule for all. other threads that working on chracter"):
+// the soft shadow under the brim made a grey band over the eyes, so it is off. 0 = off (rule); the old v3 look was .28. Do not turn it back on without the user.
 export const BRIM_SHADOW = 0;
 export function wear(spec, hairKey, opts = {}) {
   const base = opts.hat ? (typeof opts.hat === 'function' ? opts.hat : H[opts.hat] || HATS[opts.hat]) : undefined;
@@ -266,6 +266,6 @@ export function wear(spec, hairKey, opts = {}) {
   const hatFn2 = hatFn && !base.wraps && BRIM_SHADOW > 0 ? Object.assign(PP => { const w = PP.widthAt(PP.brimY) * .86, y = PP.brimY + (dr || 0);
     return [`<defs><filter id="hbs" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="${PP.view === 'side' ? 10 : 0}" cy="${f(y + 12)}" rx="${f(w)}" ry="13" fill="#1a1028" opacity="${BRIM_SHADOW}" filter="url(#hbs)"/>`, ...hatFn(PP)]; }, base) : hatFn;
   const pieces = (opts.pieces || []).map(p => typeof p === 'function' ? p : Q[p] || PIECES[p]).map(fn => opts.pieceCol || opts.pieceAccent ? PP => fn({ ...PP, wearCol: opts.pieceCol, accentCol: opts.pieceAccent }) : fn);   // pieceAccent: second colour (mallardFeather speculum), moonrakers 2026-11-13
-  // MIX AND MATCH (CB 04:13 "everything outfit accessoires can be match by different colors match era time age"): opts.hatCol / opts.pieceCol recolour the main colour; details, trims and the grade follow it.
+  // MIX AND MATCH (the user, 04:13 "everything outfit accessoires can be match by different colors match era time age"): opts.hatCol / opts.pieceCol recolour the main colour; details, trims and the grade follow it.
   return withHair(spec, hairKey, { ...opts, hat: hatFn2, pieces });
 }

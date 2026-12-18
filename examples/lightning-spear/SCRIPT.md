@@ -1,6 +1,6 @@
-# SCRIPT: Why The Safest Tower Had A Spear On Top (draft v1 for the CB script gate, writer 2026-11-15)
+# SCRIPT: Why The Safest Tower Had A Spear On Top (draft v1 for the user script gate, writer 2026-11-15)
 
-Status: DRAFT for CB's script gate. No voice made. Pitch 1 as CB picked it.
+Status: DRAFT for the user's script gate. No voice made. Pitch 1 as the user picked it.
 Title (it hides the ending): **"Why The Safest Tower Had A Spear On Top"**. Options in section 8.
 Story: a fable on a true principle (the lightning rod). A hill town in northern Italy about 1765, two church towers on two hills. Nobody is named, no date is spoken. All three men, the town and the two towers are invented. Nobody dies or is hurt; no gunpowder, no Brescia.
 Size: 23 table rows (picture changes), 232 words, 23 sentences, first sentence 18 words (Rick: 5-25, median 14), words per script in Rick's band (median 220, 112-287). Sentences are short on purpose (median 9 words; Rick 12.4): the brief asks for short lines and a new picture per line.
@@ -44,7 +44,7 @@ Two rows are direct speech, both the Priest: line 5 and line 12. Every other row
 
 ## 2. The reading script (one take, one reader, pace 1.0)
 
-One reader, pace 1.0, a little less dramatic. 46 reading directions for 23 rows, all from the list CB has accepted (excited, emphasis, chuckling, laughing, soft, curious, surprised, amused, confident). No [shouting]. Numbers are spelled as words.
+One reader, pace 1.0, a little less dramatic. 46 reading directions for 23 rows, all from the list the user has accepted (excited, emphasis, chuckling, laughing, soft, curious, surprised, amused, confident). No [shouting]. Numbers are spelled as words.
 
 ```
 [excited] He nailed an iron spear to the top of the church tower, [emphasis] in a town terrified of lightning. [curious] Then he ran an iron wire, [emphasis] thick as a thumb, [excited] down the wall [soft] and into the mud. [amused] The fat priest who owned the tower [surprised] went pale. [surprised] "You're inviting lightning [emphasis] into my church!" [confident] But he wouldn't take it down. [excited] On the other hill, his rival built a taller tower: [emphasis] white marble, a gold angel, [surprised] and the biggest storm bell in the land. [laughing] The whole market laughed at his toothpick tower, [soft] then climbed the other hill. [soft] Then the storms came. [curious] In spring, the town counted to ten [emphasis] between flash and thunder. [excited] The big bell rang, [soft] the storm left, [amused] and the priest smiled. [chuckling] "See? [confident] The bell scares it off." [surprised] In summer, only five. [emphasis] A vineyard tree split in two, [chuckling] and the bell ringer rang [laughing] till his feet left the floor. [soft] One autumn night, they got to one. [excited] The ringer dropped his rope and ran. [soft] You see, [emphasis] lightning always takes the easiest road to the ground, [confident] and his iron wire was a road. [excited] One bolt ran down it, [emphasis] past the tower, [soft] into the wet earth. [chuckling] Blue flash, [soft] puff of steam, [laughing] one angry chicken. [surprised] The other found no road, [emphasis] so it smashed the gold angel, [soft] and the perfect tower [emphasis] burned like a candle. [curious] And the priest? [chuckling] He ordered a spear for every roof he owned. [laughing] Even the chicken coop.
@@ -167,11 +167,11 @@ Story clock: dusk (the build) -> the next morning and noon (the rival wins) -> s
 - Gag, CALLBACK: the frame 0 pose in miniature, the hero astride a roof the size of a table; the hen takes the pigeons' place and does not hop away.
 - In frame: the Priest wants every roof of his safe by sunset, knows now what the iron does, feels eager and a little sheepish. The Mason feels content; one small look to the camera.
 
-## 7. Invented dialogue that needs CB's OK
+## 7. Invented dialogue that needs the user's OK
 - Row 5, the Priest (invented, unnamed): "You're inviting lightning into my church!" (6 words). Spare: "You have put a lightning hook on my church!"
 - Row 12, the Priest: "See? The bell scares it off." (6 words). Spare: "See? The bell sent it away." It is a kind line and shows the belief of the time; the film shows it wrong without mocking him.
 - The nickname "toothpick tower" (row 9) is invented. Spare: "the pitchfork church" (sharper; may read as a devil joke on a church, so not the first choice).
-- OPTIONAL real-world line, not in the take (+18 words, about +4.6 s, would go between rows 21 and 22): "In Venice, lightning hit one bell tower for almost four hundred years, until it got a spear too." It makes the film about 71 s; CB decides. The fable works without it.
+- OPTIONAL real-world line, not in the take (+18 words, about +4.6 s, would go between rows 21 and 22): "In Venice, lightning hit one bell tower for almost four hundred years, until it got a spear too." It makes the film about 71 s; the user decides. The fable works without it.
 
 ## 8. Title options (the title hides the ending)
 1. Why The Safest Tower Had A Spear On Top

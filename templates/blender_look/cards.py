@@ -2,7 +2,7 @@
 `from_lock.card()` reads `out/lock/cards/<who>/` (the 2D vector puppets of `templates/vector2d_characters`, drawn by `templates/threejs_film`).
 The old toon.ts / Remotion card stills were removed on 2026-11-09.
 Shader = lit Principled + Emission mixed 0.5, alpha through Transparent. The ink is in the drawing: the only ink in the frame.
-CB-approved emission gain is 1.0 (1.25 blew faces out at night)."""
+User-approved emission gain is 1.0 (1.25 blew faces out at night)."""
 import os, bpy
 from mathutils import Vector
 import math

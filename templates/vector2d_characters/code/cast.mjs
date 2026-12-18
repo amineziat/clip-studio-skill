@@ -45,13 +45,13 @@ export const stationmaster = (x = 300, view = 'front', dir = 1, expr = 'standard
         for (const k of [-2, -1, 0, 1, 2]) o.push(`<path d="M${cx + k * 34},${hy - 44} q${k * 4},26 ${k * 3},${44 - Math.abs(k) * 6}" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.6" stroke-linecap="round"/>`);
         return o;
       }
-      if (view === 'side') {   // 2026-11-10 (CB: the side view must show his hair, with no gap to the back of the head): grey hair follows the head's own back edge, from under the cap to the nape
+      if (view === 'side') {   // 2026-11-10 (the user: the side view must show his hair, with no gap to the back of the head): grey hair follows the head's own back edge, from under the cap to the nape
         const X = u => cx + dir * u, A = ([x, y]) => { const a = Math.atan2(y - hy, (x - cx) * dir) * 180 / Math.PI; return a <= 0 ? a : a - 360; };   // 0 = where he looks, -90 = top, -180 = back
         const rim = headPts(cx, hy, 100, 'rick', dir < 0).map(([x, y]) => [cx + (x - cx) * 1.03, hy + (y - hy) * 1.03]).map(q => [A(q), q]).filter(([a]) => a <= -96 && a >= -190).sort((q, r) => r[0] - q[0]).map(([, q]) => q);
-        o.push(path(smooth([...rim, [X(-84), hy + 24], [X(-66), hy + 15], [X(-50), hy + 22], [X(-42), hy - 4], [X(-37), hy - 32], [X(-32), hy - 60]]), hf(), INK, 5));   // CB 03:29: ends half way down the head, like the front tufts and the back view
+        o.push(path(smooth([...rim, [X(-84), hy + 24], [X(-66), hy + 15], [X(-50), hy + 22], [X(-42), hy - 4], [X(-37), hy - 32], [X(-32), hy - 60]]), hf(), INK, 5));   // the user, 03:29: ends half way down the head, like the front tufts and the back view
         for (const k of [0, 1]) o.push(`<path d="M${X(-84 + k * 20)},${hy - 44} q${-dir * 4},22 ${dir * 2},${40 - k * 6}" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.6" stroke-linecap="round"/>`);
       }
-      const sides = view === 'side' ? [] : [-1, 1];                  // 3/4 keeps the front head (CB 2026-11-10 03:22: only eyes, brows and mouth shift)
+      const sides = view === 'side' ? [] : [-1, 1];                  // 3/4 keeps the front head (the user, 2026-11-10 03:22: only eyes, brows and mouth shift)
       for (const s of sides) {
         const big = view === 'side' ? 1.6 : 1, near = s === Math.sign(turn) ? 1 - .5 * Math.abs(turn) : 1;
         o.push(path(smooth([[cx + s * 99, hy - 44], [cx + s * (99 - 25 * big * near), hy - 50], [cx + s * (99 - 19 * big * near), hy - 18], [cx + s * 94, hy + 18 * big], [cx + s * 101, hy - 6]]), hf(), INK, 5));

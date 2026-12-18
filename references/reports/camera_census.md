@@ -100,7 +100,7 @@ more decisive moves between them**.
 
 ---
 
-## 6. Continuous moves that carry from one object to another (CB, 2026-11-05)
+## 6. Continuous moves that carry from one object to another (the user, 2026-11-05)
 
 **How our code handles it: it can't.** A beat in `Storyboard.tsx` is `cam: (w) => ({ pos, look })` —
 **one** look target. A beat can push or track, but it always aims at a single point. To change subject

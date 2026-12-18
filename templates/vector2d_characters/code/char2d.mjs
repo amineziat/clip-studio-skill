@@ -85,7 +85,7 @@ export function sampleSmooth(pts, closed = true, per = 14, t = .5) {
   return out;
 }
 // Rick-style ink: thin on the lit top-left, thick where the shade falls (bottom-right). Drawn as a filled ring.
-export function inkRing(pts, w, { thin = .72, thick = 1.32, light = [-.62, -.78], nib = .5, wob = .06, seed = 1, extra = null, per = 16 } = {}) {   // extra = [dx, dy, amount]: more ink where the edge faces that way (CB 2026-11-11: body bottom-left thicker)
+export function inkRing(pts, w, { thin = .72, thick = 1.32, light = [-.62, -.78], nib = .5, wob = .06, seed = 1, extra = null, per = 16 } = {}) {   // extra = [dx, dy, amount]: more ink where the edge faces that way (the user, 2026-11-11: body bottom-left thicker)
   const S = sampleSmooth(pts, true, per), n = S.length; let cxm = 0, cym = 0;
   for (const [x, y] of S) { cxm += x / n; cym += y / n; }
   const o = [], i = [];
@@ -168,7 +168,7 @@ export function faceKit(face, fx, ey, turn = 0, mouthY, view = 'front', head = n
   const dx = 28 * (1 - .22 * at);                                   // eyes close up when the head turns
   const look = turn * 3.5;                                         // pupils slide toward the facing side
   for (const [i, s] of [[0, -1], [1, 1]]) {
-    const far = s * turn > 0, k = far ? 1 - .3 * at : 1;          // far eye narrower (CB 2026-11-11: physical geometry - the eye toward the head's edge is the far one)
+    const far = s * turn > 0, k = far ? 1 - .3 * at : 1;          // far eye narrower (the user, 2026-11-11: physical geometry - the eye toward the head's edge is the far one)
     const ex = fx + s * dx * (far ? 1 - .15 * at : 1);
     const et = Array.isArray(F.eyes) ? F.eyes[i] : F.eyes;
     if (et === 'lid') {
@@ -181,7 +181,7 @@ export function faceKit(face, fx, ey, turn = 0, mouthY, view = 'front', head = n
       o.push(`<ellipse cx="${ex}" cy="${ey}" rx="${12 * k}" ry="13" fill="#ffffff" stroke="${INK}" stroke-width="4.3"/><circle cx="${ex + look}" cy="${ey + 1}" r="4.6" fill="${INK}"/>`);
     } else if (EXT.eye[et]) o.push(...EXT.eye[et]({ ex, ey, s, k, look, F }));
     else o.push(`<ellipse cx="${ex + look * .6}" cy="${ey}" rx="${7.8 * k}" ry="11"/>`.replace('/>', ` fill="${INK}"/>`));
-    const bi = turn && F.brows && F.brows.length === 2 && dir > 0 ? 1 - i : i;   // CB 2026-11-11: turned head - the bigger brow sits on the near side (centre of the face), the far one is the smaller
+    const bi = turn && F.brows && F.brows.length === 2 && dir > 0 ? 1 - i : i;   // the user, 2026-11-11: turned head - the bigger brow sits on the near side (centre of the face), the far one is the smaller
     if (F.brows && F.brows[bi]) { const [raise, tilt, arch, bw = 1] = F.brows[bi], by = ey - 21 - raise, L = 13 * k * (bw > 1 ? 1.12 : 1);
     const xi = ex - s * L, xo = ex + s * L, yi = by + tilt, yo = by - tilt * .4;
     o.push(brush(xi, yi, ex + s * 2, (yi + yo) / 2 - arch, xo, yo, 7.2 * bw, { bias: .4, tip: .3 })); }
@@ -210,22 +210,22 @@ export function drawCharacter(S) {
   GID = 0; const defs = [], back = [], mid = [], front = [];
   const view = S.view || 'front', dir = S.dir || 1;
   const cx = S.x ?? 300, R = 100;                       // head is DRAWN at R=100, then scaled by K
-  const K = S.headK ?? 1.5;                              // head scale (CB 20:07: heads 50% bigger)
+  const K = S.headK ?? 1.5;                              // head scale (the user, 20:07: heads 50% bigger)
   const turn = (S.turn ?? VIEWS[view]) * dir, at = Math.abs(turn), side = view === 'side';
   const bodyTop = S.bodyTop ?? 333, bodyBot = S.bodyBot ?? 640;
   const wT = (S.wTop ?? 74) * (side ? .78 : 1), wB = (S.wBot ?? 104) * (side ? .8 : 1);
   const headY = bodyTop - R * K * .78;                   // head overlaps the shoulders by .22 R
   const ground = S.ground ?? 900;
-  const LEG = (S.legW ?? 17) + 2, lc = INK;   // CB 2026-11-11: limb lines 2 px thicker   // CB 21:53: legs and arms ALWAYS the same colour (ink); S.legs ignored
-  // CB 2026-11-11: ink light = the side the face looks to (thin line there); the opposite side and the bottom edge get the heavy line, head and body. Front/back: light from screen-left.
+  const LEG = (S.legW ?? 17) + 2, lc = INK;   // the user, 2026-11-11: limb lines 2 px thicker   // the user, 21:53: legs and arms ALWAYS the same colour (ink); S.legs ignored
+  // The user, 2026-11-11: ink light = the side the face looks to (thin line there); the opposite side and the bottom edge get the heavy line, head and body. Front/back: light from screen-left.
   const INKL = (view === '34' || view === 'side') ? [dir * .95, -.3] : [-.95, -.3];
   const ctx = { view, dir, turn, defs, path, clothGrad, hairFill, smooth, shade, tint, THIN, brush };
 
   // legs: one line from hip to toe, sharp L at the ankle (LOCKED look 20:18)
   // front/back: feet point outward. 34: body front, feet slightly to the facing side. side: legs close, both feet forward, knees bend.
   const legs = side
-    ? [[cx - 16 * dir, cx - 40 * dir, -dir, .7, true], [cx + 14 * dir, cx + 30 * dir, dir, 1, false]]   // CB 2026-11-11: side legs a little more spread
-    : [[cx - (S.hipW ?? 13) - 16, cx - 60 - (S.stance ?? 0) + turn * 10, -1, 1, false], [cx + (S.hipW ?? 13) + 16, cx + 58 + (S.stance ?? 0) + turn * 10, 1, 1, false]]   // CB 2026-11-11: legs further apart;
+    ? [[cx - 16 * dir, cx - 40 * dir, -dir, .7, true], [cx + 14 * dir, cx + 30 * dir, dir, 1, false]]   // the user, 2026-11-11: side legs a little more spread
+    : [[cx - (S.hipW ?? 13) - 16, cx - 60 - (S.stance ?? 0) + turn * 10, -1, 1, false], [cx + (S.hipW ?? 13) + 16, cx + 58 + (S.stance ?? 0) + turn * 10, 1, 1, false]]   // the user, 2026-11-11: legs further apart;
   if (S.behind) { const bh = S.behind({ ...ctx, cx, bodyTop, bodyBot }), live = S.clothLag && S.noLegs, Gc = S.clothG || [0, 1], tip = live && Gc[1] < .8;
     // LIVE: a cape trails the move and hangs to gravity; on a tipped body it lies flat along the back when face down (crawl) and under the body when on the back (lie), never through the floor
     const cl = !live ? 0 : tip ? (side && Gc[0] * dir > 0 ? Math.atan2(dir * 110, 520) * 180 / Math.PI : 0) : Math.max(-22, Math.min(22, Math.atan2(S.clothLag[0] + Gc[0] / Math.max(.25, Gc[1]) * 300, 420) * 180 / Math.PI));
@@ -233,17 +233,17 @@ export function drawCharacter(S) {
     if (live && S.clothFloor) { const F0 = S.clothFloor, T = [-Gc[1], Gc[0]], q = (a, b) => `${(F0[0] + T[0] * a - Gc[0] * b).toFixed(1)},${(F0[1] + T[1] * a - Gc[1] * b + 4).toFixed(1)}`, fid = clip(defs, `M${q(-4000, 0)} L${q(4000, 0)} L${q(4000, 4000)} L${q(-4000, 4000)} Z`);
       open = [`<g clip-path="url(#${fid})">`, ...open]; close = [...close, '</g>']; }
     back.push(...open, ...bh, ...close); }
-const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, t = Math.min(r, d * .45) / d; return [k[0] + (p[0] - k[0]) * t, k[1] + (p[1] - k[1]) * t]; }, i = u(a, k), o = u(b, k); return `M${f(a[0])},${f(a[1])} L${f(i[0])},${f(i[1])} Q${f(k[0])},${f(k[1])} ${f(o[0])},${f(o[1])} L${f(b[0])},${f(b[1])}`; };   // CB 2026-11-11 23:49: a knee is never a sharp corner, it bends
-  let legI = 0; const thighs = [], knees = [];   // CB 2026-11-11 22:28: in a bent pose the thighs are part of the outfit (drawn after the body), ink legs start at the knee
+const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, t = Math.min(r, d * .45) / d; return [k[0] + (p[0] - k[0]) * t, k[1] + (p[1] - k[1]) * t]; }, i = u(a, k), o = u(b, k); return `M${f(a[0])},${f(a[1])} L${f(i[0])},${f(i[1])} Q${f(k[0])},${f(k[1])} ${f(o[0])},${f(o[1])} L${f(b[0])},${f(b[1])}`; };   // the user, 2026-11-11 23:49: a knee is never a sharp corner, it bends
+  let legI = 0; const thighs = [], knees = [];   // the user, 2026-11-11 22:28: in a bent pose the thighs are part of the outfit (drawn after the body), ink legs start at the knee
   for (const [hx0, ax0, sd, depth, far] of (S.noLegs ? [] : legs)) {   // S.noLegs: ghosts / floating forms
-    if (S.liePose && (S.liePose.art === 'feet' || S.liePose.art === 'head') && !side) {   // 'head' = the same body seen from the head end (film.js turns that card upside down): legs far away, small toes   // LYING SEEN FROM THE FEET (CB 2026-11-12 "perpective"): short legs toward the lens, big round soles on the floor in front
+    if (S.liePose && (S.liePose.art === 'feet' || S.liePose.art === 'head') && !side) {   // 'head' = the same body seen from the head end (film.js turns that card upside down): legs far away, small toes   // LYING SEEN FROM THE FEET (the user, 2026-11-12 "perpective"): short legs toward the lens, big round soles on the floor in front
       const onB = S.liePose.lie === 'back', fy = ground - 7 - (S.lieDrop || 0), sx = cx + sd * wB * .5, f = v => v.toFixed(1), nearF = S.liePose.art === 'feet';
       if (!nearF) { back.push(`<ellipse cx="${f(sx)}" cy="${f(bodyTop - 4)}" rx="17" ry="14" fill="${INK}"/>`); legI++; continue; }   // seen from the head: only the far toes show past the chest
       const rx = wB * (onB ? .5 : .44), ry = onB ? rx * 1.65 : rx * .9, cy = fy - ry + 4, tilt = sd * (onB ? 10 : 3);   // on the back: two big soles face the lens, toes up and out; on the belly: two heels up
       const toes = onB ? [-.62, -.3, 0, .3, .55].map((t, i) => `<circle cx="${f(sx + sd * t * rx * .9)}" cy="${f(cy - ry * .93 + Math.abs(t) * rx * .35)}" r="${f(rx * [.2, .22, .24, .27, .32][sd > 0 ? i : 4 - i])}" fill="${INK}"/>`).join('') : '';
       front.push(`<g transform="rotate(${tilt},${f(sx)},${f(cy)})">${toes}<ellipse cx="${f(sx)}" cy="${f(cy)}" rx="${rx}" ry="${ry}" fill="${INK}"/><ellipse cx="${f(sx)}" cy="${f(cy + 8)}" rx="${rx - 13}" ry="${ry - 15}" fill="#5b4c57"/><ellipse cx="${f(sx - sd * 10)}" cy="${f(cy - ry * .4)}" rx="${rx * .3}" ry="${ry * .16}" fill="#ffffff" opacity=".22"/></g>`);
       legI++; continue; }
-    if (S.liePose && side && (S.liePose.art || 'side') === 'side') {   // LYING (CB 2026-11-12 "the leg foot need natural also matching view angle"): drawn in body space, the card is then turned flat by film.js
+    if (S.liePose && side && (S.liePose.art || 'side') === 'side') {   // LYING (the user, 2026-11-12 "the leg foot need natural also matching view angle"): drawn in body space, the card is then turned flat by film.js
       // floor side = the back (on the back) or the front (on the belly); heels / knees rest on that floor line, both legs one behind the other (far leg darker)
       const Lp = S.liePose, onB = Lp.lie === 'back', fs = onB ? -dir : dir, L0 = ground - 7 - (bodyBot - 20), H = [hx0, bodyBot - 20], xf = cx + fs * (Math.max(wB, R * K * 1.12) - LEG / 2) + (far ? -fs * 4 : 0), f = v => v.toFixed(1);
       let Kn, A, F;
@@ -255,7 +255,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
       back.push(`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="round"/>`, `<path d="${d}" fill="none" stroke="${col}" stroke-width="${LEG - 7}" stroke-linecap="round" stroke-linejoin="round"/>`);
       legI++; continue; }
     const LP = (S.legPose && S.legPose[legI++]) || [0, 0, 0];           // optional motion hook (2026-11-10): per leg [foot dx, foot lift, knee bend]; default = the locked standing legs
-    const toe45 = view === 'front' || view === '34', toeUp = view === 'back', T45 = 26;   // CB 2026-11-11: front view toes point 45 deg down and outward (ankle lifted, toe tip on the ground)
+    const toe45 = view === 'front' || view === '34', toeUp = view === 'back', T45 = 26;   // the user, 2026-11-11: front view toes point 45 deg down and outward (ankle lifted, toe tip on the ground)
     const ax = ax0 + LP[0] - (toe45 ? sd * 6 : 0), top = bodyBot - 20, ay = ground - 7 - LP[1] - (toe45 ? T45 : 0), mx = (hx0 + ax) / 2;
     const knee = (side ? dir * 48 * depth : sd * 6 + (view === '34' ? turn * 14 : 0)) + LP[2];
     const leg = `M${hx0},${top} C${mx + knee},${top + (ay - top) * .3} ${ax + knee * .35},${top + (ay - top) * .72} ${ax},${ay}`;
@@ -268,7 +268,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
       const c = Math.min(1, cmp); let K, A2, foot, over = false, S0 = null;
       if (side) {
         if (chairP) { K = [hx0 + dir * L0 * .46, top + 4]; A2 = [K[0] + dir * 4, ay]; foot = [A2[0] + dir * 40, ay]; }   // on a chair: thigh level forward, shin straight down
-        else if (kneelP && S.kneelOne && sd === dir) { K = [hx0 + dir * L0 * .44, top + 18]; A2 = [K[0] + dir * 6, ay]; foot = [A2[0] + dir * 42, ay]; }   // ONE KNEE UP (CB 2026-11-13, kneel to work): the work-side thigh forward and a little up, shin straight down, foot flat on the floor
+        else if (kneelP && S.kneelOne && sd === dir) { K = [hx0 + dir * L0 * .44, top + 18]; A2 = [K[0] + dir * 6, ay]; foot = [A2[0] + dir * 42, ay]; }   // ONE KNEE UP (the user, 2026-11-13, kneel to work): the work-side thigh forward and a little up, shin straight down, foot flat on the floor
         else if (kneelP) { K = [hx0 + dir * 12, ay]; A2 = [K[0] - dir * L0 * .42, ay]; foot = [A2[0] - dir * 8, ay - 22]; }
         else { const a = L0 * .52, mxp = (hx0 + ax) / 2, myp = (top + ay) / 2, dd = Math.max(1, span), h = Math.sqrt(Math.max(0, a * a - (dd / 2) ** 2)), ux = (ax - hx0) / dd, uy = (ay - top) / dd;
           let nx = -uy, ny = ux; if (nx * dir < 0) { nx = -nx; ny = -ny; }   // the knee bends forward, the way he looks
@@ -276,19 +276,19 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
       } else {
         // front / 3/4 / back: the thighs come toward the camera, so the knees show just BELOW the body and the feet lower still (closer to the lens)
         const floor = ground - 7 - LP[1], FL = floor + 48;   // the card has ~60 px below the ground line: nothing goes lower than this
-        // CB 2026-11-11 23:40 (Rick seated cashier): every limb follows the camera. From the front the thigh points at the lens and is hidden,
+        // The user, 2026-11-11 23:40 (Rick seated cashier): every limb follows the camera. From the front the thigh points at the lens and is hidden,
         // so NO thigh shape: the ink leg starts ON the lower body (over the outfit) and runs from there to the floor.
         S0 = [hx0 + sd * 6, bodyBot - Math.max(34, (bodyBot - bodyTop) * .16)];
         if (chairP) { const t3 = view === '34' ? dir * 20 : 0; K = [hx0 + sd * 74 + t3, bodyBot + 30]; A2 = [K[0] + sd * 34 + t3, FL - 14]; foot = [A2[0] + (view === '34' ? (sd === dir ? dir * 32 : sd * 18) : sd * T45), FL + (view === 'back' ? 0 : 10)]; }   // shins come toward the lens: long legs, feet low in the frame; 3/4 = knees and feet turn toward the side he faces   // on a chair: out a little from the lower body, then long shins down to the floor, toes 45 out
         else if (kneelP && S.kneelOne && sd === (view === 'back' ? -S.kneelOne : S.kneelOne)) { const t3 = view === '34' ? dir * 14 : 0; K = [hx0 + sd * 62 + t3, bodyBot + 4]; A2 = [K[0] + sd * 10 + t3, FL - 16]; foot = [A2[0] + (view === 'back' ? sd * 22 : sd * T45), view === 'back' ? A2[1] - 22 : FL - 2]; }   // ONE KNEE UP seen from the front / 3/4 / back: that knee out to the work side at hip height, the shin down to a planted foot (closer to the lens)
-        else if (kneelP && view === 'back') { K = [hx0 + sd * 12, Math.max(ay - 10, bodyBot + 10)]; A2 = [K[0] + sd * 8, Math.min(ay + 34, FL - 4)]; foot = [A2[0] + sd * 24, A2[1] - 24]; }   // KNEEL from behind (CB 2026-11-12, Rick): the shins lie on the floor coming TOWARD the lens, the soles face us, heels up
-        else if (kneelP) { const t3 = view === '34' ? dir : 0; K = [hx0 + sd * 16 + t3 * 16, Math.min(Math.max(ay, bodyBot + 26), FL - 10)]; A2 = t3 ? [K[0] - dir * 30, K[1] - 8] : [K[0] + sd * 3, K[1] - 1]; foot = t3 ? [A2[0] - dir * 4, A2[1] - 16] : [A2[0], A2[1]]; }   // KNEEL front / 3-4 (CB 2026-11-12, Rick Grave Bell): thighs straight down to the knees ON the floor under the hips; the shins go AWAY from the lens, so only a short stub and the toes show behind the knee (3/4: behind, toward the far side). Never out to the side.
+        else if (kneelP && view === 'back') { K = [hx0 + sd * 12, Math.max(ay - 10, bodyBot + 10)]; A2 = [K[0] + sd * 8, Math.min(ay + 34, FL - 4)]; foot = [A2[0] + sd * 24, A2[1] - 24]; }   // KNEEL from behind (the user, 2026-11-12, Rick): the shins lie on the floor coming TOWARD the lens, the soles face us, heels up
+        else if (kneelP) { const t3 = view === '34' ? dir : 0; K = [hx0 + sd * 16 + t3 * 16, Math.min(Math.max(ay, bodyBot + 26), FL - 10)]; A2 = t3 ? [K[0] - dir * 30, K[1] - 8] : [K[0] + sd * 3, K[1] - 1]; foot = t3 ? [A2[0] - dir * 4, A2[1] - 16] : [A2[0], A2[1]]; }   // KNEEL front / 3-4 (the user, 2026-11-12, Rick Grave Bell): thighs straight down to the knees ON the floor under the hips; the shins go AWAY from the lens, so only a short stub and the toes show behind the knee (3/4: behind, toward the far side). Never out to the side.
         else if (c > .7) { K = [hx0 + sd * 58, top - 46]; A2 = [K[0] + sd * 22, floor + 6]; foot = [A2[0] + sd * T45, A2[1] + T45 * .6]; over = true; }   // on the floor: knees up in front of the belly, feet flat on the floor
         else { K = [hx0 + sd * (44 + 30 * c), Math.min(bodyBot + 44 + 10 * c, FL - 80)]; A2 = [K[0] + sd * 6, Math.min(Math.max(K[1] + 70, ay + 70 * c), FL - T45)]; foot = [A2[0] + sd * T45, A2[1] + T45]; }
       }
       const TW = S.thighW ?? (side ? 52 : 66), H0 = [hx0, top - 6], f = v => v.toFixed(1);
-      if (!S0) S0 = [hx0, top];   // CB 2026-11-11 23:44: no pants shapes in any view, only the black leg line, bent the way the camera sees it
-      if (view === 'back' && !kneelP) { const fl0 = ground - 7 - LP[1]; A2 = [A2[0], fl0]; foot = [A2[0] + sd * T45, fl0 - T45]; }   // CB 2026-11-11 23:46: from behind the heel is to the lens, so the toe points UP 45 deg and out (same as the standing back view)
+      if (!S0) S0 = [hx0, top];   // the user, 2026-11-11 23:44: no pants shapes in any view, only the black leg line, bent the way the camera sees it
+      if (view === 'back' && !kneelP) { const fl0 = ground - 7 - LP[1]; A2 = [A2[0], fl0]; foot = [A2[0] + sd * T45, fl0 - T45]; }   // the user, 2026-11-11 23:46: from behind the heel is to the lens, so the toe points UP 45 deg and out (same as the standing back view)
       knees.push({ K: [...K], A2: [...A2], hx0, sd, top });   // long outfits (S.skirt) drape over these knees
       if (view === 'back') { back.push(`<path d="${KNEE(S0, K, A2)} L${f(foot[0])},${f(foot[1])}" fill="none" stroke="${INK}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="round"/>`); continue; }   // from behind the thighs go away from the lens, hidden by the body: the legs come out from under it
       if (S0) { thighs.push({ ink: `${KNEE(S0, K, A2)} L${f(foot[0])},${f(foot[1])}`, col, far }); continue; }   // front / 3/4 / back: ink leg from the lower body
@@ -304,7 +304,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   const arms = S.arms ? S.arms({ cx, view, dir, turn }) : {};
   if (arms.back) back.push(armPath(arms.back));
 
-  // LIVE CLOTH (2026-11-12, CB: "we need to work on the character motion again since we add long cloth"): the motion rig draws its own legs (S.noLegs) and passes them here
+  // LIVE CLOTH (2026-11-12, the user: "we need to work on the character motion again since we add long cloth"): the motion rig draws its own legs (S.noLegs) and passes them here
   // in body coords as S.legsLive [{H, K, A}], plus S.clothG (world down in body coords), S.clothFloor (a point on the floor in body coords) and S.clothLag ([dx, dy] follow-through).
   // Upright: the approved A-line, its hem follows the legs, hangs to gravity, trails the move and never goes through the floor (it piles out instead).
   // Thigh bent past 55 deg (sit, squat, tuck, ride): the approved lap drapes over the rig's knees. Body tipped 35 deg or more (crawl, fall, lie): the cloth wraps the legs and sags to the floor.
@@ -319,7 +319,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
       const bent = (allB || lowP) && !liveSleeve;
       if (bent) LL.forEach((l, i) => knees.push({ K: [...l.K], A2: [...l.A], hx0: l.H[0], sd: side ? dir : (i ? 1 : -1), top: l.H[1] })); }
   }
-  // SIDE KNEEL ON ONE KNEE (CB 2026-11-14 "Yes, fix the kit"; moonrakers Farmer, judge: "leans, not down on one knee"): seen from the side, one knee down on the
+  // SIDE KNEEL ON ONE KNEE (the user, 2026-11-14 "Yes, fix the kit"; moonrakers Farmer, judge: "leans, not down on one knee"): seen from the side, one knee down on the
   // floor with its shin roughly flat behind, the other thigh forward and bent (knee up, foot planted). The cloth then falls from the hips over the front thigh,
   // drapes past the front knee with a soft hem, wraps ONLY the kneeling thigh (its knee shows), and both shins and the front foot stay bare.
   // KW (0..1) is a product of soft ramps on the leg numbers, so the cloth morphs in and out over the frames the kneel builds or breaks (no pop);
@@ -338,7 +338,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
         * ss(45, 85, hgt(fl.K));            // ... with its knee up off the floor (two knees down = the old wrap)
       const wk = (w - .02) / .98; if (wk > 0 && (!KN || wk > KN.w)) KN = { w: Math.min(1, wk), kl, fl, hgt, fwd, un }; }   // under 2 % = no kneel (a foot touching down in a fall), still continuous
   }
-  // LONG OUTFITS (skirt, dress, robe, long coat), CB 2026-11-12 from Rick's "How One Cart Stopped an Entire Army":
+  // LONG OUTFITS (skirt, dress, robe, long coat), the user, 2026-11-12 from Rick's "How One Cart Stopped an Entire Army":
   // own piece from the waist down, wider than the body at the hem (A-line), its own colour, dark hem band, folds; legs never drawn over it.
   // Standing: hem below the body, legs come out under it. Bent pose: front/3-4/back = the hem lies across the knees, shins come out below;
   // side = the cloth runs along the thigh, over the round knee and hangs down in front of the shin.
@@ -382,7 +382,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
       hemD = `M${f(xf)},${f(yH)} Q${f((xf + xb) / 2)},${f(yH + curve)} ${f(xb)},${f(yH)}`;
       const n = SK.folds ?? 4; for (let i = 1; i <= n; i++) { const t = i / (n + 1), xt = (cx - F * bk) + (cx + F * fr - (cx - F * bk)) * t, xh = xb + (xf - xb) * t; folds.push(`M${f(xt)},${f(y0 + 30)} L${f(xh)},${f(yH + curve * .9 * (1 - (2 * t - 1) ** 2) - 4)}`); }
     } else if (!side) {   // bent, seen from front / 3-4 / back: cloth over the lap, hem across the knees
-      const kx = Math.max(...knees.map(k => Math.abs(k.K[0] - cx))), ky = Math.max(...knees.map(k => k.K[1])), hang = SK.lapHang ?? Math.max(70, len * .55);   // CB 2026-11-12 02:13: sitting front a little longer (the cloth hangs well past the knees, longer robes hang longer)
+      const kx = Math.max(...knees.map(k => Math.abs(k.K[0] - cx))), ky = Math.max(...knees.map(k => k.K[1])), hang = SK.lapHang ?? Math.max(70, len * .55);   // the user, 2026-11-12 02:13: sitting front a little longer (the cloth hangs well past the knees, longer robes hang longer)
       const shinCap = Math.min(...knees.map(k => k.K[1] + Math.max(20, (k.A2[1] - k.K[1]) * .6))), wH = Math.max(fr * fl, frMax * 1.05, LL ? Math.min(kx + 36, frMax * 2.1) : kx + 36), yH = Math.min(Math.max(ky + hang, y0 + 80), Math.max(shinCap, ky + 20))   /* never past 60 % of the shin: small forms (baby, toddler) keep their feet */, t3 = view === '34' ? dir * 14 : 0;
       const qy = LL ? (y0 + yH) / 2 : y0 + 40, qr = LL ? Math.max(fr, (fr + wH) / 2 * 1.08) : wH, ql = LL ? Math.max(bk, (bk + wH) / 2 * 1.08) : wH;   // LIVE: an A-line over the knees, not a dome
       fill = `M${f(cx - bk)},${f(y0)} L${f(cx + fr)},${f(y0)} Q${f(cx + qr + t3)},${f(qy)} ${f(cx + wH + t3)},${f(yH)} Q${f(cx + t3)},${f(yH + curve)} ${f(cx - wH + t3)},${f(yH)} Q${f(cx - ql + t3)},${f(qy)} ${f(cx - bk)},${f(y0)} Z`;
@@ -440,7 +440,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
     return out;
   };
   // body (side view: narrower, belly to the front)
-  // CB 2026-11-12 01:54 ("ricks one the bodyform is on the long cloth"): a long coat / robe / dress is the SAME body form, just longer. The bean runs on down
+  // The user, 2026-11-12 01:54 ("ricks one the bodyform is on the long cloth"): a long coat / robe / dress is the SAME body form, just longer. The bean runs on down
   // to the hem, its lower part may take its own colour and a dark hem band. Sitting front / 3-4 / back: the long body ends just over the knees. Side sitting: body as normal + the lap cloth.
   const SKb = S.skirt && S.skirt.mode === 'body' ? S.skirt : null, sideLap = SKb && side && knees.length;
   let bBot = bodyBot;
@@ -454,7 +454,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   if (view !== 'back') det.push(`<ellipse cx="${cx + 14}" cy="${bodyTop + 6}" rx="${R * K * .7}" ry="${R * K * .26}" fill="#1a1028" opacity=".22"/>`);
   det.push(`<path d="${smooth(B.slice(9, 14).map(([x, y]) => [x + 9, y]), false)}" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width="7" stroke-linecap="round"/>`);
   const dcx = cx + (side ? dir * wT * .62 : turn * 34);
-  const detFn = view === 'back' && S.backDetails ? S.backDetails : S.details;   // CB 2026-11-11: the back of the outfit is drawn as a back, not a copy of the front
+  const detFn = view === 'back' && S.backDetails ? S.backDetails : S.details;   // the user, 2026-11-11: the back of the outfit is drawn as a back, not a copy of the front
   if (detFn) det.push(...detFn({ ...ctx, cx: dcx, bodyTop, bodyBot, wT, wB, side }));
   if (SKb) {   // lower part of the long body: own colour, folds, pattern, dark hem band, belt at the waist
     const y0 = SKb.top ?? bodyBot - 90, colL = SKb.col ?? S.coat, hw = SKb.hemW ?? 30, f = v => v.toFixed(1), xs = B.map(p => p[0]), x0 = Math.min(...xs) - 10, x1 = Math.max(...xs) + 10;
@@ -466,7 +466,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   }
   mid.push(`<g clip-path="url(#${bodyClip})">${det.join('')}</g>`);
   const thighFill = S.thighCol ?? S.coat;
-  mid.push(inkRing(B, LINE * 1.05, { seed: 2, wob: 0, nib: .15, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .3, .95, 1.0] }));   // CB 2026-11-11: cleaner body edge, a little thicker at the bottom left
+  mid.push(inkRing(B, LINE * 1.05, { seed: 2, wob: 0, nib: .15, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .3, .95, 1.0] }));   // the user, 2026-11-11: cleaner body edge, a little thicker at the bottom left
   for (const t of thighs.sort((a, b) => (a.far ? 0 : 1) - (b.far ? 0 : 1))) {   // thigh in the outfit colour over the body's bottom ink, so hip and thigh read as one shape; then the shin in ink
     if (t.ink) { (S.skirt ? back : mid).push(`<path d="${t.ink}" fill="none" stroke="${INK}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="round"/>`); continue; }
     const f = v => v.toFixed(1), d = `M${f(t.H0[0])},${f(t.H0[1] - 20)} L${f(t.K[0])},${f(t.K[1])}`, tg = S.skirt ? back : mid;   // long cloth: thigh and shin go behind it
@@ -474,11 +474,11 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
     tg.push(`<path d="${d}" stroke="${t.far ? shade(thighFill, .86) : thighFill}" stroke-width="${t.TW}" stroke-linecap="round" fill="none"/>`);
     tg.push(`<path d="${t.shin}" fill="none" stroke="${INK}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="4"/>`);
   }
-  if (S.skirt && !SKb) back.push(...skirtSvg());   // CB 2026-11-12 01:58: keep the original body form; the long cloth hangs UNDER / BEHIND it (in front of the legs)
-  else if (sideLap) mid.push(...skirtSvg(true));   // CB 2026-11-12 (Rick's cart film: general's robe, samurai coat): a long outfit hangs from the waist over the legs; legs only show below the hem
-  if (view === 'back' && S.backOver) mid.push(...S.backOver({ ...ctx, cx, bodyTop, bodyBot }));   // CB 2026-11-11: from behind, a tail grows from the middle of the back, over the body
+  if (S.skirt && !SKb) back.push(...skirtSvg());   // the user, 2026-11-12 01:58: keep the original body form; the long cloth hangs UNDER / BEHIND it (in front of the legs)
+  else if (sideLap) mid.push(...skirtSvg(true));   // the user, 2026-11-12 (Rick's cart film: general's robe, samurai coat): a long outfit hangs from the waist over the legs; legs only show below the hem
+  if (view === 'back' && S.backOver) mid.push(...S.backOver({ ...ctx, cx, bodyTop, bodyBot }));   // the user, 2026-11-11: from behind, a tail grows from the middle of the back, over the body
 
-  for (const a of [].concat(arms.front || [])) (view === 'back' ? back : front).push(armPath(a));   // CB 2026-11-11: seen from the back, the arms are in front of the body (drawn behind it)
+  for (const a of [].concat(arms.front || [])) (view === 'back' ? back : front).push(armPath(a));   // the user, 2026-11-11: seen from the back, the arms are in front of the body (drawn behind it)
   if (S.props && view !== 'back') front.push(...S.props({ ...ctx, cx }));
   const afterHead = S.over && view !== 'back' ? S.over({ ...ctx, cx }) : [];   // props that must sit in front of the head (raised swords, torches)
 
@@ -488,7 +488,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   const M = S.meme && view !== 'back' ? S.meme(cx, hy, { view, dir, turn }) : null;   // meme-level expression (memes.mjs)
   if (M && M.under) front.push(...M.under);
   front.push(path(hd, M && M.skin ? `url(#${M.skin})` : skinGrad(defs, cx, hy, R), 'none', 0));
-  if (S.faceShadow !== false) {   // CB 2026-11-11 22:15: 3D feel - a light grey shadow inside the head on the side away from the light (same side as the heavy ink)
+  if (S.faceShadow !== false) {   // the user, 2026-11-11 22:15: 3D feel - a light grey shadow inside the head on the side away from the light (same side as the heavy ink)
     const hc = clip(defs, hd), fid = 'fs' + (GID++), ox = (INKL[0] * 30).toFixed(1), oy = (INKL[1] * 30 - 9).toFixed(1);
     defs.push(`<filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>`);
     front.push(`<g clip-path="url(#${hc})"><path d="${hd}" fill="#c9c9ce"/><path d="${hd}" fill="#ffffff" filter="url(#${fid})" transform="translate(${ox},${oy}) scale(1)"/></g>`);
@@ -497,14 +497,14 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   const headInkAt = front.length;
   const fx = cx + turn * R * (side ? .4 : .5), ey = hy + (S.eyeY ?? -14);
   if (M) front.push(`<g transform="translate(${(turn * R * (M.turned ? 0 : side ? .34 : .42)).toFixed(1)},${S.memeDy || 0}) translate(${cx},0) scale(${M.turned ? 1 : (1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${M.over.join('')}</g>`);
- else { const FK = S.faceK ?? (side ? 1.2 : 1.3), fcy = ey + 18, fxs = side ? fx - dir * 8 : fx;   // CB 2026-11-11: eyes, brows and mouth bigger (x1.3 around the face centre)
+ else { const FK = S.faceK ?? (side ? 1.2 : 1.3), fcy = ey + 18, fxs = side ? fx - dir * 8 : fx;   // the user, 2026-11-11: eyes, brows and mouth bigger (x1.3 around the face centre)
     front.push(`<g transform="translate(${fxs.toFixed(1)},${fcy.toFixed(1)}) scale(${FK}) translate(${(-fxs).toFixed(1)},${(-fcy).toFixed(1)})">${faceKit(S.face, fx, ey, turn, S.mouthY, view, { cx, hy }).join('')}</g>`); }   // views hook (2026-11-10): a drawn face slides to the facing side and narrows a little, like the rig's own face kit, so 3/4 and side read as turned
   if (S.faceExtras) { const fe = S.faceExtras({ ...ctx, fx, ey, hy, R, cx }); front.push(M || !turn || !S.slideExtras ? fe.join('') : `<g transform="translate(${(turn * R * (side ? .34 : .42)).toFixed(1)},0) translate(${cx},0) scale(${(1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${fe.join('')}</g>`); }   // same slide as a drawn face, so muzzles, beards and glasses turn with the head
   if (S.hat) front.push(...S.hat({ ...ctx, cx, fx, hy, R }));
-  front.splice(headInkAt, 0, inkRing(HP, LINE * 1.12 / K, { seed: 5, wob: 0, nib: .2, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .47, .9, .9] })   /* CB 2026-11-11 22:00: cleaner lines, no wobble */);   // CB 2026-11-11: thicker line under the face (chin)
+  front.splice(headInkAt, 0, inkRing(HP, LINE * 1.12 / K, { seed: 5, wob: 0, nib: .2, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .47, .9, .9] })   /* the user, 2026-11-11 22:00: cleaner lines, no wobble */);   // the user, 2026-11-11: thicker line under the face (chin)
   const headParts = front.splice(hstart).join('').replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(+w / Math.sqrt(K)).toFixed(2)}"`);
   const lieArt = S.liePose && S.liePose.art, headG = h => lieArt === 'feet' ? back.unshift(`<g transform="translate(0,${(R * K * 1.15).toFixed(1)})">${h}</g>`) : lieArt === 'head' ? front.push(`<g transform="translate(0,${(R * K * 1.25).toFixed(1)})">${h}</g>`) : front.push(h);   // lying seen from the feet: the head is farthest, behind the belly, only its top half shows; from the head end it is nearest and covers the chest
-  // CB 2026-11-15 "x1.1 is good, please make as standard": the whole head group (outline, face, hair, hat) is 1.1x wider than tall; S.headW overrides per character
+  // The user, 2026-11-15 "x1.1 is good, please make as standard": the whole head group (outline, face, hair, hat) is 1.1x wider than tall; S.headW overrides per character
   headG(`<g transform="translate(${cx},${hy}) scale(${(K * (S.headW ?? 1.1)).toFixed(4)},${K}) rotate(${(M ? M.rot || 0 : 0) + (S.headTilt || 0)}) scale(${M ? M.sx || 1 : 1},${M ? M.sy || 1 : 1}) translate(${-cx},${-hy})">${headParts}</g>`);
 
   front.push(...afterHead);
@@ -520,7 +520,7 @@ export function svgDoc(chars, W, H, bg = 'none') {
 }
 
 // =====================================================================================
-// EXPRESSION PARTS (from Rick's sheets, pushed EXTRA HUGE per CB 20:39). Head space: R = 100.
+// EXPRESSION PARTS (from Rick's sheets, pushed EXTRA HUGE per the user, 20:39). Head space: R = 100.
 // =====================================================================================
 const PINK = '#c94a5f', BLUE = '#8fd3f4', RED = '#e0453a';
 const ell = (x, y, rx, ry, f, st = '', sw = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${st ? ` stroke="${st}" stroke-width="${sw}"` : ''}/>`;
@@ -618,7 +618,7 @@ Object.assign(FACES, {
   wink:      { eyes: ['happyXL', 'oval'], brows: [[4, -2, 5], [12, -3, 7]], mouth: 'tongue', fx: ['sparkles'] },
 });
 
-// ---- ACTING HABITS (CB 2026-11-13 02:21 Bangkok "CHARACTER ACTING & MICRO-EXPRESSION RULES"): small unconscious human habits ----
+// ---- ACTING HABITS (the user, 2026-11-13 02:21 Bangkok "CHARACTER ACTING & MICRO-EXPRESSION RULES"): small unconscious human habits ----
 // tongue out of one mouth corner while concentrating, one eye squinted or shut while aiming, lower lip bitten, one brow up when confused,
 // cheeks puffed on a held breath, nervous and proud smiles. F.side picks the corner / eye (1 = screen right, -1 = screen left; default = facing side).
 Object.assign(EXT.eye, {
@@ -654,5 +654,5 @@ Object.assign(FACES, {
   glanceCam:    { eyes: 'oval', brows: [[6, -6, 3], [8, -7, 3]], mouth: 'tongueCorner', side: 1, fx: ['sweat'] },
   nervousSmile: { eyes: 'dot', brows: [[7, -8, 3], [9, -8, 3]], mouth: 'nervous', fx: ['sweat'] },
   proud:        { eyes: 'happy', brows: [[8, -2, 6], [12, -3, 8]], mouth: 'proud' },
-  slyWink:      { eyes: ['happy', 'lidHalf'], brows: [[-2, 4, 1, 1.1], [14, -4, 8, 1.1]], mouth: 'proud' },   // moonrakers 2026-11-13 (CB 'add all four'): one eye shut as a curved line, the other open under a half lid, sly half-smile, no tongue. 'wink' stays the old cartoon wink (tongue, sparkles): roller coaster uses k:wink.
+  slyWink:      { eyes: ['happy', 'lidHalf'], brows: [[-2, 4, 1, 1.1], [14, -4, 8, 1.1]], mouth: 'proud' },   // moonrakers 2026-11-13 (the user 'add all four'): one eye shut as a curved line, the other open under a half lid, sly half-smile, no tongue. 'wink' stays the old cartoon wink (tongue, sparkles): roller coaster uses k:wink.
 });

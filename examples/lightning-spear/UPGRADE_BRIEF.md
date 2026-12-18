@@ -1,8 +1,8 @@
 # Lightning spear v2: THE VISUAL UPGRADE. Brief for every stretch builder (lead, 2026-11-15)
 
-CB on final v1: "quality can be much better. more details. iron speeer need metallic detail and the sky looks weired. is like you dindit make details on visuals", "environment need more details", "gold angle more detailed. stomr bell made metallic gold. even the floor looks to vector with no textuire. the trees also, the bell wheel also", "everything is weak improve again", then "make visuals more better". He is asleep; this round must reach the finished film without him.
+The user on final v1: "quality can be much better. more details. iron speeer need metallic detail and the sky looks weired. is like you dindit make details on visuals", "environment need more details", "gold angle more detailed. stomr bell made metallic gold. even the floor looks to vector with no textuire. the trees also, the bell wheel also", "everything is weak improve again", then "make visuals more better". He is asleep; this round must reach the finished film without him.
 
-WHY v1 was weak (now rules in CB_RULES section 3 "THE CODED FRAME HAS REAL METAL, REAL SURFACE RELIEF AND A REAL SKY"): every set used the flat toon material, surfaces were flat painted pictures, the sky was a gradient with flat blobs, trees were simple clumps, and nobody looked at full size beside Rick.
+WHY v1 was weak (now rules in USER_RULES section 3 "THE CODED FRAME HAS REAL METAL, REAL SURFACE RELIEF AND A REAL SKY"): every set used the flat toon material, surfaces were flat painted pictures, the sky was a gradient with flat blobs, trees were simple clumps, and nobody looked at full size beside Rick.
 
 ## Read, in this order, and nothing more
 1. `rules/dept/stretch-builder.md` (your slice; it has the new rule).

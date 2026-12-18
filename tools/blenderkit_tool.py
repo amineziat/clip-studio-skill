@@ -1,4 +1,4 @@
-"""BlenderKit search and download for the skill, using CB's logged-in add-on. Run inside Blender so the add-on's stored login is used (never printed):
+"""BlenderKit search and download for the skill, using the user's logged-in add-on. Run inside Blender so the add-on's stored login is used (never printed):
   blender -b --python tools/blenderkit_tool.py -- search "fishing boat" ["crate" ...]
   blender -b --python tools/blenderkit_tool.py -- get <assetBaseId> <assetId> <name> <episode_folder>
 Only Royalty Free / CC0 assets. Files are cached in library/blenderkit/<name>/ and logged in library/blenderkit_assets.md and <episode>/assets_log.md.

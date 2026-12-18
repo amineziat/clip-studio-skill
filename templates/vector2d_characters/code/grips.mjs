@@ -1,4 +1,4 @@
-// GRIPS: hands that really hold things (CB 2026-11-12: "how we can make chracter holding like human real hand holding item").
+// GRIPS: hands that really hold things (the user, 2026-11-12: "how we can make chracter holding like human real hand holding item").
 // Measured on Rick's clips (Spear vs Shield, Cart Army, Knight Loophole, Grave Bell):
 //  1. POLE / HANDLE: the object is drawn FIRST and the round fist ON TOP, centred on the shaft line; the shaft comes out on BOTH sides of the fist
 //     (spear, pointer stick, shovel, wheelbarrow handles, lantern ring). Two hands on one shaft = both fists on the same straight line.
@@ -16,7 +16,7 @@ const f = v => (+v).toFixed(1), D = Math.PI / 180;
 const INK0 = '#2a1a1f';
 const WOOD = '#a5703f', WOODD = '#6e4527', WOODL = '#c99560', STEEL = '#c4cad6', STEELD = '#7d8596', GOLD = '#e2b13c', GOLDD = '#a87a1c', RED = '#c9392f';
 const line = (x0, y0, x1, y1, col, w, cap = 'round', extra = '') => `<path d="M${f(x0)},${f(y0)} L${f(x1)},${f(y1)}" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="${cap}" fill="none"${extra}/>`;
-// a wooden shaft along the local x axis, x0..x1: ink edge, wood, darker lower half, grain lines, one highlight streak (CB rule: texture, fine lines, highlights)
+// a wooden shaft along the local x axis, x0..x1: ink edge, wood, darker lower half, grain lines, one highlight streak (the user's rule: texture, fine lines, highlights)
 function shaft(x0, x1, w, INK, col = WOOD) {
   return line(x0, 0, x1, 0, INK, w + 7) + line(x0, 0, x1, 0, col, w) + line(x0, w * .22, x1, w * .22, WOODD, w * .38, 'round', ' opacity=".45"')
     + [.12, .37, .61, .83].map((k, i) => { const a = x0 + (x1 - x0) * k, b = a + (x1 - x0) * .09; return line(a, (i % 2 ? -1 : 1) * w * .12, b, (i % 2 ? -1 : 1) * w * .12, WOODD, 1.6, 'round', ' opacity=".7"'); }).join('')
@@ -127,7 +127,7 @@ export function grip(spec, hands, env) {
   }
   if (kind === 'behind') {                               // shield / board between hand and lens: the object covers the fist
     const h = hands[0], ox = h[0] + d * (spec.dx ?? 18), oy = h[1] + (spec.dy ?? -10);
-    if (env.view === 'back' && O.back) {                 // seen from behind (CB 2026-11-13 "logic"): the INSIDE of the shield, the fist on its strap
+    if (env.view === 'back' && O.back) {                 // seen from behind (the user, 2026-11-13 "logic"): the INSIDE of the shield, the fist on its strap
       out.under.push(`<g transform="translate(${f(ox)},${f(oy)})">${O.back(INK, s, spec)}</g>`); out.over.push(wrapFist(h[0], h[1], r, 90, 1, INK)); return out; }
     out.over.push(`<g transform="translate(${f(ox)},${f(oy)})">${O.draw(INK, s, spec)}</g>`); return out;
   }

@@ -29,7 +29,7 @@ import { FEMALE, BABY, ELDER, hairFor, memes2Defs } from './memes2.mjs';
 import { FORMS, formChar, sizeChar } from './bodies.mjs';
 import { TEEN, VILLAIN, MONSTER, memes3Defs } from './memes3.mjs';
 import { longCloth } from './long_cloth.mjs';
-import { dress as dressOutfit } from './outfit_lib.mjs'; import './outfits_100.mjs'; import './outfits_200.mjs'; import './outfits_300.mjs'; import './outfits_400.mjs'; import './outfits_500.mjs';   // 500 outfit library (CB 2026-11-12 16:33: "apply to all profjects")
+import { dress as dressOutfit } from './outfit_lib.mjs'; import './outfits_100.mjs'; import './outfits_200.mjs'; import './outfits_300.mjs'; import './outfits_400.mjs'; import './outfits_500.mjs';   // 500 outfit library (the user, 2026-11-12 16:33: "apply to all profjects")
 export { INK, smooth, brush, shade, tint, P, L, ell, f1, star4, star5, heart, drop };
 
 export const GOLD = '#e2b13c', GOLDL = '#ffe08a', SILVER = '#c9ccd6', BRONZE = '#c98a3c', WOOD = '#9b6b3e', WOODD = '#6e4527', STEEL = '#aeb4c2', RED = '#d8473c', CREAM = '#f3efe6', BLACK = '#24222c';
@@ -52,9 +52,9 @@ const FACE = (f) => {
 export function buildChar(spec, x) {
   const F = FORMS[spec.form || 'standard'];
   let S = { ...formChar(spec.form || 'standard', x), coat: spec.coat || F.S.coat };
-  if (spec.size) S = sizeChar(S, spec.size);   // THREE body sizes (bodies.mjs SIZES, CB 2026-11-12): thin, standard, fat; body longer and head bigger with each size. Old look: oldThin, oldStandard, oldFat, oldExtremeFat
+  if (spec.size) S = sizeChar(S, spec.size);   // THREE body sizes (bodies.mjs SIZES, the user, 2026-11-12): thin, standard, fat; body longer and head bigger with each size. Old look: oldThin, oldStandard, oldFat, oldExtremeFat
   if (spec.head) S.head = spec.head;
-  if (spec.faceShadow === false) S.faceShadow = false;   // CB 2026-11-15: a sheet's faceShadow: false reaches char2d (was dropped here, so the grey face shadow stayed)
+  if (spec.faceShadow === false) S.faceShadow = false;   // the user, 2026-11-15: a sheet's faceShadow: false reaches char2d (was dropped here, so the grey face shadow stayed)
   const K = S.headK ?? 1.5, top = S.bodyTop ?? 333, bot = S.bodyBot ?? 640, hy = top - 100 * K * .78;
   const def = S.arms({ cx: x, view: 'front', dir: 1 }).front, parse = a => a.d.match(/M([-\d.]+),([-\d.]+)/).slice(1).map(Number);
   const B = { cx: x, top, bot, hy, K, R: 100 * K, ground: 1010, shL: parse(def[0]), shR: parse(def[1]), hdL: def[0].hand, hdR: def[1].hand, form: spec.form || 'standard' };
@@ -82,21 +82,21 @@ export function buildChar(spec, x) {
   if (spec.props) S.props = ctx => spec.props(bodyB(ctx)); else if (spec.cane === false) delete S.props;
   if (spec.over) S.over = ctx => spec.over(bodyB(ctx));
   if (spec.arms) S.arms = () => spec.arms(B);
-  if (spec.longCloth) { const L = spec.longCloth; S.skirt = typeof L === 'string' ? longCloth(L, 'midshin', S) : longCloth(L.style || 'plain', L.length || 'midshin', S, L); }   // CB 2026-11-12 lock: long cloth hangs behind the kept body form
-  // OUTFIT LIBRARY HOOK (CB 2026-11-12 16:33 "apply to all profjects"): ONE call for every film. Any of these on a cast spec dresses the character from outfit_lib:
+  if (spec.longCloth) { const L = spec.longCloth; S.skirt = typeof L === 'string' ? longCloth(L, 'midshin', S) : longCloth(L.style || 'plain', L.length || 'midshin', S, L); }   // the user, 2026-11-12 lock: long cloth hangs behind the kept body form
+  // OUTFIT LIBRARY HOOK (the user, 2026-11-12 16:33 "apply to all profjects"): ONE call for every film. Any of these on a cast spec dresses the character from outfit_lib:
   //   outfit: 'samurai'                          library colours        |  outfit: 'samurai', outfitPal: { a, b, c }   own colours
   //   outfit: ['samurai', { a, b, c }]           same, as a pair        |  outfit: { key: 'samurai', pal: { a, b, c } }
   //   dress: S => { ... }                        last word for a film: runs after the outfit (own recipes, small changes on S)
   // The outfit replaces spec.details / longCloth for the body; hair, hats, face gear, props and body size stay as given.
   if (spec.outfit) { const o = spec.outfit, pair = Array.isArray(o), obj = !pair && typeof o === 'object'; dressOutfit(S, pair ? o[0] : obj ? o.key : o, (pair ? o[1] : obj ? o.pal : spec.outfitPal) || {}); }
   if (spec.dress) spec.dress(S);
-  // SIDE VIEW SHOWS BOTH ARMS (CB 2026-11-13 02:31) for the standing side view, OPT-IN per cast spec (moonrakers 2026-11-13): sideFarArm: true (or a number = how far
+  // SIDE VIEW SHOWS BOTH ARMS (the user, 2026-11-13 02:31) for the standing side view, OPT-IN per cast spec (moonrakers 2026-11-13): sideFarArm: true (or a number = how far
   // the far fist sits behind the body's back edge, as a share of the side half width). The far arm hangs from a shoulder a little behind and above the near one,
   // drawn BEHIND the body (arms.back), so only the fist and a bit of forearm show past the back. Off by default so the approved goldens and casts already in
-  // animation do not change; making it the default is CB's call (check_views would then show the far arm on the 5 golden side views).
+  // animation do not change; making it the default is the user's call (check_views would then show the far arm on the 5 golden side views).
   if (spec.sideFarArm && S.arms) { const a0 = S.arms, share = typeof spec.sideFarArm === 'number' ? spec.sideFarArm : .8;
     S.arms = c => { const r = a0(c); if (c.view !== 'side' || r.back) return r; const n = [].concat(r.front || [])[0]; if (!n) return r;
-      // CB 2026-11-15 (Moonrakers era preview: "the back arm looks bent backwards, I can see round at the back"; Rick's side views never show the far fist
+      // The user, 2026-11-15 (Moonrakers era preview: "the back arm looks bent backwards, I can see round at the back"; Rick's side views never show the far fist
       // past the back): the far fist peeks out at the body's FRONT edge, a little above the near hand. It was c.cx - d * half (past the back).
       const m = n.d.match(/M([-\d.]+),([-\d.]+)/), d = c.dir || 1, half = (S.wBot ?? 104) * share, sx = +m[1] - d * 16, sy = +m[2] - 8, hx = c.cx + d * half, hy = n.hand[1] - 14;
       return { ...r, back: { d: `M${sx},${sy} Q${(sx + hx) / 2 - d * 10},${(sy + hy) / 2} ${hx},${hy - 6}`, hand: [hx, hy] } }; }; }

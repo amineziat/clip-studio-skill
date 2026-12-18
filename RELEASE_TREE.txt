@@ -1,5 +1,5 @@
 RicksClips_Skill_V1.1/
-  CB_RULES.md
+  USER_RULES.md
   CHANGELOG.md
   CINEMATOGRAPHY.md
   DENSITY_RULES.md

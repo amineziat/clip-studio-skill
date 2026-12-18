@@ -2,7 +2,7 @@
 // Every builder is (THREE, ctx, opts) -> { group, anchors, ...setters }. Coordinates are three.js LOCAL metres, Y up; the stretch places the group
 // (group.position.copy(ctx.B2T(planPoint))). With kit3d on, metal is ctx.pbr.metal (iron / steel / bronze / gold) and wood is ctx.relief('wood');
 // with kit3d off, or a ctx without pbr / relief, the same calls fall back to the kit's toon material, so old films still build.
-// CB 2026-11-15 on final v1: "iron speeer need metallic detail", "gold angle more detailed", "stomr bell made metallic gold", "the bell wheel also".
+// The user, 2026-11-15 on final v1: "iron speeer need metallic detail", "gold angle more detailed", "stomr bell made metallic gold", "the bell wheel also".
 // Parts lists: hero_test/PARTS.md. Shaders: none of our own (no pow / sqrt), so no not-a-number pixel can come from this file.
 
 function kit(THREE, ctx = {}) {

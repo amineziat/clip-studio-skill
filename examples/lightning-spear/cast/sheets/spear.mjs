@@ -2,7 +2,7 @@
 // Puppets: "cast:spear/mason" "cast:spear/priest" "cast:spear/rival" "cast:spear/ringer" "cast:spear/hen" and the market:
 // "cast:spear/baker" "olive" "marketwoman" "picker" "oldman" "girl" "boy" "eggwoman". film.json: "puppet_pkg": ["<path to>/cast", "<path to>/templates/vector2d_characters/code"].
 // Built ONLY from the locked kit: three-size bible bodies, hair_lib, head_wear, face_gear, outfit_lib parts. New RECIPES are registered here at load from library parts
-// (same way as the hookA stand-in). Three small SIGNATURE pieces (neck knot + chalk hand, rosary, ear wool) and the hen card are drawn here; move them into the library when CB locks the cast.
+// (same way as the hookA stand-in). Three small SIGNATURE pieces (neck knot + chalk hand, rosary, ear wool) and the hen card are drawn here; move them into the library when the user locks the cast.
 //
 // PERIOD CHECK 1765 northern Italy (hat / neckwear / facial hair), one line per character, done BEFORE rendering:
 //  mason       knitted wool berretto, no pompom (workman's cap, 1700s) / open linen collar + knotted neckerchief (workman; no stock, no tie) / clean-shaven
@@ -121,7 +121,7 @@ export const HEN = { svg: henSvg, poses: ['stand', 'stare', 'puff'] };
 // ---------- THE CAST ----------
 const base = spec => ({ form: 'standard', face: 'standard', views: true, sideFarArm: true, ...spec });
 export const CAST = [
-  // CHAR_LS_001 THE MASON (hero; standard body). The stand-in CB has seen: teal buttoned waistcoat over a cream linen shirt, madder red knitted cap, curly brown hair (CB: keep the curls).
+  // CHAR_LS_001 THE MASON (hero; standard body). The stand-in the user has seen: teal buttoned waistcoat over a cream linen shirt, madder red knitted cap, curly brown hair (the user: keep the curls).
   // SIGNATURE: mustard neckerchief knotted on HIS LEFT + one white chalk handprint on his right hip.
   wear(base({ name: 'mason', label: 'The Young Mason', size: 'standard', outfit: 'mason1765s', outfitPal: { a: CREAM, b: TEAL, c: '#e2a93b' }, dress: addSig(masonSig) }), 'curlyCrop', { col: '#5a3320', hat: berretto, hatCol: MADDER }),
   // CHAR_LS_002 THE PRIEST (fat body): black cassock (the ONE allowed long cloth: it names the priest and the era), white collarino, violet-black sash, round clergy hat, ring of white hair. SIGNATURE: big wooden rosary at the sash on HIS RIGHT.

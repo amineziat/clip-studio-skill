@@ -1,4 +1,4 @@
-// OUTFIT LIBRARY v1 (CB 2026-11-12 04:15 Bangkok: "create 100 different., era, ages, culture, ethic, jobs, all detaild different gender use the sradard body
+// OUTFIT LIBRARY v1 (the user, 2026-11-12 04:15 Bangkok: "create 100 different., era, ages, culture, ethic, jobs, all detaild different gender use the sradard body
 // first but can fit to any bodytype. everything is universal.. always have color grading. highlight reflection , lines , more details for everything.")
 // Use:  const S = buildChar(spec, x); dress(S, 'samurai', { a: '#..', b: '#..', c: '#..' });   (works on any body size / form with the standard bean body)
 //   or  spec.outfit = 'samurai' through outfitSpec(spec, key, pal).
@@ -138,7 +138,7 @@ const PART = {
   backNum: (A, t = '10', c = WHITE) => A.back ? [EMB.num(A, A.cx, A.Y(.45), 34 * A.k, c, t)] : [],
   tank: (A, c = SKIN) => [-1, 1].map(s => sh(A, `M${f(A.X(s * 1.4))},${f(A.t - 20)} L${f(A.X(s * .55))},${f(A.t - 20)} Q${f(A.X(s * .5))},${f(A.Y(.3))} ${f(A.X(s * 1.4))},${f(A.Y(.42))} Z`, c, 3, 0)).concat(A.back ? [] : [sh(A, `M${f(A.X(-.34))},${f(A.t - 20)} L${f(A.X(.34))},${f(A.t - 20)} Q${f(A.cx)},${f(A.Y(.36))} ${f(A.X(-.34))},${f(A.t - 20)} Z`, c, 3, 0)]),
   bare: (A, v = .62) => [bandV(A, -.1, v, SKIN), ...(A.back ? [] : [ln(`M${f(A.X(-.5))},${f(A.Y(.3))} q${f(A.w * .2)},${f(A.H * .06)} ${f(A.w * .4)},0 M${f(A.X(.1))},${f(A.Y(.3))} q${f(A.w * .2)},${f(A.H * .06)} ${f(A.w * .4)},0`, 2.4, INK, .4), `<circle cx="${f(A.cx)}" cy="${f(A.Y(v - .08))}" r="2.6" fill="${INK}" opacity=".5"/>`]), ln(`M${f(A.x0)},${f(A.Y(v))} Q${f(A.cx)},${f(A.Y(v) + 8)} ${f(A.x1)},${f(A.Y(v))}`, 3)],
-  // --- v2 parts (library of 500, CB 2026-11-12 04:32)
+  // --- v2 parts (library of 500, the user, 2026-11-12 04:32)
   peterPan: (A, c = WHITE) => A.back ? PART.shirtCollar(A, c) : [-1, 1].map(s => sh(A, `M${f(A.cx)},${f(A.Y(.13))} Q${f(A.X(s * .3))},${f(A.Y(.05))} ${f(A.X(s * .64))},${f(A.Y(.1))} Q${f(A.X(s * .72))},${f(A.Y(.3))} ${f(A.X(s * .3))},${f(A.Y(.32))} Q${f(A.X(s * .04))},${f(A.Y(.3))} ${f(A.cx)},${f(A.Y(.13))} Z`, c, 3, .5)),
   polo: (A, c, bc = WHITE) => A.back ? PART.shirtCollar(A, c) : [sh(A, poly([[A.X(-.09), A.Y(.14)], [A.X(.09), A.Y(.14)], [A.X(.09), A.Y(.46)], [A.X(-.09), A.Y(.46)]]), tint(A.P.a, .12), 2.6, 0), ...[.25, .34, .42].map(v => circ(A, A.cx, A.Y(v), 3.4, bc, 1.4)), ...PART.shirtCollar(A, c)],
   tie: (A, c = RED, kind = 'tie') => A.back ? [] : kind === 'bow' ? [sh(A, poly([[A.cx, A.Y(.2)], [A.X(-.26), A.Y(.13)], [A.X(-.26), A.Y(.27)]]), c, 3, .5), sh(A, poly([[A.cx, A.Y(.2)], [A.X(.26), A.Y(.13)], [A.X(.26), A.Y(.27)]]), c, 3, .5), circ(A, A.cx, A.Y(.2), 6, shade(c, .8), 2.4)] : [sh(A, poly([[A.X(-.08), A.Y(.2)], [A.X(.08), A.Y(.2)], [A.X(.11), A.Y(.56)], [A.cx, A.Y(.65)], [A.X(-.11), A.Y(.56)]]), c, 3, .5), sh(A, poly([[A.X(-.09), A.Y(.15)], [A.X(.09), A.Y(.15)], [A.X(.06), A.Y(.22)], [A.X(-.06), A.Y(.22)]]), shade(c, .85), 2.6, 0), stitch(`M${f(A.X(-.05))},${f(A.Y(.3))} l${f(A.w * .1)},${f(A.H * .05)} M${f(A.X(-.06))},${f(A.Y(.42))} l${f(A.w * .12)},${f(A.H * .05)}`, '#fff', .5)],
@@ -172,7 +172,7 @@ const PART = {
   circuit: (A, c = '#5ef0ff') => [ln(`M${f(A.X(-.8))},${f(A.Y(.3))} l${f(A.w * .3)},0 l0,${f(A.H * .14)} l${f(A.w * .2)},0 M${f(A.X(.8))},${f(A.Y(.26))} l${f(-A.w * .25)},0 l0,${f(A.H * .22)} l${f(-A.w * .2)},0 l0,${f(A.H * .1)} M${f(A.X(-.7))},${f(A.Y(.7))} l${f(A.w * .4)},0 l0,${f(A.H * .14)} M${f(A.X(.7))},${f(A.Y(.72))} l${f(-A.w * .2)},0 l0,${f(A.H * .16)}`, 3.4, c, .95), ...[[-.5, .3], [-.3, .44], [.55, .26], [.35, .58], [-.3, .84], [.5, .88], [.8, .26], [-.8, .3]].map(([u, v]) => `<circle cx="${f(A.X(u))}" cy="${f(A.Y(v))}" r="4.5" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`)],
   raceBib: (A, t = '21', c = WHITE) => A.back ? [] : [sh(A, poly([[A.X(-.5), A.Y(.4)], [A.X(.5), A.Y(.4)], [A.X(.5), A.Y(.7)], [A.X(-.5), A.Y(.7)]]), c, 2.8, 0), EMB.num(A, A.cx, A.Y(.55), 22 * A.k, BLACK, t), ...[[-.42, .43], [.42, .43], [-.42, .67], [.42, .67]].map(([u, v]) => `<circle cx="${f(A.X(u))}" cy="${f(A.Y(v))}" r="2.4" fill="${INK}"/>`)],
 };
-// v3 parts (CB 2026-11-14, goldrush Clerk and Miner, additions only): a price tag on its string, a tin cup hanging from the belt. On the back view both are
+// v3 parts (the user, 2026-11-14, goldrush Clerk and Miner, additions only): a price tag on its string, a tin cup hanging from the belt. On the back view both are
 // mirrored to the same side of the body (his left stays his left). priceTag(c tag, u, v = where the string is tied, sc string colour, len), tinCup(c metal, u, v = belt line).
 Object.assign(PART, {
   priceTag: (A, c = RED, u = .55, v = .58, sc, len = .14) => { const x = A.X(A.back ? -u : u), y0 = A.Y(v), y1 = A.Y(v + len), k = A.k, tw = 13 * k, H = 34 * k, s = sc || c;

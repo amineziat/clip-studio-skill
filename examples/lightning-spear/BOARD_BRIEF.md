@@ -1,15 +1,15 @@
 # Lightning spear: the rough board. Brief for every stretch builder (lead, 2026-11-15)
 
-Film: "Why The Safest Tower Had A Spear On Top". CB confirmed the script and has seen ONE rough hook frame. This round is THE ONE GATE (CB_RULES 11a.2): 2-3 real three.js key frames for EVERY picture-plan row of your stretch, no polish, so CB can say yes or no to the whole film. HARD CAP 75 minutes of work. No judge, no department rounds, no Blender.
+Film: "Why The Safest Tower Had A Spear On Top". The user confirmed the script and has seen ONE rough hook frame. This round is THE ONE GATE (USER_RULES 11a.2): 2-3 real three.js key frames for EVERY picture-plan row of your stretch, no polish, so the user can say yes or no to the whole film. HARD CAP 75 minutes of work. No judge, no department rounds, no Blender.
 
 ## Read, in this order, and nothing more
-1. `rules/dept/stretch-builder.md` (your rule slice; never CB_RULES.md or SKILL.md whole; grep for a word).
+1. `rules/dept/stretch-builder.md` (your rule slice; never USER_RULES.md or SKILL.md whole; grep for a word).
 2. `episodes/lightning-spear/LOOK_BIBLE.md` (world, palette, the light of your rows, faces, camera, Never).
 3. `episodes/lightning-spear/PICTURE_PLAN.md`: the safety line at the top and YOUR rows (every row is a must).
 4. `episodes/lightning-spear/SCRIPT.md` section 1: only your script rows (the picture column) and your beats in section 6.
 5. `episodes/lightning-spear/cast/STATE.md` and `cast/CAST_KEYS.json` (how to import the cast; the face and shade keys every film.json must carry).
 6. `episodes/lightning-spear/sets/README.md` (ONE shared sets folder, who owns which file, the world constants).
-7. Pattern of a stretch board that passed CB's gate (list first, read only what you need): `episodes/goldrush-s2/` (film.json, build_film.py, board/make_sheets.py). Pattern of this film's first frame: `episodes/lightning-spear/pitch/hookA_rough/` (film.json, STATE.md).
+7. Pattern of a stretch board that passed the user's gate (list first, read only what you need): `episodes/goldrush-s2/` (film.json, build_film.py, board/make_sheets.py). Pattern of this film's first frame: `episodes/lightning-spear/pitch/hookA_rough/` (film.json, STATE.md).
 8. `templates/pieces/INDEX.md` only if a plan row names a piece (technique only; say what you changed for this story).
 
 ## Set up

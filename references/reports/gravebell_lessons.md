@@ -65,7 +65,7 @@ HOW: the grave is drawn in cross-section — coffin below the ground line, bell 
 frame; the mechanism and the reaction share the shot.
 WHY: it works because the drama is genuinely HIDDEN — the audience cannot otherwise see the man and
 the bell at the same time. The section is the only way to hold cause and effect in one frame.
-WE: add CUTAWAY to the catalogue **with a trigger condition** (CB, 2026-11-05: "adapt the cutaway
+WE: add CUTAWAY to the catalogue **with a trigger condition** (the user, 2026-11-05: "adapt the cutaway
 only if it makes sense and matches the story"). Use it ONLY when the mechanism is concealed behind a
 surface the camera cannot cross — underground, inside a machine or body, behind a wall, underwater.
 **EP01 VERDICT: NOT USED.** Our mechanism (a gap closing between two rails) is fully visible from
@@ -83,7 +83,7 @@ the trigger, the device is not used that episode — and that is a pass, not a g
 ## 8. THE SOUND-OFF TEST  (adopt as a gate)
 HOW: watch once with sound, once muted; with sound off every face must still tell the story. The
 shot that fails is the first one to fix.
-WE: new QA gate before any CB review, beside the measured checks (saturation, head size).
+WE: new QA gate before any user review, beside the measured checks (saturation, head size).
 Also his check "is anything blocking the face the shot is about?" → added to render QA.
 
 ## 9. SCRIPT SHAPE (confirms ours)

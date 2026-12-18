@@ -1,4 +1,4 @@
-# PICTURE PLAN: Why The Safest Tower Had A Spear On Top (lead, 2026-11-15; for CB's one gate)
+# PICTURE PLAN: Why The Safest Tower Had A Spear On Top (lead, 2026-11-15; for the user's one gate)
 
 What the viewer sees on each word. Times are from `voice/words.json` (30 fps: frame = seconds x 30). Every row is a must for its builder; the line-check sheet is ordered by these rows.
 Written fresh for this story. A close-up is in only where it does a job in THIS story (the reason is in the row). Effects come only from this story's world: iron, storm, bells, candles, a hen.
@@ -45,4 +45,4 @@ Safety pictures from the fact check (must): nobody shelters beside the wire; the
 | 36 LAST FRAME | "EVEN the CHICKEN COOP" | 66.72 | the Mason astride the tiny roof of the chicken coop, left fist on a spear no longer than his arm (with its own thin wire), hammer up, in the exact pose of frame 0; the white hen beside him watches; one small look to the camera; behind, his tower whole and the roofless smoking white tower; the camera tilts up the wire to the big spear and the purple storm wall | IN SCENE, him large in the frame-0 pose: the punchline is the same act made tiny, and it loops into frame 0 | Mason: smug, one look to us; hen: suspicious | tilt up to the storm wall = the loop | none |
 
 ## Count (check on the total, not a quota)
-Named things and acts: 36 rows. Shown on their word: 36. Close: 12 (rows 2, 5, 7, 9, 13, 15, 27, 29, 31, 33 fully; 20 and 23 partly) = about a third; Rick's films run about 40 %. The plan is a little wide on purpose: this story is about two towers and a sky, and CB asked for many places.
+Named things and acts: 36 rows. Shown on their word: 36. Close: 12 (rows 2, 5, 7, 9, 13, 15, 27, 29, 31, 33 fully; 20 and 23 partly) = about a third; Rick's films run about 40 %. The plan is a little wide on purpose: this story is about two towers and a sky, and the user asked for many places.

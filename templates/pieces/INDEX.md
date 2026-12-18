@@ -1,8 +1,8 @@
 # LIBRARY OF PROVEN PIECES (from "Armor Where Nobody Shot", built 2026-11-15)
 
 ## How to use (read this first)
-1. CB's condition, 2026-11-15: "every story is different. it need to match to the story." A piece is a TECHNIQUE: timing, curve, order of events. It is never content.
-2. A piece used unchanged is generic and fails Hard Rule No. 2 (CB_RULES section 11d). Every use is re-dressed: the object, the character, the light, the direction, the thing's own behaviour.
+1. The user's condition, 2026-11-15: "every story is different. it need to match to the story." A piece is a TECHNIQUE: timing, curve, order of events. It is never content.
+2. A piece used unchanged is generic and fails Hard Rule No. 2 (USER_RULES section 11d). Every use is re-dressed: the object, the character, the light, the direction, the thing's own behaviour.
 3. In `PICTURE_PLAN.md` a row names the piece AND what changes for this story ("hit piece; object = the church bell, payload = bare fist, answer = the bell swings and pigeons leave").
 4. Pick a piece only where the scene asks for it. No piece is a quota; a film that uses none of them is fine.
 5. Motion: an episode's own moves file imports the factory and passes ITS OWN values: `import { makeHit } from '<path>/templates/pieces/moves/hit_on_object.mjs'; const c_bell = makeHit({ strike: 30, payload: null, ... })`. The `ARMOR` values in each file exist only to prove the piece equals the film's move.
@@ -23,7 +23,7 @@
 - THE FILM DOES ITS PART: it lifts the card onto the box over the jump frames (`act(m, at + 5, pos=BOX, move_s=7/30, linear=True)`), and the box rocks in the set.
 - MUST CHANGE: box and its height, the body (weight decides squash and wobble), the tool and the thing tapped, the look-up frame, the pose it is entered from.
 - ARMOR: pins stretch, film f0-46; `episodes/armor-no-holes/stretches/armor-pins-test/cast/ep_pins.mjs` lines 41-62; acts `build_film.py` line 88.
-- LESSON: the first hop had the right frames and no body life; CB: "it looks stiff". The rewrite (round 7) added arms thrown, tucked legs, squash and a dying wobble. The arm and head key amounts stay in the file body: retune them per character.
+- LESSON: the first hop had the right frames and no body life; the user: "it looks stiff". The rewrite (round 7) added arms thrown, tucked legs, squash and a dying wobble. The arm and head key amounts stay in the file body: retune them per character.
 
 ### 2. Helpless laugh with the whole body  ·  `moves/laugh_whole_body.mjs` (`makeLaugh`)
 - WHAT: a laugh that starts in the belly, throws the head back, folds the man double and ends in a slap on his own knee, then shakes out.
@@ -33,7 +33,7 @@
 - FACES in the film (not in the move): held breath 8 f in, open belly laugh 15 f in; the slap sits on the word.
 - MUST CHANGE: who laughs and at what, what the far hand holds, what the slap lands on, the word, the faces, a second character's answer (armor: Rivets laughs one beat late).
 - ARMOR: S1 film f243-303, slap on "laughing" f273; `episodes/armor-no-holes/stretches/armor-s1-hook/cast/ep_s1.mjs` lines 131-146; acts `build_film.py` lines 123-125.
-- LESSON: doubled over at 36 deg about the feet, his head crossed the card's side edge and was cut in half (CB in CB_RULES section 10: "at second 9, he had removed by half"). Fix: hips go BACK over planted feet (`hipsBack` 200) and 32 deg. Check the head against the card edge whenever a body folds.
+- LESSON: doubled over at 36 deg about the feet, his head crossed the card's side edge and was cut in half (the user in USER_RULES section 10: "at second 9, he had removed by half"). Fix: hips go BACK over planted feet (`hipsBack` 200) and 32 deg. Check the head against the card edge whenever a body folds.
 
 ### 3. Slap or hit on an object  ·  `moves/hit_on_object.mjs` (`makeHit`)
 - WHAT: show the thing, wind up far back on tiptoe, hold one frame, strike on an arc in 3 f, palm ON the object, body dips, hand rings, palm stays.
@@ -73,7 +73,7 @@
 - CAMERA: a last gentle push, travel 1.0 s, landing 45 f after the move starts, on his face and glasses.
 - MUST CHANGE: what he stares at, the three faces and their words, the thinking gesture, how big the body answer may be for this character.
 - ARMOR: pins stretch, film f576-621 (build lines 118-120 show 594, 604, 612 before the 18 f shift); `ep_pins.mjs` lines 208-213.
-- LESSON: the realisation was one of CB's four notes of round 7 (`armor-pins-test/patch_r7.py` line 1): the stretch had the stare but no move for the moment he understands. A twist needs a face that turns, on the word.
+- LESSON: the realisation was one of the user's four notes of round 7 (`armor-pins-test/patch_r7.py` line 1): the stretch had the stare but no move for the moment he understands. A twist needs a face that turns, on the word.
 
 ### 7. "I told you so" (the last-frame pose)  ·  `moves/told_you_so.mjs` (`makeToldYou`)
 - WHAT: arms crossed, chin down then up, a slow blink, one small gesture (a finger tips the hat brim), arms cross again, dead still to the end.
@@ -83,7 +83,7 @@
 - CAMERA: the take's last station lands 18 f after the move starts (travel 0.63 s, hold 0.8 s, creep 0), so the last frames are still.
 - MUST CHANGE: the gesture (no hat: another small proud habit of THIS character), the tucked prop, the brim point, the word, the loser's answer.
 - ARMOR: S5 film f220-262, on "clean spot"; `episodes/armor-no-holes/stretches/armor-s5-payoff/cast/ep_s5.mjs` lines 77-97; acts `build_film.py` lines 134, 140-142.
-- LESSON: asked for by CB by name (2026-11-14); the ending before it was a head turn and a half-smile (`m_punch`, same file lines 85-87). Small is right: one gesture, then nothing moves.
+- LESSON: asked for by the user by name (2026-11-14); the ending before it was a head turn and a half-smile (`m_punch`, same file lines 85-87). Small is right: one gesture, then nothing moves.
 
 ### 8. Shared motion helpers  ·  `motion_core.mjs`
 - WHAT: `snap` (the table 5, 16, 31, 48, 66, 79, 88, 93, 96, 98, 99, 100 %), `tr` (tracks of snapped keys that then hold dead still), `dip` (impact, 3-4 f), `ring` (settle), `arcUp`, `fistFor` and `shoulderAt` (a tool's tip ON a point), `walker` (planted foot does not slide), `H`, `mix2`, `F`, `barProp`, `sty`.
@@ -102,7 +102,7 @@
 - NUMBERS: in 0.33-0.5 s (0.45 main example) · the thing's act starts 2 f after landing · rest 0.5-1.05 s, creep 0.0015-0.003 · out to a face in 0.27-0.47 s. Reference channel, measured: 96 % of named things on their word, about 40 % close, flight in 0.3-0.5 s, typical rest 0.9-1.3 s.
 - MUST CHANGE: the thing and its act, the direction of the push, how close, the face it returns to.
 - ARMOR: pins film f505-562 (bare ovals, then his stare), `build_film.py` lines 76-77; S4 f297-343 (barrel); S1 f63-127 (cowl).
-- LESSON: 14 of CB's 23 notes were "named thing not shown, not close enough or not highlighted". But CB also: "It's not primary, it's secondary. It needs to match the scene." Decide in the picture plan, not during fixes.
+- LESSON: 14 of the user's 23 notes were "named thing not shown, not close enough or not highlighted". But the user also: "It's not primary, it's secondary. It needs to match the scene." Decide in the picture plan, not during fixes.
 
 ### 10. Low-angle close-up on a mark being made  ·  key `10_low_angle_closeup_on_a_mark_being_made`
 - WHAT: the camera drops to the ground, then rises and pushes in with a long lens onto the mark, looking up past the maker's arm and face; pulls back wide after.
@@ -138,7 +138,7 @@
 - PARAMETERS: band `{f0, f1, rx, ry, band, dim, sweeps, axis}`; glow `{f0, f1, blinks, size}`; blink `{f0, n, len}`.
 - MUST CHANGE: the part and its shape, the light colour (from the place's key light), the count of blinks (per syllable or per part), a cause in the world if there is one.
 - ARMOR: pins film f108-131 (holes of plane one), f184-203 (paper wings), f250-277 (tail), f300-322 (paper tail), f520-546 (bare ovals); `sets_merged/airfield.js` lines 550-570, `hangar.js` lines 661-667; values `armor-pins-test/build_film.py` lines 60, 162-168.
-- LESSON: round 7 (CB's note): the marks of plane one had to blink and the four bare ovals had to "blink hard", with the camera closer; a soft steady glow had not read. MEASURED HERE: `blinks: 3` gives only TWO visible pulses in the mark glow (the negative half wave is dark); for n pulses pass 2n - 1.
+- LESSON: round 7 (the user's note): the marks of plane one had to blink and the four bare ovals had to "blink hard", with the camera closer; a soft steady glow had not read. MEASURED HERE: `blinks: 3` gives only TWO visible pulses in the mark glow (the negative half wave is dark); for n pulses pass 2n - 1.
 
 ### 14. Many small things that fly and hit  ·  `fx/fly_and_hit.js` (`timetable`, `thingAt`, `boardShake`, `countIn`)
 - WHAT: every small thing has a hit frame; it flies 5 f from a real muzzle point with a tapered streak, hits (one frame, head x1.7, mark x2.6, flash), quivers 16 f, throws 3 dust motes, then never moves; the surface shudders.
@@ -147,7 +147,7 @@
 - PARAMETERS: `ARMOR` block (fly, arc, streak, scales, quiver, mark, flash, dust, shake) and the `groups` list.
 - MUST CHANGE: the thing and its flight, the muzzle (a hand that fires on that frame), the mark, the quiver, the dust, what shudders, the landing ORDER (it tells the story).
 - ARMOR: pins film f72-390; `sets_merged/hangar.js` lines 597-636; values `armor-pins-test/build_film.py` lines 17-22, 59-60.
-- LESSON: the pins first simply appeared by a count; CB_RULES section 10 now says nothing just appears. The camera rides the first burst from the muzzle to the surface (stations at film f180 and f204).
+- LESSON: the pins first simply appeared by a count; USER_RULES section 10 now says nothing just appears. The camera rides the first burst from the muzzle to the surface (stations at film f180 and f204).
 
 ### 15. The "hundreds" count close-up  ·  camera key `15_the_hundreds_count_closeup` + `fx/fly_and_hit.js` (storm, `countIn`) + `fx/highlight_part.js` (band)
 - WHAT: the camera lands close on the surface while the things still arrive, so the number is seen growing; one pull back shows the whole.

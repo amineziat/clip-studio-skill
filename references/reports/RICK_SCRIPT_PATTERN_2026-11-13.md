@@ -2,7 +2,7 @@
 
 Source: `references/video/<title>/*.txt` (23 scripts; the Drivers and Night Witches folders have no script file).
 Method: every script read in full, then counted with a small Python pass (words, sentences, first sentence, where "You see" and "Wait" fall, tense).
-This adds to SKILL.md "STORY, VOICE, TIMING AND CAMERA UPGRADES" point 2 (the mocker formula). Where it differs from that text, the difference is marked NEW. Nothing in SKILL.md was changed; a rule change needs CB's OK.
+This adds to SKILL.md "STORY, VOICE, TIMING AND CAMERA UPGRADES" point 2 (the mocker formula). Where it differs from that text, the difference is marked NEW. Nothing in SKILL.md was changed; a rule change needs the user's OK.
 
 ## Measured
 | | Value |

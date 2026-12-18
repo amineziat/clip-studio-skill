@@ -1,5 +1,5 @@
-// LONG CLOTH OUTFITS (LOCKED by CB 2026-11-12 02:21 Bangkok: "ok lock that in. for long cloth outfit costume").
-// Rule (from Rick's "How One Cart Stopped an Entire Army", CB corrections 01:54-02:13):
+// LONG CLOTH OUTFITS (LOCKED by the user, 2026-11-12 02:21 Bangkok: "ok lock that in. for long cloth outfit costume").
+// Rule (from Rick's "How One Cart Stopped an Entire Army", the user's corrections 01:54-02:13):
 //  - the ORIGINAL body form is kept exactly (shape, round bottom, outline); the long cloth is its own piece that hangs UNDER / BEHIND the body,
 //    in front of the legs (char2d S.skirt, drawn in the back layer). Legs only show below the hem; they are never drawn over the cloth.
 //  - standing: the cloth starts at the body's own width and widens a little (A-line) to the hem; own colour, folds, a dark/gold hem band.

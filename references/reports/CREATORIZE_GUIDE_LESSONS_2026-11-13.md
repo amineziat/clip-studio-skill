@@ -7,19 +7,19 @@ Format: for each finding HOW they do it, WHY it works, HOW WE do it, and our gap
 - How: five passes in a fixed order. 1 Build (38 min): the cast acting on every word on a basic lit set with depth, opening on the hero's face. "After this pass the story is all there." 2 Camera angles (24 min): the same acting under a new camera. 3 Environment overhaul (40 + 13 min): the real set. 4 Post (8 min). 5 Shading (9 min).
 - Why: story and acting faults show after 38 minutes on cheap sets, before any detail is paid for. Each pass keeps what the others made.
 - Ours today: sets and props to Rick's detail level first, camera in parallel, acting last. After a whole day the world scores 8.2-8.7 and the acting was never built (100 of 103 poses static).
-- Change: stage 6 becomes "acting pass on block sets", shown to CB as an animatic, BEFORE the detailed set build.
+- Change: stage 6 becomes "acting pass on block sets", shown to the user as an animatic, BEFORE the detailed set build.
 
 ## 2. A beat sheet with seconds, exact words, one picture and one action ON A WORD
 - How: 18 beats. Each: start and end second in the voice file, the exact words, what we see, and the action on a named word ("On 'nobody's allowed' a guard's stare snaps to him and he flinches"). The tool turns it into a binding shot plan (34 shots) before it builds anything.
 - Why: the picture and the acting are decided in words where a change costs nothing; the same list is the checklist afterwards.
 - Ours: SCRIPT.md has a picture sentence per line, but the camera plan was not bound to it and the first storyboard showed 1 of 17.
-- Change: the shot table is generated from the beat sheet and the plan check fails a line whose doer, thing and action-on-word are missing (already written into CB_RULES section 0 today as PICTURE SENTENCE CHECK; this gives it its form).
+- Change: the shot table is generated from the beat sheet and the plan check fails a line whose doer, thing and action-on-word are missing (already written into USER_RULES section 0 today as PICTURE SENTENCE CHECK; this gives it its form).
 
 ## 3. Read the voice line by line against the frames, one frame per second
 - How: after the export, for every line ask "do I see what it says?". It found four lines said but not shown ("he lifts the glass" was never on screen through two exports, with every check passing). "Pretty frames hide story bugs."
 - Why: it is the silent test done mechanically; no score or gate replaces it.
 - Ours: the judge scores stills in 12 categories against Rick frames; the story count came out only as one remark.
-- Change: a LINE CHECK sheet (one row per line: the words, frames at 1 per second, yes or no) is made before any judge round and goes to CB with every animatic.
+- Change: a LINE CHECK sheet (one row per line: the words, frames at 1 per second, yes or no) is made before any judge round and goes to the user with every animatic.
 
 ## 4. A whole-film sheet after every pass, fix the worst thing first
 - How: one frame per shot on one sheet after each pass; the worst thing is fixed before moving on.
@@ -44,7 +44,7 @@ Format: for each finding HOW they do it, WHY it works, HOW WE do it, and our gap
 ## 8. Motion rules they state
 - "Every character acts on the words: faces that snap, one clear body move per line, then a hold. No one just stands there."
 - "No shot where nothing moves except the planned stillness."
-- These match CB's own rules (studio motion, dead still in holds). They enforce them in the first pass; we did not.
+- These match the user's own rules (studio motion, dead still in holds). They enforce them in the first pass; we did not.
 
 ## 9. Close-ups of the twist are the weakest frames
 - How: their three scratch close-ups (the story's twist) were the flattest frames and became fix round 1. "Close-ups of one detail get less love than wide shots. Check them first."

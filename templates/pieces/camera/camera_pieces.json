@@ -19,7 +19,7 @@
 
  "10_low_angle_closeup_on_a_mark_being_made": {
   "what": "The camera comes down LOW first, then rises and pushes in with a long lens onto the spot where a hand makes a mark, looking up; the maker's arm, tool and face stay in the picture; the rest lasts as long as the stroke.",
-  "armor_example": "S1 'has just CHALKED A CIRCLE' (build_film.py lines 71-72 and 82-85; CB: 'from down below camera move')",
+  "armor_example": "S1 'has just CHALKED A CIRCLE' (build_film.py lines 71-72 and 82-85; the user: 'from down below camera move')",
   "stations": [
    {"at": 148, "pos": [11.382, 4.702, 0.12], "aim": [7.967, 6.631, 1.7], "lens": 19, "subject": "chief", "framing": "M", "via": [[10.899, 4.373, 0.3]], "travel": 0.73, "lead": 0, "hold": 0.07, "creep": 0.0, "_note": "camera 0.12 m off the ground, wide lens, looking up at the man and the mark; almost no rest: it is a turning point of the flight"},
    {"at": 184, "pos": [10.584, 5.125, 0.55], "aim": [7.804, 6.276, 1.92], "lens": 68, "subject": "last_ring", "framing": "C", "travel": 1.1, "lead": 0, "hold": 0.7, "creep": 0.002, "_note": "rise to 0.55 m and push in; the closeness comes from the LENS (19 to 68 mm), not from moving nearer, so the character's hand stays in reach on his card. The stroke runs f154-195: the camera is still arriving while the line grows and lands for its closing"},
@@ -40,7 +40,7 @@
    "out": {"at": 170, "pos": [-5.3, 35.66, 1.1], "aim": [-5.3, 35.42, 1.1], "lens": 24, "subject": "stove", "framing": "O", "hold": 0.0, "creep": 0.0, "_note": "0.24 m from the same lantern standing on the stove in the other place; the pull back starts at once"},
    "blend": {"at": 170, "frames": 10, "through": "the lantern", "_note": "film.json key blends"}
   },
-  "rules": ["the object is part of the story at that moment (the hole the film is about; the lantern he carries), never a convenient door", "both sides are filled by the same colour and brightness on the join frame", "the join frames are frozen once two stretches are rendered: a later fix re-times the frames before them, never the join", "a set shader that the lens enters must guard pow, sqrt and divisions or the graphics card draws black (CB_RULES section 10)"],
+  "rules": ["the object is part of the story at that moment (the hole the film is about; the lantern he carries), never a convenient door", "both sides are filled by the same colour and brightness on the join frame", "the join frames are frozen once two stretches are rendered: a later fix re-times the frames before them, never the join", "a set shader that the lens enters must guard pow, sqrt and divisions or the graphics card draws black (USER_RULES section 10)"],
   "must_change": "the object and why this story passes through it; which way the next place opens (out of the same object, or its twin); the travel time into it (0.2 s for a hand-held lantern, 0.9 s for a flight across a wing)"
  },
 

@@ -98,7 +98,7 @@ function c_hook(t, ch) { const f = F(t), S = ch.sh[1], L = ch.armL, T = ch.tgt;
   return { view: 'side', dir: 1, x: 0, y, rot, feet: [{ x: -44 }, { x: 50 }], hands: [farStick([fs[0], fs[1] + y], sa), { ...H([h1[0], h1[1], .5]), over: f > 131 && f < 138 }], shrug: 26 * tr([[0, 0], [131, 1, 3], [134, 0, 6]], f),
     head: tr([[0, -6], [24, 0, 6], [38, -14, 5], [57, 0, 5], [62, 7, 5], [108, -11, 4], [131, 18, 3], [134, -2, 6]], f - 1), held: [{ hand: 0, svg: stick(sa - sd), wrap: sa - sd }] }; }
 // THE LAST RING, with a flourish. The film's hand_at gives the ring centre on the wing skin; the chalk END of the stick runs the same circle the set draws (one turn, 20 f).
-// (CB 2026-11-14: the chalk mark is on screen at seconds 5-6.) 0-3 NOTICE: head up to the hole · 3-9 the stick goes up, the chalk stops a hand short · 10-14 the chalk goes ON the skin ·
+// (The user, 2026-11-14: the chalk mark is on screen at seconds 5-6.) 0-3 NOTICE: head up to the hole · 3-9 the stick goes up, the chalk stops a hand short · 10-14 the chalk goes ON the skin ·
 // 14-55 THE STROKE, 41 f, so the line is seen being drawn: one round, his whole body riding the circle; it closes on "circle" · 55-62 FLOURISH: the stick whips off the skin and spins once like a baton · 62-71 it lands on his shoulder · still
 function c_ring(t, ch) { const f = F(t), T = ch.tgt || [292, -63], S = ch.sh[1], L = ch.armL;
   const ap = tr([[0, 0], [3, .8, 6], [10, 1, 4]], f), fl = tr([[0, 0], [55, 1, 7]], f);   // the film's hand_at gives ONE point per frame f154-195: the head of the growing chalk line (before: its start, after: its end)

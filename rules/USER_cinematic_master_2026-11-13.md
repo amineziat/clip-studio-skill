@@ -1,6 +1,6 @@
-# CB's cinematic master instruction (2026-11-13, 02:23 Bangkok), kept word for word
+# The user's cinematic master instruction (2026-11-13, 02:23 Bangkok), kept word for word
 
-Rule summary: CB_RULES.md sections 5 (DIALOGUE AND LIP SYNC), 6 (HIGH-QUALITY VFX AND CAMERA WITH A PURPOSE) and 7 (UNIVERSAL CINEMATIC ANIMATION DIRECTOR, REFERENCE STILL APPROVAL, SHOT-BY-SHOT VISUAL QA LOOP). Part 2 is the permanent universal layer; Part 1 sections 1-2 and 5 are specific to the cart army 36 shots.
+Rule summary: USER_RULES.md sections 5 (DIALOGUE AND LIP SYNC), 6 (HIGH-QUALITY VFX AND CAMERA WITH A PURPOSE) and 7 (UNIVERSAL CINEMATIC ANIMATION DIRECTOR, REFERENCE STILL APPROVAL, SHOT-BY-SHOT VISUAL QA LOOP). Part 2 is the permanent universal layer; Part 1 sections 1-2 and 5 are specific to the cart army 36 shots.
 
 ## Part 1: cart army 36-shot review and master instruction (02:23)
 

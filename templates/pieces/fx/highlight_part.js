@@ -23,7 +23,7 @@ export function markGlow(f, sp) { const on = f >= sp.f0 && f <= sp.f1; if (!on) 
   const u = (f - sp.f0) / Math.max(1, sp.f1 - sp.f0), k = Math.min(1, (f - sp.f0 + 1) / 3, (sp.f1 - f + 1) / 4), pu = Math.max(0, Math.sin(Math.PI * (sp.blinks || 3) * u)) ** 1.5, sz = sp.size || .8;
   return { pulse: pu, glowScale: sz * (.75 + .55 * pu), coreScale: sz * (.2 + .16 * pu), glowOpacity: k * (.3 + .7 * pu), coreOpacity: k * (.25 + .75 * pu) }; }
 
-// C. THE STRONGER BLINK (CB wanted the bare spots to read at phone size): n hard blinks of `len` frames. Each blink JUMPS to full on its first frame and decays (1 - q) squared:
+// C. THE STRONGER BLINK (the user wanted the bare spots to read at phone size): n hard blinks of `len` frames. Each blink JUMPS to full on its first frame and decays (1 - q) squared:
 //    the part's own glow goes to full and swells 30 %, a soft flash sits on it, and a ring expands off it and fades. ob = { f0, n, len }.
 export function strongBlink(f, ob) { const on = f >= ob.f0 && f < ob.f0 + ob.n * ob.len; if (!on) return null; const q = ((f - ob.f0) % ob.len) / ob.len, p = (1 - q) * (1 - q);
   return { q, p, glowAdd: p, glowScale: 1 + .3 * p, flash: { scale: [.3 + .16 * p, .62 + .26 * p], opacity: .75 * p }, ring: { scale: [.36 + .3 * q, .7 + .42 * q], opacity: .85 * (1 - q) * (1 - q) } }; }   // scales in metres, for an oval 0.3 x 0.6 m: resize to the part

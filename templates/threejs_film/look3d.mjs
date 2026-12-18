@@ -1,4 +1,4 @@
-// LOOK3D (kit 2026-11-15, CB on the lightning spear film: "iron speeer need metallic detail and the sky looks weired", "stomr bell made metallic gold.
+// LOOK3D (kit 2026-11-15, the user on the lightning spear film: "iron speeer need metallic detail and the sky looks weired", "stomr bell made metallic gold.
 // even the floor looks to vector with no textuire. the trees also"). OPT-IN features for set modules, handed to build(THREE, scene, film, ctx) as
 //   ctx.pbr.metal(kind, opts)        iron | bronze | gold | brass | steel | wet : MeshPhysicalMaterial, env map from the place's own sky (PMREM), procedural normal + roughness
 //   ctx.relief(kind, colorHex, opts) stone | brick | tile | cobble | plaster | wood | mud | bark | grass : toon light look + normal map + colour variation per stone / board

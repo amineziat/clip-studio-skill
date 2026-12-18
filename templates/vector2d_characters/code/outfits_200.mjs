@@ -1,4 +1,4 @@
-// OUTFITS 101-200: PLAIN EVERYDAY (CB 2026-11-12 04:32: "some plain, some modern era ... make a full libary of 500 different one")
+// OUTFITS 101-200: PLAIN EVERYDAY (the user, 2026-11-12 04:32: "some plain, some modern era ... make a full libary of 500 different one")
 import { O, SK, skPat, cape, GOLD, STEEL, LEATHER, WHITE, BLACK, RED, SKIN } from './outfit_lib.mjs';
 import { NAVY, CREAM, BROWN, TAN, GREEN, OLIVE, GREY, PINK, PURPLE, SKY, ORANGE, TEAL, MAROON, DENIM, KHAKI, YELLOW, LIME, MINT, LILAC, CORAL, MUSTARD, SAGE, CHARCOAL, BLUE, ROSE, PEACH, WINE, FOREST, SAND, ICE, HOT, CYAN, INDIGO, RUST, SILVER, INKC, BEIGE, LEAF, sd, tn, K } from './outfit_cols.mjs';
 let G = 'Tees and tops';

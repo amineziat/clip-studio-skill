@@ -1,4 +1,4 @@
-"""cine_look.py: the CINEMATIC LOOK gate (CB 2026-11-10). Measures a rendered film, or the look frames of stage 9, against what
+"""cine_look.py: the CINEMATIC LOOK gate (the user, 2026-11-10). Measures a rendered film, or the look frames of stage 9, against what
 five of Rick's films measure (references/remeasure/compare_2026-11-10: Railroads, Roller Coasters, Drivers, Pink Prison, Storm Oil).
 It checks what the camera gates cannot see: vignette, shadow tint, haze, sky against ground, fine surface detail, glints, colour
 strength of lit surfaces, sharpness, and how much the light changes across the film.

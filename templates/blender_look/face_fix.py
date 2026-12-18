@@ -1,7 +1,7 @@
 """face_fix.py (shared copy): per-card face correction on a graded frame, CPU, after tools/pc_post.py. From the Wrong Helmet EP 1 final
 (episodes/wrong-helmet/look/face_fix.py, 2026-11-11), used on all 1500 frames of its final: lit side L* 94.8-97, cast within +-3, no clipping.
 EP = the episode folder (it reads out/plan/camera_baked.json and out/lock/cards/<who>/index.json + PNGs). Original docstring follows."""
-"""face_fix.py: per-card face correction on a graded frame (CPU, after tools/pc_post.py). CB: heads read clean WHITE, no grey, no lilac.
+"""face_fix.py: per-card face correction on a graded frame (CPU, after tools/pc_post.py). The user: heads read clean WHITE, no grey, no lilac.
 For every card visible on frame f, the face centre and radius come from the card image used on that frame (the centroid of its white face pixels,
 card px -> metres via index.json), projected with out/plan/camera_baked.json (same geometry as face_wh.py). Inside a soft disc over the face, only
 near-white pixels change: their colour cast is pulled to neutral (blue minus red -> 0) and their brightness is mapped so the lit side lands at

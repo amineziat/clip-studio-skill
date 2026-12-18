@@ -1,7 +1,7 @@
 """lock2.py: LOCK v2 (2026-11-10, first real episode). One place of a locked film in Blender with EVERYTHING the approved animatic showed:
 
 - cards: the in-between drawings (tweens, eased faces, face tints) from out/lock/cards, placed, turned AND tipped to the lens exactly as
-  templates/threejs_film does it (CB: never squash a character)
+  templates/threejs_film does it (the user: never squash a character)
 - motion: the set's moving parts (trains, levers, signal arms, trolleys, smoke) on every frame, from out/lock/motion/<place>.json
 - highlights: the object a line talks about glows in the highlight colour (object properties hl / hl_col drive an emission that is hooked
   into its material), with coloured point lights at the bloom points, from out/lock/highlights.json

@@ -1,6 +1,6 @@
 # LOCOMOTION — what the engine can do, and where the run came from
 
-Built 2026-11-05 on CB's "now movement walking running etc".
+Built 2026-11-05 on the user's "now movement walking running etc".
 Catalogue composition: `src/videos/bridge/Moves.tsx` (Remotion id `Moves`).
 
 ---
@@ -84,7 +84,7 @@ a moving character changes every frame, never held for 2s or 3s.
 
 ---
 
-## 6. CB's corrections, 2026-11-05 — "he do small steps, also running dont spread legs too much"
+## 6. The user's corrections, 2026-11-05 — "he do small steps, also running dont spread legs too much"
 
 Both were right. Measured off the render, in head widths:
 
@@ -102,7 +102,7 @@ makes it a run — but it no longer scissors.
 1.0 and 1.4 HW. I also measured his figures at a median 1.76 HW apart and nearly tuned to that number —
 but the harvest crop is only 2.9 HW wide, so that distribution is censored at the top, and the
 bottom-of-cell band picks up props and background edges as well as feet. **The stride numbers above are
-set to CB's correction and to what the body sheets plainly show, not to that percentile.**
+set to the user's correction and to what the body sheets plainly show, not to that percentile.**
 
 ## 7. "Other movement also need to animate. Natural human"
 
@@ -127,7 +127,7 @@ a sleeping body barely moves. Held arm poses sit at 0.26–0.32, gestures at 0.5
 runs ~20.
 
 
-## 8. CB 2026-11-05 — "natural more human, also the knee is curved not eckig"
+## 8. The user, 2026-11-05 — "natural more human, also the knee is curved not eckig"
 
 **The knee was angular.** `legLine` filleted each joint with a radius of 14 against leg segments of
 ~150 units, so the knee read as a hard corner with a tiny chamfer on it. `smoothPath` clamps the radius
@@ -154,7 +154,7 @@ front-view walk and run were static. **They were not** — looking at the frames
 Any future foot measurement must exclude the ground line's row explicitly (as `gaitcheck.py` does) or
 track the figure's own pixels only.
 
-## 9. CB 2026-11-05 — "the armelbow also curved" + seated behaviour
+## 9. The user, 2026-11-05 — "the armelbow also curved" + seated behaviour
 
 **The elbow was a corner.** `bodyFront` and `bodySide` already drew arms as a quadratic through the
 elbow, but `bodyPose` — which draws every body pose AND every ride — used `p.stroke([s, e, h])`, a raw
@@ -184,7 +184,7 @@ instead of being read from the actual leg length, so the stool floated behind th
 slices its edge; `sit_slump`'s two legs overlap into one thick line; `panic` and `cheer` read very
 similarly; and the `car` ride sits the rider's head oddly in the windscreen.
 
-## 10. CB 2026-11-05 — "now sit from front also. leg spread to side, ad on move tap nervous with foot"
+## 10. The user, 2026-11-05 — "now sit from front also. leg spread to side, ad on move tap nervous with foot"
 
 `bodyPose` is a profile rig, so the seated behaviours only existed in side view. Front-on sitting is a
 different machine — `bodyFront` with mode `"sit"` — and it had ONE fixed posture for everybody: knees at

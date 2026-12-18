@@ -390,7 +390,7 @@ export async function build(THREE, scene, film, ctx) {
   if (ctx.sky) { clouds.push(ctx.sky.clouds({ kind: skyKind, colors: SKC, seed: night ? 31 : spring ? 21 : 11, arc: [-55, 250], coverage: night ? 1.2 : spring ? 1.25 : .35, scale: night ? 1.45 : spring ? 1 : 2.0, minEl: night ? 4 : spring ? 5 : 7, maxEl: night ? 30 : 24 }));
     clouds.push(ctx.sky.clouds({ kind: skyKind, colors: SKC, seed: 41, arc: [250, 305], dome: false, coverage: .5, minEl: 21, maxEl: 34 })); }
   const cloudMats = []; for (const cg of clouds) cg.traverse(o => { if (o.material && o.material.uniforms && o.material.uniforms.lit) cloudMats.push({ u: o.material.uniforms, lit: o.material.uniforms.lit.value.clone(), shade: o.material.uniforms.shade.value.clone() }); });
-  // FINAL PASS 2026-11-15 (CB: "make the thunder bolt much better"): the kit bolt ctx.fx.bolt, stroke on the same frame as the old flash (K.flash[0]); it lights the clouds from inside (ctx.sky.flash, every frame)
+  // FINAL PASS 2026-11-15 (the user: "make the thunder bolt much better"): the kit bolt ctx.fx.bolt, stroke on the same frame as the old flash (K.flash[0]); it lights the clouds from inside (ctx.sky.flash, every frame)
   // spring row 18 "flash": a FAR bolt over the plain to the south-east, lower half behind the roofs; night row 24 "ONE": a NEAR blinding bolt just beyond the south houses
   if (ctx.fx && K.flash && (spring || night)) bolt = ctx.fx.bolt(spring
     ? { plan: true, far: true, from: [-34, -150, 100], to: [-20, -146, 0], frame: K.flash[0], leader: 3, seed: 4, width: .9, glowK: .22, glowWidth: 4, clouds: clouds[0] }

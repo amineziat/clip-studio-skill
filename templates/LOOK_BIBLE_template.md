@@ -2,7 +2,7 @@
 ## Story world
 Period, place, the ONE connected world (landmarks seen from every side).
 ## Palette (from the Rick reference board)
-Cool base, the ONE loud story accent (hero object), outfit colours per character with the scene colour each comes from. Saturation band 0.40-0.50, brightness 0.42-0.50 (CB_RULES 6b).
+Cool base, the ONE loud story accent (hero object), outfit colours per character with the scene colour each comes from. Saturation band 0.40-0.50, brightness 0.42-0.50 (USER_RULES 6b).
 ## Light per chapter (light follows the story clock)
 | Beat / words | Time of day | Key (direction, colour, height) | Fill / bounce | Practicals | Night tint |
 ## Shadows

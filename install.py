@@ -41,7 +41,7 @@ master = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
 m = FRONT.match(master)
 front, body = m.group(0), master[m.end():]
 body = absolutize(body)
-body = re.sub(r"\]\((WORKFLOW|DENSITY_RULES|FILE_GUIDE|CINEMATOGRAPHY|CB_RULES|START_HERE|README)\.md\)",
+body = re.sub(r"\]\((WORKFLOW|DENSITY_RULES|FILE_GUIDE|CINEMATOGRAPHY|USER_RULES|START_HERE|README)\.md\)",
               lambda k: "](%s/%s.md)" % (ROOT.replace(" ", "%20"), k.group(1)), body)
 note = "\n> Installed copy of `%s/SKILL.md`. Run `python \"%s/install.py\"` again after you change the master.\n" % (ROOT, ROOT)
 dst = os.path.join(HOME, ".claude", "skills", "ricks-clips-v1-1")
@@ -55,7 +55,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "agents", "*.md"))):
     a = open(p, encoding="utf-8").read(); mm = FRONT.match(a)
     h, b = (mm.group(0), a[mm.end():]) if mm else ("", a)
     b = absolutize(b)
-    for n in ("CINEMATOGRAPHY.md", "SKILL.md", "CB_RULES.md"):
+    for n in ("CINEMATOGRAPHY.md", "SKILL.md", "USER_RULES.md"):
         b = b.replace("`%s`" % n, "`%s/%s`" % (ROOT, n))
     open(os.path.join(adst, os.path.basename(p)), "w", encoding="utf-8", newline="\n").write(h + b)
     print("agent  ->", os.path.basename(p))

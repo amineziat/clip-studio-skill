@@ -369,7 +369,7 @@ export async function build(THREE, scene, film, ctx) {
   { const n = 70, im = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), new THREE.MeshPhongMaterial({ color: '#ffffff', shininess: 80, specular: '#e8d4b0' }), n); im.name = 'mud_pebbles'; im.userData.role = 'stone'; im.castShadow = im.receiveShadow = true; const m4p = new THREE.Matrix4(), pc = ['#8a7a66', '#6e6252', '#b8904c', '#c9a35a', '#4a3426', '#3c2a1e', '#9a8a74'].map(col);   /* fix round 3: grey-brown, ochre, dark umber */
     for (let i = 0; i < n; i++) { const a = rr(0, 6.28), r = Math.sqrt(rr(0, 1)) * 1.3, sz = rr(.012, .04); m4p.compose(V(WIRE_X + Math.cos(a) * r * 1.3, -2.55 + Math.sin(a) * r * .9, TOWN_Z + .02), new THREE.Quaternion(), new THREE.Vector3(sz * rr(1, 1.6), sz * .55, sz)); im.setMatrixAt(i, m4p); im.setColorAt(i, pick(pc)); }
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; scene.add(im); }
-  // ===== FINAL PASS (2026-11-15, CB "visuals more better"): THE MUD CLOSE-UP (row 7) as wet churned earth with relief, sunk wet pebbles, water-filled
+  // ===== FINAL PASS (2026-11-15, the user "visuals more better"): THE MUD CLOSE-UP (row 7) as wet churned earth with relief, sunk wet pebbles, water-filled
   // boot prints and a puddle with a ragged shore that mirrors the warm low sky; ONLY in the hook (place key s1), so S5's night reach-in keeps its own look.
   if (S1 && RL) { const gg = scene.getObjectByName('wire_foot_ground');
     const wetOf = (kind, c, o = {}) => { const r = ctx.relief(kind, c, o); if (!r.map || !r.normalMap) return r; const m = new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: r.map, normalMap: r.normalMap, normalScale: new THREE.Vector2(o.normal ?? 1.6, o.normal ?? 1.6), roughness: o.rough ?? .38, metalness: 0, clearcoat: o.coat ?? .7, clearcoatRoughness: .22, emissive: o.fill || '#5a3426', emissiveMap: r.map, emissiveIntensity: o.fillK ?? .28, envMapIntensity: o.env ?? .9 }); m.userData.k3scale = o.size ?? r.userData.k3scale; m.userData.k3kind = kind; return m; };   // night.js's wet relief, warm fill
@@ -399,7 +399,7 @@ export async function build(THREE, scene, film, ctx) {
       im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; (gg || scene).add(im); }
     ripples.forEach(m => m.material.color.set('#ffd8b0')); }
 
-  // THE FAR BOLTS (final pass: CB "you should make the thunder bolt much better than this"): the kit bolt ctx.fx.bolt, far variant, at the old flash frames:
+  // THE FAR BOLTS (final pass: the user "you should make the thunder bolt much better than this"): the kit bolt ctx.fx.bolt, far variant, at the old flash frames:
   // row 2 "spear" (glint frame, behind the tip in the close-up) and row 4 "lightning" f125 (street take, s1.bolt). Each lights the clouds from inside
   // with ctx.sky.flash and the hook's own storm dome toward the bolt. Place key s1.far_bolts = [{ from, to, f, seed, width }] (plan metres) overrides.
   const FB = []; if (S1 && ctx.fx && ctx.fx.bolt) { const T0 = S1.t || {};

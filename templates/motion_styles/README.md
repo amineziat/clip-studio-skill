@@ -1,4 +1,4 @@
-# Motion styles: funny movement library for the vector puppets (CB 2026-11-10)
+# Motion styles: funny movement library for the vector puppets (the user, 2026-11-10)
 
 Rule: SKILL.md, "Character movement: always funny, matched to the scene".
 

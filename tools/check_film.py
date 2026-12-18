@@ -1,5 +1,5 @@
 """check_film.py: the automatic film gate for a RENDERED video (three.js animatic, Blender preview or final).
-Run it on every preview before CB sees it, and again on the final. It measures the picture, not the plan, so it also
+Run it on every preview before the user sees it, and again on the final. It measures the picture, not the plan, so it also
 catches what the plan cannot know (action rigs, parallax, a render that drifted from the bake).
 
     python tools/check_film.py <video.mp4> [--film episodes/<name>/film.json] [--words voice/words.json] [--out <folder>]

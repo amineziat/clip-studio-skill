@@ -1,5 +1,5 @@
 // FACE GEAR v1: beards, moustaches, face accessories, tattoos and face paint for the vector cast
-// (CB 2026-11-12 03:23 Bangkok: "now beard. face accessoires. tattoo , painting, etc.").
+// (The user, 2026-11-12 03:23 Bangkok: "now beard. face accessoires. tattoo , painting, etc.").
 //   withFace(spec, { beard: 'full', stache: 'handlebar', acc: ['roundGlasses', 'hoop'], marks: ['warStripes'], col: '#6b4423' })
 // Use it AFTER withHair / withGear: everything goes into spec.faceTop (over the face, under hair, hats and helmets).
 // Rick grammar (cart-army commander, red-beard soldier, glasses soldier): the face stays clean white and the MOUTH IS NEVER COVERED;
@@ -59,7 +59,7 @@ B.chinstrap  = ({ view, col }) => view === 'back' ? [] : view === 'side' ? [P('M
 Object.assign(B.chinstrap, { label: 'Chin strap', era: 'today, 2000s' });
 B.muttonChops = ({ view, col }) => view === 'back' ? [] : view === 'side' ? [P('M-8,-10 L14,-12 Q30,40 70,52 L64,84 Q8,84 -14,40 Z', col, 7), L('M10,30 l4,12 M30,54 l6,10', 2.8, shade(col, .58))] : [-1, 1].flatMap(s => [P(`M${s * 99},-6 L${s * 84},-4 Q${s * 76},40 ${s * 34},58 L${s * 40},90 Q${s * 98},84 ${s * 99},30 Z`, col, 7), L(`M${s * 84},30 l${-s * 4},12 M${s * 70},62 l${-s * 6},10`, 2.8, shade(col, .58))]);
 Object.assign(B.muttonChops, { label: 'Mutton chops', era: '1800s: general, banker, sea captain' });
-// SIDE WHISKERS (CB 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): short neat sideburns of the 1840s on a clean-shaven face. Front / 3/4: a narrow strip
+// SIDE WHISKERS (the user, 2026-11-14, goldrush Shopkeeper: "Yes, all three fixes"): short neat sideburns of the 1840s on a clean-shaven face. Front / 3/4: a narrow strip
 // ON the head outline from the temple to the upper cheek (never wider than the head, VIEW_RULES 33), stopping well above the jaw. Side: a short strip just in front of the
 // hairline, ending above the jaw line, so the cheek, the eye and the mouth stay open (the mutton chops covered half the side face). Back: hidden by the hair.
 B.sideWhiskers = ({ view, col }) => { const dk = shade(col, .58); if (view === 'back') return [];

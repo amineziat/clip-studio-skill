@@ -1,4 +1,4 @@
-# Episode scorecard — the quality bar (locked 2026-11-04; raised to 10/10 by CB the same day)
+# Episode scorecard — the quality bar (locked 2026-11-04; raised to 10/10 by the user the same day)
 
 Every episode is scored in these 8 categories before any full render. **Pass = all categories 10/10: every measured
 number inside the ranges below (centre of range, not edge), AND a fresh verifier judges the side-by-side

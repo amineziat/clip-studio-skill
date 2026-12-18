@@ -1,22 +1,22 @@
-# Rule slices (GENERATED 2026-12-16). Master CB_RULES.md = 154,428 bytes, about 38,607 tokens.
+# Rule slices (GENERATED 2026-12-18). Master USER_RULES.md = 156,038 bytes, about 39,009 tokens.
 
 | department | bytes | about tokens | share of the master |
 |---|---|---|---|
-| writer | 26,659 | 6,664 | 17 % |
-| rick-researcher | 25,505 | 6,376 | 16 % |
-| set-builder | 61,404 | 15,351 | 39 % |
-| props-hero | 54,169 | 13,542 | 35 % |
-| background-painter | 47,001 | 11,750 | 30 % |
-| 3d-designer | 51,216 | 12,804 | 33 % |
-| character-artist | 73,332 | 18,333 | 47 % |
-| animator | 82,737 | 20,684 | 53 % |
-| camera-director | 47,548 | 11,887 | 30 % |
-| lighting-director | 60,032 | 15,008 | 38 % |
-| vfx-artist | 33,698 | 8,424 | 21 % |
-| sound-designer | 24,243 | 6,060 | 15 % |
-| look-finisher | 44,118 | 11,029 | 28 % |
-| editor-compositor | 46,490 | 11,622 | 30 % |
-| storyboard-judge | 26,951 | 6,737 | 17 % |
-| studio-director | 27,738 | 6,934 | 17 % |
-| stretch-builder | 56,413 | 14,103 | 36 % |
-| lead | 153,986 | 38,496 | 99 % |
+| writer | 26,934 | 6,733 | 17 % |
+| rick-researcher | 25,320 | 6,330 | 16 % |
+| set-builder | 61,629 | 15,407 | 39 % |
+| props-hero | 54,634 | 13,658 | 35 % |
+| background-painter | 47,472 | 11,868 | 30 % |
+| 3d-designer | 51,693 | 12,923 | 33 % |
+| character-artist | 73,272 | 18,318 | 46 % |
+| animator | 83,476 | 20,869 | 53 % |
+| camera-director | 46,814 | 11,703 | 30 % |
+| lighting-director | 60,189 | 15,047 | 38 % |
+| vfx-artist | 34,035 | 8,508 | 21 % |
+| sound-designer | 24,492 | 6,123 | 15 % |
+| look-finisher | 44,589 | 11,147 | 28 % |
+| editor-compositor | 47,084 | 11,771 | 30 % |
+| storyboard-judge | 27,347 | 6,836 | 17 % |
+| studio-director | 28,140 | 7,035 | 18 % |
+| stretch-builder | 56,975 | 14,243 | 36 % |
+| lead | 155,572 | 38,893 | 99 % |

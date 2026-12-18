@@ -32,12 +32,12 @@ working base instead of zero.
 ## Locked look (2026-11-09)
 - `templates/blender_look/` the reusable look package every episode imports. Keep.
 - `episodes/_test_market_day/` the worked example of the package. Keep `build.py` and `cards/`.
-- `references/look_locked/` the CB-approved stills. Keep.
+- `references/look_locked/` the user-approved stills. Keep.
 - `tools/check_episode.py`, `tools/measure/look_3d.py`, `references/measure/gates_3d.json` the checks. Keep.
 
-Density rule for empty cells (CB 2026-11-09): empty cells at or below his median for that light (night 18.8 %, day, golden and interior 14.6 %), measured with density_check.py --style 3d.
+Density rule for empty cells (the user, 2026-11-09): empty cells at or below his median for that light (night 18.8 %, day, golden and interior 14.6 %), measured with density_check.py --style 3d.
 
-CB 2026-11-09: SKILL.md is the main skill for ALL Ricks Clips animation; its FULL WORKFLOW and MAIN LOOK apply to every episode. Blender materials are created in Step 5 from templates/blender_look/materials.py.
+The user, 2026-11-09: SKILL.md is the main skill for ALL Ricks Clips animation; its FULL WORKFLOW and MAIN LOOK apply to every episode. Blender materials are created in Step 5 from templates/blender_look/materials.py.
 
 ## Pipeline (2026-11-09 audit)
 - `tools/film_plan.py`, `tools/check_film.py`, `tools/measure/film_motion.py`, `references/measure/gates_film.json`: the film gates. Keep.

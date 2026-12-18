@@ -1,8 +1,8 @@
 # Lightning spear: FINAL PASS. Brief for every stretch builder (lead, 2026-11-15)
 
-CB is asleep and asked for the film finished end to end with "visuals more better". After the v2 upgrade CB sent five more notes the same night; the kit now has the fixes. This pass puts them into EVERY frame of your stretch and re-renders it all. Story, staging, camera and timing stay as approved.
+The user is asleep and asked for the film finished end to end with "visuals more better". After the v2 upgrade the user sent five more notes the same night; the kit now has the fixes. This pass puts them into EVERY frame of your stretch and re-renders it all. Story, staging, camera and timing stay as approved.
 
-CB's notes in this pass:
+The user's notes in this pass:
 1. Faces: "dont delete this premade face shadow. the one that generate shadow on face only", "this pre generate give a 3d effect" and "there is still generated shadow on the mud scene. on the chracter face and chicken". The template's DRAWN face shadow stays (`"face_shadow": true`); every generated shade on a card goes (`card_shade` amount 0 and rim 0; `costume_shade.keep_drawn_light: true`). Both keys are in `cast/CAST_KEYS.json`; your build_film.py must copy them (check your film json after the build).
 2. "legs need to be under the long cloth": fixed in the kit (puppets.mjs, rig.mjs). Just re-render; check one long-cloth character in a side move.
 3. "the sky looks weired": new clouds in look3d (`ctx.sky.clouds`): few big cumulus by day, heavy dramatic storms at night and dusk, with `ctx.sky.flash(where, strength, {spread, slot})` to light the clouds from inside near a bolt (call it every frame with the bolt's strength; see PBR_FEATURES.md and the proof `templates/threejs_film/_pbr_test/storm_fix_sheet.jpg`). Use the kinds that fit your light; remove any old custom sky that fights them (S1 keeps its own heavy storm dome only if it still looks better than the kit's dusk-storm: compare once, keep the better one).

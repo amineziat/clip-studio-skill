@@ -1,4 +1,4 @@
-// FX_BOLT (kit 2026-11-15, vfx-artist; CB on the lightning spear film: "you should make the thunder bolt much better than this").
+// FX_BOLT (kit 2026-11-15, vfx-artist; the user on the lightning spear film: "you should make the thunder bolt much better than this").
 // The story's lightning as a hero effect, handed to set modules as ctx.fx.bolt(opts) (hooked in look3d.mjs makeKit3d -> k3.fx, film.js ctx.fx).
 //   SHAPE   a fractal main channel (midpoint displacement down to ~0.2-0.4 m segments: hundreds of small jags, never a few long straight lines),
 //           4-12 branches leaving the upper 80 % of the channel, each forking again (2 more levels), thinning to nothing and fading at its end;

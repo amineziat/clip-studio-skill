@@ -79,7 +79,7 @@ export async function build(THREE, scene, film, ctx) {
   // v2: kit clouds with volume and lit edges (clear-day: a few fair cumulus low on the horizon; night-storm: a heavy low canopy lit from inside by the flashes). The dome above stays (gradient + flash glow).
   scene.children.filter(o => o.name === 'kit_clouds').forEach(o => { o.visible = false; });   // any clouds the shared world made (tower_top) are not this place's sky
   skyDome.userData.k3env = true; let kitClouds = null; const cloudBase = [];
-  // FINAL PASS (2026-11-15, CB "the sky looks weired"): night = the kit's PAINTED night-storm dome (heavy masses, dark cores, lit from inside by ctx.sky.flash at each bolt),
+  // FINAL PASS (2026-11-15, the user "the sky looks weired"): night = the kit's PAINTED night-storm dome (heavy masses, dark cores, lit from inside by ctx.sky.flash at each bolt),
   // in this film's blue night (lighter than the kit default so the night stays >= .31); our own dome is hidden at night. Day = our deep blue gradient with its own fbm
   // clouds OFF (they were the small "popcorn") + the kit's few big clear-day cumulus.
   if (ctx.sky && ctx.sky.clouds) { kitClouds = night ? ctx.sky.clouds({ kind: 'night-storm', seed: 23, colors: { top: '#20338a', mid: '#4262c4', hor: '#6a90e8', sun: '#b8c8ff', core: '#18225c', body: '#30479a', slit: '#8ea8ee', srim: '#c8d6ff', under: '#7a8cc8', scud: '#101a44', rain: '#33467e', flash: '#e6ecff' }, storm: { contrast: .85, underAmt: .35, deck: .7 } })
@@ -225,7 +225,7 @@ export async function build(THREE, scene, film, ctx) {
   const sparks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, .2, 1, 5), basic('#ffffff', { fog: false, toneMapped: false }), 70);
   sparks.name = 'strike_sparks'; sparks.userData.noExport = true; sparks.frustumCulled = false; sparks.visible = false; sparks.castShadow = false; T.add(sparks);
   const SPK = []; for (let i = 0; i < 70; i++) { const a = rr(0, PI * 2), e = rr(-.2, 1.2); SPK.push({ d: v3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), v: rr(3, 11), s: rr(.04, .1) }); sparks.setColorAt(i, col(i % 3 ? '#ffd24a' : '#ffffff')); } sparks.instanceColor.needsUpdate = true;
-  // ---------- FINAL PASS (2026-11-15, CB "make the thunder bolt much better"): every bolt is the kit bolt ctx.fx.bolt (fx_bolt.mjs), on the same film frames as before ----------
+  // ---------- FINAL PASS (2026-11-15, the user "make the thunder bolt much better"): every bolt is the kit bolt ctx.fx.bolt (fx_bolt.mjs), on the same film frames as before ----------
   // - every m.flash key [frame, strength] = one FAR bolt (far: true) on that frame, placed 230-290 m out along the take's own camera aim (so the bell chamber sees it through
   //   the east arch (right of the lens; the bell hides the north one) and the road / strike cameras see it behind the tower), alternating left / right; the hit's pre-flicker keys (hit-10 .. hit-1) are left to the hit's leader.
   // - the fingers (row 32 "found no road"): two close bolts whose current crawls DOWN the marble (path = a wandering line over the south face, then the east face).

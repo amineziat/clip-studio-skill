@@ -1,4 +1,4 @@
-# pitfall: lights and effects that change in one frame read as flicker — HIGH (earned GOLDRUSH v2/v3, CB 2026-11-15)
+# pitfall: lights and effects that change in one frame read as flicker — HIGH (earned GOLDRUSH v2/v3, the user, 2026-11-15)
 
 **Symptom:** floor/water flicker that is NOT z-fighting: the s5 store-night oil lamp pumped +-10 % at 1.5 and 3.8 Hz; a
 light-shaft cone in the store switched on in one frame; new river glints flipped on/off at camera rest (s4 f33-61 per-pixel aba

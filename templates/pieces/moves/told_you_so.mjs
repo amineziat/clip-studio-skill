@@ -1,5 +1,5 @@
 // PIECE 7: "I TOLD YOU SO": the last acted beat and the last-frame pose (front view, arms crossed, one small gesture, then dead still).
-// Source: episodes/armor-no-holes/stretches/armor-s5-payoff/cast/ep_s5.mjs lines 77-97 (mBase, m_told; CB 2026-11-14). Film: S5 act at f220 on "clean spot", face k:slowBlink f226, face k:smug f230,
+// Source: episodes/armor-no-holes/stretches/armor-s5-payoff/cast/ep_s5.mjs lines 77-97 (mBase, m_told; the user, 2026-11-14). Film: S5 act at f220 on "clean spot", face k:slowBlink f226, face k:smug f230,
 // finger on the hat brim f232, the tip f233-237, arms crossed again f244, DEAD STILL from f247 to the end hold (0.7 s). The loser answers 3 f later with a small defeated shrug (c_defeat, lines 98-100).
 // ORDER OF EVENTS (frames from the move's start, armor values): 0-2 chin DOWN (counter) · 2-7 the head comes round and the chin lifts, the body grows 6 px ·
 //   6 the satisfied slow blink, 10 the smug face (film face steps) · 8-12 one hand leaves the crossed arms and goes up on an arc · 12 the finger is ON the brim ·

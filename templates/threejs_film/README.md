@@ -25,7 +25,7 @@ Options: `--scale 0.5`, `--no-captions`, `--card-px 2`, `--puppets <dir-or-file,
 - **Placeholders, on purpose.** Moods are a colour wash and fx are a ring at the named prop: they show WHEN and WHERE, the look pass designs them. Unknown props are a lettered disc. Visibility is projection only (no occlusion). Set light is preview light.
 - **Rig hooks still needed from the characters package.** Legs for a walk cycle; an arm layer in front of the head; shoulders and resting hands as data (now parsed from the arm path); hair exported apart from the face on forms; `stationmaster.props()` without its baked arm; blink and visemes on meme faces (a blink keeps the meme face today); side and back views of gestures.
 
-## Added 2026-11-13 (ported from the fireworks crew test; CB "Yes, port them")
+## Added 2026-11-13 (ported from the fireworks crew test; the user "Yes, port them")
 All new film.json keys are optional; a film without them renders pixel-identical to before (regression test 2026-11-13 on film_example, 6 frames, seeded dust: 0 px differ; unseeded dust in film.js differs a little between any two runs).
 - `render.mjs --stills-dir <dir>`: write stills to a private folder, so parallel department renders never overwrite each other's `out/stills`.
 - `render.mjs --hands <who>:<f0>-<f1>`: both hands of a card per frame in plan metres, plus the held3d grip and flame, to `out/plan/hands.json` (for vfx and lighting).
@@ -34,9 +34,9 @@ All new film.json keys are optional; a film without them renders pixel-identical
 - `"hand_at": [{ who, f0, f1, at: [x, y, z] }]`: the move hand lands on that plan point on this frame's card (hands end on things).
 - `"held3d": [{ who, obj, module: "sets/<file>.js", builder: "buildLighter", behind, tilt }]`: a held prop is the set's own 3D model with a 3D ink fist round it, its grip anchor locked on the card hand every frame (the flat drawing is skipped). The builder returns `{ group, lid, flame, setLid, setFlame }`. `window.held3dDump(f)` and `window.heldGLTF()` export it for Blender.
 - `"tween": { "ones": true }`: a new pose every frame instead of on twos.
-- HEAD WOBBLE (CB_RULES 5): a 5-frame head-size pop (peak +7 %) on every face change. It fires only on motion-library poses (m:...) in films with "tween": { "frames": ... }, not on plain poses; `"tween": { "pop": 0 }` turns it off, `"faces_ep": { name: { ..., nopop: true } }` marks blink faces that do not pop.
+- HEAD WOBBLE (USER_RULES 5): a 5-frame head-size pop (peak +7 %) on every face change. It fires only on motion-library poses (m:...) in films with "tween": { "frames": ... }, not on plain poses; `"tween": { "pop": 0 }` turns it off, `"faces_ep": { name: { ..., nopop: true } }` marks blink faces that do not pop.
 - `"faces_ep": { name: {...} }`: episode faces built from kit face parts, used as `face: "k:<name>"`.
-- `"costume_shade": { amount, start, cool }` (or per place light `costume_shade`): the costume, hat and cloth get a darker side away from the light; never the face (CB 2026-11-12 "exept for the face"). Optional `keep_drawn_light: true` (2026-11-15): every white / light-grey pixel of the drawing (face, its drawn crescent, a white animal like the hen) stays exactly as drawn; without it, the drawn crescent's outer part and white non-person cards get the costume ramp. Default off = old picture.
+- `"costume_shade": { amount, start, cool }` (or per place light `costume_shade`): the costume, hat and cloth get a darker side away from the light; never the face (the user, 2026-11-12 "exept for the face"). Optional `keep_drawn_light: true` (2026-11-15): every white / light-grey pixel of the drawing (face, its drawn crescent, a white animal like the hen) stays exactly as drawn; without it, the drawn crescent's outer part and white non-person cards get the costume ramp. Default off = old picture.
 - Per station `"dof"` overrides the film's dof.
 - Poses: `shrug` (shoulders up, one value or per hand) and a hand `behind: true` (that arm goes behind body and head).
 - Cast specs with their own drawer: a `cast:` spec with `card = { metrics, svg(st, CARD) }` draws itself (a new body form such as an animal).

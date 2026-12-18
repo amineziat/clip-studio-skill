@@ -1,4 +1,4 @@
-# Learning library — how we get better with every episode (CB rule, 2026-11-04)
+# Learning library — how we get better with every episode (the user's rule, 2026-11-04)
 
 One markdown file per note in `library/<kind>/`. Kinds:
 - **pitfall** — something that went wrong. Fields: Symptom, Cause, Fix, Detect (how to catch it
@@ -15,5 +15,5 @@ One markdown file per note in `library/<kind>/`. Kinds:
    line of every pitfall is written so a script can test it).
 5. Never delete a note — supersede it (note the replacement in both files).
 
-Provenance: notes marked [adopted] were taken from CB's production library (claude-animated-shorts)
+Provenance: notes marked [adopted] were taken from the user's production library (claude-animated-shorts)
 after verification; everything else was earned here.

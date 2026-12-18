@@ -1,4 +1,4 @@
-// v2 face sets hub (CB 22:28): TEEN, VILLAIN, MONSTER. Use in a cast spec as face: ['teen', name] / ['villain', name] / ['monster', name].
+// v2 face sets hub (the user, 22:28): TEEN, VILLAIN, MONSTER. Use in a cast spec as face: ['teen', name] / ['villain', name] / ['monster', name].
 import { TEEN, TEEN_DEFS } from './faces_teen.mjs';
 import { VILLAIN, VILLAIN_DEFS } from './faces_villain.mjs';
 import { MONSTER, MONSTER_DEFS } from './faces_monster.mjs';

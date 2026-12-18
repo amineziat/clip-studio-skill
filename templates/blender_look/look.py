@@ -1,4 +1,4 @@
-"""apply_look(scene, preset): the LOCKED LOOK in one call. Presets: night (the CB-approved round 3), morning, day (midday: high hard sun), golden, interior.
+"""apply_look(scene, preset): the LOCKED LOOK in one call. Presets: night (the user-approved round 3), morning, day (midday: high hard sun), golden, interior.
 Sets engine + raytracing, sky, key/fill, haze colour for materials. Grade numbers live in grade.py under the same preset names."""
 import bpy
 from mathutils import Vector

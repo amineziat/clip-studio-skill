@@ -121,7 +121,7 @@ export async function build(THREE, scene, film, ctx) {
         c = pow(max(c, vec3(0.)), vec3(2.2)); gl_FragColor = vec4(c, 1.); }` });
     const sky = new THREE.Mesh(new THREE.SphereGeometry(520, 32, 16), skyMat); sky.name = 'sky_dusk_dome'; sky.userData.noExport = true; sky.userData.k3env = true; sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
     const N = NAVE, wallM = REL('brick', '#d4c29e', { size: .92, seed: 12 }), wallHi = PAINT('#2a4fc8', 13), dado = REL('wood', '#7a4a2c', { scale: 1.1, seed: 14 }), T = .4;   // v2: ashlar courses with relief, walnut wainscot   // BUILD-OUT: stone courses with cracks and chips, walnut panelled wainscot
-    // floor (BUILD-OUT, CB "flat orange area"): worn terracotta tiles in grout, odd replaced tiles, cracks and chips; a limestone border; worn paths; wax drips; a floor tomb slab
+    // floor (BUILD-OUT, the user "flat orange area"): worn terracotta tiles in grout, odd replaced tiles, cracks and chips; a limestone border; worn paths; wax drips; a floor tomb slab
     box(N.x0, N.x1, N.y0, N.y1, FZ - .3, FZ, REL('tile', '#a8664a', { scale: 1.5, seed: 15 }), 'nave_floor_tiles', 'ground');
     for (const y of [N.y1 - .45, N.y0 + .45]) box(N.x0, N.x1, y - .45, y + .45, FZ, FZ + .008, REL('stone', '#e6dcc8', { scale: 1.4, seed: 16 }), 'floor_limestone_border', 'ground');
     { const wm = basic('#f0d2b0', { map: decalTex, transparent: true, opacity: .2, depthWrite: false });   // the worn path: feet from the side door to the aisle, and along the carpet

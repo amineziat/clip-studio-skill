@@ -1,6 +1,6 @@
 import { G, cycle, reachDrop } from '../rig.mjs';
 const sin = Math.sin, cos = Math.cos, PI = Math.PI, INK = '#2a1a1f';
-// HANDS ON THE BOX, NO GAP (CB 2026-11-10): the arm is a fixed length, so work out where the hands really end
+// HANDS ON THE BOX, NO GAP (the user, 2026-11-10): the arm is a fixed length, so work out where the hands really end
 // (shoulder in the world + reach) and put the face of the box exactly there. Returns the box x and sets P.hands.
 function grip(ch, P, x, { reach = .97, ys = [25, 50], only = null } = {}) {
   const r = (P.rot || 0) * PI / 180, lx = 8, ly = ch.sh[1] - ch.hipY, sx = x + lx * cos(r) - ly * sin(r), sy = ch.hipY + (P.y || 0) + lx * sin(r) + ly * cos(r);

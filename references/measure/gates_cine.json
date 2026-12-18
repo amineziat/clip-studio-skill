@@ -1,5 +1,5 @@
 {
- "_about": "Cinematic look gates (CB 2026-11-10: 'apply all to knowledge'). Bands cut from five of Rick's films measured with tools/measure/cine_look.py's instrument on 2026-11-10 (references/remeasure/compare_2026-11-10/compare.json): Railroads, Roller Coasters, Drivers, Pink Prison, Storm Oil. 'films' keeps their values and our baboon film's so the bands can be re-cut. A FAIL is a value outside all five of his films.",
+ "_about": "Cinematic look gates (the user, 2026-11-10: 'apply all to knowledge'). Bands cut from five of Rick's films measured with tools/measure/cine_look.py's instrument on 2026-11-10 (references/remeasure/compare_2026-11-10/compare.json): Railroads, Roller Coasters, Drivers, Pink Prison, Storm Oil. 'films' keeps their values and our baboon film's so the bands can be re-cut. A FAIL is a value outside all five of his films.",
  "films": {
   "order": [
    "ours_baboon",

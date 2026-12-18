@@ -1,4 +1,4 @@
-// MEME-LEVEL EXPRESSIONS (CB 20:47: "more unique, more bigger, almost every expression is like a meme").
+// MEME-LEVEL EXPRESSIONS (the user, 20:47: "more unique, more bigger, almost every expression is like a meme").
 // Each face is its own drawing: features can break the head outline, the head can tilt / squash / change colour.
 // Head space: centre (cx, hy), R = 100 (the whole head group is scaled 1.5 by the character code).
 import { INK, brush, headPts, smooth, inkRing } from './char2d.mjs';

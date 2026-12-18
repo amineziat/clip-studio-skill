@@ -1,4 +1,4 @@
-// BODY FORMS (CB 21:23: "5 unique different body forms ... same like meme"). Same locked rig (char2d.mjs), meme-level proportions.
+// BODY FORMS (the user, 21:23: "5 unique different body forms ... same like meme"). Same locked rig (char2d.mjs), meme-level proportions.
 // Rick refs: pill/bean torso = the clothes, thin dark stick legs with L feet, kids ~half height with the same big head, round old men.
 // Each form = settings for drawCharacter in the station-master frame (ground 1010). bodyPts = 8 half-widths at T8 down the torso.
 import { INK } from './char2d.mjs';
@@ -33,7 +33,7 @@ export const FORMS = {
     arms: armsGen(333, [60, 52], [120, 240]),
     details: ({ cx, bodyTop }) => [ln(`M${cx},${bodyTop + 60} L${cx},${bodyTop + 300}`, 4), btn(cx + 12, bodyTop + 120), btn(cx + 12, bodyTop + 180)],
     // back of the coat: collar band, shoulder yoke, centre back seam with a vent at the hem, no buttons
-    backDetails: () => [] } },   // CB 2026-11-12 03:38: "if is plain the back need to be plain also no lines" (the yoke and centre seam lines are gone; a costume draws its own back)
+    backDetails: () => [] } },   // the user, 2026-11-12 03:38: "if is plain the back need to be plain also no lines" (the yoke and centre seam lines are gone; a costume draws its own back)
 
   // 1 GIGACHAD: huge V torso, tiny head, and he skipped leg day
   chad: { label: 'gigachad (skipped leg day)', S: { coat: '#2b2d3a', legs: '#3b393f', bodyTop: 300, bodyBot: 650, headK: 1.18, legW: 14, hipW: 10, stance: -6, armW: 24, handR: 20, meme: MEMES.cool,
@@ -72,7 +72,7 @@ export const FORMS = {
       ln(`M${cx},${t + 40} L${cx},${t + 96}`, 3.4), btn(cx + 9, t + 58, 5), btn(cx + 9, t + 84, 5),
       `<rect x="${cx - 160}" y="${t + 326}" width="320" height="60" fill="#b9a47a"/>`, `<path d="M${cx - 160},${t + 304} Q${cx},${t + 330} ${cx + 160},${t + 304} L${cx + 160},${t + 326} Q${cx},${t + 352} ${cx - 160},${t + 326} Z" fill="#5a3a24" stroke="${INK}" stroke-width="3.5"/>`,
       `<rect x="${cx - 13}" y="${t + 313}" width="26" height="24" rx="4" fill="#e2b13c" stroke="${INK}" stroke-width="3.5"/>`, ln(`M${cx - 100},${t + 240} q30,12 60,6`, 3), ln(`M${cx - 30},${t + 270} q4,6 0,10`, 3)],
-    // back of the shirt (CB 2026-11-11: back clothing is its own design): shoulder yoke, centre pleat, tucked-in tail folds, belt goes all round with loops, no buttons, no buckle, no collar points
+    // back of the shirt (the user, 2026-11-11: back clothing is its own design): shoulder yoke, centre pleat, tucked-in tail folds, belt goes all round with loops, no buttons, no buckle, no collar points
     backDetails: ({ cx, bodyTop: t }) => [ln(`M${cx - 70},${t + 56} Q${cx},${t + 72} ${cx + 70},${t + 56}`, 3.4), ln(`M${cx},${t + 64} L${cx},${t + 112}`, 3), ln(`M${cx - 90},${t + 250} q24,30 20,58 M${cx + 90},${t + 250} q-24,30 -20,58 M${cx - 20},${t + 270} q4,20 0,36`, 3),
       `<rect x="${cx - 160}" y="${t + 326}" width="320" height="60" fill="#b9a47a"/>`, `<path d="M${cx - 160},${t + 304} Q${cx},${t + 330} ${cx + 160},${t + 304} L${cx + 160},${t + 326} Q${cx},${t + 352} ${cx - 160},${t + 326} Z" fill="#5a3a24" stroke="${INK}" stroke-width="3.5"/>`,
       ...[-70, 0, 70].map(dx => `<rect x="${cx + dx - 5}" y="${t + 306 + Math.abs(dx) * -.06}" width="10" height="30" rx="2" fill="#6e4a30" stroke="${INK}" stroke-width="2.6"/>`),
@@ -106,7 +106,7 @@ export const FORMS = {
     arms: armsGen(860, [42, 26], [86, 78], 14),
     details: ({ cx, bodyTop: t }) => [`<path d="M${cx},${t + 44} m-8,-4 a6,6 0 0,1 8,-2 a6,6 0 0,1 8,2 q0,8 -8,14 q-8,-6 -8,-14 Z" fill="#f05a78" stroke="${INK}" stroke-width="2.6"/>`, ln(`M${cx - 72},${t + 88} Q${cx},${t + 100} ${cx + 72},${t + 88}`, 3.4), ...[-1, 0, 1].map(s => btn(cx + s * 16, t + 106, 4.5, '#fff'))] } },
 
-  // ===== v2 forms (CB 22:28: toddler, teenager, villains, monsters). Locked forms above unchanged. =====
+  // ===== v2 forms (the user, 22:28: toddler, teenager, villains, monsters). Locked forms above unchanged. =====
   // 9 TODDLER: between baby and kid, chubby, wide waddle stance, overalls
   toddler: { label: 'toddler', S: { coat: '#f28c5a', legs: '#3b393f', bodyTop: 790, bodyBot: 930, head: BABY_HEAD, headK: 1.2, legW: 14, hipW: 12, stance: 6, armW: 12, handR: 12, meme: withHair(BABY.curious, 'curl', BABY_HEAD),
     bodyPts: prof([0, 50, 68, 80, 86, 86, 74, 36], { belly: [0, 6, 14, 22, 24, 16, 6, 0] }),
@@ -151,9 +151,9 @@ export const FORMS = {
 };
 export const ORDER = ['standard', 'chad', 'bigboi', 'noodle', 'kid', 'dad', 'lady', 'elder', 'baby'];
 export const ORDER2 = ['toddler', 'teen', 'teengirl', 'brute', 'ghost'];
-// FOUR BODY SIZES on the same body line (first shown as five) (CB 2026-11-12 03:40: "create 5 different size from thin fot fat in the same body line").
+// FOUR BODY SIZES on the same body line (first shown as five) (the user, 2026-11-12 03:40: "create 5 different size from thin fot fat in the same body line").
 // Same bean outline, same height, head, limbs and ink: only the width changes. Shoulders, hands and hips move out with the body so the arms still hang clear of it.
-// THREE BODY SIZES (CB 2026-11-12 19:16-19:24 Bangkok, locked "ok lock"): "standard chnage to be thin. , fat is standard. extreme fat is fat/ use only this 3",
+// THREE BODY SIZES (the user, 2026-11-12 19:16-19:24 Bangkok, locked "ok lock"): "standard chnage to be thin. , fat is standard. extreme fat is fat/ use only this 3",
 // "the body need to be littler longer too, with increse of body size", "now make the head also increase size by porpotion".
 // thin = the old standard width, standard = the old fat, fat = the old extreme fat. With each size the body gets longer (legs shorter, feet stay on the ground) and the head bigger.
 export const SIZES = { thin: 1, standard: 1.56, fat: 2.05 };                      // body width
@@ -171,12 +171,12 @@ export function sizeChar(S, size) {
     ...(isNew ? { bodyBot: (S.bodyBot ?? 640) + SIZE_LONG[size], headK: SIZE_HEAD[size], sizeName: size } : {}),
     arms: castArms(top, (S.bodyBot ?? 640) + (isNew ? SIZE_LONG[size] : 0), [Math.max(34, 60 * k), 52], [wB + 14, 240], 22, 16 * Math.max(.7, Math.min(k, 1.3))) };
 }
-// CAST SIZE ARMS = the film rig's arms (CB 2026-11-15, Moonrakers era preview: "the side view back arm looks bent backwards", "arm not too close to the head,
+// CAST SIZE ARMS = the film rig's arms (the user, 2026-11-15, Moonrakers era preview: "the side view back arm looks bent backwards", "arm not too close to the head,
 // a little space more down", "we had longer arms"). Same numbers as templates/motion_styles/rig.mjs and threejs_film/puppets.mjs:
 //   front: shoulders as before, a hanging hand almost at the body's bottom edge (bodyBot - 22)
 //   side: shoulder 35 lower (clear of the head), hand at bodyBot - 22
 //   3/4: the NEAR arm (screen-left facing right, mirrored facing left) hangs like a real person's: from the near SHOULDER at the body's side (35 below the
-//        shoulder line, clear of the head) straight down the SIDE, fist at -.85 W over the outline (CB 2026-11-15: "the arms need to be on the side not on
+//        shoulder line, clear of the head) straight down the SIDE, fist at -.85 W over the outline (the user, 2026-11-15: "the arms need to be on the side not on
 //        the middle", "think like is a human"; W = body half width, so wide bodies keep it
 //        on the side); the FAR arm is drawn behind the body (arms.back), fist just past the far side edge.
 // Every arm carries len0 = the OLD hanging-arm length, so the rig and the bridge keep their approved armL (len0 x 1.24) and the film does not change.

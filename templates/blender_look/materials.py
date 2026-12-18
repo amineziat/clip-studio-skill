@@ -1,4 +1,4 @@
-"""LOCKED LOOK material library (CB-approved 2026-11-08). Procedural stylised-PBR, no downloads, no world ink.
+"""LOCKED LOOK material library (user-approved 2026-11-08). Procedural stylised-PBR, no downloads, no world ink.
     from blender_look import materials as M;  mat = M.get("painted_metal_chipped", color=(84, 100, 66))
 Every material fades to the preset's haze colour with camera distance (set by look.apply_look).
 Colours are sRGB 0-255. Names: see LIB. Parameters can be overridden per call and give a distinct material (cached by key)."""

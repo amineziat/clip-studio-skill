@@ -49,7 +49,7 @@ function armCurve(sh, hand, L, bias, bow = .5) {
   if (d > L) { hand = [sh[0] + dx * L / d, sh[1] + dy * L / d]; }
   const dd = Math.min(d, L), off = Math.max(.10 * L, Math.sqrt(Math.max(0, (L / 2) ** 2 - (dd / 2) ** 2)) * 1.25) * bow * 2;
   let nx = -dy / d, ny = dx / d; if (nx * bias[0] + ny * bias[1] < 0) { nx = -nx; ny = -ny; }
-  // v13 LOCKED (CB 2026-11-12): upper arm + forearm with a small SOFT round elbow (never a rubber hose, never a sharp corner)
+  // v13 LOCKED (the user, 2026-11-12): upper arm + forearm with a small SOFT round elbow (never a rubber hose, never a sharp corner)
   const E = [sh[0] + (hand[0] - sh[0]) / 2 + nx * off * .55, sh[1] + (hand[1] - sh[1]) / 2 + ny * off * .55];
   const l1 = Math.hypot(E[0] - sh[0], E[1] - sh[1]) || 1, l2 = Math.hypot(hand[0] - E[0], hand[1] - E[1]) || 1, rr = Math.min(16, l1 * .35, l2 * .35);
   const a = [E[0] - (E[0] - sh[0]) / l1 * rr, E[1] - (E[1] - sh[1]) / l1 * rr], b = [E[0] + (hand[0] - E[0]) / l2 * rr, E[1] + (hand[1] - E[1]) / l2 * rr];
@@ -90,7 +90,7 @@ export function drawPose(ch, P) {
     const bias = side ? [-dir * .8, .6] : [s, .6];
     return { ...armCurve(sh, hand, ch.armL, h && h.bias ? h.bias : bias, h && h.bow != null ? h.bow : .5), over: !!(h && h.over), sh };
   });
-  const armW = S.legW ?? 17, handR = (S.handR ?? 15) + 9;   // v13 LOCKED CB 2026-11-12: arms exactly as thick as the legs, big fists ~2.5x the arm line
+  const armW = S.legW ?? 17, handR = (S.handR ?? 15) + 9;   // v13 LOCKED the user, 2026-11-12: arms exactly as thick as the legs, big fists ~2.5x the arm line
   const armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
   const farArm = side ? H[0] : null, frontArms = side ? [H[1]] : H;
   S.arms = () => ({ back: farArm && !farArm.over ? farArm : undefined, front: frontArms.filter(a => !a.over) });
@@ -130,7 +130,7 @@ export function drawPose(ch, P) {
   legsW.legL = ch.legL; applyLive(S, legsW, toLocal, rot, G, P._lag || [0, 0]);   // LIVE CLOTH 2026-11-12: long cloth and capes follow these legs, gravity and the move
   const r = C.drawCharacter(S);
   let body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '').replace(/#f9f4f2/g, '#ffffff').replace(/#d9d2e3/g, '#e2e0ec');
-  // white faces (CB 2026-11-10: pure white, shaded from the light): lift the rig's ivory/grey skin stops
+  // white faces (the user, 2026-11-10: pure white, shaded from the light): lift the rig's ivory/grey skin stops
   const defs = r.defs.replace(/#f9f4f2/g, '#ffffff').replace(/#d9d2e3/g, '#e2e0ec');
   // floor shadow: stays on the floor, shrinks as the body goes up
   const hipW = hips.reduce((a, p) => a + p[0], 0) / 2, up = Math.max(0, G - 7 - (ch.hipY + y) - (ch.legL - 10));

@@ -1,9 +1,9 @@
 # Start here (for Claude)
 
 ## Read order
-1. `CB_RULES.md`, section 11 first. It is the lean pipeline and the token rules.
+1. `USER_RULES.md`, section 11 first. It is the lean pipeline and the token rules.
 2. `SKILL.md`: read the headings first, then the parts you need.
-3. The lead reads all of `CB_RULES.md`. A helper reads only its own slice in `rules/dept/` (see `rules/dept/INDEX.md`).
+3. The lead reads all of `USER_RULES.md`. A helper reads only its own slice in `rules/dept/` (see `rules/dept/INDEX.md`).
 4. Rebuild the slices with `python tools/slice_rules.py` after any rule change.
 
 ## The lean pipeline in 6 steps

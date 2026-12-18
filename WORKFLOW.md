@@ -6,21 +6,21 @@ The main pipeline for every Ricks Clips style video, whatever the story, place, 
 
 - Finish the whole job. An error or a timeout is not a reason to stop: find the cause, retry, or go another way.
 - No OK needed: retry a render or a check, re-make a panel or a still, fix a set until its check passes, back up to OneDrive.
-- CB's OK needed: the checks marked **CB** below, deleting or moving files, changing anything locked (characters, faces, main look, voice), changing a rule file, extra spending, publishing.
+- The user's OK needed: the checks marked **the user** below, deleting or moving files, changing anything locked (characters, faces, main look, voice), changing a rule file, extra spending, publishing.
 - Split across agents only where the order below says so (one agent per place, sound, references). Small jobs stay in one session.
-- Reports to CB: result first, plain words, short.
+- Reports to the user: result first, plain words, short.
 
 ## The order (each check must pass before the next step)
 
-1. **Pick the story.** Pitch 3 true stories with first line, mocker, twist and title. Each pitch also names its places (5 to 8) and its kinds of light (2 or 3). CB picks.
-2. **Write the script.** Show it with seconds per line and a beat list. CB approves. From here on: just do it.
+1. **Pick the story.** Pitch 3 true stories with first line, mocker, twist and title. Each pitch also names its places (5 to 8) and its kinds of light (2 or 3). The user picks.
+2. **Write the script.** Show it with seconds per line and a beat list. The user approves. From here on: just do it.
 3. **Make the voice.** Same voice, about 1.2x pace, a little less dramatic. Word times go into `voice/words.json`. Check: 3.5 to 4.5 words a second, no long gaps.
 4. **Collect Rick's examples.** 2 to 4 of his frames for every beat, one line each on what to take (staging, framing, timing; never the shot).
 5. **Plan the film in one file, `film.json`.** The camera director agent invents one camera idea for this story and writes every camera stop, every pose and face, every sound cue, all tied to words. Check: `python tools/film_plan.py check episodes/<name>/film.json` must show 0 FAIL. The cinematic checks in it (places, light, world-led frames, medium shots, rests, one long flowing move) may stay on WARN only with a reason from the scene. Nothing is rendered before that.
-6. **Build simple sets in three.js and make the storyboard.** One agent per place. Each camera move gets a START and an END picture with the caption on, all on one page. The judge agent scores every picture; only 8.5 or better goes to CB. **CB sees every scene.**
-7. **Make the whole film in three.js.** First 3 sample shots for the look, then everything, with voice, captions and rough sound. It renders in minutes. Check: `python tools/check_film.py out/animatic.mp4 --film film.json`, then watch it with the sound off. **CB watches the full preview.**
+6. **Build simple sets in three.js and make the storyboard.** One agent per place. Each camera move gets a START and an END picture with the caption on, all on one page. The judge agent scores every picture; only 8.5 or better goes to the user. **The user sees every scene.**
+7. **Make the whole film in three.js.** First 3 sample shots for the look, then everything, with voice, captions and rough sound. It renders in minutes. Check: `python tools/check_film.py out/animatic.mp4 --film film.json`, then watch it with the sound off. **The user watches the full preview.**
 8. **Lock it.** `node templates/threejs_film/render.mjs film.json --export-lock`. From now on nobody changes layout, camera or timing.
-9. **Blender look pass, last.** `from_lock.build()` rebuilds the locked film in Blender; then only materials, light, air, dressing and effects are added (MAIN LOOK; BlenderKit first for hero props). One agent per place, one render on the GPU at a time. Check: `python tools/check_episode.py`, and `python tools/measure/cine_look.py <look frames folder>` with 0 FAIL. **CB approves one still per place and one short clip.**
+9. **Blender look pass, last.** `from_lock.build()` rebuilds the locked film in Blender; then only materials, light, air, dressing and effects are added (MAIN LOOK; BlenderKit first for hero props). One agent per place, one render on the GPU at a time. Check: `python tools/check_episode.py`, and `python tools/measure/cine_look.py <look frames folder>` with 0 FAIL. **The user approves one still per place and one short clip.**
 10. **Final render.** Slowest frame of each place first, then all frames. Check: `check_film.py` on the final, and `cine_look.py` on the final mp4 with 0 FAIL.
 11. **Sound** (runs beside steps 9 and 10), from the cue list the plan wrote.
 12. **Captions, QA, delivery.** MP4, 1080p preview, clean thumbnail, metadata, NOTES.md, OneDrive backup, lessons into `library/`.
@@ -29,7 +29,7 @@ Characters are the 2D vector puppets (drawn in code, 4 views, meme-level faces, 
 
 Building the whole world in Blender first (Stage A toon build, then Stage B materials) is still possible as the named option "full Blender world".
 
-## Cinematic rules (CB 2026-11-10, full text: SKILL.md, THE PIPELINE, "Cinematic rules")
+## Cinematic rules (the user, 2026-11-10, full text: SKILL.md, THE PIPELINE, "Cinematic rules")
 
 Our baboon film passed every check and still looked less cinematic than Rick's, because its world never changed. These seven rules fix that, most important first.
 
@@ -48,11 +48,11 @@ Checks: the plan check (step 5) warns on rules 1 to 3; `tools/measure/cine_look.
 The numbers below are only labels. The order of work is always the list above. Rules 5-7 describe the "full Blender world" option; in the default order their density, material and light rules apply to the Blender look pass (step 9 above), and the storyboard comes from three.js (step 6 above).
 
 1. **Topic and facts.** Pitch 3 true stories, each with its first line, the mocker, the twist and a title that hides the ending. Record sources.
-2. **Script, 55-75 s (CB 2026-11-09).** 200-280 words at about 3.6-3.7 words per second. Rick's 24 scripts run 114-292 words, median 220. A soft target: the story always comes first, so never cut a story line to hit the time. An action hook of about 14 words, 3-4 beats, one quoted side line, a "You see" turn at about 70 %, the twist as the last line, a loop ending. Use the mocker formula and the writing rules (SKILL.md, UPGRADES 2-3), and show the script with seconds per line plus a beat list before any voice.
+2. **Script, 55-75 s (the user, 2026-11-09).** 200-280 words at about 3.6-3.7 words per second. Rick's 24 scripts run 114-292 words, median 220. A soft target: the story always comes first, so never cut a story line to hit the time. An action hook of about 14 words, 3-4 beats, one quoted side line, a "You see" turn at about 70 %, the twist as the last line, a loop ending. Use the mocker formula and the writing rules (SKILL.md, UPGRADES 2-3), and show the script with seconds per line plus a beat list before any voice.
 3. **Voice.** The user records or downloads the whole voiceover as `episodes/<name>/voice/raw.mp3` (or .wav/.m4a; an ElevenLabs download is fine); `python tools/voice_prep.py episodes/<name>/voice/raw.mp3 1.0 episodes/<name>/voice` raises it to -12 LUFS (true peak under -1 dBTP), trims silence (keeps the breaths, never time-stretches) and writes `voice.wav`. Gate every take (words a second, gaps, dead air, whispered words); for a failing line, ask the user to re-record that line. Get word times with faster-whisper into `words.json`, and anchor everything to `T('word', n)` (UPGRADES 4-5).
 4. **Shot plan.** 3-4 shots per 30 s, so about 6-9 for a 55-75 s Short. The camera travels inside a shot; hard cut only on place or time jumps. A colour family per place, a signature sound, an expression track. For each shot, a camera plan: the subject's path and the camera rigs (chase, mount, orbit, catch, fly-by, follow-away) with their hand-offs.
    **Hero object first.** Build the story's hero object alone, as a detailed model, before the scene exists. Example: the airfield Po-2, about 38,000 triangles.
-   **BlenderKit first (CB is on the Full plan):** search with `tools/blenderkit_tool.py` for the hero and props; use a model when it is better or faster than building one, build in Python only when nothing fits. Only assets the account already has, only Royalty Free or CC0. Prefer stylised or low-poly assets with cartoon proportions; if only a realistic model fits, simplify its proportions or keep it for small background props. Log every asset in the episode's `assets_log.md` and `library/blenderkit_assets.md`; cached files stay in `library/blenderkit/`. Stage 1: toon shading and ink like everything else. Stage 2: library or the asset's own PBR, whichever matches the look. Characters are always our vector puppets, never BlenderKit people.
+   **BlenderKit first (the user is on the Full plan):** search with `tools/blenderkit_tool.py` for the hero and props; use a model when it is better or faster than building one, build in Python only when nothing fits. Only assets the account already has, only Royalty Free or CC0. Prefer stylised or low-poly assets with cartoon proportions; if only a realistic model fits, simplify its proportions or keep it for small background props. Log every asset in the episode's `assets_log.md` and `library/blenderkit_assets.md`; cached files stay in `library/blenderkit/`. Stage 1: toon shading and ink like everything else. Stage 2: library or the asset's own PBR, whichever matches the look. Characters are always our vector puppets, never BlenderKit people.
 5. **Stage 1 (Stage A): build and finish the whole scene in Python, in the toon look.** Worked example: `episodes/night-witches/density/`: `build_density_v1.py`, then `build_density.py` (rounds 1-2).
    - 30+ prop kinds and 600+ objects, in big, medium and small clusters, at real model detail (crate planks and nails, barrel hoops, bucket handle, fruit stems, boat planking).
    - 3 place-and-time details and 1-2 humour touches. 2+ moving things per shot. 2+ glowing lights per night scene.
@@ -61,8 +61,8 @@ The numbers below are only labels. The order of work is always the list above. R
    - Target for every Stage 1 and Stage 2, compared side by side, not only by the gates: `references/look_locked/stage1_airfield_approved.png`, `stage1_camp_approved.png` (Stage 1), `night_airfield_approved.png`, `night_camp_approved.png` (Stage 2).
    - Pass 2, fine pass, in the finished toon-and-ink look of airfield round 2: softness, surfaces, light and atmosphere, until all 7 gates of `tools/measure/density_check.py` pass or the gap is clear.
    - Every pass is render, look, fix, and ends when the picture is right, not only when the numbers pass. Guide from the airfield: about 8 rounds for pass 1, about 10 for pass 2, about 4 for Stage B. Keep a render log per pass: what changed, what the picture showed, the gate numbers.
-   - A page for CB: rounds, gate scores, empty-cell grids.
-6. **Storyboard ("full Blender world" option only).** Stills from the finished Stage A scene, one per beat, with captions. CB approves it. Action shots also get a quick low-res camera animatic.
+   - A page for the user: rounds, gate scores, empty-cell grids.
+6. **Storyboard ("full Blender world" option only).** Stills from the finished Stage A scene, one per beat, with captions. The user approves it. Action shots also get a quick low-res camera animatic.
 7. **Stage 2 (Stage B): convert the same finished scene to the main look.** Worked example: `build_density_v3.py` + `post_v3.py`. The scene is not rebuilt.
    - Pick the light preset: night, morning, midday (`day`), golden or interior.
    - Build every surface as a Blender material from `templates/blender_look/materials.py`: shader nodes, no downloaded textures. Painted images are allowed for big surfaces.

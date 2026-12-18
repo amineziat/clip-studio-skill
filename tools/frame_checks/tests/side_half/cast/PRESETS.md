@@ -1,7 +1,7 @@
 # CHARACTER PRESETS: Armor Where Nobody Shot (character-artist, 2026-11-13)
 
 Master asset for every preset: the castkit spec of that name in `cast/sheets/armor.mjs`, played as `"puppet": "cast:armor/<name>"` (entries in `cast/cast.json`). Sheet picture: `cast/CAST_SHEET.png`. Style family for all: locked 2D vector cast, template v12, clean bible look.
-Status: NEW characters, shown to CB on the cast sheet; they are locked when CB says so. Until then nobody redraws them from a description: call the ID.
+Status: NEW characters, shown to the user on the cast sheet; they are locked when the user says so. Until then nobody redraws them from a description: call the ID.
 Sides: "his LEFT" is screen-right in the front view. Body details sit on the front of the body, so no signature shows in a back view; the back view is told apart by the item named under "back view".
 
 Held props are real 3D objects made by props-hero and locked on the card hand (`held3d`). The grip kind and pose below say how the hand holds it. The flat stand-ins from grips.mjs are for blocking only; do not use the library `pointer` (red tip) or `bag` (dollar sign) as stand-ins in this film.

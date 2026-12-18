@@ -1,6 +1,6 @@
-# frame_checks: automatic frame checks (CB_RULES 11d)
+# frame_checks: automatic frame checks (USER_RULES 11d)
 
-A script that tests what CB had to write by eye on the armor film: a figure cut by the side of the picture, a head or hat cut by the edge, a head behind or inside the set, feet not on the step; and (since 2026-11-15, goldrush final v2) a BODY INSIDE FURNITURE (CB_RULES 5, "NO BODY INSIDE FURNITURE"). It reads the live three.js scene (camera, every character card, every set mesh) and prints numbers. **A version with a FAIL is not sent to CB.**
+A script that tests what the user had to write by eye on the armor film: a figure cut by the side of the picture, a head or hat cut by the edge, a head behind or inside the set, feet not on the step; and (since 2026-11-15, goldrush final v2) a BODY INSIDE FURNITURE (USER_RULES 5, "NO BODY INSIDE FURNITURE"). It reads the live three.js scene (camera, every character card, every set mesh) and prints numbers. **A version with a FAIL is not sent to the user.**
 
 ## Run
 

@@ -1,6 +1,6 @@
 # kit3d: real metal, surface relief, a real sky, detailed trees (three.js film kit)
 
-Added 2026-11-15 for set-builder rule "THE CODED FRAME HAS REAL METAL, REAL SURFACE RELIEF AND A REAL SKY" (CB on the lightning spear film). Code: `look3d.mjs`. Backup of film.js before it: `_backup_2026-11-15_pbr/film.js`. Proof: `_pbr_test/` (`before_after.jpg`, `STATE.md`).
+Added 2026-11-15 for set-builder rule "THE CODED FRAME HAS REAL METAL, REAL SURFACE RELIEF AND A REAL SKY" (the user on the lightning spear film). Code: `look3d.mjs`. Backup of film.js before it: `_backup_2026-11-15_pbr/film.js`. Proof: `_pbr_test/` (`before_after.jpg`, `STATE.md`).
 
 ## Switching it on (film.json)
 
@@ -62,7 +62,7 @@ Still weak: the dusk wall's burnt-orange foot is mostly hidden by the test set's
 
 ## Lightning bolt: `ctx.fx.bolt(opts)` (fx_bolt.mjs, added 2026-11-15, vfx-artist)
 
-CB on lightning spear v2: "you should make the thunder bolt much better than this". Code: `fx_bolt.mjs` (hooked by two marked lines `FX BOLT HOOK`: look3d.mjs `makeKit3d` returns `fx`, film.js puts it on `ctx.fx`). Always available, also with kit3d off; a place that never calls it is untouched. Proof: `_pbr_test/v_bolt/` (`bolt_sheet.jpg`, `bolt_test.mp4`, `STATE.md`, one command `bash prove_bolt.sh`).
+The user on lightning spear v2: "you should make the thunder bolt much better than this". Code: `fx_bolt.mjs` (hooked by two marked lines `FX BOLT HOOK`: look3d.mjs `makeKit3d` returns `fx`, film.js puts it on `ctx.fx`). Always available, also with kit3d off; a place that never calls it is untouched. Proof: `_pbr_test/v_bolt/` (`bolt_sheet.jpg`, `bolt_test.mp4`, `STATE.md`, one command `bash prove_bolt.sh`).
 
 ```
 const b = ctx.fx.bolt({ plan: true, from: [9, 40, 64], path: [TIP, ...wirePoints], sparks: [TIP, ...staples], frame: 160, leader: 5, runFrames: 6, clouds, seed: 11 });

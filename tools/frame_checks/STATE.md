@@ -21,7 +21,7 @@ b. Broken copies of S1 (`tests/last_run.txt`): all three CAUGHT, exit 1.
 - in_cowl: mathematician `face_covered` 3 of 3 rays, head centre INSIDE `engine_push_rod_21` / `engine_cylinder_21`, in front `cowl_polished_band_03`, f0 and f96-127 (32/32); feet also 46 cm inside `cowl_rear_03`.
 c. Time: S1 whole stretch 36-39 s (168 frames checked, scan 22-24 s); S5 dawn 108-262 22 s; S5 dawn whole 28-45 s; broken copies 45-55 s each. About 6,300 set meshes and 34,000 instanced copies are tested.
 
-d. Round 2 (2026-11-15): `body_in_mesh` (CB_RULES 5 NO BODY INSIDE FURNITURE; CB on goldrush final v2: "his body is in the table", "the miner is in the table", "the woman ... is in the table"). Backup of round 1: `backup_2026-11-15/`.
+d. Round 2 (2026-11-15): `body_in_mesh` (USER_RULES 5 NO BODY INSIDE FURNITURE; the user on goldrush final v2: "his body is in the table", "the miner is in the table", "the woman ... is in the table"). Backup of round 1: `backup_2026-11-15/`.
 - Faults, read-only copies of film_s2/s5/s7 + out/plan_sN as used by final v2 (sets copied, not linked) in `E/out/checker_test/sN/` (E = episodes/continue-goldrush-from-handoff-md-section-0f-bui). All FAIL, exit 1:
   - s2 `--frames 0-70`: clerk (the seller) in `counter_top` on 3 runs: f30-38 9/9 frames, f15-29 move 5/8, f39-61 move 7/7; cuts 24-27 % of her width with 13-18 cm of counter top running on behind her (worst f51: 15 % of torso-hips-thighs inside).
   - s5 `--frames 550-610`: miner rounding the counter end f550-593 move, 11 % of torso-hips-thighs inside `counter_body`, cut 18 % of width with 8 cm of counter top behind, 5/23 frames (f588); WARN 8 % f594-627. ALSO found: shopkeeper 77 % inside `counter_body` (card 85 cm into a 3.8 m counter), f550-627, 40/40 frames.
@@ -40,7 +40,7 @@ d. Round 2 (2026-11-15): `body_in_mesh` (CB_RULES 5 NO BODY INSIDE FURNITURE; CB
 - Not run on S2, S3, S4 or the S5 night film; not run on a film with a lying character or the cat.
 
 ## Open
-- Run body_in_mesh on all goldrush stretches before the next final; lead decides the s5 shopkeeper-in-counter (77 %) which CB did not name.
+- Run body_in_mesh on all goldrush stretches before the next final; lead decides the s5 shopkeeper-in-counter (77 %) which the user did not name.
 - Lead: decide the two S1 flags (f184-205, f47-62): fix the frame, or accept and note it.
-- Run on the other four stretches, then put the command into the builder's one-command cycle (CB_RULES 11d says "owed tool": the rule text can now name `node tools/frame_checks/check.mjs`).
+- Run on the other four stretches, then put the command into the builder's one-command cycle (USER_RULES 11d says "owed tool": the rule text can now name `node tools/frame_checks/check.mjs`).
 - Possible next: character-covers-character, a `--allow who:check:frames` list for accepted edge figures, the GPU slot lock (`gpu_slot_1`) if runs must queue behind full renders (this tool's card use is a few quarter-size frames).

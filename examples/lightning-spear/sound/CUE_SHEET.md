@@ -17,7 +17,7 @@ python tools/sfx_pick.py render examples/lightning-spear/sound/sfx_plan.json --o
     --voice examples/lightning-spear/voice/voice.wav --mix examples/lightning-spear/sound/mix.wav
 ```
 
-Levels are not written here: the mixer sets them (CB_RULES "NO MUSIC": one-shots about 3.5 LU under the voice while it
+Levels are not written here: the mixer sets them (USER_RULES "NO MUSIC": one-shots about 3.5 LU under the voice while it
 speaks, beds about 13 LU under, 4 dB further down under each spoken word, master -12 LUFS, true peak below -1 dBTP).
 A bed layer's gain is relative to the loudest layer of its place.
 

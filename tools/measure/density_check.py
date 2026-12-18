@@ -1,4 +1,4 @@
-"""DENSITY GATES (CB 2026-11-07: "maximum density, no empty space, maximum details for the whole world").
+"""DENSITY GATES (the user, 2026-11-07: "maximum density, no empty space, maximum details for the whole world").
 Per frame, PASS/FAIL on each measured gate (thresholds = the reference's measured medians, SKILL.md "DENSITY LAW"):
   G1 edge_density   >= 0.086          (detail_density.py; reference night median; all-light median is 0.117)
   G2 shapes         >= 736            (distinct flat-colour regions >= 30 px after 32-colour quantise)

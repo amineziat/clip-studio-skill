@@ -1,4 +1,4 @@
-// LYING IN PERSPECTIVE (CB 2026-11-12 13:39Z "but the camera view angle. perpective").
+// LYING IN PERSPECTIVE (the user, 2026-11-12 13:39Z "but the camera view angle. perpective").
 // A lying body has a real direction on the floor (head -> feet). Every frame we ask where that line lands in the picture,
 // then pick the drawing and turn the card in the picture plane so the body follows the floor in perspective. Never squashed:
 //   camera high (looking down)          -> 'top'  : front view (on the back) / back view (on the belly), laid along the body line

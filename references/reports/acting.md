@@ -1,6 +1,6 @@
 # REACTIONS — acting beats, timed against the word
 
-Built 2026-11-05, the third of CB's three: "Now animate all faces, then all movents, reactions etx."
+Built 2026-11-05, the third of the user's three: "Now animate all faces, then all movents, reactions etx."
 Composition: `src/videos/bridge/Reacts.tsx` (Remotion id `Reacts`).
 
 A face is a state. A **reaction is a shape in time**: something arrives, the body answers before the
@@ -14,7 +14,7 @@ mind does, the face lands, then it settles. Twelve complete beats, 2.4 s each.
 3. **A blink covers the swap.** That is his own habit, and it is why an instant change doesn't read as
    a cut.
 4. **The body takes the hit first and settles slowly** — rise over 3 f, monotonic decay over ~26 f.
-   (CB 2026-11-05: a short settle is a hiccup; a damped cosine rings into a wobble.)
+   (The user, 2026-11-05: a short settle is a hiccup; a damped cosine rings into a wobble.)
 
 ## The twelve
 

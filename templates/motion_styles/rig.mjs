@@ -36,7 +36,7 @@ export function makeChar(form = 'standard', opt = {}) {
   const hipY = bodyBot - 30, legL = Math.hypot(23, (ground - 7) - hipY);
   const a = S0.arms({ cx: 0, view: 'front', dir: 1, turn: 0 }).front[1], m = /M\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(a.d);
   const sh = [+m[1], +m[2]], armL = (a.len0 ?? Math.hypot(a.hand[0] - sh[0], a.hand[1] - sh[1])) * 1.24;   // len0: the cast-size arms are drawn long now (bodies.mjs castArms); the film keeps its approved length
-    // CB 2026-11-15 (gold mine clip): arms a little LONGER, a hanging hand almost at the body's bottom edge (was x1.06)
+    // The user, 2026-11-15 (gold mine clip): arms a little LONGER, a hanging hand almost at the body's bottom edge (was x1.06)
   return { form, bodyTop, bodyBot, ground, K, hipY, legL, sh, armL, handX: Math.abs(a.hand[0]), hy: bodyTop - 100 * K * .78, coat: opt.coat };
 }
 
@@ -54,7 +54,7 @@ function armCurve(sh, hand, L, bias, bow = .5) {
 //   feet: [{x, lift, toe (deg, + = toe up), knee: +1|-1 (side view: +1 bends forward)}] (side view: [far, near]; front: [screen-left, screen-right]),
 //   hands: [{f, d} | {lx, ly} | null, ...] (side: [far, near]; f = forward along dir, d = down, in arm lengths from the shoulder; over: true = in front of the head),
 //   head: tilt deg, face: 'k:<kit face>' | '<meme name>', blink: 'half'|'closed'|null,
-//   CB 2026-11-15 leg/arm rules (references/rick_pose_traces): in side and 3/4 the NEAR leg is drawn over the body, the FAR leg behind it, one tone
+//   The user, 2026-11-15 leg/arm rules (references/rick_pose_traces): in side and 3/4 the NEAR leg is drawn over the body, the FAR leg behind it, one tone
 //   lighter ONLY when the scene has a light source (lit: true); default, night or no light = both legs ink. legsBehind: true = old look (both behind). The far arm goes behind the body
 //   (farArmFront: true keeps it in front). feet[i].pts = exact leg points (world), feet[i].kneeAt = exact knee, feet[i].behind = this leg behind the body, feet[i].far = this leg is the far one (overrides its slot), feet[i].over = this leg over the body, feet[i].ink = this leg ink (not the far tone), feet[i].curve = pts are hip, knee, ankle, toe... drawn with a rounded knee; legW = leg line width.
 //   arms: [{ s, c, h, behind, over }] = editor arms in world coords (shoulder, curve control, hand) replacing the computed ones; an arm not behind draws ON TOP of the body, as in the editor }
@@ -73,12 +73,12 @@ export function drawPose(ch, P) {
   const x = P.x || 0, y = P.y || 0, rot = P.rot || 0, piv = P.pivot || [x, ch.hipY + y];
   const toLocal = w => { const q = rotP(w, -rot, piv); return [q[0] - x, q[1] - y]; };
   // arms
-  const near34 = view === '34' ? (dir === 1 ? 0 : 1) : -1;   // CB 2026-11-15: 3/4 facing right = the screen-RIGHT arm goes behind the body and the screen-LEFT (near) arm hangs from the MIDDLE of the body; facing left mirrored
-  const shL = side ? [[dir * 8, ch.sh[1] + 35], [dir * 8, ch.sh[1] + 35]]   /* CB 2026-11-15 era preview: side shoulder a little lower, clear of the head (same as castArms) */ : [[-ch.sh[0], ch.sh[1]], [ch.sh[0], ch.sh[1]]];
+  const near34 = view === '34' ? (dir === 1 ? 0 : 1) : -1;   // the user, 2026-11-15: 3/4 facing right = the screen-RIGHT arm goes behind the body and the screen-LEFT (near) arm hangs from the MIDDLE of the body; facing left mirrored
+  const shL = side ? [[dir * 8, ch.sh[1] + 35], [dir * 8, ch.sh[1] + 35]]   /* the user, 2026-11-15 era preview: side shoulder a little lower, clear of the head (same as castArms) */ : [[-ch.sh[0], ch.sh[1]], [ch.sh[0], ch.sh[1]]];
   const W34 = (ch.handX ?? 120) - 14;   // body half width (front hand sits 14 outside it)
-  if (near34 >= 0) shL[near34] = [-dir * ch.sh[0], ch.sh[1] + 35];   // CB 2026-11-15: "a little bit more down, not too close to the head"
+  if (near34 >= 0) shL[near34] = [-dir * ch.sh[0], ch.sh[1] + 35];   // the user, 2026-11-15: "a little bit more down, not too close to the head"
   const restH = side ? [[dir * 16, ch.bodyBot - 22], [dir * 16, ch.bodyBot - 22]] : [[-110, ch.bodyBot - 22], [110, ch.bodyBot - 22]];
-  if (near34 >= 0) { restH[near34] = [-dir * .85 * W34, ch.bodyBot - 22]; restH[1 - near34] = [dir * (W34 + 14), ch.bodyBot - 22]; }   // CB 2026-11-15: "the arms need to be on the side not on the middle"   // the near arm hangs in front of the body
+  if (near34 >= 0) { restH[near34] = [-dir * .85 * W34, ch.bodyBot - 22]; restH[1 - near34] = [dir * (W34 + 14), ch.bodyBot - 22]; }   // the user, 2026-11-15: "the arms need to be on the side not on the middle"   // the near arm hangs in front of the body
   const H = (P.hands || [null, null]).map((h, i) => {
     const sh = shL[i], s = side ? dir : (i ? 1 : -1);
     let hand = restH[i];
@@ -88,12 +88,12 @@ export function drawPose(ch, P) {
     const bias = side ? [-dir * .8, .6] : [s, .6];
     return { ...armCurve(sh, hand, ch.armL, h && h.bias ? h.bias : bias, h && h.bow != null ? h.bow : .5), over: !!(h && h.over), sh };
   });
-  const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11;   // same line and fist as char2d's own arms (CB 2026-11-15: on-top arms were thinner)
+  const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11;   // same line and fist as char2d's own arms (the user, 2026-11-15: on-top arms were thinner)
   const armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
-  // CB 2026-11-15 (references/rick_pose_traces): the limb AWAY from the lens is feet[farIdx] / hands[farIdx]: side = 0; 3/4 = the screen side behind the facing.
+  // The user, 2026-11-15 (references/rick_pose_traces): the limb AWAY from the lens is feet[farIdx] / hands[farIdx]: side = 0; 3/4 = the screen side behind the facing.
   // In side and 3/4 the far arm goes BEHIND the body (P.farArmFront: true keeps it in front). P.arms = editor arms, world coords:
   // [{ s: shoulder, c: curve control, h: hand, behind, over }] in the order of P.hands (held props follow them).
-  const farIdx = side ? 0 : view === '34' ? (dir === 1 ? 1 : 0) : -1;   // arms: side = hands[0]; 3/4 facing right = the screen-right arm (CB 2026-11-15)
+  const farIdx = side ? 0 : view === '34' ? (dir === 1 ? 1 : 0) : -1;   // arms: side = hands[0]; 3/4 facing right = the screen-right arm (the user, 2026-11-15)
   if (P.arms) { H.length = 0; P.arms.forEach(a => { const s0 = toLocal(a.s), c0 = toLocal(a.c), h0 = toLocal(a.h);
     H.push({ d: `M${f(s0[0])},${f(s0[1])} Q${f(c0[0])},${f(c0[1])} ${f(h0[0])},${f(h0[1])}`, hand: [+f(h0[0]), +f(h0[1])], over: a.over ?? !a.behind, behind: !!a.behind, sh: s0 }); }); }
   const behindArms = P.arms ? H.filter(a => a.behind && !a.over) : farIdx >= 0 && H[farIdx] && !H[farIdx].over && !P.farArmFront ? [H[farIdx]] : [];
@@ -106,16 +106,16 @@ export function drawPose(ch, P) {
   S.props = () => heldSvg.filter(h => !h.over).map(h => h.s);
   const r = C.drawCharacter(S);
   let body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '').replace(/#f9f4f2/g, '#ffffff').replace(/#d9d2e3/g, '#e2e0ec');
-  // white faces (CB 2026-11-10: pure white, shaded from the light): lift the rig's ivory/grey skin stops
+  // white faces (the user, 2026-11-10: pure white, shaded from the light): lift the rig's ivory/grey skin stops
   const defs = r.defs.replace(/#f9f4f2/g, '#ffffff').replace(/#d9d2e3/g, '#e2e0ec');
   // body transform
-  // CB 2026-11-15 (Rick, gold mine: legs leave the body 30-39 % of its width apart): front / 3/4 / back hips 2.4x wider; the feet move out by the same amount so the legs stay as the move drew them
+  // The user, 2026-11-15 (Rick, gold mine: legs leave the body 30-39 % of its width apart): front / 3/4 / back hips 2.4x wider; the feet move out by the same amount so the legs stay as the move drew them
   const HIPW = (S.hipW ?? 13) * 2.4, spreadD = HIPW - (S.hipW ?? 13);
   const hipLocal = side ? [[-12 * dir, ch.hipY], [10 * dir, ch.hipY]] : [[-HIPW, ch.hipY], [HIPW, ch.hipY]];
   const toW = p => rotP([p[0] + x, p[1] + y], rot, piv);
   const hips = hipLocal.map(toW);
   // legs (world): hip -> knee -> ankle -> toe, one ink line with an L at the ankle (locked leg look)
-  // CB 2026-11-15: "when he looks to the right side, the left leg is the one at the front, the right leg behind the body": side = feet[0] (the rear hip) is the NEAR leg,
+  // The user, 2026-11-15: "when he looks to the right side, the left leg is the one at the front, the right leg behind the body": side = feet[0] (the rear hip) is the NEAR leg,
   // feet[1] the far one; 3/4 facing right = the screen-left leg near (mirrored facing left). Arms keep farIdx.
   const legFarIdx = side ? 1 : view === '34' ? (dir === 1 ? 1 : 0) : -1;
   const LEG = P.legW ?? S.legW ?? 17, legsBack = [], legsFront = [], FAR = '#544656';   // FAR: one tone lighter than ink (Rick: near ~7 %, far ~19 % lightness)
@@ -135,12 +135,12 @@ export function drawPose(ch, P) {
       K = [lerp(K[0], K2[0], m), lerp(K[1], K2[1], m)]; A = [lerp(A[0], A2[0], m), lerp(A[1], A2[1], m)];
     }
     const fdir = side ? dir : view === '34' ? (sd === dir ? dir : sd * .6) : sd, fl = side ? 44 : view === '34' && sd === dir ? 40 : 28;
-    const ta = (ft.toe ?? (side ? 0 : -25)) * Math.PI / 180,   // CB 2026-11-15: front / 3/4 feet point out AND down (Rick ~25 deg)
+    const ta = (ft.toe ?? (side ? 0 : -25)) * Math.PI / 180,   // the user, 2026-11-15: front / 3/4 feet point out AND down (Rick ~25 deg)
           toe = [A[0] + fdir * fl * Math.cos(ta), A[1] - fl * Math.sin(ta) * (fdir > 0 ? 1 : 1)];
-    // ft.pts: the whole leg as exact world points (hip ... foot), drawn as one line with round joins (CB's editor legs)
+    // ft.pts: the whole leg as exact world points (hip ... foot), drawn as one line with round joins (the user's editor legs)
     const line = ft.pts ? (ft.curve ? C.smooth(ft.pts.slice(0, 3), false, .55) + ft.pts.slice(3).map(q => ` L${f(q[0])},${f(q[1])}`).join('') : 'M' + ft.pts.map(q => `${f(q[0])},${f(q[1])}`).join(' L')) : C.smooth([hp, K, A], false, .55) + ` L${f(toe[0])},${f(toe[1])}`, join = ft.pts && !ft.curve ? 'round' : 'miter';
-    const far = ft.far ?? i === legFarIdx, overBody = !S.skirt && (ft.over || (legFarIdx >= 0 && !far && !P.legsBehind && !ft.behind));   // LONG CLOTH (CB 2026-11-15 "legs need to be under the long cloth"): with S.skirt every leg goes behind the body + cloth, only below the hem shows
-    const col = legFarIdx < 0 || ft.ink ? C.INK : far && P.lit && !P.dark ? FAR : C.INK;   // CB 2026-11-15: the far leg is lighter ONLY with a light source (P.lit); night or no light = same ink as the near leg
+    const far = ft.far ?? i === legFarIdx, overBody = !S.skirt && (ft.over || (legFarIdx >= 0 && !far && !P.legsBehind && !ft.behind));   // LONG CLOTH (the user, 2026-11-15 "legs need to be under the long cloth"): with S.skirt every leg goes behind the body + cloth, only below the hem shows
+    const col = legFarIdx < 0 || ft.ink ? C.INK : far && P.lit && !P.dark ? FAR : C.INK;   // the user, 2026-11-15: the far leg is lighter ONLY with a light source (P.lit); night or no light = same ink as the near leg
     (overBody ? legsFront : legsBack).push(`<path d="${line}" fill="none" stroke="${col}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="${join}" stroke-miterlimit="4"/>`);
   });
   // floor shadow: stays on the floor, shrinks as the body goes up

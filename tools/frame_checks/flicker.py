@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""FLICKER CHECK (CB_RULES section 5, NO FLICKERING FLOOR; built 2026-11-15 on the goldrush final v2).
+"""FLICKER CHECK (USER_RULES section 5, NO FLICKERING FLOOR; built 2026-11-15 on the goldrush final v2).
 
 Measures, per pair of frames, the change in local brightness that the camera's own motion does NOT explain,
 on the floor region (lower part of the frame, caption band masked) or the whole frame.
@@ -19,7 +19,7 @@ score per frame = min(pop / POP_T, pop / (POP_K * shim)): over 1 = a floor-wide 
 that is big AND not explained by the block motion (fast flights raise shim and pop together; z-fighting raises pop to
 ~0.7 x shim). The range fails (exit 1) with more than FAIL_FRAMES such frames. aba is reported as WARN on frames whose
 motion the blocks follow (shim < SHIM_GATE): local one-frame flips (shadow shimmer, a decal); it also counts acting, so
-look before acting on a WARN. Thresholds were set from stretches CB did not flag (s3 harbour, s7 restaurant)
+look before acting on a WARN. Thresholds were set from stretches the user did not flag (s3 harbour, s7 restaurant)
 and checked against the flagged ones; see episodes/continue-goldrush-.../FLICKER_FIX.md.
 """
 import argparse, glob, json, os, sys

@@ -1,6 +1,6 @@
 # CASTING: Armor Where Nobody Shot (character-artist, 2026-11-13)
 
-Sheet: `cast/sheets/armor.mjs` (library calls only). film.json block: `cast/cast.json` (`puppet_pkg`, `cast`, `faces_ep`, `costume_shade`). Picture for CB: `cast/CAST_SHEET.png`. Presets: `cast/PRESETS.md`. Faces and poses: `cast/FACES_POSES.md`.
+Sheet: `cast/sheets/armor.mjs` (library calls only). film.json block: `cast/cast.json` (`puppet_pkg`, `cast`, `faces_ep`, `costume_shade`). Picture for the user: `cast/CAST_SHEET.png`. Presets: `cast/PRESETS.md`. Faces and poses: `cast/FACES_POSES.md`.
 Kit: three locked body sizes, 500-outfit library through `dress()`, hair_lib, head_wear, head_gear, face_gear. Short costumes only. Clean bible look, no texture or line finish. Period: early 1940s airfield, no place, no real unit, no rank set, no real badge.
 
 ## Who is who

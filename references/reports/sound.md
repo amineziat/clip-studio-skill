@@ -59,5 +59,5 @@ is the same table extracted from a reference episode by ear+waveform on its new 
 
 ## C. What our mixer already satisfies (updated 2026-12-16; the old synthetic bridge template is retired)
 - tools/sfx_pick.py render masters to −12 LUFS integrated (user 2026-12-16; the reference videos above sit at −14), true peak below −1 dBTP, and ducks every effect under each spoken word; matches A.
-- No music (user 2026-12-16). Effects sit a little under the voice: one-shots about 3.5 LU under it while it speaks, beds about 13 LU under, 4 dB further down under each word (CB_RULES "NO MUSIC").
+- No music (user 2026-12-16). Effects sit a little under the voice: one-shots about 3.5 LU under it while it speaks, beds about 13 LU under, 4 dB further down under each word (USER_RULES "NO MUSIC").
 - Picture time-constants locked before sound: keep; the reference's ±2 f hit discipline demands it.

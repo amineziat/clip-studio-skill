@@ -1,6 +1,6 @@
 // MULTI-TARGET CAMERA MOVES — a shot that carries the audience from one object to another without a cut.
 //
-// CB 2026-11-05: "how you handle continious camera movement to different objects". The answer was that
+// The user, 2026-11-05: "how you handle continious camera movement to different objects". The answer was that
 // we couldn't: a beat is `cam: (w) => ({ pos, look })` — ONE look target. A beat could push or track,
 // but it always aimed at a single point, so changing subject meant ending the beat and dissolving.
 //
@@ -14,7 +14,7 @@
 //      wander that happened to pass something, which is exactly what ours were doing (43 % of our
 //      uncut takes had a travel between parks, but none of them arrived).
 //   2. the ARRIVAL has zero velocity AND zero acceleration, so the camera settles onto the subject
-//      instead of stopping at it. That is smootherstep, not smoothstep (CB, same day: a move that
+//      instead of stopping at it. That is smootherstep, not smoothstep (the user, same day: a move that
 //      starts or stops visibly reads as a hiccup).
 export type V3 = [number, number, number];
 

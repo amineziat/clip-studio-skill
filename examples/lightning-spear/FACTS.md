@@ -75,7 +75,7 @@ Line: "In Venice, lightning hit one bell tower for almost four hundred years, un
 Spoken text. Nothing is false as spoken, but two lines are loose and would be hit by a pedant:
 
 1. Row 16 (RECOMMENDED): "lightning always takes the easiest road to the ground," -> "lightning looks for the easiest road to the ground," (9 words for 9). Reason: "always" is an absolute, and real lightning branches and is steered by the leader.
-2. Row 21 (RECOMMENDED): "and the perfect tower burned like a candle." The marble does not burn; the picture shows the wooden roof burning, which is right. Same length: "and the perfect tower flamed like a candle." does not fix it. Honest wording at +1 word (+0.3 s): "and the perfect tower's roof burned like a candle." Keep the line as is if CB prefers the rhythm, because the picture carries the fact and "burned like a candle" is a simile.
+2. Row 21 (RECOMMENDED): "and the perfect tower burned like a candle." The marble does not burn; the picture shows the wooden roof burning, which is right. Same length: "and the perfect tower flamed like a candle." does not fix it. Honest wording at +1 word (+0.3 s): "and the perfect tower's roof burned like a candle." Keep the line as is if the user prefers the rhythm, because the picture carries the fact and "burned like a candle" is a simile.
 
 Pictures and notes (these would be false or unsafe as shown):
 

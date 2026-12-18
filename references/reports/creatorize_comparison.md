@@ -126,7 +126,7 @@ Not many places, but real ones:
 
 # PORTED — `anim.ts`, 2026-11-08
 
-CB: "Port it." Item 1 and item 2 of the take-first list are in.
+The user: "Port it." Item 1 and item 2 of the take-first list are in.
 
 ## What was built
 

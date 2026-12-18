@@ -11,15 +11,15 @@
 - [vertical-frame-narrow-hfov](pitfall/vertical-frame-narrow-hfov.md) — HIGH: 9:16 hfov is ~0.56x; stage in depth, check lateral offsets
 - [camera-key-arrive-vs-depart](pitfall/camera-key-arrive-vs-depart.md) — MED: key frame = ARRIVAL; park-creep then move
 - [code-colour-is-not-screen-colour](pitfall/code-colour-is-not-screen-colour.md) — MED: measured screen colours are pipeline TARGETS; verify on a render
-- [too-many-shots-reads-choppy](pitfall/too-many-shots-reads-choppy.md) — HIGH (CB): ~3-4 shots per 30 s; travel inside a shot, cut only on real jumps
-- [captions-required](pitfall/captions-required.md) — HIGH (CB): captions ON, 1 white bold word + black outline at 60-74 % height, word-timed
+- [too-many-shots-reads-choppy](pitfall/too-many-shots-reads-choppy.md) — HIGH (the user): ~3-4 shots per 30 s; travel inside a shot, cut only on real jumps
+- [captions-required](pitfall/captions-required.md) — HIGH (the user): captions ON, 1 white bold word + black outline at 60-74 % height, word-timed
 - [blender-night-pipeline-gotchas](pitfall/blender-night-pipeline-gotchas.md) — HIGH: sRGB->linear, world volume kills sky, Freestyle card borders, absolute render paths, no PIL in Blender
-- [density-below-reference](pitfall/density-below-reference.md) — HIGH (CB): measure density per frame (density_check.py G1-G5) and test-render each location before animating
-- [floor-zfight-coplanar-surfaces](pitfall/floor-zfight-coplanar-surfaces.md) — CRITICAL (CB, goldrush): floor coplanar with a foundation flickers; 2-3 cm offset; flicker.py + zprobe
-- [light-pops-in-one-frame](pitfall/light-pops-in-one-frame.md) — HIGH (CB, goldrush): fast lamp sines, cones/glints/puffs switching in 1 frame; slow curves, fades 10-15 frames
-- [body-inside-furniture](pitfall/body-inside-furniture.md) — HIGH (CB, goldrush): marks behind the counter's back edge, only the arm crosses; check.mjs body_in_mesh
-- [sliding-walk-linear-glide](pitfall/sliding-walk-linear-glide.md) — HIGH (CB, goldrush): linear move_s glide + leg cycle slides; foot-locked walks, stride matched to distance
-- [drawn-face-shading-bands](pitfall/drawn-face-shading-bands.md) — HIGH (CB): card_shade amount/rim/far off in every stretch, forced in the render wrapper
+- [density-below-reference](pitfall/density-below-reference.md) — HIGH (the user): measure density per frame (density_check.py G1-G5) and test-render each location before animating
+- [floor-zfight-coplanar-surfaces](pitfall/floor-zfight-coplanar-surfaces.md) — CRITICAL (the user, goldrush): floor coplanar with a foundation flickers; 2-3 cm offset; flicker.py + zprobe
+- [light-pops-in-one-frame](pitfall/light-pops-in-one-frame.md) — HIGH (the user, goldrush): fast lamp sines, cones/glints/puffs switching in 1 frame; slow curves, fades 10-15 frames
+- [body-inside-furniture](pitfall/body-inside-furniture.md) — HIGH (the user, goldrush): marks behind the counter's back edge, only the arm crosses; check.mjs body_in_mesh
+- [sliding-walk-linear-glide](pitfall/sliding-walk-linear-glide.md) — HIGH (the user, goldrush): linear move_s glide + leg cycle slides; foot-locked walks, stride matched to distance
+- [drawn-face-shading-bands](pitfall/drawn-face-shading-bands.md) — HIGH (the user): card_shade amount/rim/far off in every stretch, forced in the render wrapper
 - [shared-plan-folder-serialises-parallel-renders](pitfall/shared-plan-folder-serialises-parallel-renders.md) — HIGH: one shared out/plan + one lock queued 7 builders; never rm -rf a folder with junctions
 - [sibling-stretch-folders-copied-sets](pitfall/sibling-stretch-folders-copied-sets.md) — MED: copied sets per stretch folder drift; one episode folder, merged sets with place keys
 - [camera-fix-rounds-add-hops](pitfall/camera-fix-rounds-add-hops.md) — HIGH: fix rounds' fly-ins/outs took check_film to 4 FAIL; plan camera flow once per stretch, re-run check_film each round

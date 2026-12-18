@@ -26,7 +26,7 @@ const fr = t => typeof t === 'number' ? Math.round(t) : Array.isArray(t) ? T(t[0
 // In-betweens: for N frames after a pose change the puppet is drawn part-way from the old pose to the new one.
 // film.json "tween": { "frames": 6, "ease": "out" | "inout" | "linear", "walk_frames": 8 }; frames 0 = snap (the old behaviour).
 const EASE = { out: u => 1 - Math.pow(1 - u, 3), inout: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, linear: u => u, back: u => { const c = 1.70158; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); } };
-// MOTION LIBRARY (2026-11-11, CB: "we have motion test before why you dont use"): a pose named "m:<library id>" (m:hammer/A, m:sleep/A, m:walk/B ...) is a MOVE from
+// MOTION LIBRARY (2026-11-11, the user: "we have motion test before why you dont use"): a pose named "m:<library id>" (m:hammer/A, m:sleep/A, m:walk/B ...) is a MOVE from
 // templates/motion_styles. It is drawn new on every second frame; mt = seconds since that pose began. puppets.mjs draws it (moveDraw).
 // kit_patch CARD SCALE (animator fix round 6): film.json "card_scale": { who: [[f, sx, sy], ...] } eased (smoothstep) between keys, 1 outside the first/last key
 // span; the card scales about its ground point (feet stay planted). Used for the cat's acted puff (grow, bristle overshoot, hold, deflate) and the leap squash/stretch.
@@ -43,13 +43,13 @@ function tweenedB(who, f) {
   const T = R.film.tween || {}, out = { ...st, tw: undefined, u: undefined, idle: undefined, mt: T.ones ? (f - f0) / R.fps : Math.round((f - f0) / R.fps * 15) / 15 };   // kit_patch: "ones" = a new pose every frame (STUDIO_MOTION rule 1)
   // kit_patch HANDS END ON THINGS: film.json "hand_at": [{ who, f0, f1, at: [x, y, z] plan metres }] -> st.tgt = that point on this frame's card, in move-rig px
   const ha = (R.film.hand_at || []).find(h => h.who === who && f >= fr(h.f0) && f <= fr(h.f1)); if (ha) out.tgt = handTarget(who, f, out.pos, ha.at);
-  // kit_patch HEAD WOBBLE: a 5 f head-size pop (peak +7 %) on every face change (CB_RULES s5)
+  // kit_patch HEAD WOBBLE: a 5 f head-size pop (peak +7 %) on every face change (USER_RULES s5)
   const FC = (R.faceCh || {})[who]; if (FC && (R.film.tween || {}).pop !== 0) for (const c of FC) { const d = f - c.f0; if (d >= 0 && d < 5) { out.pop = Math.round(((R.film.tween || {}).pop ?? .07) * Math.sin(Math.PI * (d + 1) / 6) * 100) / 100; break; } }
   return out;
 }
 // 2026-12-17 CARD LEAN, ONE SOURCE: the held-prop and hand code must turn the card exactly as renderFrame does. A seated card is UPRIGHT (no lean)
 // and the clearance pass can cut the lean near a wall; the old copies always used the full lean, so a seated person's form, fork or pen was
-// placed ~10 cm BEHIND the body (CB: "the surveys are not in their hands, they're behind them"). renderFrame stamps the lean it used.
+// placed ~10 cm BEHIND the body (the user: "the surveys are not in their hands, they're behind them"). renderFrame stamps the lean it used.
 function cardLeanX(c, f, st, cp, p, hh) { if (c && c.mesh && c.mesh.userData.leanF === f) return c.mesh.rotation.x; return st && st.upright ? 0 : -Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)); }
 function handTarget(who, f, posP, at) {
   const c = R.cam[f], card = R.cards[who]; if (!c || !card) return null; const cp = B2T(c.pos), p = B2T(posP), q = B2T(at), h = card.entry.height || 1.7;
@@ -124,7 +124,7 @@ async function held3dUpdate(f, t, pl) {
 window.held3dWorld = (who, f) => { if (R.h3o) { const g = window.held3dAll(f).find(x => x.who === who || x.with === who); if (g) return g; }   // kit 2026-11-13: a generic held prop answers with its own row (grip, tip, flame, anchors, fists, gap)
   const hd = (R.film.held3d || []).find(h => h.who === who && !h.grip); const P = hd && held3dPose(hd, f); if (!P) return null; const T = v => [+v.x.toFixed(4), +(-v.z).toFixed(4), +v.y.toFixed(4)];
   return { f, obj: P.ob.obj, hand: P.ob.hand, lid: P.ob.lid, fl: P.ob.fl, grip: T(P.grip), flame: T(P.flame) }; };   // plan metres: the fist grip point and the lighter's flame anchor (vfx / lighting)
-// ================= GENERIC HELD 3D (props-hero 2026-11-13; CB_RULES "HANDS GRIP ITEMS", "HANDS ON OBJECTS", "BODY MECHANICS" 4) =================
+// ================= GENERIC HELD 3D (props-hero 2026-11-13; USER_RULES "HANDS GRIP ITEMS", "HANDS ON OBJECTS", "BODY MECHANICS" 4) =================
 // A film.json "held3d" entry WITH the key "grip" takes this path; an entry without it keeps the old lighter path above, untouched. A film with no such entry never runs a line of it.
 //   { who, obj, module: "sets/props.js", builder: "buildSlideRule", opts: {...builder options}, grip: "<kind>", hand: "R" | "L", anchor: "grip", tip: "tip", angle, scale, fist, when, f0, f1, tip_at, far, behind, turn, up, lift, yaw, flip_opts, shadow, flame, with, spread }
 // ANY builder (THREE, opts) -> { group, grip, ...anchors } works: it is called once with { inHand: true, toon, ...opts }; "anchor" names the hand point it returned (a Vector3, group-local) or is [x, y, z].
@@ -264,7 +264,7 @@ function h3Fist() {   // the round ink fist of the cast as a 3D thing (grips.mjs
 // take the same k about the camera, so the fork stays in his fist (it was left behind the card, hidden)
 function lensK(who, f) { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (!lp) return 0; const s = tweened0(who, f); if (!s.upright || lieOf(s) || !s.pos) return 0;
   const D = R.camera.position.distanceTo(B2T(s.pos)), l = pullOf(lp, s.view); return Math.max(.2, (D - l) / D); }
-// lens_pull[who]: metres, or per view { front, '34', side, back } (CB 2026-12-18): a number pulls every view but 'back', which it pushes
+// lens_pull[who]: metres, or per view { front, '34', side, back } (the user, 2026-12-18): a number pulls every view but 'back', which it pushes
 // AWAY from the lens by the same amount (seen from behind he sits behind his chair; its back covers his); a missing view does not move
 const pullOf = (lp, view) => typeof lp === 'number' ? (view === 'back' ? -lp : lp) : +(lp[view] || 0);
 const pullAbout = (o, k) => { const cp = R.camera.position; o.position.sub(cp).multiplyScalar(k).add(cp); o.scale.multiplyScalar(k); };
@@ -330,7 +330,7 @@ window.setup = async (cfg) => {
       if (lib) { motion = { LIB: lib.LIB, mods: {}, cloth: await import(pk + 'motion/cloth_live.mjs').catch(() => null) /* live long cloth + capes, 2026-11-12 */ }; const want = new Set();
         for (const p of used) { const id = /^m:([^@+]+)/.exec(p)[1], e = lib.LIB.find(x => x.id === id), mn = (e ? e.module : id.slice(0, id.lastIndexOf('/'))).split('#')[0]; want.add(mn); want.add(mn + '_front'); }
         for (const mn of want) { const m = await import(pk + 'motion/moves/' + mn + '.mjs').catch(() => null); if (m) motion.mods[mn] = m; else if (!/_front$/.test(mn)) console.warn('film.js: move module not found: ' + mn); } } } }
-  initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex, motion, grips, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (CB 2026-11-15)
+  initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex, motion, grips, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (the user, 2026-11-15)
 
   const W = cfg.W || 540, H = cfg.H || 960, stage = document.getElementById('stage'); stage.innerHTML = ''; stage.style.width = W + 'px'; stage.style.height = H + 'px';
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
@@ -351,7 +351,7 @@ window.setup = async (cfg) => {
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
-    scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo|screen/.test(o.name)) lamps.push(o); });   // not TV screens: a 9x halo on a 60 cm screen veiled the whole frame (CB 2026-12-17 haze)
+    scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo|screen/.test(o.name)) lamps.push(o); });   // not TV screens: a 9x halo on a 60 cm screen veiled the whole frame (the user, 2026-12-17 haze)
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }
   }
   // one card per character (a flat plane that turns to the lens about the vertical axis only, like Rick's cut-outs)
@@ -454,7 +454,7 @@ window.renderFrame = async (f, opt = {}) => {
     card.blob.position.set(pos.x, pos.y + .012, pos.z);   // 2026-11-13 lead fix: these three statements had been swallowed by the comment above, so every foot blob sat at the world origin
     card.mesh.rotation.order = 'YXZ'; card.mesh.rotation.y = Math.atan2(R.camera.position.x - pos.x, R.camera.position.z - pos.z);                       // face the lens
     { const hm = (card.entry.height || 1.7) * .55, hd = Math.hypot(R.camera.position.x - pos.x, R.camera.position.z - pos.z); card.mesh.rotation.x = st.upright ? 0 : -Math.atan2(R.camera.position.y - (pos.y + hm), hd); }
-    // 2026-12-17 CLEARANCE (CB: "his head piercing through the board", reported three times). A card turns to face the lens AND leans back
+    // 2026-12-17 CLEARANCE (the user: "his head piercing through the board", reported three times). A card turns to face the lens AND leans back
     // toward a high lens; beside a wall or board seen at an angle, the head's far EDGE (not its centre line) goes into the surface and the
     // head is cut on a slant. Two steps, both against the solid set meshes (leanList; chairs and sofas left out, so sitters stay put):
     // 1. SIDE: rays from the card's axis out along its own width (chest, eyes, crown); the card is pushed out along the surface normal until
@@ -477,35 +477,35 @@ window.renderFrame = async (f, opt = {}) => {
     card.mesh.userData.leanF = f;   // CARD LEAN, ONE SOURCE (cardLeanX)
     { const lie = lieOf(st), D2 = Math.PI / 180; card.mesh.rotation.z = 0;   // LYING (2026-11-12, poses.mjs lieOf): the whole card turns flat, never squashed
       if (lie === 'flat') { card.mesh.rotation.x = -Math.PI / 2; card.mesh.rotation.z = (st.lie_yaw || 0) * D2; card.mesh.position.y += .015; }   // camera above: on the floor, face up
-      else if (lie) {   // PERSPECTIVE (CB 2026-11-12 13:39Z): the body lies along a real line on the floor (act key lie_yaw, degrees; 0 = head toward plan -X); lie_cam.mjs picks side / top / feet / head drawing from the camera and turns the card along that line
+      else if (lie) {   // PERSPECTIVE (the user, 2026-11-12 13:39Z): the body lies along a real line on the floor (act key lie_yaw, degrees; 0 = head toward plan -X); lie_cam.mjs picks side / top / feet / head drawing from the camera and turns the card along that line
         const h = card.entry.height || 1.7, len = h * .95, rt = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0); rt.y = 0; rt.normalize();
         const hd = rt.clone().multiplyScalar((lie === 'back' ? -1 : 1) * (st.dir || 1)), yaw = st.lie_yaw ?? Math.atan2(hd.z, -hd.x) * 180 / Math.PI;   // no lie_yaw: across the shot, as before
         const L = lieLayout(THREE, R.camera, { centre: pos.clone(), yaw, lie, len });
         st.lie_art = L.art; if (L.art === 'side') st.dir = L.dir; st.view = L.art === 'side' ? 'side' : lie === 'front' ? 'back' : 'front';
         const hr = card.m.headPx * card.k * .5;
         placeLying(THREE, R.camera, card.mesh, L, { centre: pos.clone(), lie, len, hc: h * .5, lift: st.lie_lift != null ? h * st.lie_lift : hr * .95, bodyN: h / (CARD.H * card.k), wN: card.m.headPx * .5 / CARD.W, floorY: pos.y });
-        card.blob.position.set(pos.x, pos.y + .012, pos.z); card.blob.rotation.set(-Math.PI / 2, 0, yaw * Math.PI / 180); card.blob.scale.set(len * .52, hr * .9, 1); } }   // side: head away from the facing side (back) or toward it (front); lifted by half the body so it rests ON the floor   // CB 2026-11-10: NEVER squash a character: the card also tips to the lens, so a high or low camera still sees the full silhouette
-    { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (lp && st.upright && !lieOf(st)) {   // LENS PULL (CB 2026-12-17 'his legs pierce the couch'): a seated card turned to the lens
+        card.blob.position.set(pos.x, pos.y + .012, pos.z); card.blob.rotation.set(-Math.PI / 2, 0, yaw * Math.PI / 180); card.blob.scale.set(len * .52, hr * .9, 1); } }   // side: head away from the facing side (back) or toward it (front); lifted by half the body so it rests ON the floor   // the user, 2026-11-10: NEVER squash a character: the card also tips to the lens, so a high or low camera still sees the full silhouette
+    { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (lp && st.upright && !lieOf(st)) {   // LENS PULL (the user, 2026-12-17 'his legs pierce the couch'): a seated card turned to the lens
         const cp = R.camera.position, v = card.mesh.position.clone().sub(cp), D = v.length(), k = Math.max(.2, (D - pullOf(lp, st.view)) / D);   // swings half of itself back into a deep sofa. Slide it lp metres
         card.mesh.position.copy(cp).addScaledVector(v, k); card.mesh.scale.multiplyScalar(k); card.mesh.userData.pullK = k; } else card.mesh.userData.pullK = 1; }   // pullK: frame_checks measures the feet on the un-pulled card   // up the lens ray and shrink it by the same ratio: the SAME picture, but in front of the seat in depth
     const dist = R.camera.position.distanceTo(pos), px = CARD.H * card.k / dist * (R.H / (2 * Math.tan(c.fov_v * Math.PI / 360)));
     const scale = [.25, .5, 1, 2].find(s => s * CARD.H >= px * 1.2) || 2;                                               // drawing resolution follows the card's size on screen, so close-ups stay sharp
     const key = stateKey(who, st), tex = await texture(key, svgFor(card.entry, st), scale);
     const tn = cardTint(who, f); let tx = tex; if (tn && tn.a > 0) tx = tintedTexture(key + '@' + scale + '|' + tn.hex + tn.a, tex, card, tn);
-    { const sh = pl.L.card_shade; if (sh && st.view !== 'back') {   // card_shade (optional, via light_over): white faces WITH a shadow side and light picked up ONLY from a real light source (CB 2026-11-10). lights: [{pos, color, range}] = the set's practical lights; far: {pos, color} = the moon or key, used when no practical is in range
+    { const sh = pl.L.card_shade; if (sh && st.view !== 'back') {   // card_shade (optional, via light_over): white faces WITH a shadow side and light picked up ONLY from a real light source (the user, 2026-11-10). lights: [{pos, color, range}] = the set's practical lights; far: {pos, color} = the moon or key, used when no practical is in range
         let best = null, bd = 1e9; for (const l of sh.lights || []) { if (l.when && (f < l.when[0] || f > l.when[1])) continue; const an = l.anchor && pl.anchors[l.anchor], lpos = an ? (typeof an === 'function' ? an(f) : an) : l.pos; if (!lpos) continue; const lp = B2T(lpos), dd = lp.distanceTo(pos) / (l.prio ?? 1); if (dd < (l.range ?? 4.5) && dd < bd) { bd = dd; best = { l, lp, k: Math.max(.45, 1 - dd / (l.range ?? 4.5)) }; } }
         if (!best && sh.far) best = { l: sh.far, lp: B2T(sh.far.pos), k: sh.far.k ?? .6 };
         if (best) { R.camera.updateMatrixWorld(); const inv = R.camera.matrixWorldInverse.copy(R.camera.matrixWorld).invert(), ls = best.lp.clone().applyMatrix4(inv).x >= pos.clone().applyMatrix4(inv).x ? 1 : -1, kq = Math.round(best.k * 4) / 4;
           tx = shadedTexture(key + '@' + scale + '|' + (tn && tn.a > 0 ? tn.hex + tn.a : '') + '|sh' + ls + best.l.color + kq, tx, card, { ...sh, side: -ls, rim: best.l.color, rim_amount: (sh.rim_amount ?? 1) * kq }); } } }
-    { const cs = pl.L.costume_shade || R.film.costume_shade; if (cs && cs.amount > 0) { const sd = (st.view === '34' || st.view === 'side') ? -(st.dir || 1) : 1; tx = costumeShadedTexture(key + '@' + scale + '|cs' + sd + cs.amount + (cs.smooth > 0 ? 's' + cs.smooth : '') + (cs.keep_drawn_light ? 'k' : '') + (tx === tex ? '' : '|' + tx.uuid), tx, sd, cs, card, tex); } }   // CB 2026-11-12 rule: costume, headwear and cloth accessories get a darker side, the same side as the face's soft shadow   /* lighting-director 2026-11-13: ported from cart-army kit_patch (CB-APPROVED 02:12 "exept for the face") */
+    { const cs = pl.L.costume_shade || R.film.costume_shade; if (cs && cs.amount > 0) { const sd = (st.view === '34' || st.view === 'side') ? -(st.dir || 1) : 1; tx = costumeShadedTexture(key + '@' + scale + '|cs' + sd + cs.amount + (cs.smooth > 0 ? 's' + cs.smooth : '') + (cs.keep_drawn_light ? 'k' : '') + (tx === tex ? '' : '|' + tx.uuid), tx, sd, cs, card, tex); } }   // the user, 2026-11-12 rule: costume, headwear and cloth accessories get a darker side, the same side as the face's soft shadow   /* lighting-director 2026-11-13: ported from cart-army kit_patch (USER-APPROVED 02:12 "exept for the face") */
     if (card.mesh.material.map !== tx) { card.mesh.material.map = tx; card.mesh.customDepthMaterial.map = tx; card.mesh.material.needsUpdate = true; card.mesh.customDepthMaterial.needsUpdate = true; }
-    card.mesh.material.color.set(pl.L.tint).multiplyScalar(pl.L.card_gain ?? 1); card.mesh.material.fog = pl.L.card_fog ?? true;   // card_gain / card_fog (optional, via light_over): lift the cards toward clean white (CB 2026-11-10: faces must not read grey)
+    card.mesh.material.color.set(pl.L.tint).multiplyScalar(pl.L.card_gain ?? 1); card.mesh.material.fog = pl.L.card_fog ?? true;   // card_gain / card_fog (optional, via light_over): lift the cards toward clean white (the user, 2026-11-10: faces must not read grey)
                                                                                // scene tint: cards are mostly self-lit, tinted by the place
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
   R.placeNow = pl; const lit = applyHighlights(f, pl);
-  nearGlowFade(pl);   // CB 2026-12-17 'the hall looks foggy': a glow sprite or light cone right at the lens washed the whole frame
+  nearGlowFade(pl);   // the user, 2026-12-17 'the hall looks foggy': a glow sprite or light cone right at the lens washed the whole frame
   renderLook(pl, f, t); R.frame = f;
   for (const [mt, col, em] of lit) { mt.color.copy(col); if (em) mt.emissive.copy(em); }
   overlay(f, opt.captions ?? R.cfg.captions ?? true);
@@ -522,7 +522,7 @@ function propPos(name, f) {
   return null;
 }
 
-// HIGHLIGHTS (2026-11-10, CB: "what about highlight vfx, I didn't see anything"; measured in Rick's railroad clip: the thing the line talks about
+// HIGHLIGHTS (2026-11-10, the user: "what about highlight vfx, I didn't see anything"; measured in Rick's railroad clip: the thing the line talks about
 // lights up in a saturated glowing colour for about a second). film.json "highlights": [{ at, s (seconds, default 1.2), on, color, size, amp }].
 //   on    = a set object by name (a group or a mesh: "lever3", "signal_arm"), a list of names, "/regex/" over object names, a character, a held prop or an anchor
 //   color = one colour or a list the glow runs through (Rick: purple, magenta, pink, yellow, white)
@@ -577,7 +577,7 @@ function shadedTexture(id, tex, card, sh) {
   for (let y = 0; y < y1; y++) for (let x = xa; x <= xb; x++) if (skin((y * W + x) * 4)) { sx += x; n++; if (ext[y * 2] < 0) ext[y * 2] = x; ext[y * 2 + 1] = x; }   // per row: first and last skin pixel = the head's real edge
   if (!n) { R.tex.set(id, tex); return tex; }
   const cx = sx / n, rw = Rr * (sh.rim_width ?? .11);
-  // RICK SHADE (default; CB 2026-11-11 "remove that purple shadow from face", "use real shadow like rick clips"). Measured on Rick's faces: no coloured shadow;
+  // RICK SHADE (default; the user, 2026-11-11 "remove that purple shadow from face", "use real shadow like rick clips"). Measured on Rick's faces: no coloured shadow;
   // the shadow is the SAME light, only ~8 % darker, as a narrow soft band along the far edge, and a hat or hair brim throws a short shadow on the forehead.
   // film.json card_shade.style = "color" brings back the old coloured shadow (card_shade.shadow).
   const RICK = (sh.style ?? 'rick') === 'rick', top = new Int32Array(W).fill(-1);
@@ -589,11 +589,11 @@ function shadedTexture(id, tex, card, sh) {
     for (let x = xa; x <= xb; x++) { const i = (y * W + x) * 4; if (!skin(i)) continue;
       const u = (x - cx) / Rr * side, v = (y - cy) / Rr, rim = (1 - ss(0, rw, Math.abs(x - e))) * RA * ss(-.9, -.3, -Math.abs(v));
       let s = RICK ? ss(.35, 1.0, u + v * .25) * A : ss(-.02, .5, u + v * .2) * A;
-      const hs = RICK && top[x] >= 0 ? (1 - ss(Rr * .14, Rr * .32, y - top[x])) * .3 * (sh.hat_shadow ?? 0)   /* CB 2026-11-12 11:55Z: no brim shadow on faces, default 0 */ : 0;   // the hat or hair brim casts a short soft shadow on the forehead (Rick's police cap: ~30 % darker, same hue)
+      const hs = RICK && top[x] >= 0 ? (1 - ss(Rr * .14, Rr * .32, y - top[x])) * .3 * (sh.hat_shadow ?? 0)   /* The user, 2026-11-12 11:55Z: no brim shadow on faces, default 0 */ : 0;   // the hat or hair brim casts a short soft shadow on the forehead (Rick's police cap: ~30 % darker, same hue)
       for (let k = 0; k < 3; k++) { let p = d[i + k] / 255; p = p * (1 - s + s * S[k]) * (1 - hs); p = p + (Rm[k] - p) * rim; d[i + k] = Math.round(255 * Math.min(1, p)); } } }
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; R.tex.set(id, t); if (R.tex.size > 60) { const [old, ot] = R.tex.entries().next().value; ot.dispose(); R.tex.delete(old); } return t;
 }
-// COSTUME SHADOW SIDE (CB 2026-11-12 18:57Z: "for the costume head or cloth accessoires etc. also have darker shadow where the lights falls. at the side. this is a rule").
+// COSTUME SHADOW SIDE (the user, 2026-11-12 18:57Z: "for the costume head or cloth accessoires etc. also have darker shadow where the lights falls. at the side. this is a rule").
 // Per row of the card: the coloured (not skin, not ink) pixels get a soft ramp, darker toward the side away from the light (side +1 = screen right), the same side as the
 // template's face shadow. A shade only: same hue, no texture, no lines. cs = { amount (0..1, darkness at the edge), start (0..1 across the row where it begins), cool (0..1 blue push) }
 function costumeShadedTexture(id, tex, side, cs, card, base) {   /* fireworks kit_patch: the face mask is read from the UNSHADED base drawing, so card_shade's rim / burst tint on the face can never be mistaken for costume */
@@ -601,12 +601,12 @@ function costumeShadedTexture(id, tex, side, cs, card, base) {   /* fireworks ki
   const W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), d = im.data, A = cs.amount ?? .3, st0 = cs.start ?? .45, cool = cs.cool ?? .15;
   let bd = null; if (base && base !== tex && base.image && base.image.width === W && base.image.height === H) { const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const g2 = c2.getContext('2d'); g2.drawImage(base.image, 0, 0); bd = g2.getImageData(0, 0, W, H).data; }
   const sc = H / CARD.H, hcx = W / 2, hcy = card.m.hy * sc, hr2 = (card.m.headPx * .5 * sc * 1.02) ** 2, ink = i => d[i] + d[i + 1] + d[i + 2] < 150;
-  /* cs.keep_drawn_light (CB 2026-11-15, lightning spear: "still generated shadow ... on the character face and chicken"): without card_shade there is no base copy (bd null), so the skin test fell back to a
+  /* cs.keep_drawn_light (the user, 2026-11-15, lightning spear: "still generated shadow ... on the character face and chicken"): without card_shade there is no base copy (bd null), so the skin test fell back to a
      head circle (lo >= 185 inside, lo >= 246 outside): the outer part of the template's DRAWN face crescent (#c9c9ce) and a white card with no person head (the hen) were ramped as costume = a hard grey band / wedge.
      true = every white / light-grey unsaturated pixel of the drawing (face, its drawn crescent, teeth, the hen's white) is left exactly as drawn, wherever it sits; coloured costume keeps its shade. Default off = the old picture. */
   if (!bd && cs.keep_drawn_light) bd = d;
   const skin = i => { const q = bd || d, p = i / 4, x = p % W, y = (p - x) / W, ch = Math.max(q[i], q[i + 1], q[i + 2]) - Math.min(q[i], q[i + 1], q[i + 2]), lo = Math.min(q[i], q[i + 1], q[i + 2]); return ch <= 40 && (bd ? lo >= 150 : ((x - hcx) ** 2 + (y - hcy) ** 2 < hr2 ? lo >= 185 : lo >= 246)); };   /* with the base drawing: every white / light-grey pixel of the drawing (face, its soft template shade, teeth) is left as drawn */   // the face (white and its soft grey shadow) keeps the template's own shading; outside the head only pure white is skipped
-  /* cs.smooth (CB 2026-11-15, lightning spear: "the horizontal lines" in the hair): the shade ramp is measured per pixel row, so rows whose left or right end jumps (hair beside the white face, a cap band) get
+  /* cs.smooth (the user, 2026-11-15, lightning spear: "the horizontal lines" in the hair): the shade ramp is measured per pixel row, so rows whose left or right end jumps (hair beside the white face, a cap band) get
      different ramps and show as horizontal streaks. With smooth > 0 the row ends are averaged over +-smooth card pixels before the ramp. Default off = the old picture. */
   const XL = new Float32Array(H).fill(-1), XR = new Float32Array(H).fill(-1);
   for (let y = 0; y < H; y++) { let xl = -1, xr = -1; for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (d[i + 3] < 128 || ink(i) || skin(i)) continue; if (xl < 0) xl = x; xr = x; } XL[y] = xl; XR[y] = xr; }
@@ -630,10 +630,10 @@ function drawHighlights(g, f, W, H) {
     drawFx(g, 'glint', p[0] * W, p[1] * H, k, W * (h.size ?? 1), h.f, '#' + hlColor(h.color, k).getHexString()); }
 }
 
-// Drawn 2D effects for the animatic (2026-11-10: CB wants to SEE the effects, not timing rings). k = 0..1 through the effect, u = W-relative unit.
+// Drawn 2D effects for the animatic (2026-11-10: the user wants to SEE the effects, not timing rings). k = 0..1 through the effect, u = W-relative unit.
 // The look pass may replace them with particles; the timing and the place stay.
 function drawFx(g, kind, x, y, k, W, seed, tintCol) {
-  // 2026-11-10 (CB: "too much cartoon highlight effects, like stars; it needs to look cool, like Rick's Clips"): NO drawn stars, bursts, ink outlines or
+  // 2026-11-10 (the user: "too much cartoon highlight effects, like stars; it needs to look cool, like Rick's Clips"): NO drawn stars, bursts, ink outlines or
   // speed lines. Like Rick: light (a soft bloom, a thin lens streak), small hot sparks that fall, soft steam, thin ripples in the air.
   const u = W / 540, rnd = n => { const v = Math.sin((seed + 1) * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); }, out = 1 - (1 - k) * (1 - k);
   const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
@@ -669,7 +669,7 @@ function drawTransition(g, e, k, f, W, H) {
   const u = W / 540, INK = '#231218', a = k < .5 ? k * 2 : (1 - k) * 2, ez = a * a * (3 - 2 * a), diag = Math.hypot(W, H);
   const at = name => { const p3 = name && propPos(name, f), p = p3 && project(p3); return p && p[0] > -.2 && p[0] < 1.2 && p[1] > -.2 && p[1] < 1.2 ? [p[0] * W, p[1] * H] : [W / 2, H * .55]; };
   g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  if (/match/.test(e.kind)) {                                             // OBJECT MATCH (CB 2026-11-10: push in to the contract, then it becomes the one in his hand): the story object itself
+  if (/match/.test(e.kind)) {                                             // OBJECT MATCH (the user, 2026-11-10: push in to the contract, then it becomes the one in his hand): the story object itself
     // lifts off where it lies (from), grows until it covers the frame (the cut or the hidden jump sits there), and shrinks onto the same object in the next picture (to).
     const closing = k < .5, P = closing ? e.from : e.to, sz = (closing ? e.from_size : e.to_size) || [.3, .21], rot = ((closing ? e.from_rot : e.to_rot) || 0) * Math.PI / 180;
     const p3 = Array.isArray(P) ? B2T(P) : propPos(P, f), p = p3 && project(p3), x0 = p ? p[0] * W : W / 2, y0 = p ? p[1] * H : H / 2, dist = p3 ? R.camera.position.distanceTo(p3) : 1, foc = H / (2 * Math.tan(R.camera.fov * Math.PI / 360));
@@ -692,7 +692,7 @@ function drawTransition(g, e, k, f, W, H) {
     const rnd = i => { const v = Math.sin((e.f + 1) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
     if (a > .86) { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); }
     for (let i = 0; i < 26; i++) { const cx = ((i % 5) + .5 + (rnd(i) - .5) * .7) / 5 * W, cy = (Math.floor(i / 5) + .5 + (rnd(i + 40) - .5) * .6) / 5.2 * H + (1 - ez) * H * (.25 + .3 * rnd(i + 9)), r = ez * W * (.2 + .12 * rnd(i + 80));
-      if (r < 2) continue; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r * 1.25), c0 = i % 3 ? '244,241,234' : '226,222,214'; gr.addColorStop(0, `rgba(${c0},1)`); gr.addColorStop(.55, `rgba(${c0},.92)`); gr.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * 1.25, 0, 7); g.fill(); }   // soft steam, no drawn outline (CB 2026-11-10: not cartoonish)
+      if (r < 2) continue; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r * 1.25), c0 = i % 3 ? '244,241,234' : '226,222,214'; gr.addColorStop(0, `rgba(${c0},1)`); gr.addColorStop(.55, `rgba(${c0},.92)`); gr.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r * 1.25, 0, 7); g.fill(); }   // soft steam, no drawn outline (the user, 2026-11-10: not cartoonish)
   } else {                                                                 // wheel / iris
     const closing = k < .5, [x, y] = at(closing ? e.from : e.to), col = e.color || '#2b2d36', rim = '#cfd6dd';
     if (closing) { const r = 14 * u + ez * ez * diag * 1.05; g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = Math.max(5 * u, r * .09); g.strokeStyle = rim; g.stroke(); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke();
@@ -726,13 +726,13 @@ function overlay(f, captions) {
   // PLACEHOLDER fx: an expanding ring at the named thing, so effects are timed and placed before they are designed.
   drawHighlights(g, f, W, H);
   for (const e of R.fx) { const k = (f - e.f) / (R.fps * (e.s ?? .8)); if (k >= 0 && k < 1) { const p3 = Array.isArray(e.pos) ? B2T(e.pos) : propPos(e.on, f), p = p3 && project(p3); if (p) drawFx(g, e.kind || '', p[0] * W, p[1] * H, k, W * (e.size ?? 1.25) * Math.max(.3, Math.min(1.5, 3 / R.camera.position.distanceTo(p3))), e.f); } }   // an effect is a thing in the world: it is smaller when the camera is far
-  // DRAWN TRANSITIONS (2026-11-10, CB: transitions through a form or an object, like Rick's): film.json "transitions": [{ at, kind, frames, from, to }].
+  // DRAWN TRANSITIONS (2026-11-10, the user: transitions through a form or an object, like Rick's): film.json "transitions": [{ at, kind, frames, from, to }].
   //   "wheel": the picture closes into a spoked wheel that grows out of the thing named in "from", and opens again as a round hole on the thing named in "to".
   //   "steam": drawn steam puffs boil up over the frame and clear again. The middle frame (at) is fully covered: put the hidden jump or the cut there.
   for (const e of R.trans || []) { const n = e.frames || 16, k = (f - (e.f - n / 2)) / n; if (k < 0 || k >= 1) continue; drawTransition(g, e, k, f, W, H); }
   if (!captions || !R.words.length) return;
   if (R.film.caption_style === 'old') return oldCaption(g, t, W, H);
-  // RICK CAPTIONS (CB 2026-11-11 "make caption font and size like ricks"; measured on 30 of his frames, 720x1280):
+  // RICK CAPTIONS (the user, 2026-11-11 "make caption font and size like ricks"; measured on 30 of his frames, 720x1280):
   //   Arial Bold (heavy grotesque, double-storey a), lowercase as spoken, punctuation kept ("wine.", "get out."),
   //   white fill, thin black outline, soft dark drop shadow down-right, baseline at 71.5 % of the height,
   //   ascender-to-descender 3.5 % of the height (font size 3.9 % H, measured on "locking"), centred; 1 word, or 2 when the first is a short word ("a ball", "get out.").
@@ -889,7 +889,7 @@ if (q.get('film')) (async () => {
 })();
 
 // ============================================================================================================
-// RICK LOOK PASS (CB 2026-11-11, "add particles, lighting and background blur same as Rick's Clips, check the dragon jar episode";
+// RICK LOOK PASS (the user, 2026-11-11, "add particles, lighting and background blur same as Rick's Clips, check the dragon jar episode";
 // "characters never blur, always sharp"). Measured on The Ancient Jar That Warned an Empire: the set behind (and any set object in
 // front) is softly out of focus, the characters are always crisp; warm dust motes float in the air (cool specks at night); lamps,
 // fire and sun bloom; the corners fall off (vignette ~0.7). This preview pass gives the storyboard and animatic the same read; the

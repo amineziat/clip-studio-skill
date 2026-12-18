@@ -1,4 +1,4 @@
-// MOVE LIBRARY + PICKER (2026-11-10, CB: "make in code that movement is funny meme matching scene and emotion feeling action").
+// MOVE LIBRARY + PICKER (2026-11-10, the user: "make in code that movement is funny meme matching scene and emotion feeling action").
 // Every style of every move is listed with what it IS (action), what it FEELS like (feelings), how loud it is (energy 1-3)
 // and which views it has. pick() takes what the scene says (action, feeling, energy, the character's own style) and returns the best funny move.
 // A film names the action and the feeling per act; it never has to name a style by hand (it still can: act "move": "walk/B").

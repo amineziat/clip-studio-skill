@@ -1,12 +1,12 @@
-"""Cut CB_RULES.md into one short rule file per department, so a helper reads 5-15 k tokens instead of the whole book (32 k) plus SKILL.md (43 k).
+"""Cut USER_RULES.md into one short rule file per department, so a helper reads 5-15 k tokens instead of the whole book (32 k) plus SKILL.md (43 k).
     python tools/slice_rules.py            # writes rules/dept/<department>.md and rules/dept/INDEX.md
-CB_RULES.md stays the one master. The slices are GENERATED: never edit them; change CB_RULES.md and run this again
+USER_RULES.md stays the one master. The slices are GENERATED: never edit them; change USER_RULES.md and run this again
 (tools/refresh_installed_skill.py runs it too). A slice = the core (Rule 1, Rule 2, section 11 lean pipeline and token rules)
 + the whole sections the department owns + single rules from other sections that name the department's subject.
-Rule from CB 2026-11-15 ("how we can optimized that is not burn too much tokes and quicker to make", "yes please do")."""
+Rule from the user, 2026-11-15 ("how we can optimized that is not burn too much tokes and quicker to make", "yes please do")."""
 import os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "CB_RULES.md"); OUT = os.path.join(ROOT, "rules", "dept")
+SRC = os.path.join(ROOT, "USER_RULES.md"); OUT = os.path.join(ROOT, "rules", "dept")
 text = open(SRC, encoding="utf-8").read()
 parts = re.split(r"(?m)^(?=## )", text)
 head = parts[0]; secs = {}
@@ -33,7 +33,7 @@ DEPT = {
     "look-finisher":     (["8"], r"blender|runpod|render|material|lock"),
     "editor-compositor": (["7"], r"caption|grade|join|cut\b|blend|loop|export|final"),
     "storyboard-judge":  (["7"], r"judge|score|proof"),
-    "studio-director":   (["7"], r"judge|proof|gate|before cb"),
+    "studio-director":   (["7"], r"judge|proof|gate|before the user"),
     "stretch-builder":   (["2", "6", "10"], r"pose|move|motion|camera|close-up|frame edge|render|sheet|prop|hit\b"),
     "lead":              (list(secs), r"$^"),
 }
@@ -49,9 +49,9 @@ def rules_of(sec):
     return lines[0], out
 os.makedirs(OUT, exist_ok=True); stamp = datetime.date.today().isoformat(); index = []
 for dept, (own, words) in DEPT.items():
-    body = [f"# CB RULES for the {dept} (GENERATED {stamp} by tools/slice_rules.py from CB_RULES.md; do not edit)",
-            "CB_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. "
-            "If a rule you need seems missing, grep CB_RULES.md for the word; do not read it top to bottom.\n"]
+    body = [f"# USER RULES for the {dept} (GENERATED {stamp} by tools/slice_rules.py from USER_RULES.md; do not edit)",
+            "USER_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. "
+            "If a rule you need seems missing, grep USER_RULES.md for the word; do not read it top to bottom.\n"]
     full = [k for k in CORE + own if k in secs]; seen = set()
     for k in full:
         if k not in seen: body.append(secs[k].rstrip() + "\n"); seen.add(k)
@@ -67,6 +67,6 @@ for dept, (own, words) in DEPT.items():
     index.append((dept, len(txt.encode())))
 src_n = len(text.encode())
 with open(os.path.join(OUT, "INDEX.md"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(f"# Rule slices (GENERATED {stamp}). Master CB_RULES.md = {src_n:,} bytes, about {src_n // 4:,} tokens.\n\n| department | bytes | about tokens | share of the master |\n|---|---|---|---|\n")
+    f.write(f"# Rule slices (GENERATED {stamp}). Master USER_RULES.md = {src_n:,} bytes, about {src_n // 4:,} tokens.\n\n| department | bytes | about tokens | share of the master |\n|---|---|---|---|\n")
     for d, n in index: f.write(f"| {d} | {n:,} | {n // 4:,} | {100 * n // src_n} % |\n")
 for d, n in index: print(f"{d:20s} {n:8,d} bytes  ~{n // 4:6,d} tokens  {100 * n // src_n:3d} %")

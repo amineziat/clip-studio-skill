@@ -82,7 +82,7 @@ def guards(rgb, p=None):
     if p.get("fire"):                                                  # H: the fire orange stays exactly as built
         red = np.maximum(red, sstep(12, 18, H) * (1 - sstep(44, 52, H)) * sstep(0.55, 0.70, S) * sstep(0.40, 0.55, Y))
     skin = sstep(0.50, 0.65, Y) * sstep(5, 12, H) * (1 - sstep(40, 55, H)) * sstep(0.07, 0.12, S) * (1 - sstep(0.34, 0.44, S))
-    # faces: clean white AND the template's soft grey shade side (CB: "the shadow on his face"): low colour, light
+    # faces: clean white AND the template's soft grey shade side (the user: "the shadow on his face"): low colour, light
     keepw = sstep(0.62, 0.80, Y) * (1 - sstep(0.06, 0.14, S))
     glint = sstep(186, 194, H) * (1 - sstep(214, 224, H)) * sstep(0.68, 0.80, Y) * sstep(0.10, 0.18, S)
     return Y, S, H, red, skin, np.maximum(keepw, glint)

@@ -1,4 +1,4 @@
-"""Empty-space check (added 2026-11-07, CB: "maximum density, no empty space").
+"""Empty-space check (added 2026-11-07, the user: "maximum density, no empty space").
 
 The frame (540x960, caption band 62-78 % masked) is cut into a 6 x 10 grid of cells (90 x 96 px). A cell is EMPTY when it
 holds almost no drawn information: Sobel edge density < 0.02 AND luma std < 0.035 (a flat fill, a bare sky gradient, a

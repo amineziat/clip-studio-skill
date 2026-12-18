@@ -1,5 +1,5 @@
-# Feature-film prompt CB shared 2026-11-13 11:41 Bangkok ("add to the rules. i will test them in another account")
-Rules made from it: CB_RULES.md FEATURE-FILM FINISH IN CODE (section 3), SOUND TIMED TO PICTURE (section 6; our films use no music, so the prompt's music line does not apply), RANDOM-FRAME STILL CHECK, IT MUST NOT LOOK LIKE, OPTIONAL WEB PAGE DELIVERABLE (section 7).
+# Feature-film prompt the user shared 2026-11-13 11:41 Bangkok ("add to the rules. i will test them in another account")
+Rules made from it: USER_RULES.md FEATURE-FILM FINISH IN CODE (section 3), SOUND TIMED TO PICTURE (section 6; our films use no music, so the prompt's music line does not apply), RANDOM-FRAME STILL CHECK, IT MUST NOT LOOK LIKE, OPTIONAL WEB PAGE DELIVERABLE (section 7).
 
 what can we learn from here that we dont have ? Create a 3D animated short film for the web. It must look like a still-by-still excerpt from a finished theatrical animated feature: painterly, glowing storybook 3D with rich, realistic materials. Not a tech demo, not a game scene, not low-poly art.
       

@@ -18,4 +18,4 @@
   ok   jack_34.png                  differs 0.000 %
   ok   jack_side.png                differs 0.000 %
   ok   jack_back.png                differs 0.000 %
-RESULT: PASS, all views match the sheet CB approved (5 characters x 4 views).
+RESULT: PASS, all views match the sheet the user approved (5 characters x 4 views).

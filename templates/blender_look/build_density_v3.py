@@ -1,4 +1,4 @@
-"""NIGHT WITCHES - DENSITY TEST builder (CB 2026-11-07: "maximum density, no empty space, maximum details").
+"""NIGHT WITCHES - DENSITY TEST builder (the user, 2026-11-07: "maximum density, no empty space, maximum details").
 Builds ONE location per run and renders ONE full-size still (1440x2560, EEVEE), timed.
 
   blender -b --factory-startup --python build_density.py -- --loc airfield|camp [--samples 32] [--res 100]

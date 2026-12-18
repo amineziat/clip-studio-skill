@@ -14,7 +14,7 @@ back keeps its own bed), and places each one so its attack (or, for whooshes and
 
 plan writes sfx_plan.json (one row per event: file, licence, where in the file, where on the timeline, gain, the next
 two candidates) and sfx_plan.md (the cue sheet with every source). render cuts, fades and levels the clips into one
-48 kHz stereo SFX stem; with --voice and --mix it also writes the voice + SFX mix to the skill's rule (CB_RULES "NO
+48 kHz stereo SFX stem; with --voice and --mix it also writes the voice + SFX mix to the skill's rule (USER_RULES "NO
 MUSIC"): -12 LUFS integrated, true peak below -1 dBTP (measured with ffmpeg ebur128 and printed).
 Every clip's loudness is fixed on its way in (user 2026-12-16: quiet effects raised, loud ones tamed, all a little under
 the voice): a one-shot is set so its loudest 400 ms sits 3.5 LU under the voice's loudness while it speaks, a bed

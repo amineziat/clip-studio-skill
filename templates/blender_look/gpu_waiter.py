@@ -5,7 +5,7 @@ From the Wrong Helmet EP 1 look frames (episodes/wrong-helmet/look/run_v3_when_f
 Waits while ANY of these is true (checked every 60 s):
   - an episodes/*/out/RENDER_RUNNING.txt exists (a final render runs; it always has priority),
   - an episodes/*/out/*WAIT*.txt of ANOTHER episode exists (that episode asked for the next slot, e.g. a few stills),
-  - a background Blender process runs (blender.exe with --background or -b). CB's open Blender windows do not count.
+  - a background Blender process runs (blender.exe with --background or -b). The user's open Blender windows do not count.
 Then it writes <episode>/out/LOOK_WAITING.txt (so a waiting final gives it the slot), runs the command, and removes the file when the command ends.
 For a final render, use the episode's render driver instead: it writes RENDER_RUNNING.txt itself. Look-frame drivers should still check the GPU
 again before each place (look_frames.py gpu_busy()), so another episode's single stills can slot in between places."""

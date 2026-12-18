@@ -1,12 +1,12 @@
-// check_views.mjs - guards the CHARACTER VIEW RULES (CB approved sheet v5 on 2026-11-10 03:32, "now is fully correct").
+// check_views.mjs - guards the CHARACTER VIEW RULES (the user approved sheet v5 on 2026-11-10 03:32, "now is fully correct").
 // It draws the reference characters in the four views (front, 3/4, side, back) and compares every tile with the approved
 // picture in templates/vector2d_characters/views_golden/. Run it after ANY change to char2d.mjs, castkit.mjs, cast.mjs,
 // memes*.mjs, bodies.mjs, puppets.mjs or poses.mjs, and before a film is rendered.
 //
 //   node tools/check_views.mjs                  compare, exit 1 on any difference; writes views_golden/_last_run/ + _last_sheet.png
-//   node tools/check_views.mjs --update         re-make the approved pictures. ONLY after CB has approved the new sheet.
+//   node tools/check_views.mjs --update         re-make the approved pictures. ONLY after the user has approved the new sheet.
 //   node tools/check_views.mjs --add cast:name [--sheet path/to/sheet.mjs]   draw a new character's four views into
-//                                               _last_run/ for a look by eye against VIEW_RULES.md (add it to rows.json after CB's OK)
+//                                               _last_run/ for a look by eye against VIEW_RULES.md (add it to rows.json after the user's OK)
 // The rules themselves are in templates/vector2d_characters/VIEW_RULES.md.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url), ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,7 +64,7 @@ if (rowsDone.length) { const W = 400, H = 750;
   await page.setContent(`<body style="margin:0;background:#cdd7e6;font:700 34px sans-serif;color:#2a1a22"><div style="display:flex;height:60px;align-items:center">${['Front', '3/4', 'Side', 'Back'].map(t => `<div style="width:${W}px;text-align:center">${t}</div>`).join('')}</div>${rowsDone.map(r => `<div style="display:flex">${r.map(f => `<img src="${b64(f)}" width="${W}" height="${H}">`).join('')}</div>`).join('')}</body>`);
   await page.waitForTimeout(200); await page.screenshot({ path: path.join(GOLD, adding ? '_added_sheet.png' : '_last_sheet.png') }); }
 await browser.close(); fs.rmSync(TMP, { recursive: true, force: true });
-if (update) { console.log(`approved pictures re-made in ${GOLD} (only valid if CB approved this sheet)`); process.exit(0); }
+if (update) { console.log(`approved pictures re-made in ${GOLD} (only valid if the user approved this sheet)`); process.exit(0); }
 if (adding) { console.log(`drawn: ${path.join(GOLD, '_added_sheet.png')} - check it by eye against VIEW_RULES.md`); process.exit(0); }
-console.log(bad.length ? `RESULT: FAIL, ${bad.length} view tile(s) no longer match the sheet CB approved:\n  ` + bad.join('\n  ') + `\n  FIX: undo the change that altered the view, or show CB the new sheet (${path.join(GOLD, '_last_sheet.png')}) and run --update only after his OK.` : `RESULT: PASS, all views match the sheet CB approved (${rowsDone.length} characters x 4 views).`);
+console.log(bad.length ? `RESULT: FAIL, ${bad.length} view tile(s) no longer match the sheet the user approved:\n  ` + bad.join('\n  ') + `\n  FIX: undo the change that altered the view, or show the user the new sheet (${path.join(GOLD, '_last_sheet.png')}) and run --update only after his OK.` : `RESULT: PASS, all views match the sheet the user approved (${rowsDone.length} characters x 4 views).`);
 process.exit(bad.length ? 1 : 0);

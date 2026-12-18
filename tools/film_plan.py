@@ -254,7 +254,7 @@ def visemes(word):
     return out or ["rest"]
 
 def bake_performance(F):
-    """Per character: one state per frame, then run-length packed. Rules baked in (all measured on Rick or set by CB):
+    """Per character: one state per frame, then run-length packed. Rules baked in (all measured on Rick or set by the user):
     face swaps 0-3 f BEFORE the word (lead varies so it never reads as machine timing), the body pose follows the face by 1 f,
     a blink covers every face swap, blinks every 0.5-2.3 s for 4 f (half, shut, shut, half), never while that character talks,
     never inside a punch hold; mouths change every 2 f across quoted words; a landed pose is dead still (no idle motion);
@@ -339,7 +339,7 @@ def _pack(frames):
     return runs
 
 def apply_looks(F, cam):
-    """CB 2026-11-10: never squash a character; show the full silhouette from front, 3/4, side or back. A character with "look"
+    """The user, 2026-11-10: never squash a character; show the full silhouette from front, 3/4, side or back. A character with "look"
     (a world point, a cast name or "cam") gets the drawn view that fits the angle between where it faces and where the lens is:
     under 28 deg front, under 68 deg 3/4, under 125 deg side, else back; dir = the screen side it faces. 6 deg hysteresis, so a slow
     camera move does not flicker between two drawings."""
@@ -367,7 +367,7 @@ def apply_looks(F, cam):
     return perf
 
 def apply_clings(F, cam):
-    """CB 2026-11-10: a body cannot pass through a lever. An act with "cling": "<solid name>" hangs the character on that rod: its hands are on
+    """The user, 2026-11-10: a body cannot pass through a lever. An act with "cling": "<solid name>" hangs the character on that rod: its hands are on
     the rod's top end ON SCREEN, and the card sits just on the lens side of the whole rod, whatever the rod's angle and wherever the camera is.
     (A card always faces the lens, so the gap in depth between hands and knob is never seen.) cast "grip_h" = hand height above the feet when hanging."""
     perf = F.get("_perf") or {}; solids = {so["name"]: so for so in F.get("solids") or []}; cmap = {c.get("f", i): c for i, c in enumerate(cam)}
@@ -435,7 +435,7 @@ def solid_seg(F, so, f):
     return P, [P[0], P[1] - math.sin(a) * L, P[2] + math.cos(a) * L]
 
 def pierced(F, cam, perf):
-    """PHYSICAL gate (CB 2026-11-10: "the monkey body go through the lever many times ... a physical person can not do that").
+    """PHYSICAL gate (the user, 2026-11-10: "the monkey body go through the lever many times ... a physical person can not do that").
     A character is a flat card that faces the lens. A rod that is partly in front of the card and partly behind it, inside the body's outline,
     is seen coming out THROUGH the body. Returns {(who, solid): [frames]} for every frame where that is on screen."""
     out = {}; solids = F.get("solids") or []
@@ -497,7 +497,7 @@ def check(F, cam=None, perf=None):
     ps = 100.0 * sum(settled[i] for i in live) / max(1, len(live))
     gate("camera", "at rest (< 2 px/f), % of frames", round(ps, 1), ps >= 30, ps >= 21, ">= 30 (Rick median 32, range 6-58)", "add or lengthen station holds; fewer stations per sentence")
     h10 = 10.0 * len(holds) / dur
-    gate("camera", "rests per 10 s", round(h10, 2), 2.2 <= h10 <= 4.5 or (h10 > 4.5 and dur < 30), h10 >= 0.9, "2.2-4.5, aim 3 (Rick 3.1, range 0.9-4.7; the plan reads about 1 higher than the picture). CB 2026-11-10: the scene decides, but the camera must flow like his", "break long travels with a resting station on the next noun" if h10 < 2.2 else "station hopping: merge neighbouring stations and let ONE move flow through them (follow the thing that moves, cross the set, rise over it)")
+    gate("camera", "rests per 10 s", round(h10, 2), 2.2 <= h10 <= 4.5 or (h10 > 4.5 and dur < 30), h10 >= 0.9, "2.2-4.5, aim 3 (Rick 3.1, range 0.9-4.7; the plan reads about 1 higher than the picture). The user, 2026-11-10: the scene decides, but the camera must flow like his", "break long travels with a resting station on the next noun" if h10 < 2.2 else "station hopping: merge neighbouring stations and let ONE move flow through them (follow the thing that moves, cross the set, rise over it)")
     hp = pct(hl, 50)
     gate("camera", "rest length median, s", round(hp, 2), hp >= 0.6, hp >= 0.45, ">= 0.6 (Rick 0.62); one in ten >= 1.8", "raise hold on short stations, or drop a station")
     tp = max(tl) if tl else 0.0
@@ -510,7 +510,7 @@ def check(F, cam=None, perf=None):
     pk = max(v) if v else 0
     gate("camera", "speed peak px/f", round(pk, 1), pk <= 60, pk <= 90, "<= 60 outside planned whips", "only passes and whips may exceed 40, for <= 10 f with motion blur")
     cuts = sum(1 for c in cam if c["cut"]); c10 = 10.0 * cuts / dur
-    gate("camera", "cuts per 10 s", round(c10, 2), c10 <= 0.9, c10 <= 1.66, "<= 0.9, aim 0.4 (Rick 0.4; CB: fewer cuts)", "merge takes: travel between framings inside one take, cut only on a place or time jump")
+    gate("camera", "cuts per 10 s", round(c10, 2), c10 <= 0.9, c10 <= 1.66, "<= 0.9, aim 0.4 (Rick 0.4; the user: fewer cuts)", "merge takes: travel between framings inside one take, cut only on a place or time jump")
     rr = [abs(cam[i]["roll"] - cam[i - 1]["roll"]) for i in live if i > 0 and not cam[i]["cut"] and not cam[i]["kick"]]
     rest_roll = max([abs(cam[i]["roll"]) for i in live if cam[i]["state"] == "rest" and settled[i] and not cam[i]["kick"]] or [0])
     gate("camera", "tilt while resting, deg", round(rest_roll, 2), rest_roll <= 0.5, rest_roll <= 1.8, "level (<= 0.5); tilt only inside a move (Rick: 0 % of holds)", "use travel_roll on the move instead of roll on the station")
@@ -532,7 +532,7 @@ def check(F, cam=None, perf=None):
             if s.get("word") or isinstance(s["at"], list):
                 a = s["_at"]
                 if a < n and not all(settled[k] for k in range(max(0, a - 1), min(n, a + 3))): late.append("%s@%d" % (s.get("word") or s["at"][0], a))
-    gate("camera", "word stations not at rest on their word", len(late), not late, len(late) <= 1, "0: key nouns land with the camera at rest, 0-6 f before the word (CB's rule)", "too little time before: %s. Drop a station or shorten the travel into it" % ", ".join(late[:6]))
+    gate("camera", "word stations not at rest on their word", len(late), not late, len(late) <= 1, "0: key nouns land with the camera at rest, 0-6 f before the word (the user's rule)", "too little time before: %s. Drop a station or shorten the travel into it" % ", ".join(late[:6]))
     # ---------------- framing, from the baked camera + character positions
     face = [False] * n; headw = []; heady = []; figh = []; feety = []; heads_all = 0; band_all = 0; cutn = 0; fitn = 0; facen = 0; inband = 0; rest_face = 0
     mix = dict(W=0, M=0, C=0, P=0, O=0)
@@ -587,7 +587,7 @@ def check(F, cam=None, perf=None):
     po = m["P"] + m["O"]
     gate("framing", "world-led frames (place + object framing), % of time", round(po), 22 <= po <= 45 or dur < 30, True, "25-40 (Rick: place 15 + object up to 15; his 3D films are about half world-led by eye)", "let the world or the story object fill the frame and make the character tiny or leave them out for that beat; then go very close" if po < 22 else "too few faces: bring the hero back")
     gate("framing", "medium shots, % of time", round(m["M"]), m["M"] <= 28 or dur < 30, True, "about 20 (Rick): the middle size is the dull one", "go wide with the whole body small in a big world, or go close; put something big and close behind the character")
-    # ---------------- world: places and light (CB 2026-11-10, comparison with five of Rick's films)
+    # ---------------- world: places and light (the user, 2026-11-10, comparison with five of Rick's films)
     kinds = sorted(set(c["place"] for c in cam)); lights = {}
     for c in cam: l_ = F.get("places", {}).get(c["place"], {}).get("light", "day"); lights[l_] = lights.get(l_, 0) + 1
     gate("world", "places in the film", len(kinds), len(kinds) >= 4 or dur < 30, True, ">= 4, aim 5-8 at 55 s or more (Rick's 3D films: 5-8 places)", "a story in one place still gets more views of it as places of their own (from the air, inside the vehicle, under the machine, the same set at night); an analogy or cutaway is a small 3D place, never a flat card")
@@ -644,7 +644,7 @@ def check(F, cam=None, perf=None):
                 else: runs_.append([f, f])
             bad += ["%s through %s at f %s" % (who, so, ", ".join("%d-%d" % (a_, b_) if b_ > a_ else "%d" % a_ for a_, b_ in runs_[:6]))]
         nfr = len(set(f for fs in pr.values() for f in fs))
-        gate("acting", "frames where a solid thing passes THROUGH a character", nfr, nfr == 0, False, "0: a body cannot be inside a lever, a post or a rail (CB 2026-11-10)", "; ".join(bad[:8]) + ". Move the figure to the lens side of the whole rod (or wholly behind it), or change the angle")
+        gate("acting", "frames where a solid thing passes THROUGH a character", nfr, nfr == 0, False, "0: a body cannot be inside a lever, a post or a rail (the user, 2026-11-10)", "; ".join(bad[:8]) + ". Move the figure to the lens side of the whole rod (or wholly behind it), or change the angle")
     fx = len(F.get("fx", [])); f10 = 10.0 * fx / dur
     gate("acting", "effects per 10 s", round(f10, 1), 1 <= f10 <= 2.5, 0.5 <= f10 <= 3.5, "1-2, on the action noun or verb (Rick)", "add a glint, glow, stamp, coin or dust hit on the key nouns" if f10 < 1 else "too many effects: keep the ones on action words")
     moods = len(F.get("moods", [])); mm = 60.0 * moods / dur

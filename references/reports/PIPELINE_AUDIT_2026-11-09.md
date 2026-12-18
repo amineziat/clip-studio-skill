@@ -1,6 +1,6 @@
 # Pipeline audit, 2026-11-09: what was tested and what is not proven
 
-CB: "check everything and optimize this for better animation. workflow, effects, make it one of the best animation production pipeline", then "fix all issue we have. camera make a creative agent that can create something incredible". The rules that came out of it are in SKILL.md "THE PIPELINE"; this file is the proof list behind them. Old files: `references/reports/_backup_2026-11-09_pipeline_audit/`.
+The user: "check everything and optimize this for better animation. workflow, effects, make it one of the best animation production pipeline", then "fix all issue we have. camera make a creative agent that can create something incredible". The rules that came out of it are in SKILL.md "THE PIPELINE"; this file is the proof list behind them. Old files: `references/reports/_backup_2026-11-09_pipeline_audit/`.
 
 ## Findings, ranked
 1. Nothing checked the film as a film. Card Maker passed every look gate with: first face at 14.5 s, camera at rest 9 %, 6 of 19 sentences shown, props floating beside hands.
@@ -33,7 +33,7 @@ All on the example film `templates/film_example/` ("The Station Master Who Stopp
 ## Not proven
 - No real episode has run through all 12 stages. The first one is the test; write what breaks into `library/lessons/`.
 - `SEEN` (0.70) and `REST_PX` in `tools/film_plan.py` are fitted on one 15 s film in one set, and on the fifth render (close cameras) the plan read the moving speeds low by about 40 % (median) and 25 % (p90). Re-fit after the first real episode (compare `out/plan/plan_report.json` with `film_check/film_check.json`). The camera director also reported that the speed gate rewards sideways moves over pushes.
-- The plan tool trusts the `shows` and `subject` labels; it does not test whether a caption, a hat or another figure covers the noun. Only the storyboard judge and CB catch that. The storyboard-judge agent has not had a real run yet.
+- The plan tool trusts the `shows` and `subject` labels; it does not test whether a caption, a hat or another figure covers the noun. Only the storyboard judge and the user catch that. The storyboard-judge agent has not had a real run yet.
 - The Blender transfer was proven on the first demo camera of the example film; the lock in the folder is the new camera and has not been rebuilt in Blender.
 - The kit has not run on the PC.
 - The Blender test is a bare rebuild: no dressing, practical lights, air volume, effects or grade from a locked export yet, and no full frame range render. Card shadows and the half self-lit look were not judged.

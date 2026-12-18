@@ -1,4 +1,4 @@
-"""Tokens and working time of a film, per helper (CB_RULES section 11, T9). Reads Claude Code's own session files; nothing is sent anywhere.
+"""Tokens and working time of a film, per helper (USER_RULES section 11, T9). Reads Claude Code's own session files; nothing is sent anywhere.
     python tools/token_report.py                     # the newest session of this project
     python tools/token_report.py <session id>        # a named session
     python tools/token_report.py <id> --until 2026-11-14T19:26+07:00   # stop counting at a moment (e.g. the film's approval)
@@ -70,6 +70,6 @@ print(f"TOTAL {G / 1e6:,.1f} M tokens | re-reading {100 * allt['cache_read_input
 print(f"lead session {sum(main[0].values()) / 1e6:,.1f} M in {main[3]} steps | helpers {len(rows)} | wall {wall:.1f} h | working {work:.1f} h | helper-hours {sum(r['hours'] for r in rows):.1f}")
 print(f"{'helper':46s} {'M tokens':>9s} {'steps':>6s} {'hours':>6s}")
 for r in rows: print(f"{r['helper'][:46]:46s} {r['tokens'] / 1e6:9.1f} {r['steps']:6d} {r['hours']:6.2f}" + ("   <-- over 60 M: explain" if r["tokens"] > 60e6 else ""))
-if G > 450e6: print("FILM OVER THE 450 M TARGET (CB_RULES section 11)")
+if G > 450e6: print("FILM OVER THE 450 M TARGET (USER_RULES section 11)")
 json.dump({"session": sid, "total": G, "by_kind": dict(allt), "lead": sum(main[0].values()), "wall_h": round(wall, 2), "work_h": round(work, 2), "helpers": rows},
           open(os.path.join(PROJ, sid + ".token_report.json"), "w"), indent=1)

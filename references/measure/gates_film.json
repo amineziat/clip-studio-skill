@@ -179,7 +179,7 @@ null
 9.6
 ],
 "text": "travel length p90, s",
-"target": "2.1-6.3 (Rick median 3.0; Railroads and Roller Coasters 4.7). CB 2026-11-10: the scene decides, but some moves must flow",
+"target": "2.1-6.3 (Rick median 3.0; Railroads and Roller Coasters 4.7). The user, 2026-11-10: the scene decides, but some moves must flow",
 "fix": "under 2.1: every move is a short hop, let one or two moves follow something through the set for 4-5 s; over 6.3: insert a rest inside the longest moves"
 },
 "p50": {
@@ -257,7 +257,7 @@ null
 null
 ],
 "text": "camera at rest on long words, %",
-"target": ">= 30 (Rick 33; CB: nouns land at rest)",
+"target": ">= 30 (Rick 33; the user: nouns land at rest)",
 "fix": "word stations need a rest that starts 0-6 f before the word"
 },
 "words_per_s": {
@@ -287,5 +287,5 @@ null,
 "fix": "the rests are parked: raise the creep on those stations or add a drift (film_plan.py REST_PX)"
 }
 },
-"_about_2026_11_10": "CB 2026-11-10 after the comparison with five of Rick's films (references/remeasure/compare_2026-11-10): travel_p90 and holds_10s became two-sided bands. Camera movement depends on the scene (CB), so out-of-band values warn before they fail."
+"_about_2026_11_10": "The user, 2026-11-10 after the comparison with five of Rick's films (references/remeasure/compare_2026-11-10): travel_p90 and holds_10s became two-sided bands. Camera movement depends on the scene (the user), so out-of-band values warn before they fail."
 }

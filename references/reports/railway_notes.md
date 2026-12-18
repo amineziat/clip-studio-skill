@@ -1,4 +1,4 @@
-# Texture + VFX study notes (railway, lottery, slots, random-numbers, jar eps; CB-directed 2026-11-04)
+# Texture + VFX study notes (railway, lottery, slots, random-numbers, jar eps; user-directed 2026-11-04)
 
 ## WHEN to give something a VFX / highlight effect (the decision rules)
 An effect is never decoration — it marks a STORY FUNCTION, exactly one effect per beat, landing on the
@@ -21,9 +21,9 @@ Rules: never two effects on one beat; never an effect on a beat the narration do
 light obeys the scene palette (warm reward in cool scene, etc.); every effect is a WORLD object or a
 NOINK sprite card, never a screen overlay.
 
-CB pointed at this clip as a texture/effects reference (2026-11-04). Sheets: `references/measure/sheets/Why_Perfect_Railroads_Don_t_Work/` (33). Evidence frames: s008 (ballast + inspector), more to mine.
+The user pointed at this clip as a texture/effects reference (2026-11-04). Sheets: `references/measure/sheets/Why_Perfect_Railroads_Don_t_Work/` (33). Evidence frames: s008 (ballast + inspector), more to mine.
 
-## Railway textures, full-res pass (frame_030, CB asked twice - this is the texture bar)
+## Railway textures, full-res pass (frame_030, the user asked twice - this is the texture bar)
 **HOW:** 1) BALLAST: every stone individually drawn - own base hue from a 5-hue set (terracotta/peach/
 slate-blue/cream/brown), a simple 2-tone form shade (lit top, dark bottom), thin dark contour, dark gap
 between stones, sizes varying ~2x; in shadow the stones go cool blue-grey but KEEP the 2-tone structure.
@@ -73,7 +73,7 @@ Sheets: s003 (mouth sync), s010 (the yacht reveal, ~18-20 s). The "reward moment
 6. **Mouth sync evidence** (s003): Kyle's mouth changes shape nearly every frame while talking —
    line / small-o / wide-o / tongue — Phase 4.1's frame source.
 
-## Highlight / number VFX kit (CB: "the lottery number effects and other highlight VFX matter")
+## Highlight / number VFX kit (the user: "the lottery number effects and other highlight VFX matter")
 In-world emphasis effects (props and numbers are world objects, never caption overlays — the no-captions
 rule stands): number/digit pop (scale-up 2-3 f + settle, with a glint), ticket/sign SHINE SWEEP (a bright
 diagonal band crossing the face once), sparkle burst on reveals (4-6 four-point stars, 4-5 f life),
@@ -81,7 +81,7 @@ radial glow pulse behind the hero object, gold-glint dots on money/metal. All fl
 same as the drawn fx; Blender flipbooks welcome (PIPELINE.md job 3). Grammar: ONE highlight effect per
 reveal beat, on the word onset, 0-3 f early like every reaction.
 
-## Emotion micro-movement grammar (CB-asked; memory ep s020 + railway s008 + lottery s003/s008 + motion.md)
+## Emotion micro-movement grammar (user-asked; memory ep s020 + railway s008 + lottery s003/s008 + motion.md)
 The reference has TWO acting speeds, and the difference IS the humanity:
 1. **REACTIONS (gags, shocks): instant.** 1-frame expression swap, hidden under a blink, landing 0-3 f
    BEFORE the word (measured, motion.md). No in-betweens. Comedy = suddenness.
@@ -123,7 +123,7 @@ Ours: the photo-enter variant of TRANSIT (static texture of scene B's first fram
 live scene at border-exit). GAP: let one element move INSIDE the photo a beat BEFORE entry (the frog
 blinks in the still) - a wink the ref never does.
 
-## Smart transitions: pull in/out through a connected object (CB-asked; painkillers s003 measured)
+## Smart transitions: pull in/out through a connected object (user-asked; painkillers s003 measured)
 Four reference variants, one grammar — **something continuous carries the eye across the change**:
 1. **Object-carry dissolve** (painkillers: swallow -> stomach): the object (pill) is visible and MOVING
    in scene A; a ~4-6 f dissolve happens AROUND it while its screen trajectory continues unbroken into
@@ -145,7 +145,7 @@ bolt -> ripple ring -> hat floating by) - the ref only ever carries one object a
 **Bonus from the same sheet:** in-world humor signage as world-building ("ACID SPA 98.6 F / NO PILLS
 AFTER 9", "TO BLOOD ->") - signs carry jokes and wayfinding; our sets should each have 1-2.
 
-## The one-accent interior (CB-directed: Pink Prison Cell Experiment, s010 — added 2026-11-04)
+## The one-accent interior (user-directed: Pink Prison Cell Experiment, s010 — added 2026-11-04)
 **HOW:** the entire prison is a controlled institutional two-tone — teal/grey-blue block walls, pale
 floor, clean overhead strip fixtures, soft even top light, long soft contact shadows — and the PINK
 cell door is the ONLY saturated thing in frame, its window slits GLOWING pink from inside (the
@@ -160,14 +160,14 @@ graphic floor lines as leading lines in institutional sets.
 **CREATIVITY GAP:** let the accent colour LEAK as the story progresses — a faint pink spill on the
 floor that grows a touch each time the door opens (the experiment spreading), which the ref never does.
 
-## Night lighting + the REAL vignette (CB-directed: burglar ep v10 s001; also the blur/dissolve match s005)
+## Night lighting + the REAL vignette (user-directed: burglar ep v10 s001; also the blur/dissolve match s005)
 **HOW:** the night scene is lit as ONE elliptical POOL of cool blue-white moonlight centred on the
 action; the house wall takes a soft diagonal light slash; everything outside the pool falls to deep
 navy. The "vignette" is DIEGETIC - made by the light, not a post overlay (that is why it never reads
 as a cheap filter; our post vig must stay at the measured 0.86 corner and no more). The burglar plays
 as a near-silhouette inside the pool, only the mask's white eye-band bright - dark-on-dark staging
 with one readable feature. Scene changes are LONG (~15 f) dissolves where BOTH layers share the same
-softness (the blur match CB noticed), and time-passage dissolves sweep a sun-pool across the floor
+softness (the blur match the user noticed), and time-passage dissolves sweep a sun-pool across the floor
 (s005 kitchen checkerboard).
 **WHY:** the pool directs the eye like a stage spot, makes night readable without raising ambient, and
 the matched-blur dissolve keeps transitions feeling continuous instead of layered.
@@ -179,7 +179,7 @@ at the cut points). Post vignette stays subtle; mood vignettes come from LIGHT.
 bar, and in our night scenes one warm counter-pool (a window, a lantern) so night frames always carry
 a warm/cool dialogue the ref only sometimes has.
 
-## The ticket-glow highlight (CB's crown example: v06 frame_080 — "the VFX here is nice")
+## The ticket-glow highlight (the user's crown example: v06 frame_080 — "the VFX here is nice")
 **HOW he did it:** scratch tickets as dark navy panels of DOT-MATRIX digits (LED-dot font), every number
 a different cool pastel hue (pink/blue/lavender/mint) at low brightness — and the WINNING numbers glow
 warm GOLD with a soft radial halo behind each. Three tickets tiled in one frame, gold numbers recurring
@@ -190,10 +190,10 @@ visible layer. The repetition across tickets proves system-not-luck without a wo
 palette at low V; winner digits drawn #ffd27a at HDR (untone, feeds bloom) + an additive radial glow
 sprite per digit; tile the prop 2-3x in frame.
 **CREATIVITY GAP (ours):** animate the glows ON in sequence following a scan path — the character's gaze
-visualized as a moving reveal (the ref's glow is static), one soft SFX tick per ignition from CB's
+visualized as a moving reveal (the ref's glow is static), one soft SFX tick per ignition from the user's
 library; and let the LAST number flicker before it commits (micro-suspense the ref never does).
 
-## Number-count VFX, completed (CB: slot-machines ep v17 s006/s008 + random-numbers ep v19 s012)
+## Number-count VFX, completed (the user: slot-machines ep v17 s006/s008 + random-numbers ep v19 s012)
 The reference's rule: **a number is always an EMISSIVE DEVICE in the world, never a flat overlay.**
 1. **Seven-segment LED counter** (v17 "CREDITS" display): glowing red digits on a near-black housing,
    heavy glow; counts roll digit-by-digit (2-3 f per step, ease-out at the end). Build: an emissive
@@ -226,10 +226,10 @@ across the valley" beat and for episode establishing shots.
 ## Status
 - This video has frames/, full sheets, loudness and script stats like the rest, but NO per-topic
   measurements (it joined after the study). Treat these notes as visual evidence pointers.
-- CB also mentioned a "pink paint in prison" episode (likely the drunk-tank-pink story) — NOT in the
+- The user also mentioned a "pink paint in prison" episode (likely the drunk-tank-pink story) — NOT in the
   reference folder. If it lands in `video references/`, run sheets + loudness + transcript like the others.
 
-## HOW HE HANDLES TRAINS (studied 2026-11-05 after CB: "the train looks so cheap")
+## HOW HE HANDLES TRAINS (studied 2026-11-05 after the user: "the train looks so cheap")
 Scanned the whole railroad episode: **he almost never shows a locomotive in the open.** Across 119
 frames the train appears as (a) a dark SILHOUETTE in a tunnel mouth with one hot headlamp, (b) a tiny
 shape far down the line, or (c) off-screen entirely while the rails, the people and the structures

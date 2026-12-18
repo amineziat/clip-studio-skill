@@ -1,4 +1,4 @@
-// OUTFITS 201-300: MODERN ERA AND JOBS (CB 2026-11-12 04:32, library of 500)
+// OUTFITS 201-300: MODERN ERA AND JOBS (the user, 2026-11-12 04:32, library of 500)
 import { O, SK, skPat, cape, wings, GOLD, STEEL, LEATHER, WHITE, BLACK, RED, SKIN } from './outfit_lib.mjs';
 import { NAVY, CREAM, BROWN, TAN, GREEN, OLIVE, GREY, PINK, PURPLE, SKY, ORANGE, TEAL, MAROON, MAIL, BRONZE, DENIM, KHAKI, YELLOW, LIME, MINT, LILAC, CORAL, MUSTARD, SAGE, CHARCOAL, BLUE, ROSE, PEACH, WINE, FOREST, SAND, ICE, HOT, CYAN, INDIGO, RUST, SILVER, INKC, BEIGE, LEAF, sd, tn, K } from './outfit_cols.mjs';
 const pk = (c, st = WHITE, x = {}) => ({ c, st, ...x }), fp = (c, st = WHITE, btn = SILVER) => ({ c, st, flap: 1, btn });

@@ -1,4 +1,4 @@
-// EXTRA EXPRESSION SETS (CB 20:54): female, baby, elder + lip-sync mouths + blink states.
+// EXTRA EXPRESSION SETS (the user, 20:54): female, baby, elder + lip-sync mouths + blink states.
 // Same contract as memes.mjs: each face returns { skin, rot, sx, sy, under: [], over: [], hair? }.
 // Rick refs: his women = same face kit + a hair helmet (side part, bun/ponytail); his elders = bald dome with
 // white cloud tufts at the sides. No babies in his clips, so the baby set is our own design in the same ink style.

@@ -186,7 +186,7 @@ class Shot:
         self.segs, self.kicks, self.rolls = [], [], []
     def add(self, f_start, rig, blend=24):
         """from f_start this rig takes over, cross-blending positions and aims over `blend` frames (smootherstep).
-        blend 0 = a hard cut inside the shot (avoid: CB wants fewer cuts)."""
+        blend 0 = a hard cut inside the shot (avoid: the user wants fewer cuts)."""
         self.segs.append((f_start, rig, blend)); self.segs.sort(key=lambda s: s[0]); return self
     def shake(self, f_hit, amp=1.0, frames=7):
         """impact / fly-by kick (motion.md 2.1): ~3 px at 720p per unit, sign flips every frame, gone in 7 f."""

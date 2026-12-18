@@ -19,7 +19,7 @@ HOW he does it / WHY it works / HOW WE do it:
    (footwear appears only as a STORY prop, e.g. the burglar in the family's slippers).
 6. Faces vary by lids/brows/specs/stubble/freckles on the one face system (our FaceDNA).
 
-## FULL-ATLAS STUDY (CB-ordered round 3): every face in every folder — 152 face crops auto-detected
+## FULL-ATLAS STUDY (user-ordered round 3): every face in every folder — 152 face crops auto-detected
 ## across 19 episodes (sheets: C:\remotion-tmp\face_atlas\faces_1-4.jpg; detector: white-head blobs)
 
 ### Face taxonomy (the complete range he uses)
@@ -41,7 +41,7 @@ HOW he does it / WHY it works / HOW WE do it:
 - HEAD: round/egg; features cluster centre-low; big empty forehead = the hat/hair zone.
 - INK: all face features drawn BOLD; faces read at thumbnail size.
 
-### Outfit taxonomy (CB-ordered: how everything is designed)
+### Outfit taxonomy (user-ordered: how everything is designed)
 - Torso = the garment as ONE flat colour block with a simple neckline (V or round); layering reads as
   a second colour at the neckline/vest outline, never as drawn fabric.
 - FRONT PLACKETS: vertical line + button dots / zip line (cop, fisherman, engineer) = cheapest
@@ -69,7 +69,7 @@ CREATIVITY GAP: the reference never uses the hat-band as a story pocket — Eli'
 ours alone; later episodes can rotate what lives in the band (telegram, flower, pay stub) as a
 character-state signal the audience learns to read.
 
-## ROUND 3 — the geometry CB signed off (2026-11-05). Measured, not guessed.
+## ROUND 3 — the geometry the user signed off (2026-11-05). Measured, not guessed.
 Source of truth: `<HOME>\Documents\claude-animated-shorts` — `references/reports/characters_v3.md`
 ("hair or a hat covers the top 25-30 %"; bare head H/W 0.95), `lab/chars_v2/heads_manual.json`
 (315 measured heads), `lab/characters/toon_v3.ts` (working engine), `lab/chars_v2/rick_face_zoom.jpg`.
@@ -82,14 +82,14 @@ Source of truth: `<HOME>\Documents\claude-animated-shorts` — `references/repor
 - NO NOSE TICK on the side or 3/4 face.
 - SIDE VIEW: stance legs SPREAD (far leg back ~-17u, near leg forward ~+19u) so both read, each with a
   filleted knee. One stilt = wrong.
-- LIMB LINES: 5.5u strokes, 6u hand dots (CB's +10 % pass).
+- LIMB LINES: 5.5u strokes, 6u hand dots (the user's +10 % pass).
 - ARMS ANCHOR TO THE TORSO'S WIDTH **AT SHOULDER HEIGHT**, not to a fraction of its widest point —
   these bodies are eggs, so wide builds are narrower at the shoulder and a fixed fraction leaves the
   arm starting in mid-air (`halfWAt()` in toon.ts).
 - A ROLE ICON NEEDS A MARK: a blank white rectangle read as "what is that square?" — the playing card
   only works with card proportions, a tilt and a red pip. If the viewer has to ask, the icon failed.
-- LEG SHAPE (CB ref image, 2026-11-05): a leg is ONE SMOOTH SHALLOW BOW — nearly straight, the knee a
+- LEG SHAPE (the user's ref image, 2026-11-05): a leg is ONE SMOOTH SHALLOW BOW — nearly straight, the knee a
   gentle forward curve in the line, feet as short forward ticks. NOT a dog-leg: IK with a dropped hip
-  produced a zig-zag (hip forward, knee out, shin back) which CB rejected. Implementation: hip at
+  produced a zig-zag (hip forward, knee out, shin back) which the user rejected. Implementation: hip at
   ~0.975 of leg length, knee placed by hand ~7u forward of the hip-ankle midline, legLine fillets
   rounding it into a continuous curve.

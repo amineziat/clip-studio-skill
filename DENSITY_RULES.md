@@ -58,7 +58,7 @@ Standing checks by eye at every location: glints on metal and glass, reflections
 ## Process
 Two full stages, as on the approved airfield (`episodes/night-witches/density/`: `build_density_v1.py`, then `build_density.py` (rounds 1-2), then `build_density_v3.py`):
 0. **Hero object first:** Build the story's hero object alone, as a detailed model, before the scene exists. Example: the airfield Po-2, about 38,000 triangles.
-1. **Stage A:** the complete scene built in Python and finished in the toon look, in two passes: density and composition (one clear focal point, camera staged for 9:16, props along the view), then the fine pass against the quality gates. CB sees a page with rounds, scores and grids.
+1. **Stage A:** the complete scene built in Python and finished in the toon look, in two passes: density and composition (one clear focal point, camera staged for 9:16, props along the view), then the fine pass against the quality gates. The user sees a page with rounds, scores and grids.
 2. Storyboard stills come from the finished Stage A scene.
 3. **Stage B:** the same scene converted to the main look (materials, engine light, grade, no world ink). It is not rebuilt.
    Every pass is render, look, fix, and ends when the picture is right, not only when the numbers pass. Guide from the airfield: about 8 rounds for pass 1, about 10 for pass 2, about 4 for Stage B. Keep a render log per pass: what changed, what the picture showed, the gate numbers. One final still per location must then pass `tools/check_episode.py` and `density_check.py` before animation.

@@ -3,7 +3,7 @@
 // bursts f183/196/205 (13, 9, 14 pins, one per frame), singles f219, 222, 226, the tail volley f307-338 (30 f, the last one alone on its word), the storm f353-406 in three waves
 // (build_film.py lines 17-22 and 59-60, frames before the 18 f shift).
 // THIS FILE IS THE TECHNIQUE AS NUMBERS: no three.js in it. A set module calls these per frame and puts the numbers on ITS OWN meshes (instanced heads, shanks, shadows, streaks, dust points).
-// The rule (CB_RULES section 10): things that go in, on or at something FLY there and HIT: flight with a streak, a one-frame hit, a mark, a quiver, dust, and the thing hit shudders. Nothing just appears.
+// The rule (USER_RULES section 10): things that go in, on or at something FLY there and HIT: flight with a streak, a one-frame hit, a mark, a quiver, dust, and the thing hit shudders. Nothing just appears.
 // WHAT MUST CHANGE FOR A NEW STORY: the thing (pin, arrow, raindrop, coin, stamp) and so its flight time and arc; where it comes from (a real muzzle point in a real hand, on the frame the hand fires);
 // the mark it leaves; the quiver (a pin quivers, a coin spins down, a stamp does not move); the dust colour; what shudders (paper on a board here); the order they land in (it tells the story:
 // here along the wing from his side, then rows top to bottom, then everything).

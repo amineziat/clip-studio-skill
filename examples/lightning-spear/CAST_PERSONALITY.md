@@ -1,4 +1,4 @@
-# CAST PERSONALITY: Why The Safest Tower Had A Spear On Top (writer, 2026-11-15; CB_RULES section 5, the 13 points)
+# CAST PERSONALITY: Why The Safest Tower Had A Spear On Top (writer, 2026-11-15; USER_RULES section 5, the 13 points)
 
 Four roles plus a crowd and one hen: the Mason (hero), the Priest (the kind mocker and boss), the Rival (the perfect builder), the Bell Ringer, the townsfolk, the white hen.
 Everyone is unnamed and invented. Preset IDs: the character-artist assigns them. Bodies from the three-size bible; SHORT COSTUMES BY DEFAULT, era northern Italy about 1765 (knee breeches, stockings, buckle shoes, waistcoats; no long coats). The Priest's cassock is the one allowed long cloth.
