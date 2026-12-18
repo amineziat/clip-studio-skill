@@ -49,5 +49,3 @@ See CHANGELOG.md for the bug fixes.
 
 ## Start
 Read INSTALL.md. Then read START_HERE.md.
-
-Licence: see LICENSE.txt.
