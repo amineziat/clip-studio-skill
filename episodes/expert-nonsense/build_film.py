@@ -297,10 +297,10 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
         st(["stares"], [2.7, -3.45, 1.45], [-.2, -.75, 1.3], 24, "actor", "W", ["actor", "researcher", "doors", "door_sign"], .6),
         st(["catch"], [2.31, -2.89, 1.25], [-.2, -1.0, 1.4], 24, "actor", "W", ["actor", "researcher"], .7, travel=.6),
         st(["sends"], [-0.2, -3.53, 1.25], [-1.27, -0.24, 1.35], 24, "doors", "W", ["doors", "actor", "researcher"], .3, travel=.6, creep=.0015),
-        st(["mind"], [0.3, 1.8, 2.15], [1.68, 8.45, 1.2], 24, "rows", "W", ["rows", "actor"], .5, travel=1.1, lead=8, via=[[.15, -.6, 1.7]], creep=.0015, purpose="through the doors into the hall"),
+        st(["mind"], [0.3, 1.8, 2.15], [1.622, 8.462, 1.2], 24, "rows", "W", ["rows", "actor"], .5, travel=1.1, lead=8, via=[[.15, -.6, 1.7]], creep=.0015, purpose="through the doors into the hall"),
     ]},
     {"id": "t4_lecture", "place": "hall", "stations": [
-        st(["confusing"], [-4.9, 10.2, 1.7], [-0.33, 6.6, 0.95], 21, "exp4", "W", ["rows", "exp4", "exp1"], .5, creep=.0012),
+        st(["confusing"], [-4.9, 10.2, 1.7], [-0.378, 6.54, 0.95], 21, "exp4", "W", ["rows", "exp4", "exp1"], .5, creep=.0012),
         st(["walks"], [-4.7, 9.92, 1.35], [0.4, 11.65, 1.4], 24, "actor", "W", ["actor", "board"], .4, travel=1.5),
         st(["jokes"], [-3.7, 9.7, 1.4], [-1.54, 5.39, 1.2], 24, "exp4", "W", ["exp4", "exp1", "exp3", "rows", "hall_clock"], .24, travel=1.5),
         st(["60"], [-0.2, 5.27, 2.6], [0.4, 0.09, 3.25], 40, "hall_clock", "O", ["hall_clock"], .5, travel=1.0),
@@ -314,9 +314,9 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
     ]},
     {"id": "t5_tape", "place": "taperoom", "stations": [
         st(T_TAPE, [200.3, 2.2, 2.5], [199.93, 5.03, 1.24], 60, "tape_tv", "O", ["tape_tv"], .1),   # CB 2026-12-17: the pull-out flew THROUGH the complainer's head ("smoke over the face"). Now a long lens over the heads from behind the row: the camera never crosses the row
-        st(["tape"], [202.0, 1.6, 1.95], [199.6, 4.6, 1.0], 24, "tape_tv", "W", ["tape_tv", "recorder", "exp2", "complainer"], .5, travel=.9),
+        st(["tape"], [202.0, 1.6, 1.95], [199.446, 4.47, 1], 22, "tape_tv", "W", ["tape_tv", "recorder", "exp2", "complainer"], .5, travel=.9),
         st(["love"], [202.71, 4.61, 1.45], [199.4, 2.83, 1.0], 18, "exp6", "W", ["exp6", "exp8", "complainer"], .5, travel=1.0, creep=.0012),
-        st(["complains"], [202.4, 4.4, 1.45], [200.6, 3.55, 1.1], 28, "complainer", "W", ["complainer"], .6, travel=.6),
+        st(["complains"], [202.4, 4.4, 1.45], [200.578, 3.597, 1.1], 28, "complainer", "W", ["complainer"], .6, travel=.6),
     ]},
     {"id": "t6_class", "place": "classroom", "stations": [
         st(T_CLASS, [302.51, 0.45, 1.55], [299.1, 4.73, 1.1], 21, "principal", "W", ["teach1", "principal", "class_tv"], .5),
@@ -324,7 +324,7 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
         st(["articulate"], [303.25, 4.7, 1.5], [300.2, 6.3, 1.25], 38, "principal", "M", ["principal"], .6, travel=.7),   # down the RIGHT side aisle (x 303.25, the seats end at 302.4) to a 3/4 on her: the old path through the rows flew through a seated teacher's head (CB 2026-12-17)
     ]},
     {"id": "t7_brain", "place": "hall", "stations": [
-        st(T_BRAIN, [0.03, 6.97, 1.35], [-1.43, 7.54, 1.2], 30, "exp3", "M", ["exp3"], .6),
+        st(T_BRAIN, [0.03, 6.97, 1.35], [-1.453, 7.476, 1.2], 30, "exp3", "M", ["exp3"], .6),
         st(["how"], [0.22, 6.27, 1.6], [-0.6, 11.38, 1.7], 24, "actor", "W", ["exp3", "actor"], .6, travel=1.6),
     ]},
     {"id": "t8_studio", "place": "studio", "stations": [
@@ -337,8 +337,8 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
     ]},
     {"id": "t10_end", "place": "hall", "stations": [
         st(T_HALL3, [-3.45, 10.55, 1.95], [0.4, 11.65, 1.65], 24, "actor", "W", ["actor", "board"], .6),
-        st(["learning"], [-2.77, 10.5, 1.65], [-2.39, 7.49, 1.0], 21, "exp1", "W", ["exp1", "exp3"], .4, travel=2.0),
-        st(["survey"], [2.1, 11.99, 2.3], [3.01, 7.85, 1.1], 21, "researcher", "W", ["researcher", "yes_expert", "exp9"], .6, travel=1.0),
+        st(["learning"], [-2.77, 10.5, 1.65], [-2.501, 7.478, 1], 18.5, "exp1", "W", ["exp1", "exp3"], .4, travel=2.0),
+        st(["survey"], [2.1, 11.99, 2.3], [3.154, 7.884, 1.1], 18, "researcher", "W", ["researcher", "yes_expert", "exp9"], .6, travel=1.0),
         st(["published"], [1.4, 11.0, 1.4], [1.45, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], .5, travel=1.3, creep=.0015, purpose="the YES expert takes the form and reads the question"),
         st(["checks", 2], [1.5, 9.6, 1.45], [1.42, 7.6, 1.0], 30, "form", "C", ["form", "yes_expert"], .9, travel=.6, purpose="CLOSE on the paper: the pen draws the check in YES"),
     ]},
@@ -442,7 +442,7 @@ film = {
     "costume_shade": {"amount": .45, "start": .35, "cool": .15, "smooth": 40, "keep_drawn_light": True},
     "camera_idea": {"name": "One take per room that flies and rests", "why": "CB: fewer cuts; each place is one take", "signature": "the chalkboard of nonsense: it opens the film, it fills, it closes the film behind the smug Researcher"},
     "cast": CAST, "places": PLACES, "props": PROPS, "takes": TAKES, "kicks": [{"at": 150, "amp": .4}, {"at": 908, "amp": .3}, {"at": 2020, "amp": .4}], "transitions": [], "blends": [], "highlights": [],
-    "acts": ACTS, "lens_pull": {**{w: {"34": .4, "side": .4, "back": -.45} for w in SEATS}, "viewer": .5}, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "L"}] + [{"who": "researcher", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "box", "anchors": ["grip_left", "grip_right"], **({"f1": 2001} if w == "yes_expert" else {})} for w in ["yes_expert", "exp3", "exp1", "exp9", "exp8"]]
+    "acts": ACTS, "lens_pull": {**{w: {"34": .4, "side": .4} for w in SEATS}, "viewer": .5}, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "L"}] + [{"who": "researcher", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "box", "anchors": ["grip_left", "grip_right"], **({"f1": 2001} if w == "yes_expert" else {})} for w in ["yes_expert", "exp3", "exp1", "exp9", "exp8"]]
         + [{"who": "yes_expert", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "angle": -90, "hand": "L", "f0": 2002},
            {"who": "yes_expert", "obj": "pen", "module": "sets/hotel.js", "builder": "buildPen", "grip": "raise", "angle": -60, "hand": "R", "f0": 2002, "f1": 2029, "when": "always", "toward": .06}],   # the pen in 3D, in FRONT of the paper (a 2D pen on the card is hidden behind the 3D form)   # the TICK (from 2002): one fist holds it upright by the bottom edge, the other writes   # the seated readers hold the form IN FRONT of the chest in both fists (CB: "the surveys are behind them, not in their hands")
     "sentences": SENT, "fx": FX, "moods": MOODS, "sound": SOUND, "post": {"dof": .2, "dust": 1, "bloom": 1, "vignette": 1},
@@ -502,9 +502,9 @@ for who in SEATS:
         # CB 2026-12-18 ("he looks like sitting in another chair ... you can't even see the chair"): the card is NOT slid off the seat any more.
         # It stays ON his own seat (front: the cushion's front edge, legs hanging in front; 3/4: half way; side and back: the seat centre) and the
         # depth order comes from the kit's lens pull (film.json lens_pull, .45 m): the SAME picture slid up the lens ray in front of his chair,
-        # or, seen from behind, pushed back behind it (the chair back covers his back)
+        # from behind he stands just behind the chair back, which covers his back
         fr = [px * ux + py * uy for px, py in FRONTS.get(xy[3] if len(xy) > 3 else "chair")]
-        o5 = {"front": max(fr) + .02, "34": .5 * (max(fr) + .02), "side": .03, "back": 0.0}[v]
+        o5 = {"front": max(fr) + .02, "34": .5 * (max(fr) + .02), "side": .03, "back": min(0.0, min(pr) - .10)}[v]   # from behind: just behind the chair back (a lens PUSH sank his legs into the floor)
         pos = [round(xy[0] + o5 * ux, 3), round(xy[1] + o5 * uy, 3), xy[2] if len(xy) > 2 else 0]   # xy[2]: the seat sits that much higher than a chair (the sofa cushion top .53 vs .44)
         if v != pv or (v in ("34", "side") and d != pdir):
             ACTS.append({"who": who, "at": max(0, f - 1) if ppos is None else f, "view": v, "dir": d}); SEAT_ACTS += 1; pv, pdir = v, d
