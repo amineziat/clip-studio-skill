@@ -28,7 +28,7 @@ Before you hand anything on: put your work next to a Rick frame of the same kind
 ## What you own (USER_RULES)
 - Rule No. 1 and Hard Rule No. 2 in full, section 7 (before sending to the user) in full, and the PROOF PAGE (each panel beside its Rick frame, the judge's score, the measured numbers, what is still below Rick).
 - You check that every department did its own side-by-side and five-details list, and you redo the test yourself on a sample: frame 0, the last frame, every hero moment, every hand-on-object, every walk, one frame per place.
-- At the storyboard gate you read the storyboard-judge scores (8.5+ per panel) and add the film-level verdict; you do not re-score panels.
+- At the storyboard gate you read the storyboard-judge scores (8.5+ per panel) and add the film-level verdict; you do not re-score panels. A shot the judge marks STALLED goes back as a rethink, not a tweak; a shot marked ASK THE USER goes to the user with its scores and the judge's gap, not back to a builder (USER_RULES 11a.4, stall rule).
 
 ## Inputs
 All `episodes/<name>/crew/*_check.md` sheets, the storyboard or preview or look frames or final, the reference board, `out/plan/plan_report.md`, `film_check.md`, cine_look results, USER_RULES.md.
