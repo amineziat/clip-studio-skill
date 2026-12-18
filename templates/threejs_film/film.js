@@ -263,7 +263,10 @@ function h3Fist() {   // the round ink fist of the cast as a 3D thing (grips.mjs
 // LENS PULL for held props: a lens-pulled seated card (film.json lens_pull) is slid toward the camera and shrunk by k; its held props and fists
 // take the same k about the camera, so the fork stays in his fist (it was left behind the card, hidden)
 function lensK(who, f) { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (!lp) return 0; const s = tweened0(who, f); if (!s.upright || lieOf(s) || !s.pos) return 0;
-  const D = R.camera.position.distanceTo(B2T(s.pos)), l = s.view === 'back' ? -lp : lp; return Math.max(.2, (D - l) / D); }   // CB 2026-12-18: seen from BEHIND he is pushed back behind his chair (its back covers his)
+  const D = R.camera.position.distanceTo(B2T(s.pos)), l = pullOf(lp, s.view); return Math.max(.2, (D - l) / D); }
+// lens_pull[who]: metres, or per view { front, '34', side, back } (CB 2026-12-18): a number pulls every view but 'back', which it pushes
+// AWAY from the lens by the same amount (seen from behind he sits behind his chair; its back covers his); a missing view does not move
+const pullOf = (lp, view) => typeof lp === 'number' ? (view === 'back' ? -lp : lp) : +(lp[view] || 0);
 const pullAbout = (o, k) => { const cp = R.camera.position; o.position.sub(cp).multiplyScalar(k).add(cp); o.scale.multiplyScalar(k); };
 function h3gUpdate(f, t, pl) {
   for (const E of R.h3o || []) {
@@ -483,8 +486,8 @@ window.renderFrame = async (f, opt = {}) => {
         placeLying(THREE, R.camera, card.mesh, L, { centre: pos.clone(), lie, len, hc: h * .5, lift: st.lie_lift != null ? h * st.lie_lift : hr * .95, bodyN: h / (CARD.H * card.k), wN: card.m.headPx * .5 / CARD.W, floorY: pos.y });
         card.blob.position.set(pos.x, pos.y + .012, pos.z); card.blob.rotation.set(-Math.PI / 2, 0, yaw * Math.PI / 180); card.blob.scale.set(len * .52, hr * .9, 1); } }   // side: head away from the facing side (back) or toward it (front); lifted by half the body so it rests ON the floor   // CB 2026-11-10: NEVER squash a character: the card also tips to the lens, so a high or low camera still sees the full silhouette
     { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (lp && st.upright && !lieOf(st)) {   // LENS PULL (CB 2026-12-17 'his legs pierce the couch'): a seated card turned to the lens
-        const cp = R.camera.position, v = card.mesh.position.clone().sub(cp), D = v.length(), k = Math.max(.2, (D - (st.view === 'back' ? -lp : lp)) / D);   // swings half of itself back into a deep sofa. Slide it lp metres
-        card.mesh.position.copy(cp).addScaledVector(v, k); card.mesh.scale.multiplyScalar(k); } }   // up the lens ray and shrink it by the same ratio: the SAME picture, but in front of the seat in depth
+        const cp = R.camera.position, v = card.mesh.position.clone().sub(cp), D = v.length(), k = Math.max(.2, (D - pullOf(lp, st.view)) / D);   // swings half of itself back into a deep sofa. Slide it lp metres
+        card.mesh.position.copy(cp).addScaledVector(v, k); card.mesh.scale.multiplyScalar(k); card.mesh.userData.pullK = k; } else card.mesh.userData.pullK = 1; }   // pullK: frame_checks measures the feet on the un-pulled card   // up the lens ray and shrink it by the same ratio: the SAME picture, but in front of the seat in depth
     const dist = R.camera.position.distanceTo(pos), px = CARD.H * card.k / dist * (R.H / (2 * Math.tan(c.fov_v * Math.PI / 360)));
     const scale = [.25, .5, 1, 2].find(s => s * CARD.H >= px * 1.2) || 2;                                               // drawing resolution follows the card's size on screen, so close-ups stay sharp
     const key = stateKey(who, st), tex = await texture(key, svgFor(card.entry, st), scale);

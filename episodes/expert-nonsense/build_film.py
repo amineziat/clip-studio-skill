@@ -309,7 +309,7 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
         st(["nonsense", 2], [.45, 9.45, 2.0], [1.5, 12.6, 2.1], 24, "board", "O", ["board", "actor"], .6, travel=.6),
     ]},
     {"id": "t4b_applause", "place": "hall", "stations": [
-        st(["every", 2], [2.4, 12.5, 2.2], [2.4, 6.0, 1.0], 24, "rows", "W", ["rows"], .6, creep=.0008, purpose="the house lights come up: every expert stands and applauds"),
+        st(["every", 2], [2.4, 12.5, 2.2], [2.97, 6.02, 1.0], 24, "rows", "W", ["rows"], .6, creep=.0008, purpose="the house lights come up: every expert stands and applauds"),
         st(["think"], [5.35, 9.66, 1.3], [4.95, 7.85, 1.15], 32, "exp9", "M", ["exp9"], .4, travel=.8),
     ]},
     {"id": "t5_tape", "place": "taperoom", "stations": [
@@ -324,7 +324,7 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
         st(["articulate"], [303.25, 4.7, 1.5], [300.2, 6.3, 1.25], 38, "principal", "M", ["principal"], .6, travel=.7),   # down the RIGHT side aisle (x 303.25, the seats end at 302.4) to a 3/4 on her: the old path through the rows flew through a seated teacher's head (CB 2026-12-17)
     ]},
     {"id": "t7_brain", "place": "hall", "stations": [
-        st(T_BRAIN, [0.03, 6.97, 1.35], [-1.4, 7.6, 1.2], 30, "exp3", "M", ["exp3"], .6),
+        st(T_BRAIN, [0.03, 6.97, 1.35], [-1.43, 7.54, 1.2], 30, "exp3", "M", ["exp3"], .6),
         st(["how"], [0.22, 6.27, 1.6], [-0.6, 11.38, 1.7], 24, "actor", "W", ["exp3", "actor"], .6, travel=1.6),
     ]},
     {"id": "t8_studio", "place": "studio", "stations": [
@@ -340,7 +340,7 @@ TAKES = [   # CB 2026-12-18: aims of the 'experts', 'mind' and 'questions' rests
         st(["learning"], [-2.77, 10.5, 1.65], [-2.39, 7.49, 1.0], 21, "exp1", "W", ["exp1", "exp3"], .4, travel=2.0),
         st(["survey"], [2.1, 11.99, 2.3], [3.01, 7.85, 1.1], 21, "researcher", "W", ["researcher", "yes_expert", "exp9"], .6, travel=1.0),
         st(["published"], [1.4, 11.0, 1.4], [1.45, 7.5, 1.0], 42, "yes_expert", "M", ["form", "yes_expert"], .5, travel=1.3, creep=.0015, purpose="the YES expert takes the form and reads the question"),
-        st(["checks", 2], [1.5, 8.95, 1.3], [1.42, 7.8, .92], 40, "form", "C", ["form", "yes_expert"], .9, travel=.6, purpose="CLOSE on the paper: the pen draws the check in YES"),
+        st(["checks", 2], [1.5, 9.6, 1.45], [1.42, 7.6, 1.0], 30, "form", "C", ["form", "yes_expert"], .9, travel=.6, purpose="CLOSE on the paper: the pen draws the check in YES"),
     ]},
     {"id": "t11_last", "place": "hall", "stations": [
         st(["expert", 1], [.3, 6.95, 1.55], [.2, 9.0, 1.65], 24, "researcher", "M", ["researcher", "board"], .9, creep=0.002, purpose="LAST FRAME: the Researcher's smug face in the aisle, the board of nonsense behind him"),
@@ -442,7 +442,7 @@ film = {
     "costume_shade": {"amount": .45, "start": .35, "cool": .15, "smooth": 40, "keep_drawn_light": True},
     "camera_idea": {"name": "One take per room that flies and rests", "why": "CB: fewer cuts; each place is one take", "signature": "the chalkboard of nonsense: it opens the film, it fills, it closes the film behind the smug Researcher"},
     "cast": CAST, "places": PLACES, "props": PROPS, "takes": TAKES, "kicks": [{"at": 150, "amp": .4}, {"at": 908, "amp": .3}, {"at": 2020, "amp": .4}], "transitions": [], "blends": [], "highlights": [],
-    "acts": ACTS, "lens_pull": {**{w: .45 for w in SEATS}, "viewer": .5}, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "L"}] + [{"who": "researcher", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "box", "anchors": ["grip_left", "grip_right"], **({"f1": 2001} if w == "yes_expert" else {})} for w in ["yes_expert", "exp3", "exp1", "exp9", "exp8"]]
+    "acts": ACTS, "lens_pull": {**{w: {"34": .4, "side": .4, "back": -.45} for w in SEATS}, "viewer": .5}, "hand_at": [], "held3d": [{"who": "viewer", "obj": "fork", "module": "sets/living.js", "builder": "buildFork", "grip": "raise", "hand": "L"}] + [{"who": "researcher", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "hand": "R"}] + [{"who": w, "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "box", "anchors": ["grip_left", "grip_right"], **({"f1": 2001} if w == "yes_expert" else {})} for w in ["yes_expert", "exp3", "exp1", "exp9", "exp8"]]
         + [{"who": "yes_expert", "obj": "form", "module": "sets/hotel.js", "builder": "buildForm", "grip": "raise", "angle": -90, "hand": "L", "f0": 2002},
            {"who": "yes_expert", "obj": "pen", "module": "sets/hotel.js", "builder": "buildPen", "grip": "raise", "angle": -60, "hand": "R", "f0": 2002, "f1": 2029, "when": "always", "toward": .06}],   # the pen in 3D, in FRONT of the paper (a 2D pen on the card is hidden behind the 3D form)   # the TICK (from 2002): one fist holds it upright by the bottom edge, the other writes   # the seated readers hold the form IN FRONT of the chest in both fists (CB: "the surveys are behind them, not in their hands")
     "sentences": SENT, "fx": FX, "moods": MOODS, "sound": SOUND, "post": {"dof": .2, "dust": 1, "bloom": 1, "vignette": 1},
