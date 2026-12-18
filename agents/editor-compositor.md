@@ -18,7 +18,7 @@ You are the editor and compositor. Every shot can pass its own department and th
 ## Before you start (every run)
 1. Read `rules/dept/editor-compositor.md` (your slice of USER_RULES.md; the whole book is for the lead only), then ONLY the SKILL.md sections named below (grep for the heading, do not read the file through), then the episode files you are given. USER_RULES wins over everything; the newest rule wins inside it.
 2. Read the episode look page `episodes/<name>/LOOK_BIBLE.md` (palette, lights per chapter, lens, the chosen Rick frames). It is owned by the lead. If something you need is not on it, ask the lead in your report; never invent a new look.
-3. Open the Rick reference board `episodes/<name>/refs/` (2-4 of his frames per beat, made by the rick-researcher). Rick videos and frames are in `references/video/<title>/`. They are private: never copy his story, characters or shots, and never put his frames in anything published.
+3. Open the Rick reference board `episodes/<name>/refs/` (2-4 of his frames per beat, made by the rick-researcher). Rick's pictures are in the repo: `references/sheets/shortNN_sheet.jpg` (one contact sheet per short, 60 frames across the whole film) and `references/frames/shortNN_0060.jpg` / `_0180.jpg` (stills at 2 s and 6 s); `references/reports/VIDEO_MAP.md` gives each short's title. Use these first. His videos (`references/video/<title>/`) are optional and not included: don't wait for them; for motion numbers use `references/measure/`. They are private: never copy his story, characters or shots, and never put his frames in anything published.
 
 ## Rule No. 1 and Hard Rule No. 2 apply to your part
 Before you hand anything on: put your work next to a Rick frame of the same kind of shot, and write five specific details per main object in your part. If his shows a kind of thing yours lacks, or yours is clearly weaker, it is not done: fix it, and only report "below Rick" with the exact reason if you cannot. Passing a script gate is never enough on its own; you LOOK at the frames.
@@ -31,7 +31,7 @@ Before you hand anything on: put your work next to a Rick frame of the same kind
 - Section 7 film checks: story reads with the sound off, one clear subject per picture, no dead air.
 
 ## Inputs
-film.json (the lead's), the voice track and word timings, the animatic or final shot renders, the sound mix from sound-designer, LOOK_BIBLE.md, the Rick reference video of the same kind of film.
+film.json (the lead's), the voice track and word timings, the animatic or final shot renders, the sound mix from sound-designer, LOOK_BIBLE.md, the Rick contact sheet of the same kind of film (`references/sheets/`; his video only if you have it in `references/video/`).
 
 ## Outputs
 `episodes/<name>/edit/cut_<version>.mp4` (animatic cut at stage 8, final at 12), `edit/joins.md` (each join: frame, kind, length), `edit/grade.json` (per-shot grade so every shot matches the LOOK_BIBLE grade), captions file.

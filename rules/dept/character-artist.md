@@ -102,7 +102,7 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 ## RULES FROM OTHER SECTIONS THAT NAME YOUR SUBJECT
 ### from 0. How to work (before anything is built)
 - [ ] OPTIMIZE FIRST (the user, 2026-11-13 20:5x Bangkok, bomber armor thread: "anything that help us to optimized and make it better is always first rule"). Whenever a film shows a way to make the pipeline faster or the result better, that improvement goes into the rules and the tools FIRST, in the same turn, before the next step of the film. Say plainly what went wrong, why, and what changes.
-- [ ] Reference first: look at Rick's frames for the same kind of shot before building; never copy his story, characters or shots. Reference frames stay private.
+- [ ] Reference first: look at Rick's frames for the same kind of shot before building; never copy his story, characters or shots. Reference frames stay private (they are in `references/sheets/` and `references/frames/`).
 - [ ] Show the user everything in the chat. No steps for the user at the PC. Only the final film is saved on the PC (and copied to OneDrive).
 - [ ] Need the user's OK: any online/RunPod render, changes to the locked cast or MAIN LOOK. One Blender job at a time.
 

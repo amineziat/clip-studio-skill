@@ -39,10 +39,11 @@ See CHANGELOG.md for the bug fixes.
 - ffmpeg on your PATH.
 - A voiceover file per film: your own recording, or a download from a voice site such as ElevenLabs.
 - Network access to api.openverse.org, cdn.freesound.org, commons.wikimedia.org, upload.wikimedia.org and kenney.nl for sound effects (no account, no key).
-- Optional: your own reference clips in `references/video`. The Rick reference checks use them. They are NOT included.
+- Reference pictures are included: `references/sheets/` (20 contact sheets, one per short) and `references/frames/` (38 stills). The reference board and side-by-side checks use them.
+- Optional: your own reference clips in `references/video`, only for tools that need motion numbers (otherwise they use `references/measure/`). They are NOT included.
 
 ## What is not included, and why
-- Another creator's videos, frames and sheets. They are copyrighted.
+- Another creator's videos. They are copyrighted. (His frames and contact sheets are in `references/` for private study only; never publish them.)
 - BlenderKit assets. They are licensed to the owner's account and cannot be passed on.
 - Sound effects. Bring your own.
 - Old working files, backups and test renders.

@@ -84,7 +84,7 @@ Everything timed lives here, anchored to words (`["deck", 2, -4]` = 4 frames bef
 | 1 | Topic and facts: pitch 3 stories (UPGRADES 1); each pitch names its 5-8 places and 2-3 kinds of light (CINEMATIC RULES 1) | lead + `writer` | the user picks |
 | 2 | Script with seconds per line and a beat list (UPGRADES 2-3) | `writer` (lead approves) | `tools/measure/script_stats.py`; the user approves, then "just do it" |
 | 3 | Voice: the user's own voiceover (recorded or downloaded) through `tools/voice_prep.py` (loudness to -12 LUFS, silence trim), `words.json` (UPGRADES 4-5; about 1.2x pace, a little less dramatic) | user + lead | voice gates; pace 3.5-4.5 words/s |
-| 4 | Rick reference board: 2-4 of his frames per beat, one line on what to take | `rick-researcher` | hard gate: no storyboard without it |
+| 4 | Rick reference board: 2-4 of his frames per beat (from `references/sheets/` and `references/frames/`), one line on what to take | `rick-researcher` | hard gate: no storyboard without it |
 | 5 | Shot blueprint and camera: `film.json` | `camera-director` (with `character-artist`, `animator`) | `film_plan.py check`: 0 FAIL, at most 2 WARN; a cinematic gate (places, light, world-led, medium, rests, long travel) may stay on WARN only with the scene's reason in CAMERA_NOTE.md |
 | 6 | three.js sets (simple toon, real sizes) and storyboard: START and END frame of every camera move, captions on, one page | `props-hero` first, then per place `set-builder` + `background-painter`; `character-artist`, `animator`, `vfx-artist`, `lighting-director`; lead keeps the look | `storyboard-judge` agent 8.5+ per panel, then the user sees EVERY scene |
 | 7 | Look on 3 sample shots, then the whole three.js film with voice, captions, rough sound | lead with `animator`, `vfx-artist`, `lighting-director`; `editor-compositor` cuts the preview | `check_film.py` 0 FAIL; sound-off test; three-point shot check; the user watches a full preview |
@@ -575,7 +575,7 @@ These are the values for every episode; the example stills happen to be night sc
    width on character beats, every character consistent across all four views. Taste is not a check;
    numbers and frames are.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
+The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, sheets/ (20 contact sheets), frames/ (38 stills)).
 - Those videos are study material. Copying frames or clips to the cloud for analysis is allowed (the user removed the no-upload rule, 2026-11-09). Don't put them in published pages or in our videos.
 - Never copy their scripts, characters or shots; story, characters and voice are always our own. Reason: we learn his craft (staging, framing, timing, look), we do not reuse his work.
 - Never say the channel's name in a voice-over or a video description (project notes and messages to the user may name it).

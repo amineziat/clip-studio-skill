@@ -8,7 +8,7 @@ Ask me before a big clean-up and I'll tell you what is safe.
 ## Keep: these are assets (hard or slow to rebuild)
 - `SKILL.md`, `HANDOFF.md`, `UPGRADE_PLAN.md`, `WHAT_IT_TAKES.md`, `NEXT_PROMPT.txt`: the rules and plans.
 - `references\reports\`, `references\remeasure\`: all the measurements of his videos.
-- `references\frames\` and `references\video\`: the reference frames (re-extracting takes time).
+- `references\sheets\` (20 contact sheets, one per short) and `references\frames\` (38 stills at 2 s and 6 s): the reference pictures, in the repo. `references\video\`: optional copies of his videos, not included.
 - `rick-shorts\src\`, `package.json`, `package-lock.json`: legacy Remotion code. It renders nothing since the toon.ts characters were removed on 2026-11-09 (a re-render of Onoda needs the copy in OneDrive `RicksClipsBackup\old_character_styles_2026-11-09\` put back). Safe to delete if Onoda will never be re-rendered.
 - `tools\` (measure scripts and density checks), `templates\`, `library\`.
 - Per episode, in `episodes\<name>\`: SCRIPT, **`film.json`** (the whole film in one file), voice audio, `words.json`, `out\lock\` (the frozen sets, cards and camera), the sfx mix, Blender build scripts,

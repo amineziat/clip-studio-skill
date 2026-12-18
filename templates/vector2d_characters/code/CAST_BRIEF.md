@@ -6,7 +6,7 @@ READ FIRST:
 - castkit.mjs: the header comment documents the character spec (form, coat, face, hair, hat, headBack, faceTop, details, behind, props, over, arms) and coordinate spaces. Read the whole file.
 - sheets/sheet01.mjs: the quality bar (Ancient world). Copy its techniques. LOOK at out/sheet01.png (Read tool shows images).
 - Face boards to pick expressions: out/meme_board_full.png (MEMES), out/female_board.png, out/baby_board.png, out/elder_board.png. Body forms: /mnt/project-files/new-characters/vector2d/LOCKED_body_forms_v1/body_forms_front.png.
-- Optional style cues from the reference artist (DON'T copy his characters): /mnt/user-data/uploads/Downloads/Ricks Clips Animation Skill/references/sheets/short05_sheet.jpg and short12_sheet.jpg.
+- Optional style cues from the reference artist (DON'T copy his characters): <SKILL_ROOT>/references/sheets/short05_sheet.jpg and short12_sheet.jpg.
 Face names: MEMES: troll bruh jawdrop wail hysterical rage evil disgust terrified heartEyes money tired sus starstruck awkward ko puppy proud confused scream deadInside flirty sick cool strain delight sideeye soul. FEMALE (face: ['female', name]): sassy eyeRoll judging blowKiss omg giggle mascaraCry deathGlare swoon mamaRage duckFace offended fangirl smug eek happyCry. BABY: giggle wail tantrum sleepy curious poop amazed drool pout raspberry yawn sneaky shy hiccup foodMess burp. ELDER: grumpy gumLaugh eh nodOff proudTears dentures suspicious sweetSmile angryFist confused nostalgic cackle. face 'standard' = calm default face. Forms: standard chad bigboi noodle kid dad lady elder baby. hair keys: bob granny gramps curl (or draw your own hair in headBack/hat).
 
 RULES (the client is very picky: quality must match or beat sheet 01):

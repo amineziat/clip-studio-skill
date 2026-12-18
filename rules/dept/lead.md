@@ -67,7 +67,7 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 - [ ] THE ORDER OF WORK IS SECTION 11a (lean pipeline, 2026-11-15): story and voice, the one gate (whole film rough plus the hook moving), build out and polish, notes in batches, sound, grade. Older order, kept for the reasoning: script, voice, storyboard, movement, camera, look. Staging and story pictures first, look details last. Do not fix look details one at a time while the staging is wrong.
 - [ ] Collect the user's notes into one fix list, fix all, then do ONE full self-check of every shot by LOOKING at the frames. Passing the automatic checks is not a review. ("no excuse. you need to follow", "im not happy to correct you everytime")
 - [ ] Never send half-fixed work. Never skip a trained tool because it is not connected: connect it first.
-- [ ] Reference first: look at Rick's frames for the same kind of shot before building; never copy his story, characters or shots. Reference frames stay private.
+- [ ] Reference first: look at Rick's frames for the same kind of shot before building; never copy his story, characters or shots. Reference frames stay private (they are in `references/sheets/` and `references/frames/`).
 - [ ] Show the user everything in the chat. No steps for the user at the PC. Only the final film is saved on the PC (and copied to OneDrive).
 - [ ] Need the user's OK: any online/RunPod render, changes to the locked cast or MAIN LOOK. One Blender job at a time.
 
