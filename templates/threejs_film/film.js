@@ -47,6 +47,10 @@ function tweenedB(who, f) {
   const FC = (R.faceCh || {})[who]; if (FC && (R.film.tween || {}).pop !== 0) for (const c of FC) { const d = f - c.f0; if (d >= 0 && d < 5) { out.pop = Math.round(((R.film.tween || {}).pop ?? .07) * Math.sin(Math.PI * (d + 1) / 6) * 100) / 100; break; } }
   return out;
 }
+// 2026-12-17 CARD LEAN, ONE SOURCE: the held-prop and hand code must turn the card exactly as renderFrame does. A seated card is UPRIGHT (no lean)
+// and the clearance pass can cut the lean near a wall; the old copies always used the full lean, so a seated person's form, fork or pen was
+// placed ~10 cm BEHIND the body (CB: "the surveys are not in their hands, they're behind them"). renderFrame stamps the lean it used.
+function cardLeanX(c, f, st, cp, p, hh) { if (c && c.mesh && c.mesh.userData.leanF === f) return c.mesh.rotation.x; return st && st.upright ? 0 : -Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)); }
 function handTarget(who, f, posP, at) {
   const c = R.cam[f], card = R.cards[who]; if (!c || !card) return null; const cp = B2T(c.pos), p = B2T(posP), q = B2T(at), h = card.entry.height || 1.7;
   const ry = Math.atan2(cp.x - p.x, cp.z - p.z), rx = -Math.atan2(cp.y - (p.y + h * .55), Math.hypot(cp.x - p.x, cp.z - p.z)), e = new THREE.Euler(rx, ry, 0, 'YXZ');
@@ -58,7 +62,7 @@ window.handWorld = (who, f) => {   // kit_patch: both move hands of a card in PL
   const c = R.cards[who]; if (!c) return null; const st = tweened(who, f), h = moveHands(c.entry, st);
   if (!h) { const q = poseHands(c.entry, st); if (!q) return { f, pose: st.pose }; const CF = h3Frame(who, f, st); return { f, pose: st.pose, view: q.view, hands: [h3P(CF.W(q.hands.R)), h3P(CF.W(q.hands.L))], card_px: [q.hands.R, q.hands.L].map(v => v.map(x => +x.toFixed(1))), far: q.far, k: c.k }; }   // kit 2026-11-13: plain poses too, [his right, his left]
   const cam = R.cam[f], cp = B2T(cam.pos), p = B2T(st.pos), hh = c.entry.height || 1.7;
-  const e = new THREE.Euler(-Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ'), ex = new THREE.Vector3(1, 0, 0).applyEuler(e), ey = new THREE.Vector3(0, 1, 0).applyEuler(e);
+  const e = new THREE.Euler(cardLeanX(c, f, st, cp, p, hh), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ'), ex = new THREE.Vector3(1, 0, 0).applyEuler(e), ey = new THREE.Vector3(0, 1, 0).applyEuler(e);
   const W = q => { const u = (q[0] - CARD.CX) * c.k, v = (CARD.GY - q[1]) * c.k, w = p.clone().addScaledVector(ex, u).addScaledVector(ey, v); return [+w.x.toFixed(4), +(-w.z).toFixed(4), +w.y.toFixed(4)]; };
   return { f, pose: st.pose, tgt: st.tgt || null, hands: h.hands.map(W), card_px: h.hands.map(q => q.map(v => +v.toFixed(1))), k: c.k, ex: [ex.x, -ex.z, ex.y].map(v => +v.toFixed(4)), ey: [ey.x, -ey.z, ey.y].map(v => +v.toFixed(4)) };
 };
@@ -69,7 +73,7 @@ const H3_ANCH = { lighter: { grip: [0, .0162, 0], flame: [-.004, .055, 0], thumb
 function held3dPose(hd, f) {
   const c = R.cards[hd.who]; if (!c) return null; const st = tweened(hd.who, f), h = moveHands(c.entry, st), ob = h && h.obj && h.obj.obj === hd.obj ? h.obj : null; if (!ob || !st.visible) return null;
   const cam = R.cam[f], cp = B2T(cam.pos), p = B2T(st.pos), hh = c.entry.height || 1.7;
-  const e = new THREE.Euler(-Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ');
+  const e = new THREE.Euler(cardLeanX(c, f, st, cp, p, hh), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ');
   let ex = new THREE.Vector3(1, 0, 0).applyEuler(e), ey = new THREE.Vector3(0, 1, 0).applyEuler(e), n = new THREE.Vector3(0, 0, 1).applyEuler(e);
   const q = h.hands[ob.hand], u = (q[0] - CARD.CX) * c.k, v = (CARD.GY - q[1]) * c.k, grip = p.clone().addScaledVector(ex, u).addScaledVector(ey, v).addScaledVector(n, -(hd.behind ?? .012));
   if (h.mirror) { ex = ex.clone().negate(); n = n.clone().negate(); }
@@ -154,7 +158,7 @@ async function h3gBuild() {
 }
 function h3Frame(who, f, st) {   // the card's own axes on frame f, exactly as renderFrame turns it, and the two ways between card px and the world
   const c = R.cards[who], cp = B2T(R.cam[f].pos), p = B2T(st.pos), hh = c.entry.height || 1.7, cs = cardScale(who, f);
-  const e = new THREE.Euler(-Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ'), ex = h3V(1, 0, 0).applyEuler(e), ey = h3V(0, 1, 0).applyEuler(e), n = h3V(0, 0, 1).applyEuler(e);
+  const e = new THREE.Euler(cardLeanX(c, f, st, cp, p, hh), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ'), ex = h3V(1, 0, 0).applyEuler(e), ey = h3V(0, 1, 0).applyEuler(e), n = h3V(0, 0, 1).applyEuler(e);
   const W = q => p.clone().addScaledVector(ex, (q[0] - CARD.CX) * c.k * cs[0]).addScaledVector(ey, (CARD.GY - q[1]) * c.k * cs[1]);
   const toCard = w => { const d = w.clone().sub(cp), t = p.clone().sub(cp).dot(n) / d.dot(n), x = cp.clone().addScaledVector(d, t).sub(p); return [CARD.CX + x.dot(ex) / (c.k * cs[0]), CARD.GY - x.dot(ey) / (c.k * cs[1])]; };   // along the camera ray onto the card: the fist is SEEN on the point
   return { c, cp, p, ex, ey, n, W, toCard, k: c.k };
@@ -256,13 +260,21 @@ function h3Fist() {   // the round ink fist of the cast as a 3D thing (grips.mjs
   const sh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(h3V(-.5, -.62, 0), h3V(-.3, -.86, 0), h3V(.05, -.78, 0)), 10, .065, 5), shm); sh.name = 'fist_shine'; sh.position.z = .62; sh.scale.z = .2; sh.renderOrder = 3; spin.add(sh);
   for (const m of [palm, thumb]) m.castShadow = false; return { g, spin, ink, crm };
 }
+// LENS PULL for held props: a lens-pulled seated card (film.json lens_pull) is slid toward the camera and shrunk by k; its held props and fists
+// take the same k about the camera, so the fork stays in his fist (it was left behind the card, hidden)
+function lensK(who, f) { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (!lp) return 0; const s = tweened0(who, f); if (!s.upright || lieOf(s) || !s.pos) return 0;
+  const D = R.camera.position.distanceTo(B2T(s.pos)), l = pullOf(lp, s.view); return Math.max(.2, (D - l) / D); }
+// lens_pull[who]: metres, or per view { front, '34', side, back } (CB 2026-12-18): a number pulls every view but 'back', which it pushes
+// AWAY from the lens by the same amount (seen from behind he sits behind his chair; its back covers his); a missing view does not move
+const pullOf = (lp, view) => typeof lp === 'number' ? (view === 'back' ? -lp : lp) : +(lp[view] || 0);
+const pullAbout = (o, k) => { const cp = R.camera.position; o.position.sub(cp).multiplyScalar(k).add(cp); o.scale.multiplyScalar(k); };
 function h3gUpdate(f, t, pl) {
   for (const E of R.h3o || []) {
     const P = h3gPose(E, f); for (const M of [E.main, E.flip]) if (M) M.g.visible = !!P && P.obj === M; let n = 0;
-    if (P) { const g = P.obj.g, o = P.obj.o; if (g.parent !== pl.scene) pl.scene.add(g); g.position.copy(P.origin); g.quaternion.copy(P.q); g.scale.setScalar(P.s); if (o.setFlame) o.setFlame(E.hd.flame ?? true, t, E.hd.level); if (o.setLid && E.hd.lid != null) o.setLid(h3Num(E.hd.lid, f));
+    if (P) { const g = P.obj.g, o = P.obj.o; if (g.parent !== pl.scene) pl.scene.add(g); g.position.copy(P.origin); g.quaternion.copy(P.q); g.scale.setScalar(P.s); const lk = lensK(E.hd.who, f); if (lk) pullAbout(g, lk); if (o.setFlame) o.setFlame(E.hd.flame ?? true, t, E.hd.level); if (o.setLid && E.hd.lid != null) o.setLid(h3Num(E.hd.lid, f));
       for (const x of P.fists) { const F = E.fists[n] ||= h3Fist(); n++; if (F.g.parent !== pl.scene) pl.scene.add(F.g); F.g.visible = !(x.gap > x.r * 1.5); const CF = x.CF;   // an arm that cannot reach its anchor gets no fist there (a fist with no arm would float): move the mark, held3dAll / --held gives the gap
         if (!F.g.visible && !E.warned) { E.warned = 1; console.warn(`film.js held3d: ${x.who}'s ${x.hand} hand cannot reach the ${E.hd.obj} at frame ${f} (${(x.gap * 100).toFixed(0)} cm short): move the mark or turn him to it`); }
-        F.g.position.copy(x.p); F.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)); F.g.scale.setScalar(x.r);
+        F.g.position.copy(x.p); F.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)); F.g.scale.setScalar(x.r); if (lk) pullAbout(F.g, lk);
         // the creases cross the shaft; the knuckles are on the side away from the forearm (grips.mjs kn)
         let ux, uy; if (typeof x.wrap === 'number') { ux = Math.cos(x.wrap * Math.PI / 180); uy = Math.sin(x.wrap * Math.PI / 180); } else { ux = x.shaft.dot(CF.ex); uy = x.shaft.dot(CF.ey); if (Math.hypot(ux, uy) < .25) { ux = 0; uy = 1; } }
         const a = Math.atan2(uy, ux), fa = x.sh ? x.p.clone().sub(x.sh) : null, kn = fa ? ((fa.dot(CF.ex) * -Math.sin(a) + fa.dot(CF.ey) * Math.cos(a)) >= 0 ? 1 : -1) : 1; F.spin.rotation.z = a; F.spin.scale.set(1, kn, 1);
@@ -278,6 +290,7 @@ window.held3dAll = f => {   // every generic held prop on frame f in plan metres
       anchors, fists: P.fists.map(x => ({ who: x.who, hand: x.hand, at: h3P(x.p), px: (project(x.p) || []).map(v => +v.toFixed(4)), r: +x.r.toFixed(4), far: x.far, gap: x.gap })) }); }
   return out;
 };
+window.cardSvg = (who, f) => { const c = R.cards[who]; if (!c) return null; const r = svgFor(c.entry, tweened(who, f)); return typeof r === 'string' ? r : JSON.stringify(Object.keys(r || {})); };   // debug: the card's SVG on frame f
 window.moveHand = (who, f, i = 1) => { const c = R.cards[who]; if (!c) return null; const st = tweened(who, f), h = moveHands(c.entry, st); if (!h) return null; const p = h.hands[i] || h.hands[0]; return { u: (p[0] - CARD.CX) * c.k, v: (CARD.GY - p[1]) * c.k, ang: h.ang, mirror: h.mirror }; };
 const NOPOP = fc => { const n = /^k:/.test(fc || '') ? fc.slice(2) : null; return !!(n && R.film.faces_ep && R.film.faces_ep[n] && R.film.faces_ep[n].nopop); };   // kit_patch: a blink face (faces_ep nopop) is not a face change: no head pop
 function tweened0(who, f) {
@@ -338,7 +351,7 @@ window.setup = async (cfg) => {
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
-    scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
+    scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo|screen/.test(o.name)) lamps.push(o); });   // not TV screens: a 9x halo on a 60 cm screen veiled the whole frame (CB 2026-12-17 haze)
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }
   }
   // one card per character (a flat plane that turns to the lens about the vertical axis only, like Rick's cut-outs)
@@ -366,7 +379,7 @@ function baseLight(scene, L) {
   const top = new THREE.Color(L.top), hor = new THREE.Color(L.hor), pos = sky.geometry.attributes.position, col = [];
   for (let i = 0; i < pos.count; i++) { const t = Math.max(0, Math.min(1, pos.getY(i) / 400 * 2.2)), c = hor.clone().lerp(top, Math.pow(t, .7)); col.push(c.r, c.g, c.b); }
   sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true; scene.add(sky);
-  scene.fog = new THREE.Fog(L.hor, 30, 260);                                          // fog = horizon colour, so far things sink into the sky
+  scene.fog = new THREE.Fog(L.fog_col || L.hor, L.fog_near ?? 30, L.fog_far ?? 260);   // fog = horizon colour, so far things sink into the sky; interiors set light_over fog_near / fog_far / fog_col (room air: DENSITY_RULES G7 haze)
   scene.add(new THREE.HemisphereLight(L.amb, '#6b6258', L.ai));
   const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = 3; scene.add(sun);
@@ -421,6 +434,11 @@ window.heldGLTF = async () => {
     if (E.fists[0]) { const g = E.fists[0].g.clone(true); g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.set(1, 1, 1); g.visible = true; out[E.key + ':fist'] = await new GLTFExporter().parseAsync(g, { binary: false, onlyVisible: false, trs: true }); } }   // kit 2026-11-13: generic held props and the 3D fist
   return out;
 };
+function leanList(pl) {   // LEAN CLEARANCE: the solid set meshes of a place (cached on the place): not the cards, their foot blobs, glass, glows or haze
+  if (pl._leanList) return pl._leanList; const skip = new Set(); for (const c of Object.values(R.cards)) { skip.add(c.mesh); skip.add(c.blob); }
+  const bad = /sky|dome|cone|beam|haze|fog|dust|glow|halo|smoke|spark|cloud|backdrop|mote|rain|snow|glass|glint|shadow|light/i, out = [];
+  pl.scene.traverse(o => { if (!o.isMesh || skip.has(o) || bad.test(o.name || '')) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m && m.transparent && (m.opacity ?? 1) < .6) return; out.push(o); });
+  return (pl._leanList = out); }
 window.renderFrame = async (f, opt = {}) => {
   f = Math.max(0, Math.min(R.end - 1, f)); const c = R.cam[f], pl = R.places[c.place] || Object.values(R.places)[0], t = f / R.fps;
   setCamera(c);
@@ -435,7 +453,28 @@ window.renderFrame = async (f, opt = {}) => {
     card.blob.rotation.set(-Math.PI / 2, 0, 0); card.blob.scale.set(card.m.headPx * card.k * .42, card.m.headPx * card.k * .2, 1);   // lying may slide / turn them: reset each frame
     card.blob.position.set(pos.x, pos.y + .012, pos.z);   // 2026-11-13 lead fix: these three statements had been swallowed by the comment above, so every foot blob sat at the world origin
     card.mesh.rotation.order = 'YXZ'; card.mesh.rotation.y = Math.atan2(R.camera.position.x - pos.x, R.camera.position.z - pos.z);                       // face the lens
-    { const hm = (card.entry.height || 1.7) * .55, hd = Math.hypot(R.camera.position.x - pos.x, R.camera.position.z - pos.z); card.mesh.rotation.x = -Math.atan2(R.camera.position.y - (pos.y + hm), hd); }
+    { const hm = (card.entry.height || 1.7) * .55, hd = Math.hypot(R.camera.position.x - pos.x, R.camera.position.z - pos.z); card.mesh.rotation.x = st.upright ? 0 : -Math.atan2(R.camera.position.y - (pos.y + hm), hd); }
+    // 2026-12-17 CLEARANCE (CB: "his head piercing through the board", reported three times). A card turns to face the lens AND leans back
+    // toward a high lens; beside a wall or board seen at an angle, the head's far EDGE (not its centre line) goes into the surface and the
+    // head is cut on a slant. Two steps, both against the solid set meshes (leanList; chairs and sofas left out, so sitters stay put):
+    // 1. SIDE: rays from the card's axis out along its own width (chest, eyes, crown); the card is pushed out along the surface normal until
+    //    the whole head width clears it by 4 cm.
+    // 2. LEAN: 20 sample points over the head and upper body (5 across x 4 up) are tested on the LEANED card, each by a ray from the upright
+    //    card's axis at the same height to the point; if any ray meets a surface the lean is cut (bisection) to the most that clears them all.
+    if (!lieOf(st)) { const m = card.mesh, H = card.entry.height || 1.7, sxr = m.scale.x / (CARD.W * card.k), half = card.m.headPx * card.k * .5 * sxr + .03;
+      const list = (pl._clrList ||= leanList(pl).filter(o => !/chair|sofa|couch|seat|cushion|stool|bench|armrest/i.test((o.name || '') + ' ' + (o.parent && o.parent.name || ''))));
+      const ray = R._clrRay ||= new THREE.Raycaster(), P = new THREE.Vector3(), Q = new THREE.Vector3(), d = new THREE.Vector3();
+      const ry = m.rotation.y, rt = new THREE.Vector3(Math.cos(ry), 0, -Math.sin(ry)), push = new THREE.Vector3();
+      for (const hh of [H * .55, H * .8, H * .98]) for (const sg of [1, -1]) { const dir = rt.clone().multiplyScalar(sg); ray.set(new THREE.Vector3(pos.x, pos.y + hh, pos.z), dir); ray.near = 0; ray.far = half + .04;
+        const hit = ray.intersectObjects(list, false)[0]; if (!hit || !hit.face) continue;
+        const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); n.y = 0; if (n.lengthSq() < 1e-6) continue; n.normalize(); if (n.dot(dir) > 0) n.negate();
+        const need = (half + .04 - hit.distance) * Math.abs(n.dot(dir)) + .01, have = push.dot(n); if (need > have) push.addScaledVector(n, need - have); }
+      if (push.lengthSq() > 0) { m.position.add(push); card.blob.position.x += push.x; card.blob.position.z += push.z; }
+      const blocked = () => { m.updateMatrixWorld(true); for (const hf of [.55, .7, .85, .99]) { const hh = H * hf; Q.set(m.position.x, m.position.y + hh, m.position.z);
+          for (const uf of [-1, -.5, 0, .5, 1]) { P.set(uf * half / m.scale.x, hh / m.scale.y, 0).applyMatrix4(m.matrixWorld); d.subVectors(P, Q); const L = d.length(); if (L < 1e-4) continue;
+            ray.set(Q, d.divideScalar(L)); ray.near = 0; ray.far = L + .05; if (ray.intersectObjects(list, false).length) return true; } } return false; };
+      if (m.rotation.x < 0 && blocked()) { const lean0 = m.rotation.x; m.rotation.x = 0; if (!blocked()) { let lo = 0, hi = lean0; for (let i = 0; i < 8; i++) { const mid = (lo + hi) / 2; m.rotation.x = mid; if (blocked()) hi = mid; else lo = mid; } m.rotation.x = lo; } else m.rotation.x = 0; } }
+    card.mesh.userData.leanF = f;   // CARD LEAN, ONE SOURCE (cardLeanX)
     { const lie = lieOf(st), D2 = Math.PI / 180; card.mesh.rotation.z = 0;   // LYING (2026-11-12, poses.mjs lieOf): the whole card turns flat, never squashed
       if (lie === 'flat') { card.mesh.rotation.x = -Math.PI / 2; card.mesh.rotation.z = (st.lie_yaw || 0) * D2; card.mesh.position.y += .015; }   // camera above: on the floor, face up
       else if (lie) {   // PERSPECTIVE (CB 2026-11-12 13:39Z): the body lies along a real line on the floor (act key lie_yaw, degrees; 0 = head toward plan -X); lie_cam.mjs picks side / top / feet / head drawing from the camera and turns the card along that line
@@ -446,6 +485,9 @@ window.renderFrame = async (f, opt = {}) => {
         const hr = card.m.headPx * card.k * .5;
         placeLying(THREE, R.camera, card.mesh, L, { centre: pos.clone(), lie, len, hc: h * .5, lift: st.lie_lift != null ? h * st.lie_lift : hr * .95, bodyN: h / (CARD.H * card.k), wN: card.m.headPx * .5 / CARD.W, floorY: pos.y });
         card.blob.position.set(pos.x, pos.y + .012, pos.z); card.blob.rotation.set(-Math.PI / 2, 0, yaw * Math.PI / 180); card.blob.scale.set(len * .52, hr * .9, 1); } }   // side: head away from the facing side (back) or toward it (front); lifted by half the body so it rests ON the floor   // CB 2026-11-10: NEVER squash a character: the card also tips to the lens, so a high or low camera still sees the full silhouette
+    { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (lp && st.upright && !lieOf(st)) {   // LENS PULL (CB 2026-12-17 'his legs pierce the couch'): a seated card turned to the lens
+        const cp = R.camera.position, v = card.mesh.position.clone().sub(cp), D = v.length(), k = Math.max(.2, (D - pullOf(lp, st.view)) / D);   // swings half of itself back into a deep sofa. Slide it lp metres
+        card.mesh.position.copy(cp).addScaledVector(v, k); card.mesh.scale.multiplyScalar(k); card.mesh.userData.pullK = k; } else card.mesh.userData.pullK = 1; }   // pullK: frame_checks measures the feet on the un-pulled card   // up the lens ray and shrink it by the same ratio: the SAME picture, but in front of the seat in depth
     const dist = R.camera.position.distanceTo(pos), px = CARD.H * card.k / dist * (R.H / (2 * Math.tan(c.fov_v * Math.PI / 360)));
     const scale = [.25, .5, 1, 2].find(s => s * CARD.H >= px * 1.2) || 2;                                               // drawing resolution follows the card's size on screen, so close-ups stay sharp
     const key = stateKey(who, st), tex = await texture(key, svgFor(card.entry, st), scale);
@@ -463,6 +505,7 @@ window.renderFrame = async (f, opt = {}) => {
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
   R.placeNow = pl; const lit = applyHighlights(f, pl);
+  nearGlowFade(pl);   // CB 2026-12-17 'the hall looks foggy': a glow sprite or light cone right at the lens washed the whole frame
   renderLook(pl, f, t); R.frame = f;
   for (const [mt, col, em] of lit) { mt.color.copy(col); if (em) mt.emissive.copy(em); }
   overlay(f, opt.captions ?? R.cfg.captions ?? true);
@@ -660,6 +703,22 @@ function drawTransition(g, e, k, f, W, H) {
   g.restore();
 }
 
+// NEAR GLOW FADE: additive glows (sprites, light cones, beams) fade out as the lens comes inside them. Seen from inside or from a hand's
+// width away, one of them covers the whole picture with a milky veil (the living room shot from behind the TV, the hall at 0:24).
+// Full strength from 2.5 sizes away, gone at 0.9 size.
+function nearGlowFade(pl) {
+  if (!pl.glows) { pl.glows = []; pl.scene.traverse(o => { const m = o.material; if (!m || Array.isArray(m) || !(o.isSprite || o.isMesh) || m.blending !== THREE.AdditiveBlending) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); pl.glows.push([o, m]); }); }
+  const cp = R.camera.position, c = new THREE.Vector3(), sc = new THREE.Vector3(), kOf = new Map();
+  for (const [o, m] of pl.glows) {
+    if (m.userData.glowSet !== m.opacity) m.userData.glowBase = m.opacity;   // a place's update() (a flicker) wrote a new strength: that is the base now
+    if (!o.visible) continue;
+    o.getWorldScale(sc); const r = (o.isSprite ? .5 : o.geometry.boundingSphere.radius) * Math.max(sc.x, sc.y, sc.z);
+    if (o.isSprite) o.getWorldPosition(c); else c.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);
+    const k = Math.min(1, Math.max(0, (c.distanceTo(cp) - r * .9) / (r * 1.6))), e = k * k * (3 - 2 * k);
+    kOf.set(m, Math.min(kOf.get(m) ?? 1, e));   // a shared material takes the strongest fade of its users
+  }
+  for (const [o, m] of pl.glows) { m.opacity = m.userData.glowBase * (kOf.get(m) ?? 1); m.userData.glowSet = m.opacity; }
+}
 function overlay(f, captions) {
   const g = R.over.getContext('2d'), W = R.W, H = R.H, t = f / R.fps; g.clearRect(0, 0, W, H);
   // PLACEHOLDER mood: a short colour wash on the word, so the animatic shows WHERE the light changes. The real change is a light/grade key in the look pass.

@@ -33,6 +33,8 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
 { const MS = path.join(KIT, '..', 'motion_styles'); if (fs.existsSync(path.join(MS, 'library.mjs'))) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true });
     for (const n of ['library.mjs', 'rig.mjs', 'cloth_live.mjs'].filter(n => fs.existsSync(path.join(MS, n)))) fs.writeFileSync(path.join(CACHE, 'motion', n), fs.readFileSync(path.join(MS, n), 'utf8').replaceAll("'../vector2d_characters/code/", "'../"));
     for (const n of fs.readdirSync(path.join(MS, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(MS, 'moves', n), path.join(CACHE, 'motion', 'moves', n)); } }
+// EPISODE MOVES (CB_RULES s5 "every action is a move"): episodes/<name>/moves/*.mjs are copied next to the library moves, so film.json plays them as m:<file>/<style>
+{ const EM = path.join(EP, 'moves'); if (fs.existsSync(EM)) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true }); for (const n of fs.readdirSync(EM).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(EM, n), path.join(CACHE, 'motion', 'moves', n)); } }
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
 for (const need of ['char2d', 'memes', 'memes2', 'bodies']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 
@@ -143,8 +145,10 @@ if (has('--storyboard')) {
 if (has('--animatic')) {
   const step = +val('--step', 1), tmp = path.join(val('--tmp', process.env.FILM_TMP || os.tmpdir()), 'film_frames_' + process.pid); fs.mkdirSync(tmp, { recursive: true });   // frames go to a temp folder, never into the project
   const t0 = Date.now(); let n = 0;
-  for (let f = 0; f < info.frames; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
-  const voice = ['voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync), mp4 = path.join(OUT, 'animatic.mp4');
+  // --range a-b (2026-12-18): only frames a..b, silent, to out/animatic_part_<a>.mp4: a long render in parts, each one safe once written
+  const RG = /^(\d+)-(\d+)$/.exec(val('--range', '')), A0 = RG ? +RG[1] : 0, A1 = RG ? Math.min(info.frames - 1, +RG[2]) : info.frames - 1;
+  for (let f = A0; f <= A1; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
+  const voice = RG ? null : ['voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync), mp4 = path.join(OUT, RG ? `animatic_part_${String(A0).padStart(5, '0')}.mp4` : 'animatic.mp4');
   const args = ['-y', '-v', 'error', '-framerate', String(info.fps / step), '-i', path.join(tmp, 'f_%05d.png'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
   const r = spawnSync('ffmpeg', args, { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true, force: true });
   console.log(r.status === 0 ? `animatic -> ${mp4}  (${n} frames, ${((Date.now() - t0) / n).toFixed(0)} ms/frame${voice ? ', with voice' : ', silent: no voice/voice.wav'})` : 'ffmpeg failed');
