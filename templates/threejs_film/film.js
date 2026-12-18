@@ -337,7 +337,7 @@ window.setup = async (cfg) => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.ACESFilmicToneMapping;
   const over = document.createElement('canvas'); over.width = W; over.height = H; stage.append(renderer.domElement, over);
   const cam = new THREE.PerspectiveCamera(60, W / H, .05, 600);
-  R = { cfg, dir, film, cam: camB.frames, stationRows: camB.stations || null, perf, words, fps: film.fps || camB.fps || 30, W, H, renderer, over, camera: cam, places: {}, cards: {}, tex: new Map(), place: null, frame: -1 };
+  R = { cfg, dir, film, cam: camB.frames, stationRows: camB.stations || null, perf, words, fps: film.fps || camB.fps || 30, W, H, renderer, over, camera: cam, places: {}, cards: {}, tex: new Map(), shaded: new Map(), place: null, frame: -1 };
   R.end = R.cam.length;
   R.h3g = (film.held3d || []).filter(h => h.grip); R.hat = (film.hand_at || []).filter(h => h.hand === 'R' || h.hand === 'L'); if (!R.hat.length) R.hat = null; if (R.h3g.length) await h3gBuild(); else R.h3g = null;   // kit 2026-11-13: generic held 3D props (held3d entries with "grip"), built once
 
@@ -491,13 +491,16 @@ window.renderFrame = async (f, opt = {}) => {
     const dist = R.camera.position.distanceTo(pos), px = CARD.H * card.k / dist * (R.H / (2 * Math.tan(c.fov_v * Math.PI / 360)));
     const scale = [.25, .5, 1, 2].find(s => s * CARD.H >= px * 1.2) || 2;                                               // drawing resolution follows the card's size on screen, so close-ups stay sharp
     const key = stateKey(who, st), tex = await texture(key, svgFor(card.entry, st), scale);
-    const tn = cardTint(who, f); let tx = tex; if (tn && tn.a > 0) tx = tintedTexture(key + '@' + scale + '|' + tn.hex + tn.a, tex, card, tn);
+    // CARD SHADING ON THE GPU (2026-12-18, Amine: the card passes ran on the CPU and slowed full-size renders): the face tint, card_shade and costume_shade
+    // are worked out here as a few numbers; cardShaded draws them on the GPU (no per-pixel work on the CPU).
+    const tn = cardTint(who, f), tint = tn && tn.a > 0 ? tn : null; let shade = null;
     { const sh = pl.L.card_shade; if (sh && st.view !== 'back') {   // card_shade (optional, via light_over): white faces WITH a shadow side and light picked up ONLY from a real light source (the user, 2026-11-10). lights: [{pos, color, range}] = the set's practical lights; far: {pos, color} = the moon or key, used when no practical is in range
         let best = null, bd = 1e9; for (const l of sh.lights || []) { if (l.when && (f < l.when[0] || f > l.when[1])) continue; const an = l.anchor && pl.anchors[l.anchor], lpos = an ? (typeof an === 'function' ? an(f) : an) : l.pos; if (!lpos) continue; const lp = B2T(lpos), dd = lp.distanceTo(pos) / (l.prio ?? 1); if (dd < (l.range ?? 4.5) && dd < bd) { bd = dd; best = { l, lp, k: Math.max(.45, 1 - dd / (l.range ?? 4.5)) }; } }
         if (!best && sh.far) best = { l: sh.far, lp: B2T(sh.far.pos), k: sh.far.k ?? .6 };
         if (best) { R.camera.updateMatrixWorld(); const inv = R.camera.matrixWorldInverse.copy(R.camera.matrixWorld).invert(), ls = best.lp.clone().applyMatrix4(inv).x >= pos.clone().applyMatrix4(inv).x ? 1 : -1, kq = Math.round(best.k * 4) / 4;
-          tx = shadedTexture(key + '@' + scale + '|' + (tn && tn.a > 0 ? tn.hex + tn.a : '') + '|sh' + ls + best.l.color + kq, tx, card, { ...sh, side: -ls, rim: best.l.color, rim_amount: (sh.rim_amount ?? 1) * kq }); } } }
-    { const cs = pl.L.costume_shade || R.film.costume_shade; if (cs && cs.amount > 0) { const sd = (st.view === '34' || st.view === 'side') ? -(st.dir || 1) : 1; tx = costumeShadedTexture(key + '@' + scale + '|cs' + sd + cs.amount + (cs.smooth > 0 ? 's' + cs.smooth : '') + (cs.keep_drawn_light ? 'k' : '') + (tx === tex ? '' : '|' + tx.uuid), tx, sd, cs, card, tex); } }   // the user, 2026-11-12 rule: costume, headwear and cloth accessories get a darker side, the same side as the face's soft shadow   /* lighting-director 2026-11-13: ported from cart-army kit_patch (USER-APPROVED 02:12 "exept for the face") */
+          shade = { ...sh, side: -ls, rim: best.l.color, rim_amount: (sh.rim_amount ?? 1) * kq }; } } }
+    let costume = null; { const cs = pl.L.costume_shade || R.film.costume_shade; if (cs && cs.amount > 0) costume = { ...cs, side: (st.view === '34' || st.view === 'side') ? -(st.dir || 1) : 1 }; }   // the user, 2026-11-12 rule: costume, headwear and cloth accessories get a darker side, the same side as the face's soft shadow   /* lighting-director 2026-11-13: ported from cart-army kit_patch (USER-APPROVED 02:12 "exept for the face") */
+    const tx = cardShaded(card, tex, { tint, shade, costume });   // the drawing, or its shaded copy (drawn on the GPU only for a new drawing or new numbers)
     if (card.mesh.material.map !== tx) { card.mesh.material.map = tx; card.mesh.customDepthMaterial.map = tx; card.mesh.material.needsUpdate = true; card.mesh.customDepthMaterial.needsUpdate = true; }
     card.mesh.material.color.set(pl.L.tint).multiplyScalar(pl.L.card_gain ?? 1); card.mesh.material.fog = pl.L.card_fog ?? true;   // card_gain / card_fog (optional, via light_over): lift the cards toward clean white (the user, 2026-11-10: faces must not read grey)
                                                                                // scene tint: cards are mostly self-lit, tinted by the place
@@ -565,63 +568,148 @@ function applyHighlights(f, pl) {
 // a face that changes colour (Rick: "his face goes purple"): only the bare head of the card is tinted, the hat, hair and clothes keep their colours
 function cardTint(who, f) { for (const h of R.hl || []) { if (![].concat(h.on || []).includes(who)) continue; const k = (f - h.f) / h.n; if (k < 0 || k >= 1) continue;
   return { hex: hlColor(h.color, Math.round(k * 6) / 6).getHexString(), a: Math.round(Math.min(1, k / .15, (1 - k) / .25) * 5) / 5 * (h.card ?? .8) }; } return null; }
-// card_shade = { side: 1 | -1 (which side of the head is in shadow, +1 = screen right), shadow: '#hex', amount: 0..1, rim: '#hex', rim_amount: 0..1 }
-// Only the near-white skin pixels of the head change: the lit side stays pure white, the far side gets a soft coloured shadow, and its very edge picks up the scene's light.
-function shadedTexture(id, tex, card, sh) {
-  const hit = R.tex.get(id); if (hit) return hit; const src = tex.image, c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
-  const sc = src.height / CARD.H, y1 = Math.min(c.height, Math.round((card.m.hy + card.m.headPx * .56) * sc)), im = g.getImageData(0, 0, c.width, y1), d = im.data, W = c.width;
-  const hx = (c, k) => ((parseInt(c.slice(1), 16) >> (16 - 8 * k)) & 255) / 255, S = [0, 1, 2].map(k => hx(sh.shadow || '#b8c2ee', k)), Rm = [0, 1, 2].map(k => hx(sh.rim || '#ffffff', k)), A = sh.amount ?? .7, RA = sh.rim_amount ?? .8, side = sh.side ?? 1;
-  const skin = i => d[i + 3] >= 40 && d[i] >= 150 && d[i + 1] >= 150 && d[i + 2] >= 150 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) <= 40;
-  const cx0 = W / 2, cy = card.m.hy * sc, Rr = card.m.headPx * .5 * sc, ss = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let sx = 0, n = 0; const ext = new Int32Array(y1 * 2).fill(-1), xa = Math.max(0, Math.round(cx0 - Rr * 1.25)), xb = Math.min(W - 1, Math.round(cx0 + Rr * 1.25));
-  for (let y = 0; y < y1; y++) for (let x = xa; x <= xb; x++) if (skin((y * W + x) * 4)) { sx += x; n++; if (ext[y * 2] < 0) ext[y * 2] = x; ext[y * 2 + 1] = x; }   // per row: first and last skin pixel = the head's real edge
-  if (!n) { R.tex.set(id, tex); return tex; }
-  const cx = sx / n, rw = Rr * (sh.rim_width ?? .11);
-  // RICK SHADE (default; the user, 2026-11-11 "remove that purple shadow from face", "use real shadow like rick clips"). Measured on Rick's faces: no coloured shadow;
-  // the shadow is the SAME light, only ~8 % darker, as a narrow soft band along the far edge, and a hat or hair brim throws a short shadow on the forehead.
-  // film.json card_shade.style = "color" brings back the old coloured shadow (card_shade.shadow).
-  const RICK = (sh.style ?? 'rick') === 'rick', top = new Int32Array(W).fill(-1);
-  if (RICK) { for (let k = 0; k < 3; k++) S[k] = .9 * (.9 + .1 * Rm[k]);
-    let y0 = y1; for (let y = 0; y < y1; y++) if (ext[y * 2] >= 0) { y0 = y; break; }   // the highest skin row of the head
-    const gap = Math.max(5, Math.round(Rr * .14));
-    for (let x = xa; x <= xb; x++) { for (let y = y0; y < Math.min(y1, y0 + Rr * 1.2); y++) { if (skin((y * W + x) * 4)) { const ya = y - gap; if (ya >= 0 && d[(ya * W + x) * 4 + 3] >= 200) top[x] = y; break; } } } }   // covered: opaque hat or hair right above the first skin pixel (a bare head has only its thin outline, then air)
-  for (let y = 0; y < y1; y++) { if (ext[y * 2] < 0) continue; const e = side > 0 ? ext[y * 2] : ext[y * 2 + 1];   // the rim sits on the LIGHT side (opposite the shadow side)
-    for (let x = xa; x <= xb; x++) { const i = (y * W + x) * 4; if (!skin(i)) continue;
-      const u = (x - cx) / Rr * side, v = (y - cy) / Rr, rim = (1 - ss(0, rw, Math.abs(x - e))) * RA * ss(-.9, -.3, -Math.abs(v));
-      let s = RICK ? ss(.35, 1.0, u + v * .25) * A : ss(-.02, .5, u + v * .2) * A;
-      const hs = RICK && top[x] >= 0 ? (1 - ss(Rr * .14, Rr * .32, y - top[x])) * .3 * (sh.hat_shadow ?? 0)   /* The user, 2026-11-12 11:55Z: no brim shadow on faces, default 0 */ : 0;   // the hat or hair brim casts a short soft shadow on the forehead (Rick's police cap: ~30 % darker, same hue)
-      for (let k = 0; k < 3; k++) { let p = d[i + k] / 255; p = p * (1 - s + s * S[k]) * (1 - hs); p = p + (Rm[k] - p) * rim; d[i + k] = Math.round(255 * Math.min(1, p)); } } }
-  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; R.tex.set(id, t); if (R.tex.size > 60) { const [old, ot] = R.tex.entries().next().value; ot.dispose(); R.tex.delete(old); } return t;
+// ---- CARD SHADING (GPU, 2026-12-18; Amine: "characters cards ... only drawn by CPU which is increase the rendering time especially full res") ----
+// Three looks change the drawing of a card, in this order, on its 0-255 sRGB values, exactly as the per-pixel CPU passes did before 2026-12-18:
+//   1. FACE TINT (highlight "card"): the near-white skin of the head takes the highlight colour (Rick: "his face goes purple"); hat, hair and clothes keep theirs.
+//   2. card_shade = { side: 1 | -1 (which side of the head is in shadow, +1 = screen right), shadow: '#hex', amount: 0..1, rim: '#hex', rim_amount: 0..1, rim_width, style, hat_shadow }
+//      Only the near-white skin pixels of the head change: the lit side stays pure white, the far side gets a soft shadow, and its very edge picks up the light.
+//      RICK SHADE (default; the user, 2026-11-11 "remove that purple shadow from face", "use real shadow like rick clips"). Measured on Rick's faces: no coloured shadow;
+//      the shadow is the SAME light, only ~8 % darker, as a narrow soft band along the far edge. style "color" brings back the old coloured shadow (card_shade.shadow).
+//      hat_shadow: a hat or hair brim's short soft shadow on the forehead (~30 % darker); the user, 2026-11-12 11:55Z: no brim shadow on faces, default 0.
+//   3. COSTUME SHADOW SIDE (the user, 2026-11-12 18:57Z: "for the costume head or cloth accessoires etc. also have darker shadow where the lights falls. at the side. this is a rule").
+//      Per row of the card: the coloured (not skin, not ink) pixels get a soft ramp, darker toward the side away from the light (side +1 = screen right), the same side as
+//      the face shadow. A shade only: same hue, no texture, no lines. cs = { amount (0..1, darkness at the edge), start (0..1 across the row where it begins), cool (0..1 blue push) }.
+//      The face mask is read from the UNSHADED drawing (fireworks kit_patch), so the face tint and rim are never taken for costume. Without tint or card_shade the face is
+//      found by a head circle (lo >= 185 inside, lo >= 246 outside), unless cs.keep_drawn_light (the user, 2026-11-15, lightning spear: "still generated shadow ... on the character
+//      face and chicken"): every white / light-grey unsaturated pixel of the drawing is then left as drawn. cs.smooth (the user, 2026-11-15: "the horizontal lines" in the hair):
+//      the row ends are averaged over +-smooth card pixels before the ramp, so rows whose ends jump do not show as streaks.
+// All three run on the GPU, in three small shader passes per drawing, and the CPU never touches a pixel:
+//   ROWS (once per drawing): for every pixel row of the drawing, the head's skin edges, the costume ends (with either face mask) and the skin count;
+//   COLS (once per drawing): for every column, the hat line over the head; plus the head centre (mean skin x);
+//   SHADE (for a new drawing or new numbers): every texel of the drawing through the three looks, into a shaded copy with the same sRGB format,
+//   mipmaps and filtering as the drawing, so the card looks exactly as before. A held pose costs nothing.
+const CARD_GEO = new WeakMap();   // drawing texture -> its ROWS and COLS targets
+const rgb01 = (c, k) => ((parseInt(c.slice(1), 16) >> (16 - 8 * k)) & 255) / 255;
+function cardHead(card, W, H) {   // the head box of a drawing W x H (card pixels x sc)
+  const sc = H / CARD.H, Rr = card.m.headPx * .5 * sc, cx0 = W / 2;
+  return { sc, Rr, cy: card.m.hy * sc, y1: Math.min(H, Math.round((card.m.hy + card.m.headPx * .56) * sc)), xa: Math.max(0, Math.round(cx0 - Rr * 1.25)), xb: Math.min(W - 1, Math.round(cx0 + Rr * 1.25)) };
 }
-// COSTUME SHADOW SIDE (the user, 2026-11-12 18:57Z: "for the costume head or cloth accessoires etc. also have darker shadow where the lights falls. at the side. this is a rule").
-// Per row of the card: the coloured (not skin, not ink) pixels get a soft ramp, darker toward the side away from the light (side +1 = screen right), the same side as the
-// template's face shadow. A shade only: same hue, no texture, no lines. cs = { amount (0..1, darkness at the edge), start (0..1 across the row where it begins), cool (0..1 blue push) }
-function costumeShadedTexture(id, tex, side, cs, card, base) {   /* fireworks kit_patch: the face mask is read from the UNSHADED base drawing, so card_shade's rim / burst tint on the face can never be mistaken for costume */
-  const hit = R.tex.get(id); if (hit) return hit; const src = tex.image, c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
-  const W = c.width, H = c.height, im = g.getImageData(0, 0, W, H), d = im.data, A = cs.amount ?? .3, st0 = cs.start ?? .45, cool = cs.cool ?? .15;
-  let bd = null; if (base && base !== tex && base.image && base.image.width === W && base.image.height === H) { const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const g2 = c2.getContext('2d'); g2.drawImage(base.image, 0, 0); bd = g2.getImageData(0, 0, W, H).data; }
-  const sc = H / CARD.H, hcx = W / 2, hcy = card.m.hy * sc, hr2 = (card.m.headPx * .5 * sc * 1.02) ** 2, ink = i => d[i] + d[i + 1] + d[i + 2] < 150;
-  /* cs.keep_drawn_light (the user, 2026-11-15, lightning spear: "still generated shadow ... on the character face and chicken"): without card_shade there is no base copy (bd null), so the skin test fell back to a
-     head circle (lo >= 185 inside, lo >= 246 outside): the outer part of the template's DRAWN face crescent (#c9c9ce) and a white card with no person head (the hen) were ramped as costume = a hard grey band / wedge.
-     true = every white / light-grey unsaturated pixel of the drawing (face, its drawn crescent, teeth, the hen's white) is left exactly as drawn, wherever it sits; coloured costume keeps its shade. Default off = the old picture. */
-  if (!bd && cs.keep_drawn_light) bd = d;
-  const skin = i => { const q = bd || d, p = i / 4, x = p % W, y = (p - x) / W, ch = Math.max(q[i], q[i + 1], q[i + 2]) - Math.min(q[i], q[i + 1], q[i + 2]), lo = Math.min(q[i], q[i + 1], q[i + 2]); return ch <= 40 && (bd ? lo >= 150 : ((x - hcx) ** 2 + (y - hcy) ** 2 < hr2 ? lo >= 185 : lo >= 246)); };   /* with the base drawing: every white / light-grey pixel of the drawing (face, its soft template shade, teeth) is left as drawn */   // the face (white and its soft grey shadow) keeps the template's own shading; outside the head only pure white is skipped
-  /* cs.smooth (the user, 2026-11-15, lightning spear: "the horizontal lines" in the hair): the shade ramp is measured per pixel row, so rows whose left or right end jumps (hair beside the white face, a cap band) get
-     different ramps and show as horizontal streaks. With smooth > 0 the row ends are averaged over +-smooth card pixels before the ramp. Default off = the old picture. */
-  const XL = new Float32Array(H).fill(-1), XR = new Float32Array(H).fill(-1);
-  for (let y = 0; y < H; y++) { let xl = -1, xr = -1; for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (d[i + 3] < 128 || ink(i) || skin(i)) continue; if (xl < 0) xl = x; xr = x; } XL[y] = xl; XR[y] = xr; }
-  if (cs.smooth > 0) { const n = Math.max(1, Math.round(cs.smooth * sc)), a = XL.slice(), b = XR.slice(); for (let y = 0; y < H; y++) { if (a[y] < 0) continue; let sl = 0, sr = 0, m = 0; for (let q = Math.max(0, y - n); q <= Math.min(H - 1, y + n); q++) if (a[q] >= 0) { sl += a[q]; sr += b[q]; m++; } XL[y] = sl / m; XR[y] = sr / m; } }
-  for (let y = 0; y < H; y++) { const xl = XL[y], xr = XR[y];
-    if (xl < 0 || xr - xl < 6) continue; const w = xr - xl;
-    for (let x = (cs.smooth > 0 ? 0 : xl); x <= (cs.smooth > 0 ? W - 1 : xr); x++) { const i = (y * W + x) * 4; if (d[i + 3] < 40 || ink(i) || skin(i)) continue; let u = Math.min(1, Math.max(0, (x - xl) / w)); if (side < 0) u = 1 - u; let t = (u - st0) / (1 - st0); if (t <= 0) continue; t = Math.min(1, t); t = t * t * (3 - 2 * t); const k = 1 - A * t;
-      d[i] = Math.round(d[i] * k * (1 - cool * t * .5)); d[i + 1] = Math.round(d[i + 1] * k * (1 - cool * t * .25)); d[i + 2] = Math.round(d[i + 2] * Math.min(1, k * (1 + cool * t * .2))); } }
-  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; R.tex.set(id, t); if (R.tex.size > 60) { const [old, ot] = R.tex.entries().next().value; ot.dispose(); R.tex.delete(old); } return t;
+const SHADE_COMMON = /* glsl */`
+uniform sampler2D uMap; uniform vec2 uDim; uniform vec4 uHead; uniform vec2 uXab; uniform vec3 uCsHead;
+vec3 csToS(vec3 l) { return mix(l * 12.92, 1.055 * pow(l, vec3(1. / 2.4)) - .055, step(vec3(.0031308), l)); }
+vec3 csToL(vec3 s) { return mix(s / 12.92, pow((s + .055) / 1.055, vec3(2.4)), step(vec3(.04045), s)); }
+float csSS(float a, float b, float v) { float t = clamp((v - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
+vec4 texel(int x, int gy) { vec4 t = texelFetch(uMap, ivec2(x, gy), 0); return vec4(floor(csToS(clamp(t.rgb, 0., 1.)) * 255. + .5), floor(t.a * 255. + .5)); }   // 0-255 sRGB, as in the drawing
+bool csFace(vec4 p) { float hi = max(p.r, max(p.g, p.b)), lo = min(p.r, min(p.g, p.b)); return p.a >= 40. && lo >= 150. && hi - lo <= 40.; }   // near-white, unsaturated skin
+bool csLight(vec4 q, bool fromDrawing, float x, float y) {   // the costume shade's face mask: any white / light grey of the drawing, or the head-circle rule
+  float lo = min(q.r, min(q.g, q.b)), ch = max(q.r, max(q.g, q.b)) - lo, dx = x - uCsHead.x, dy = y - uCsHead.y;
+  return ch <= 40. && (fromDrawing ? lo >= 150. : (dx * dx + dy * dy < uCsHead.z ? lo >= 185. : lo >= 246.)); }
+bool csCloth(vec4 p, bool fromDrawing, float x, float y) { return p.a >= 128. && p.r + p.g + p.b >= 150. && !csLight(p, fromDrawing, x, y); }
+`;
+// GL rows run bottom-up: GL row gy is drawing row y = H - 1 - gy. ROWS target (2 x H): column 0 = (skin first x, skin last x, costume ends with the drawing's face mask),
+// column 1 = (costume ends with the head-circle mask, skin x sum, skin count); -1 = none.
+const SHADE_ROWS = SHADE_COMMON + /* glsl */`
+void main() {
+  ivec2 g = ivec2(gl_FragCoord.xy); int W = int(uDim.x); float y = uDim.y - 1. - float(g.y); bool head = y < uHead.w;
+  vec4 o = vec4(-1.); float sx = 0., n = 0.;
+  for (int i = 0; i < W; i++) { vec4 p = texel(i, g.y); float x = float(i); bool skin = head && x >= uXab.x && x <= uXab.y && csFace(p);
+    if (g.x == 0) { if (skin) { if (o.x < 0.) o.x = x; o.y = x; } if (csCloth(p, true, x, y)) { if (o.z < 0.) o.z = x; o.w = x; } }
+    else { if (csCloth(p, false, x, y)) { if (o.x < 0.) o.x = x; o.y = x; } if (skin) { sx += x; n += 1.; } } }
+  if (g.x == 1) o.zw = vec2(sx, n);
+  gl_FragColor = o;
 }
-function tintedTexture(id, tex, card, tint) {
-  const hit = R.tex.get(id); if (hit) return hit; const src = tex.image, c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
-  const sc = src.height / CARD.H, y1 = Math.min(c.height, Math.round((card.m.hy + card.m.headPx * .56) * sc)), im = g.getImageData(0, 0, c.width, y1), d = im.data, n = parseInt(tint.hex, 16), tr = (n >> 16) / 255, tg = ((n >> 8) & 255) / 255, tb = (n & 255) / 255, A = tint.a;
-  for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 40 || d[i] < 150 || d[i + 1] < 150 || d[i + 2] < 150 || Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 40) continue; d[i] *= 1 - A + A * tr; d[i + 1] *= 1 - A + A * tg; d[i + 2] *= 1 - A + A * tb; }   // skin = the near-white, unsaturated pixels of the head
-  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; R.tex.set(id, t); return t;
+`;
+// COLS target (W + 1 x 1): x < W = the hat line of column x (the first skin row under an opaque hat or hair brim, -1 = bare); x = W: (head centre x, skin count).
+const SHADE_COLS = SHADE_COMMON + /* glsl */`
+uniform sampler2D uRows;
+void main() {
+  int x = int(gl_FragCoord.x), W = int(uDim.x), H = int(uDim.y), y1 = int(uHead.w);
+  if (x == W) { float sx = 0., n = 0.; for (int r = 0; r < y1; r++) { vec4 q = texelFetch(uRows, ivec2(1, H - 1 - r), 0); sx += q.z; n += q.w; } gl_FragColor = vec4(n > 0. ? sx / n : 0., n, 0., 0.); return; }
+  float top = -1.;
+  if (float(x) >= uXab.x && float(x) <= uXab.y) {
+    int y0 = y1; for (int r = 0; r < y1; r++) if (texelFetch(uRows, ivec2(0, H - 1 - r), 0).x >= 0.) { y0 = r; break; }   // the highest skin row of the head
+    float Rr = uHead.z; int gap = int(max(5., floor(Rr * .14 + .5)));
+    for (int r = y0; float(r) < min(float(y1), float(y0) + Rr * 1.2); r++) if (csFace(texel(x, H - 1 - r))) { int ya = r - gap; if (ya >= 0 && texel(x, H - 1 - ya).a >= 200.) top = float(r); break; }   // covered: opaque hat or hair right above the first skin pixel
+  }
+  gl_FragColor = vec4(top, 0., 0., 0.);
+}
+`;
+const SHADE_LOOK = SHADE_COMMON + /* glsl */`
+uniform sampler2D uRows, uCols; uniform vec4 uTint;
+uniform float uShOn; uniform vec4 uSh; uniform vec3 uShS; uniform vec3 uShRim; uniform vec2 uShMode;
+uniform float uCsOn; uniform vec4 uCs; uniform vec2 uCsMode;
+vec2 rowEnds(int gy, bool fromDrawing) { return fromDrawing ? texelFetch(uRows, ivec2(0, gy), 0).zw : texelFetch(uRows, ivec2(1, gy), 0).xy; }
+void main() {   // one texel of the drawing; x, y = its column and row from the drawing's top left
+  ivec2 g = ivec2(gl_FragCoord.xy); int W = int(uDim.x), H = int(uDim.y);
+  vec4 c0 = texel(g.x, g.y), c = c0; float x = float(g.x), y = uDim.y - 1. - float(g.y); bool head = y < uHead.w;
+  vec4 hc = uShOn > .5 || uCsOn > .5 ? texelFetch(uCols, ivec2(W, 0), 0) : vec4(0.); bool shOn = uShOn > .5 && hc.y > 0.;   // a drawing with no skin in the head (the hen, a back view) keeps its face as drawn
+  if (uTint.a > 0. && head && csFace(c)) c.rgb = floor(c.rgb * (1. - uTint.a + uTint.a * uTint.rgb) + .5);   // 1. face tint
+  if (shOn && head && x >= uXab.x && x <= uXab.y && csFace(c)) {                                               // 2. card_shade
+    vec4 r = texelFetch(uRows, ivec2(0, g.y), 0);
+    if (r.x >= 0.) { float Rr = uHead.z, e = uSh.x > 0. ? r.x : r.y, u = (x - hc.x) / Rr * uSh.x, v = (y - uHead.y) / Rr, tp = texelFetch(uCols, ivec2(g.x, 0), 0).x;   // the rim sits on the LIGHT side
+      float rim = (1. - csSS(0., uSh.w, abs(x - e))) * uSh.z * csSS(-.9, -.3, -abs(v));
+      float s = (uShMode.x > .5 ? csSS(.35, 1., u + v * .25) : csSS(-.02, .5, u + v * .2)) * uSh.y;
+      float hs = uShMode.x > .5 && tp >= 0. ? (1. - csSS(Rr * .14, Rr * .32, y - tp)) * .3 * uShMode.y : 0.;
+      vec3 p = c.rgb / 255.; p = p * (1. - s + s * uShS) * (1. - hs); p = p + (uShRim - p) * rim; c.rgb = floor(255. * min(p, 1.) + .5); } }
+  if (uCsOn > .5 && c.a >= 40. && c.r + c.g + c.b >= 150.) {                                                      // 3. costume_shade (not ink)
+    bool fromDrawing = uTint.a > 0. || shOn || uCsMode.x > .5; vec2 lr = rowEnds(g.y, fromDrawing); int n = int(uCsMode.y);
+    if (n > 0 && lr.x >= 0.) { vec2 s = vec2(0.); float m = 0.; for (int k = -n; k <= n; k++) { int q = g.y + k; if (q < 0 || q >= H) continue; vec2 e = rowEnds(q, fromDrawing); if (e.x >= 0.) { s += e; m += 1.; } } lr = s / m; }   // cs.smooth
+    if (!csLight(fromDrawing ? c0 : c, fromDrawing, x, y) && lr.x >= 0. && lr.y - lr.x >= 6. && (n > 0 || (x >= lr.x && x <= lr.y))) {
+      float u = clamp((x - lr.x) / (lr.y - lr.x), 0., 1.); if (uCs.w < 0.) u = 1. - u; float k = (u - uCs.y) / (1. - uCs.y);
+      if (k > 0.) { k = min(1., k); k = k * k * (3. - 2. * k); float m = 1. - uCs.x * k;
+        c.rgb = floor(vec3(c.r * m * (1. - uCs.z * k * .5), c.g * m * (1. - uCs.z * k * .25), c.b * min(1., m * (1. + uCs.z * k * .2))) + .5); } } }
+  gl_FragColor = vec4(csToL(c.rgb / 255.), c.a / 255.);   // the target is sRGB: the GPU stores these as the same 0-255 values
+}
+`;
+let SHADE = null;   // the three passes, sharing one set of uniforms and one full-target quad
+function shadePasses() {
+  if (SHADE) return SHADE;
+  if (!R.renderer.extensions.has('EXT_color_buffer_float')) throw new Error('card shading needs float render targets (WebGL2 EXT_color_buffer_float)');
+  const V = v => ({ value: v }), u = { uMap: V(null), uDim: V(new THREE.Vector2(1, 1)), uHead: V(new THREE.Vector4()), uXab: V(new THREE.Vector2()), uCsHead: V(new THREE.Vector3()), uRows: V(null), uCols: V(null),
+    uTint: V(new THREE.Vector4()), uShOn: V(0), uSh: V(new THREE.Vector4()), uShS: V(new THREE.Vector3()), uShRim: V(new THREE.Vector3()), uShMode: V(new THREE.Vector2()), uCsOn: V(0), uCs: V(new THREE.Vector4()), uCsMode: V(new THREE.Vector2()) };
+  const mat = frag => new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: frag, blending: THREE.NoBlending, depthTest: false, depthWrite: false });
+  const scene = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; scene.add(quad);
+  return (SHADE = { u, rows: mat(SHADE_ROWS), cols: mat(SHADE_COLS), look: mat(SHADE_LOOK), scene, quad, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) });
+}
+function runPass(mat, rt) { const P = SHADE, rd = R.renderer, prev = rd.getRenderTarget(); P.quad.material = mat; rd.setRenderTarget(rt); rd.render(P.scene, P.cam); rd.setRenderTarget(prev); }
+function cardGeo(tex) {   // ROWS and COLS of one drawing, measured on the GPU the first time the drawing is shaded (shadeInto has set its uniforms)
+  let G = CARD_GEO.get(tex); if (G) return G;
+  const W = tex.image.width, H = tex.image.height, P = SHADE, t = (w, h) => new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: false });
+  G = { rows: t(2, H), cols: t(W + 1, 1) }; runPass(P.rows, G.rows); P.u.uRows.value = G.rows.texture; runPass(P.cols, G.cols);
+  CARD_GEO.set(tex, G); tex.addEventListener('dispose', () => { G.rows.dispose(); G.cols.dispose(); CARD_GEO.delete(tex); });
+  return G;
+}
+// set = { tint: {hex, a} | null, shade: card_shade with side / rim / rim_amount | null, costume: costume_shade with side | null }; draws the shaded drawing into rt
+function shadeInto(rt, card, tex, set) {
+  const { u, look } = shadePasses(), { tint, shade, costume } = set, W = tex.image.width, H = tex.image.height, hd = cardHead(card, W, H);
+  u.uMap.value = tex; u.uDim.value.set(W, H); u.uHead.value.set(0, hd.cy, hd.Rr, hd.y1); u.uXab.value.set(hd.xa, hd.xb); u.uCsHead.value.set(W / 2, hd.cy, (hd.Rr * 1.02) ** 2);
+  const G = shade || costume ? cardGeo(tex) : null; u.uRows.value = G ? G.rows.texture : null; u.uCols.value = G ? G.cols.texture : null;
+  if (tint) { const n = parseInt(tint.hex, 16); u.uTint.value.set((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, tint.a); } else u.uTint.value.set(0, 0, 0, 0);
+  u.uShOn.value = shade ? 1 : 0;
+  if (shade) { const Rm = [0, 1, 2].map(k => rgb01(shade.rim || '#ffffff', k)), rick = (shade.style ?? 'rick') === 'rick', S = rick ? Rm.map(v => .9 * (.9 + .1 * v)) : [0, 1, 2].map(k => rgb01(shade.shadow || '#b8c2ee', k));
+    u.uSh.value.set(shade.side ?? 1, shade.amount ?? .7, shade.rim_amount ?? .8, hd.Rr * (shade.rim_width ?? .11)); u.uShS.value.set(...S); u.uShRim.value.set(...Rm); u.uShMode.value.set(rick ? 1 : 0, shade.hat_shadow ?? 0); }
+  u.uCsOn.value = costume ? 1 : 0;
+  if (costume) { u.uCs.value.set(costume.amount ?? .3, costume.start ?? .45, costume.cool ?? .15, costume.side); u.uCsMode.value.set(costume.keep_drawn_light ? 1 : 0, costume.smooth > 0 ? Math.max(1, Math.round(costume.smooth * hd.sc)) : 0); }
+  runPass(look, rt);
+}
+const shadeTarget = (W, H) => new THREE.WebGLRenderTarget(W, H, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: 4, depthBuffer: false });
+// What a card shows: its drawing as it is, or (tint, card_shade or costume_shade on) a shaded copy drawn on the GPU. Copies are kept by drawing + numbers
+// (a talking card flips between a few drawings, and a held pose costs nothing); the 30 most recent stay, older ones are freed.
+function cardShaded(card, tex, set) {
+  if (!set.tint && !set.shade && !set.costume) return tex;
+  const key = tex.uuid + JSON.stringify(set), S = R.shaded, hit = S.get(key);
+  if (hit) { S.delete(key); S.set(key, hit); return hit.texture; }   // refresh LRU order
+  const rt = shadeTarget(tex.image.width, tex.image.height); shadeInto(rt, card, tex, set); S.set(key, rt);
+  if (S.size > 30) { const [old, ot] = S.entries().next().value; ot.dispose(); S.delete(old); }
+  return rt.texture;
+}
+// LOCK export: the same shading, drawn once at the drawing's own size and read back as a PNG, so the Blender cards carry exactly the animatic's tint and face shade.
+function cardShadedPNG(card, tex, set) {
+  const W = tex.image.width, H = tex.image.height, rt = shadeTarget(W, H); shadeInto(rt, card, tex, set);
+  const px = new Uint8Array(W * H * 4); R.renderer.readRenderTargetPixels(rt, 0, 0, W, H, px); rt.dispose();
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), im = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);   // GL rows run bottom-up
+  g.putImageData(im, 0, 0); return c.toDataURL('image/png').split(',')[1];
 }
 // Held things (a coin, a bottle, the letter in a hand) have no set object: they get a small lens glint drawn over the picture, no star, no outline.
 function drawHighlights(g, f, W, H) {
@@ -839,11 +927,8 @@ window.cardIndex = (who, px = 2) => {
 window.cardPNG = async (who, n, px = 2) => {
   const card = R.cards[who], S = card.lock[n - 1], img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S.svg); await img.decode();
   const c = document.createElement('canvas'); c.width = CARD.W * px; c.height = CARD.H * px; const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
-  if (S.tint) { const y1 = Math.min(c.height, Math.round((card.m.hy + card.m.headPx * .56) * px)), im = g.getImageData(0, 0, c.width, y1), d = im.data, q = parseInt(S.tint.hex, 16), tr = (q >> 16) / 255, tg = ((q >> 8) & 255) / 255, tb = (q & 255) / 255, A = S.tint.a;   // the same head-only tint as tintedTexture
-    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 40 || d[i] < 150 || d[i + 1] < 150 || d[i + 2] < 150 || Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 40) continue; d[i] *= 1 - A + A * tr; d[i + 1] *= 1 - A + A * tg; d[i + 2] *= 1 - A + A * tb; }
-    g.putImageData(im, 0, 0); }
-  if (S.shade) { const id = 'lockshade|' + who + '|' + n, t = shadedTexture(id, { image: c }, card, S.shade), out = t.image ? t.image.toDataURL('image/png').split(',')[1] : null; if (t.dispose) t.dispose(); R.tex.delete(id); if (out) return out; }
-  return c.toDataURL('image/png').split(',')[1];
+  if (!S.tint && !S.shade) return c.toDataURL('image/png').split(',')[1];
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const out = cardShadedPNG(card, t, { tint: S.tint, shade: S.shade, costume: null }); t.dispose(); return out;   // the same GPU shading as the animatic
 };
 
 // ---- LOCK v2 (2026-11-10, first real episode): the lock also carries what MOVES and what GLOWS ----
