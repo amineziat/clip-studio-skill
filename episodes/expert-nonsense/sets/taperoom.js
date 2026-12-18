@@ -4,7 +4,7 @@
 // anchors and the lights. Light D: blue TV glow #9fc8ff on faces, the rest deep readable blue night, a cool moon through the west blinds.
 import { makeKit, drawTV, loadFeed } from './kit70.js';
 import { dressTapeRoom } from './taperoom_detail.js';
-export const TAPE = { O: 200, tv: [200, 5.3], recorder: [201.15, 5.25], rows: [3.7, 2.6], seats: [198.3, 199.1, 199.9, 200.7, 201.5] };
+export const TAPE = { O: 200, tv: [200, 5.3], recorder: [201.15, 5.25], rows: [3.7, 2.6], seats: [198.3, 199.1, 199.9, 200.7] };   // CB 2026-12-18: the empty end chairs (x 201.5) stood between the lens and the complainer: their bars crossed his coat
 
 export async function build(THREE, scene, film, ctx) {
   const pl = ctx.place || {}, K = makeKit(THREE, scene, ctx, 41), { F, point } = K, O = TAPE.O, R = TAPE.recorder;
