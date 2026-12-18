@@ -16,8 +16,7 @@ export function dressTape(K, THREE, ctx, film, TAPE) {
   const D = makeProps(K, THREE, ctx), { P } = D, O = TAPE.O, R = TAPE.recorder;
   // seats in use (any act within .35 m): coats and briefcases there, programs, papers and coffee on the empty ones
   const taken = new Set(); for (const a of (film.acts || [])) { const p = a.pos; if (!p || p[0] < 197 || p[0] > 203) continue; for (const y of TAPE.rows) for (const x of TAPE.seats) if (Math.abs(p[0] - x) < .35 && Math.abs(p[1] - y - .2) < .3) taken.add(x + ',' + y); }
-  for (const y of TAPE.rows) for (const x of TAPE.seats) { if (taken.has(x + ',' + y)) { if (K.rr() < .5) P.coatOnChair(x, y, 180, ['#5a4a3a', '#3a4a5a', '#6a5a48'][Math.floor(K.rr(0, 3))]); if (K.rr() < .5) P.cupSaucer(x + .3, y - .1, 0); continue; }
-    const r = K.rr(); if (r < .35) P.papers(x, y, .442, 4); else if (r < .6) P.hat(x, y, .44, '#4a4038'); else if (r < .8) P.clipboard(x, y, .442); else P.cupSaucer(x, y, .44); }
+  // (the seats are dressed once, in taperoom_detail.js; CB 2026-12-18: no coffee cups on the chairs)
   P.briefcase(198.0, 4.1, 0, 20); P.briefcase(199.5, 2.35, 0, -10); P.umbrella(197.4, 2.0, 12);
   // the recorder table: film cans, tape boxes (one says DO NOT ERASE), a slide carousel, a lamp; cable to the TV
   filmCans(K, D, R[0] - .3, R[1] + .18, .74, 3); tapeBox(K, D, R[0] + .32, R[1] + .2, .74, -15, ['DR. FOX', 'DO NOT', 'ERASE'], null); tapeBox(K, D, R[0] + .4, R[1] + .02, .74, 10, ['SEMINAR', 'NO. 4'], null);
@@ -34,8 +33,8 @@ export function dressTape(K, THREE, ctx, film, TAPE) {
   P.cupStack(202.05, 1.05, .74, 6); P.saucerStack(202.55, 1.3, .74, 6); P.sugar(202.45, 1.05, .74); P.donuts(202.15, 1.35, .74); P.trashCan(202.75, .5); P.urn(201.4, .3, 0);
   // ceiling: two fluorescent fixtures, switched off (the room is lit by the TV)
   fluoro(K, D, 199, 2.4, 2.8, 0, false); fluoro(K, D, 201, 4.4, 2.8, 0, false);
-  // the floor after an evening of tapes: butts, matchbooks, scraps; cups by the chair legs
-  P.litter(199.9, 3.2, 1.2, 50); P.litter(199.9, 1.5, 1.2, 30); P.litter(201.0, 5.6, .6, 20); P.litter(197.8, 5.2, .6, 16); for (const x of [198.7, 199.5, 201.1]) P.cupSaucer(x, 3.35, 0);
+  // the floor after an evening of tapes: butts, matchbooks, scraps
+  P.litter(199.9, 3.2, 1.2, 50); P.litter(199.9, 1.5, 1.2, 30); P.litter(201.0, 5.6, .6, 20); P.litter(197.8, 5.2, .6, 16);
   for (let i = 0; i < 4; i++) P.bookStack(197.4 + i * .3, 5.65, 0, 3 + i);
   P.knickKnacks(198.2, 6.15, 1.72, 6); P.candyDish(R[0] + .05, R[1] + .25, .74, 10); P.fruitBowl(202.35, 1.45, .74, 7);
   for (const y of TAPE.rows) for (const x of TAPE.seats) P.litter(x, y - .3, .25, 7);

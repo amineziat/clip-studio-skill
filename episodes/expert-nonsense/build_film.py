@@ -482,12 +482,14 @@ for who in SEATS:
         lim = [40, 75, 115]; order = ["front", "34", "side", "back"]
         v = order[sum(a > L for L in lim)]
         cut = f == 0 or _cam[f - 1]["place"] != pl or math.dist(_cam[f]["pos"][:2], _cam[f - 1]["pos"][:2]) > .25
-        if pv in order:                                             # hysteresis: stay unless clearly past the line; inside one shot (no cut) the
-            k = order.index(pv); m = 6 if cut else 30               # margin is 30 deg (CB 2026-12-17: a slow camera drift flipped the couch guy
+        hold = not cut and _cam[f].get("state") == "rest" and _cam[f - 1].get("state") == "rest"   # the camera RESTS (a creep, a hand-held drift): no flip
+        if pv in order:                                             # hysteresis: stay unless clearly past the line; while the camera rests the
+            k = order.index(pv); m = 30 if hold else 6              # margin is 30 deg (CB 2026-12-17: a slow camera drift flipped the couch guy
             lo = lim[k - 1] - m if k > 0 else -1; hi = lim[k] + m if k < 3 else 999   # front -> 3/4 mid-shot, mirroring him: the fork jumped hands)
             if lo < a <= hi: v = pv
-        d = -1 if cx > 0 else 1
-        if not cut and v == pv and pdir is not None: d = pdir       # nor does his direction flip inside a shot
+        d = 1 if cx > 0 else -1     # CB 2026-12-18: measured on screen: the lens at +x sees the chair front point screen-RIGHT, so he faces right (dir 1); the old sign drew every side/3-4 sitter facing backward
+        if hold and v == pv and pdir is not None: d = pdir          # nor does his direction. A TRAVELLING camera updates both (CB 2026-12-18: holding
+                                                                    # them through a whole shot left people facing the side the camera had left)
         ca = math.cos(math.radians(a)); sa = math.sin(math.radians(a))
         # the card stands IN the chair (CB 3D world style: seated cards overlapped by 3D props): 5 cm off the seat centre toward the lens, so the
         # seat cushion's front overlaps the hips and the chair back stays behind the body; from behind, over the seat centre (the back hides it)

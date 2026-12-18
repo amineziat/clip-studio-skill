@@ -370,12 +370,10 @@ export function dressTapeRoom(K, THREE, ctx, film, TAPE) {
   { const taken = new Set(); for (const a of (film.acts || [])) { const p = a.pos; if (!p || p[0] < 197 || p[0] > 203) continue; for (const y of TAPE.rows) for (const x of TAPE.seats) if (Math.abs(p[0] - x) < .35 && Math.abs(p[1] - y - .05) < .3) taken.add(x + ',' + y); }
     const coats = ['#5a4a3a', '#3a4a5a', '#6a5a48', '#4a4a3a'];
     for (const y of TAPE.rows) for (const x of TAPE.seats) { if (taken.has(x + ',' + y)) { if (R1() < .5) P.coatOnChair(x, y, 180, coats[Math.floor(rr(0, 4))], ROOT); continue; }
-      if (x === TAPE.seats[4] && y === TAPE.rows[0]) continue; const r = R1(); if (r < .3) P.papers(x, y, SEAT_H + .002, 4, ROOT); else if (r < .5) P.hat(x, y, SEAT_H, '#4a4038', ROOT); else if (r < .75) P.clipboard(x, y, SEAT_H + .002, ROOT); else P.cupSaucer(x, y, SEAT_H, ROOT); }
-    // the empty seat at the front right holds a cup that still steams
-    const sx = TAPE.seats[4], sy = TAPE.rows[0]; if (!taken.has(sx + ',' + sy) ) { const st = []; for (let i = 0; i < 4; i++) st.push(puff('#d8e4ff', 0)); anim.push(t => st.forEach((s, i) => { const u = (t * .5 + i / 4) % 1; s.position.copy(V(sx + Math.sin(t + i) * .015 + .1, sy + .05, SEAT_H + .08 + u * .25)); s.scale.setScalar(.03 + u * .08); s.material.opacity = .08 * Math.sin(u * PI); })); P.cupSaucer(sx + .1, sy + .05, SEAT_H, ROOT); } }
+      if (x === TAPE.seats[4] && y === TAPE.rows[0]) continue; const r = R1(); if (r < .3) P.papers(x, y, SEAT_H + .002, 4, ROOT); else if (r < .5) P.hat(x, y, SEAT_H, '#4a4038', ROOT); else if (r < .6) P.clipboard(x, y, SEAT_H + .002, ROOT); }   // the rest stay empty; no coffee on chairs (CB 2026-12-18)
+  }
   P.briefcase(198.0, 4.15, 0, 20, '#5a3418', ROOT); P.briefcase(199.55, 2.32, 0, -10, '#3a2a20', ROOT); P.briefcase(201.15, 2.32, 0, 6, '#6a4a2a', ROOT);
-  for (const [x, y] of [[198.7, 3.36], [199.5, 3.38], [201.1, 3.34], [198.7, 2.28]]) P.cupSaucer(x, y, 0, ROOT);
-  { const cg = grp(200.35, 2.95, 0, 0, 'tipped_cup', ROOT); const c = lathe([[0, 0], [.026, 0], [.028, .005], [.04, .092], [.043, .095], [.041, .097], [.037, .094], [.025, .006], [0, .006]], mat('#f7f5ee'), 'styrofoam_cup', 'plastic', [0, 0, .042], cg, 18); c.rotation.z = PI / 2; c.rotation.y = .6; T('styrofoam_cup'); }
+  // CB 2026-12-18: no cups lying round the chairs
   for (const [x, y] of [[198.1, 3.2], [201.9, 2.1], [200.25, 1.0]]) P.ashtray(x, y, 0, false, ROOT); P.ashStand(197.55, 4.7, ROOT); P.ashStand(202.2, 2.25, ROOT);
   for (const [x, y] of [[199.0, 2.0], [201.7, 3.05], [197.8, 5.3], [200.9, 1.4]]) P.paperBall(x, y, ROOT);
   P.litter(199.9, 3.15, 1.2, 26, ROOT); P.litter(199.9, 1.6, 1.1, 18, ROOT); P.litter(201.0, 5.55, .5, 14, ROOT); P.litter(197.8, 5.1, .5, 14, ROOT); P.litter(197.9, 1.5, .5, 16, ROOT);
