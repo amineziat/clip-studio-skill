@@ -26,7 +26,7 @@ Film: "Why The Safest Tower Had A Spear On Top". The user confirmed the script a
 - Period 1765, northern Italy. Nobody hurt; the safety line of the plan is a must.
 
 ## Deliver, in `episodes/lightning-spear-<S#>/board/`
-- `frames/`: 2-3 key frames per plan row, 1080x1920, WITH captions, named `r<row>_<a|b|c>_f<filmframe>.png`.
+- `frames/`: 2-3 key frames per plan row, 540x960 (half size, USER_RULES 9), WITH captions, named `r<row>_<a|b|c>_f<filmframe>.png`.
 - `sheet_360.jpg` (all panels 360 px wide, in row order, row number and words under each), `line_check.jpg` (each row's words beside its frames), `eyes_feet_zoom.jpg`.
 - `node tools/frame_checks/check.mjs <your film.json>` = 0 FAIL (or name the plan row that waives it).
 - `measure`: saturation and mean brightness per panel in `board/numbers.txt`.
@@ -34,7 +34,7 @@ Film: "Why The Safest Tower Had A Spear On Top". The user confirmed the script a
 
 ## Render
 ONLY on the graphics card through the shared queue (other films share the card; two slots): from your folder
-`bash ../moonrakers/tools_lead/gpu_render.sh film.json --frames <list> --scale 1 --stills-dir board/frames`
+`bash ../moonrakers/tools_lead/gpu_render.sh film.json --frames <list> --scale 0.5 --stills-dir board/frames`
 Never render.mjs. Few calls, many frames per call. Guard pow, sqrt and divisions in any new shader (not-a-number is black on the card). ONE command per cycle; numbers before pictures; look at one small sheet (max 1600 px wide) at most 3 times in the whole job.
 
 ## Report (max 25 lines)

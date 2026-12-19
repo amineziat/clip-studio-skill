@@ -50,11 +50,12 @@ The order is USER_RULES 11a (the lean pipeline), which wins over the older stage
 | 12 | Judge and checks before the user sees the version | storyboard-judge, studio-director, lead | judge check; PROOF_preview.md VERDICT: PASS; CHECKS `sound_off`, `three_point`; APPROVALS `preview` |
 | 13 | Sound | sound-designer | sound/sfx_plan.json; sound/mix.wav at -12 LUFS, true peak under -1 dBTP |
 | 14 | The grade, the last picture step | lighting-director, editor-compositor | grade/GRADE.md |
-| 15 | Final render, join, captions and final checks | editor-compositor, studio-director, lead | final.mp4; `check_film.py` on it 0 FAIL; CHECKS `sixteen_frame`; PROOF_final.md VERDICT: PASS; APPROVALS `final` |
+| 15 | Final render, join, captions and final checks | editor-compositor, studio-director, lead | final.mp4 (full size, only after APPROVALS `preview`); `check_film.py` on it 0 FAIL; CHECKS `sixteen_frame`; PROOF_final.md VERDICT: PASS; APPROVALS `final` |
 | 16 | Delivery and clean-up | lead | YOUTUBE.md, HANDOFF.md with the token report; CHECKS `cleanup` |
 | B | Blender layer, only when the user asks for it by name | 3d-designer, look-finisher | runs after step 12 and before step 13, only with APPROVALS `blender` |
 
 Notes on the order:
+- Every board, animatic and preview the user sees is rendered at half size, 540x960; the full-size 1080x1920 render is made only in step 15, after the user approved the half-size version with no problems left (USER_RULES 9, PREVIEWS AT HALF SIZE).
 - Step 12 loops: the user's notes on a version come in one batch, one fix round goes back through step 11, then step 12 again (USER_RULES 11a.4, stall rule). Aim for two rounds.
 - Previews go to the user as soon as there is something to see (USER_RULES 7, storyboard as early as possible); the gates decide what may start, not when the user may look.
 - "lead" is the main session. A stretch builder is a general helper briefed with `agents/STRETCH_BUILDER_BRIEF.txt` and `rules/dept/stretch-builder.md`.

@@ -40,8 +40,10 @@ Same commands and options as `render.mjs`, run from this folder:
 ```
 node render_gpu.mjs <film.json> --frames 0,60,150 --scale 1 --stills-dir <dir>
 node render_gpu.mjs <film.json> --frames 100-129 --scale 1 --stills-dir <dir>     (a range is new)
-node render_gpu.mjs <film.json> --animatic --scale 1
+node render_gpu.mjs <film.json> --animatic --scale 0.5
 ```
+
+Every board, animatic and preview the user sees renders at half size (`--scale 0.5`, 540x960); `--scale 1` (1080x1920) only for the final render, after the user approves the half-size version (USER_RULES section 9, PREVIEWS AT HALF SIZE).
 
 Extra options:
 

@@ -1,6 +1,6 @@
 # STEP 12: Judge and checks before the user sees the version (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
-**What this step does:** The storyboard-judge scores the moving version once; the studio-director writes crew/PROOF_preview.md ending in VERDICT: PASS; the lead does the sound-off test and the three-point shot check and writes them in CHECKS.md; the user watches the preview and gives notes in batches (one fix round per version, back to step 11) until it looks good.
+**What this step does:** The storyboard-judge scores the moving version once; the studio-director writes crew/PROOF_preview.md ending in VERDICT: PASS; the lead does the sound-off test and the three-point shot check and writes them in CHECKS.md; the user watches the half-size preview and gives notes in batches (one fix round per version, back to step 11) until it looks good.
 
 **Who does it:**
 - storyboard-judge: agent `agents/storyboard-judge.md`, rules `rules/dept/storyboard-judge.md`.
@@ -13,7 +13,7 @@
 - `crew/PROOF_preview.md` with the line `VERDICT: PASS`
 - CHECKS.md line `- sound_off: PASS ...` (the sound-off test, written by the lead after looking)
 - CHECKS.md line `- three_point: PASS ...` (the three-point shot check, written by the lead after looking)
-- APPROVALS.md line `- preview:` (the user said the preview looks good, in the user's own words)
+- APPROVALS.md line `- preview:` (the user approved the half-size preview with no problems left in it, in the user's own words)
 
 ## THE RULES OF THIS STEP (moved word for word from the two masters; USER_RULES.md wins where they differ, the newest rule wins inside it)
 The craft rules of each helper are in its slice `rules/dept/<agent>.md`; hand each helper its slice, never this file.

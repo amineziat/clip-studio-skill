@@ -6,5 +6,5 @@ Pieces: `templates/pieces/INDEX.md` first (technique only; say which piece and w
 Sets: the ONE shared folder `<episode>/sets/` (never copy it). A change to a set file is switched on by a new film.json key and listed in `<episode>/SET_CHANGES.md`.
 This round: <BOARD: 2-3 real key frames for every line, no polish, 60-90 min cap (the hook builder also 10-15 s moving) | POLISH from the approved board, which is the floor: check board beside polish | FIX these notes, most important first: 1 ... 2 ... 3 ... (at most five)>. Nothing else changes.
 Before you report: `node tools/frame_checks/check.mjs <your film.json>` must show 0 FAIL (or a waiver the picture plan names).
-Cycle: one script call renders on the graphics card (`templates/threejs_film/render_gpu.mjs`), makes the sheets and prints the numbers. Read the numbers; look at one small sheet at the end.
+Cycle: one script call renders on the graphics card (`templates/threejs_film/render_gpu.mjs`, half size `--scale 0.5` for every board and preview; full size only for the final render after the user approves the half-size version, USER_RULES 9), makes the sheets and prints the numbers. Read the numbers; look at one small sheet at the end.
 Time limit: <minutes>. Then write STATE.md and report in at most 25 lines: done, numbers, weak points, files.
