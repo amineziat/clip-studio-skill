@@ -1,5 +1,5 @@
 """Generates build_density_v3.py from build_density.py (v2 stays untouched).
-Round 3 = SKILL.md "3D WORLD STYLE" (the user, 2026-11-08: "try these 2 with blender material effects"):
+Round 3 = SKILL_BOOK.md "3D WORLD STYLE" (the user, 2026-11-08: "try these 2 with blender material effects"):
 procedural stylised-PBR world, no world ink, toon.ts cards half self-lit, raytraced reflections, hard moon, god rays."""
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))

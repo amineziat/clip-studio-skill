@@ -1,4 +1,4 @@
-# USER RULES for the rick-researcher (GENERATED 2026-12-18 by tools/slice_rules.py from USER_RULES.md; do not edit)
+# USER RULES for the rick-researcher (GENERATED 2026-12-19 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
 USER_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep USER_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.
@@ -17,7 +17,7 @@ This is a gate, not advice. A frame that fails it is not shown to the user and n
 - **The test before the user sees it:** put the frame beside Rick's and name five specific details in every main object. If you cannot, or if Rick's shows a kind of thing ours lacks, it fails. Fix it first.
 Full detail list: section 3, "PREMIUM DETAIL IN EVERYTHING".
 
-## 11. THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15 after the armor film: "how we can optimized that is not burn too much tokes and quicker to make", "or what takes so much time and not worth", then "yes please do."). Wins over every older pipeline line in this file and in SKILL.md.
+## 11. THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15 after the armor film: "how we can optimized that is not burn too much tokes and quicker to make", "or what takes so much time and not worth", then "yes please do."). Wins over every older pipeline line in this file and in SKILL_BOOK.md.
 Why: the armor film (63.5 s) cost 1.66 billion tokens, 41 helpers and 22.7 working hours. Measured: about 750 million went into a still-picture storyboard with judge rounds that user rejected when he saw it move; 97 % of all tokens were re-reading (every step a helper takes re-reads everything it has seen so far); builder 1 alone cost 184 million because one conversation ran 13 hours. Target for the next film of the same quality: at most 450 million tokens and 12 working hours.
 
 ### 11a. The lean pipeline (the order of work)
@@ -34,7 +34,7 @@ Not in the pipeline any more, used only when the user asks for them by name:
 - A repaint of finished sets. Colour is decided before the sets are built (11c).
 
 ### 11b. Token rules (every helper and the lead)
-- T1 READ ONLY YOUR SLICE. A helper reads `rules/dept/<its department>.md` (made by `python tools/slice_rules.py`) and the files its brief names. It never reads the whole of USER_RULES.md or SKILL.md; when it needs one more rule it greps for the word. Only the lead reads the whole book, once per session.
+- T1 READ ONLY YOUR SLICE. A helper reads `rules/dept/<its department>.md` (made by `python tools/slice_rules.py`) and the files its brief names. It never reads the whole of USER_RULES.md or SKILL_BOOK.md; when it needs one more rule it greps for the word. Only the lead reads the whole book, once per session.
 - T2 A FRESH HELPER FOR EVERY FIX ROUND. A helper does one build or one fix round, then it ends. Before it reports it writes `STATE.md` in its work folder (at most 60 lines): what is built, the files and frame folders, the numbers measured, what is weak, what is open. The next round is a NEW helper that reads STATE.md and the notes. Never resume a helper that already did a round: each resumed step re-reads its whole history. (This replaces "one builder who stays through every fix round" in section 10.)
 - T3 NUMBERS BEFORE PICTURES. Anything a script can measure is checked by a script that prints numbers: a figure cut by the frame edge, the named thing in frame on its word, floor share, saturation and brightness, frozen frames, loudness. A helper opens a picture only when a number fails or for the one final look. Pictures are looked at small: one sheet at most 1,600 px wide, at most 4 pictures per check round, never full-size frames one by one.
 - T4 ONE COMMAND PER CYCLE. Render, sheets and measurements run from ONE script call. A long run goes in the background and the helper ends its turn; it does not wake up to wait, poll or look at a log. Every wake-up re-reads everything.
@@ -88,3 +88,15 @@ Measured medians, his 24 films vs our 4: hard cuts 0.6 vs 2.5 per 10 s; soft sho
 
 ### from 10. THE PROVEN BUILD METHOD (pin stretch test, the user, 2026-11-14: "Yes, rebuild film". 
 - HOW RICK DOES IT, MEASURED (4 films, 106 named things; study `episodes/armor-no-holes/refs/closeup_study/CLOSEUP_STUDY.md`, 2026-11-14): 96 % of named things are shown on their word, about 40 % close, 57 % in the scene view. A close-up is a push inside the running take (0.3-0.5 s in), the thing DOES something for about 1 s, then the camera pulls back or tilts to a face; a hand, tool or face is in it, light and place match the wide, the action never stops. A part is highlighted with the part itself (glow or colour running along it, glint, dust, a real marker); no outlines, arrows or floating labels, and the rest is not dimmed without a real cause. "Many of one thing" is revealed in under half a second with a hand placing the newest.
+
+## FROM SKILL_BOOK.md: THE HOW-TO SECTIONS OF YOUR DEPARTMENT (moved word for word; USER_RULES above wins where they differ)
+### Follow the reference camera move, not only its stills (the user, 2026-11-11: "didt you follow the camera movement?")
+Matching frames at fixed seconds is not a camera match (roller coaster: his camera moving 87 % of the time, ours 59 %, 30 of 64 seconds a different move, he cuts once and ours jumped about ten times). Track his move per second (push, pull, pan, tilt, speed) and build ours to the same move, start, end and speed; cut only where he cuts; use his transition kind. Always make the side-by-side video (his left, ours right) and watch it before the user sees the animatic. Full text: USER_RULES.md section 6.
+
+## Study law (the user): for every reference finding ask HOW he did it, WHY he did it (the story function), and
+
+## HOW we do it in our stack — then leave a CREATIVITY GAP: each adoption carries one improvement or
+
+## invention of our own. Parity is the floor; every episode must contain something the reference has no
+
+## equivalent of.

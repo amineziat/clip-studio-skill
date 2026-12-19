@@ -1,6 +1,6 @@
 # Motion styles: funny movement library for the vector puppets (the user, 2026-11-10)
 
-Rule: SKILL.md, "Character movement: always funny, matched to the scene".
+Rule: SKILL_BOOK.md, "Character movement: always funny, matched to the scene".
 
 - `library.mjs`: `LIB` (every style with action, feelings, energy 1-3, views, module, style key), `pick({ action, feeling, energy, view, persona, avoid })`, `actionFromText(line)`.
 - `moves/*.mjs`: one file per action, three styles A/B/C. Each style is `pose(t, ch)` returning a pose for `rig.mjs`. A second export named `front` holds the front view where it exists.

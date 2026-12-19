@@ -49,4 +49,4 @@ See CHANGELOG.md for the bug fixes.
 - Old working files, backups and test renders.
 
 ## Start
-Read INSTALL.md. Then read START_HERE.md.
+Read INSTALL.md. Then read START_HERE.md and SKILL.md (the step list; Claude Code also loads CLAUDE.md in this folder by itself).

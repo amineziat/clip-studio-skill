@@ -2,12 +2,14 @@ RicksClips_Skill_V1.1/
   USER_RULES.md
   CHANGELOG.md
   CINEMATOGRAPHY.md
+  CLAUDE.md
   DENSITY_RULES.md
   FILE_GUIDE.md
   INSTALL.md
   LICENSE.txt
   README.md
   SKILL.md
+  SKILL_BOOK.md
   START_HERE.md
   WORKFLOW.md
   agents/

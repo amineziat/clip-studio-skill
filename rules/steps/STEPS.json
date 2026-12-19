@@ -1,0 +1,129 @@
+{
+ "about": "The step list of the skill: the one source for SKILL.md's table, the rule files in rules/steps/ (tools/slice_rules.py) and the gates (tools/gate.py). Change a step here, then run python tools/slice_rules.py and python tools/gate.py selftest.",
+ "steps": [
+  {"n": "00", "id": "start", "title": "Read the skill and write the read receipt", "agents": ["lead"],
+   "does": "Read SKILL.md in full, then rules/steps/00_start.md and USER_RULES.md in full (the lead reads the whole book once per session). Make the film folder episodes/<name>/ (a working name until the story is picked; rename the one folder then). Copy templates/READ_RECEIPT_template.md to episodes/<name>/READ_RECEIPT.md, fill it in, and show it to the user before any other work.",
+   "checks": [
+    {"kind": "receipt", "what": "READ_RECEIPT.md lists every step with its agents and every USER_RULES section"}
+   ]},
+  {"n": "01", "id": "story", "title": "Story and facts", "agents": ["lead", "writer"],
+   "does": "One true story, or three pitches when the user asks for a choice; facts checked with sources.",
+   "checks": [
+    {"kind": "file", "path": "FACTS.md"},
+    {"kind": "file", "path": "sources.md"},
+    {"kind": "approval", "key": "story", "what": "the user picked or approved the story"}
+   ]},
+  {"n": "02", "id": "script", "title": "Script and beat list", "agents": ["writer"],
+   "does": "Script with seconds per line, beat list and reading directions; the user approves it.",
+   "checks": [
+    {"kind": "file", "path": "SCRIPT.md"},
+    {"kind": "file", "path": "crew/writer_check.md"},
+    {"kind": "approval", "key": "script", "what": "the user approved the script"}
+   ]},
+  {"n": "03", "id": "voice", "title": "Voice", "agents": ["lead"],
+   "does": "The user's own voiceover at episodes/<name>/voice/raw.mp3 (or .wav/.m4a) through python tools/voice_prep.py episodes/<name>/voice/raw.mp3 1.0 episodes/<name>/voice.",
+   "checks": [
+    {"kind": "file", "path": "voice/voice.wav"},
+    {"kind": "file", "path": "voice/words.json"},
+    {"kind": "file", "path": "voice/voice_gates.json"},
+    {"kind": "pace", "path": "voice/voice_gates.json", "key": "words_per_s_overall", "lo": 3.5, "hi": 4.5, "level": "WARN"}
+   ]},
+  {"n": "04", "id": "picture_plan", "title": "Picture plan", "agents": ["writer", "lead"],
+   "does": "episodes/<name>/PICTURE_PLAN.md in the format of templates/PICTURE_PLAN.md: one row per thing or action the voice names, HOOK and LAST FRAME rows marked.",
+   "checks": [
+    {"kind": "plan_rows", "path": "PICTURE_PLAN.md"}
+   ]},
+  {"n": "05", "id": "reference", "title": "Rick reference board", "agents": ["rick-researcher"],
+   "does": "2-4 Rick frames per beat from references/sheets/ and references/frames/, one line each on what to take; a per-department index.",
+   "checks": [
+    {"kind": "file", "path": "refs/REFERENCE_BOARD.md"},
+    {"kind": "file", "path": "crew/rick-researcher_check.md"}
+   ]},
+  {"n": "06", "id": "look_cast", "title": "Look bible and cast", "agents": ["lead", "character-artist"],
+   "does": "The lead writes LOOK_BIBLE.md (templates/LOOK_BIBLE_template.md, colour targets of USER_RULES 11c); the character-artist casts and dresses every role and writes CAST_PERSONALITY.md.",
+   "checks": [
+    {"kind": "file", "path": "LOOK_BIBLE.md"},
+    {"kind": "file", "path": "CAST_PERSONALITY.md"},
+    {"kind": "file", "path": "crew/character-artist_check.md"}
+   ]},
+  {"n": "07", "id": "film_plan", "title": "Film plan and camera (film.json)", "agents": ["camera-director", "character-artist", "animator"],
+   "does": "film.json with the camera idea, stations, acts, sound cues; python tools/film_plan.py check episodes/<name>/film.json shows 0 FAIL.",
+   "checks": [
+    {"kind": "file", "path": "film.json"},
+    {"kind": "cmd", "run": ["python", "{root}/tools/film_plan.py", "check", "{ep}/film.json"], "what": "film_plan.py check: 0 FAIL", "max_warn": 2}
+   ]},
+  {"n": "08", "id": "sets", "title": "Hero props first, then the sets", "agents": ["props-hero", "set-builder", "background-painter", "lighting-director"],
+   "does": "The hero object alone first, then one shared sets folder (one set-builder per place, then the background-painter), the light in from the first day.",
+   "checks": [
+    {"kind": "glob", "path": "sets/*", "what": "the one shared sets folder"},
+    {"kind": "file", "path": "crew/props-hero_check.md"},
+    {"kind": "file", "path": "crew/set-builder_check.md"},
+    {"kind": "file", "path": "crew/background-painter_check.md"},
+    {"kind": "file", "path": "crew/lighting-director_check.md"}
+   ]},
+  {"n": "09", "id": "board", "title": "THE ONE GATE: the whole film rough plus the hook moving", "agents": ["lead", "stretch-builder"],
+   "does": "One stretch builder per stretch (agents/STRETCH_BUILDER_BRIEF.txt): 2-3 real key frames for every line, the hook 10-15 s moving with voice and captions; frame checks 0 FAIL; the user sees the picture plan, the board with its line check and the moving hook together and says yes or no.",
+   "checks": [
+    {"kind": "glob", "path": "**/STATE.md", "what": "a STATE.md from every stretch builder"},
+    {"kind": "frame_checks"},
+    {"kind": "approval", "key": "board", "what": "the user said yes to the rough board and the moving hook"}
+   ]},
+  {"n": "10", "id": "look_test", "title": "Look test and still approval", "agents": ["lead", "lighting-director", "animator", "vfx-artist"],
+   "does": "A few representative shots polished first, one finished still each, beside the Rick frames; the user approves the still before the full build out.",
+   "checks": [
+    {"kind": "approval", "key": "look", "what": "the user approved the look still"}
+   ]},
+  {"n": "11", "id": "polish", "title": "Build out and polish every stretch", "agents": ["stretch-builder", "animator", "vfx-artist", "lighting-director", "character-artist", "editor-compositor"],
+   "does": "Every stretch polished from the approved board (the board is the floor), a fresh helper per round, frame checks 0 FAIL, the joined preview measured with python tools/check_film.py <preview.mp4> --film episodes/<name>/film.json --out episodes/<name>/out/check_preview.",
+   "checks": [
+    {"kind": "frame_checks"},
+    {"kind": "film_check", "path": "out/check_preview/film_check.json"},
+    {"kind": "file", "path": "crew/animator_check.md"},
+    {"kind": "file", "path": "crew/vfx-artist_check.md"},
+    {"kind": "file", "path": "crew/editor-compositor_check.md"}
+   ]},
+  {"n": "12", "id": "review", "title": "Judge and checks before the user sees the version", "agents": ["storyboard-judge", "studio-director", "lead"],
+   "does": "The storyboard-judge scores the moving version once; the studio-director writes crew/PROOF_preview.md ending in VERDICT: PASS; the lead does the sound-off test and the three-point shot check and writes them in CHECKS.md; the user watches the preview and gives notes in batches (one fix round per version, back to step 11) until it looks good.",
+   "checks": [
+    {"kind": "file", "path": "crew/storyboard-judge_check.md"},
+    {"kind": "verdict", "path": "crew/PROOF_preview.md"},
+    {"kind": "check_line", "key": "sound_off", "what": "the sound-off test"},
+    {"kind": "check_line", "key": "three_point", "what": "the three-point shot check"},
+    {"kind": "approval", "key": "preview", "what": "the user said the preview looks good"}
+   ]},
+  {"n": "13", "id": "sound", "title": "Sound", "agents": ["sound-designer"],
+   "does": "python tools/sfx_pick.py plan out/plan/sound_events.json --words voice/words.json --voice voice/voice.wav --out sound/sfx_plan.json, then render with --mix sound/mix.wav: -12 LUFS, true peak under -1 dBTP.",
+   "checks": [
+    {"kind": "file", "path": "sound/sfx_plan.json"},
+    {"kind": "loudness", "path": "sound/mix.wav", "lufs": -12.0, "tol": 1.0, "tp_max": -1.0},
+    {"kind": "file", "path": "crew/sound-designer_check.md"}
+   ]},
+  {"n": "14", "id": "grade", "title": "The grade, the last picture step", "agents": ["lighting-director", "editor-compositor"],
+   "does": "Grade per light kind from the measured numbers (pattern: examples/lightning-spear/grade/), written up in grade/GRADE.md.",
+   "checks": [
+    {"kind": "file", "path": "grade/GRADE.md"}
+   ]},
+  {"n": "15", "id": "final", "title": "Final render, join, captions and final checks", "agents": ["editor-compositor", "studio-director", "lead"],
+   "does": "Full-size final with sound, grade and captions as episodes/<name>/final.mp4; python tools/check_film.py episodes/<name>/final.mp4 --film episodes/<name>/film.json --out episodes/<name>/out/check_final; the 16-frame check; crew/PROOF_final.md ending in VERDICT: PASS; the user approves the final.",
+   "checks": [
+    {"kind": "file", "path": "final.mp4"},
+    {"kind": "film_check", "path": "out/check_final/film_check.json"},
+    {"kind": "check_line", "key": "sixteen_frame", "what": "the 16-frame check"},
+    {"kind": "verdict", "path": "crew/PROOF_final.md"},
+    {"kind": "approval", "key": "final", "what": "the user approved the final"}
+   ]},
+  {"n": "16", "id": "deliver", "title": "Delivery and clean-up", "agents": ["lead"],
+   "does": "YOUTUBE.md, the token report (python tools/token_report.py) written into HANDOFF.md, frame folders and old versions deleted, the kept final decoded once.",
+   "checks": [
+    {"kind": "file", "path": "YOUTUBE.md"},
+    {"kind": "file", "path": "HANDOFF.md"},
+    {"kind": "check_line", "key": "cleanup", "what": "the clean-up and the decode of the kept final"}
+   ]},
+  {"n": "B", "id": "blender", "title": "Blender layer (only when the user asks for it by name)", "agents": ["3d-designer", "look-finisher"], "optional": "blender", "after": "12",
+   "does": "Only for a polished, glass or wet hero object the user names: tested on 2 frames first, only where that object covers at least 1.5 % of the picture. Runs after step 12 and before step 13 when asked.",
+   "checks": [
+    {"kind": "file", "path": "crew/3d-designer_check.md"},
+    {"kind": "file", "path": "crew/look-finisher_check.md"}
+   ]}
+ ]
+}

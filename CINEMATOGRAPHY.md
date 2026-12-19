@@ -1,6 +1,6 @@
 # CINEMATOGRAPHY: action shots, camera rigs, staging (the user, 2026-11-09)
 
-> **2026-11-09 pipeline audit.** This file is the rule book for ACTION beats (anything that flies, falls, races or crashes) and for the `blender_cine` rigs. The camera of the whole film (where it rests, how it travels, which word it lands on) is written once in `film.json` by the `camera-director` agent (`agents/camera-director.md`), proven before any render with `python tools/film_plan.py check`, and measured after render with `python tools/check_film.py`. Where this file and SKILL.md "THE PIPELINE" disagree, THE PIPELINE wins.
+> **2026-11-09 pipeline audit.** This file is the rule book for ACTION beats (anything that flies, falls, races or crashes) and for the `blender_cine` rigs. The camera of the whole film (where it rests, how it travels, which word it lands on) is written once in `film.json` by the `camera-director` agent (`agents/camera-director.md`), proven before any render with `python tools/film_plan.py check`, and measured after render with `python tools/check_film.py`. Where this file and SKILL_BOOK.md "THE PIPELINE" disagree, THE PIPELINE wins.
 
 Part of the main skill. The user: "the cinematic shots like air plane make looping and camera catch it. like a cinematographer."
 Measured, then turned into rules and Blender rigs. Package: `templates/blender_cine/cine.py`. Proof shot: `episodes/_test_cine_loop/`.

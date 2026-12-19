@@ -1,4 +1,4 @@
-# USER RULES for the studio-director (GENERATED 2026-12-18 by tools/slice_rules.py from USER_RULES.md; do not edit)
+# USER RULES for the studio-director (GENERATED 2026-12-19 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
 USER_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep USER_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.
@@ -17,7 +17,7 @@ This is a gate, not advice. A frame that fails it is not shown to the user and n
 - **The test before the user sees it:** put the frame beside Rick's and name five specific details in every main object. If you cannot, or if Rick's shows a kind of thing ours lacks, it fails. Fix it first.
 Full detail list: section 3, "PREMIUM DETAIL IN EVERYTHING".
 
-## 11. THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15 after the armor film: "how we can optimized that is not burn too much tokes and quicker to make", "or what takes so much time and not worth", then "yes please do."). Wins over every older pipeline line in this file and in SKILL.md.
+## 11. THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15 after the armor film: "how we can optimized that is not burn too much tokes and quicker to make", "or what takes so much time and not worth", then "yes please do."). Wins over every older pipeline line in this file and in SKILL_BOOK.md.
 Why: the armor film (63.5 s) cost 1.66 billion tokens, 41 helpers and 22.7 working hours. Measured: about 750 million went into a still-picture storyboard with judge rounds that user rejected when he saw it move; 97 % of all tokens were re-reading (every step a helper takes re-reads everything it has seen so far); builder 1 alone cost 184 million because one conversation ran 13 hours. Target for the next film of the same quality: at most 450 million tokens and 12 working hours.
 
 ### 11a. The lean pipeline (the order of work)
@@ -34,7 +34,7 @@ Not in the pipeline any more, used only when the user asks for them by name:
 - A repaint of finished sets. Colour is decided before the sets are built (11c).
 
 ### 11b. Token rules (every helper and the lead)
-- T1 READ ONLY YOUR SLICE. A helper reads `rules/dept/<its department>.md` (made by `python tools/slice_rules.py`) and the files its brief names. It never reads the whole of USER_RULES.md or SKILL.md; when it needs one more rule it greps for the word. Only the lead reads the whole book, once per session.
+- T1 READ ONLY YOUR SLICE. A helper reads `rules/dept/<its department>.md` (made by `python tools/slice_rules.py`) and the files its brief names. It never reads the whole of USER_RULES.md or SKILL_BOOK.md; when it needs one more rule it greps for the word. Only the lead reads the whole book, once per session.
 - T2 A FRESH HELPER FOR EVERY FIX ROUND. A helper does one build or one fix round, then it ends. Before it reports it writes `STATE.md` in its work folder (at most 60 lines): what is built, the files and frame folders, the numbers measured, what is weak, what is open. The next round is a NEW helper that reads STATE.md and the notes. Never resume a helper that already did a round: each resumed step re-reads its whole history. (This replaces "one builder who stays through every fix round" in section 10.)
 - T3 NUMBERS BEFORE PICTURES. Anything a script can measure is checked by a script that prints numbers: a figure cut by the frame edge, the named thing in frame on its word, floor share, saturation and brightness, frozen frames, loudness. A helper opens a picture only when a number fails or for the one final look. Pictures are looked at small: one sheet at most 1,600 px wide, at most 4 pictures per check round, never full-size frames one by one.
 - T4 ONE COMMAND PER CYCLE. Render, sheets and measurements run from ONE script call. A long run goes in the background and the helper ends its turn; it does not wake up to wait, poll or look at a log. Every wake-up re-reads everything.
@@ -68,7 +68,7 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 - [ ] 16-FRAME CHECK ON EVERY FINAL VIDEO (the user, 2026-11-13 11:53 Bangkok "ok then add them", from a character-consistency course): pull 16 evenly spaced frames from the finished MP4 (and the animatic) into one contact sheet and look at each for melting or duplicated props, a colour or shape change on a character or prop, a background that jumps inside a shot, a character sunk into the ground or floating, and a missing signature detail. Any hit = fix and re-check before the user sees it. It sits beside the RANDOM-FRAME STILL CHECK.
 - [ ] IT MUST NOT LOOK LIKE (the user, 2026-11-13 11:42 Bangkok: "add to the rules", lessons from the "boy astronaut balloon" feature-film prompt; full prompt in project files rules/USER_feature_film_prompt_2026-11-13.md) (the storyboard-judge fails a frame for any of these): a TECH DEMO (empty scene, default lighting, visible primitives, flat untextured surfaces); LOW-POLY or BLOCKY art (faceted rocks, cone trees, toy boxes); a VIDEO GAME (HUD feel, tiling textures, pop-in, hard-edged sprites); FLAT CARDS for clouds, smoke or mist; WEB ANIMATION (constant bobbing, sliding layers, the same smooth easing on everything); AI VIDEO (warped shapes, flicker, melting details, a character whose design changes between shots); AMATEUR work (blown-out highlights, muddy colours, objects cut by the frame edge, things clipping through the camera).
 - [ ] OPTIONAL WEB PAGE DELIVERABLE (the user, 2026-11-13 11:42 Bangkok: "add to the rules", lessons from the "boy astronaut balloon" feature-film prompt; full prompt in project files rules/USER_feature_film_prompt_2026-11-13.md): because the film is code, it can also ship as a web page that plays it in real time from the same film.json (render.mjs --serve); offer it to the user with the MP4, never instead of the MP4.
-- [ ] THE MEASURED STEPS ARE THE GUARANTEE, none skipped (the user, 2026-11-11: "we measure everything and why you not follow it?"): shot table (one row per sentence); Rick reference board (2-4 of his frames per beat); the INDEPENDENT storyboard-judge agent scores every panel against those frames and only 8.5/10 or more counts as finished (never judge your own panels; the early storyboard still goes to the user first, see STORYBOARD TO THE USER AS EARLY AS POSSIBLE); the measured story/camera/acting checks from his 24 videos (SKILL.md THREE.JS-FIRST "Checks before anything renders"); Stage 1 and Stage 2 look gates against references/look_locked; SCORECARD and tools/check_episode.py.
+- [ ] THE MEASURED STEPS ARE THE GUARANTEE, none skipped (the user, 2026-11-11: "we measure everything and why you not follow it?"): shot table (one row per sentence); Rick reference board (2-4 of his frames per beat); the INDEPENDENT storyboard-judge agent scores every panel against those frames and only 8.5/10 or more counts as finished (never judge your own panels; the early storyboard still goes to the user first, see STORYBOARD TO THE USER AS EARLY AS POSSIBLE); the measured story/camera/acting checks from his 24 videos (SKILL_BOOK.md THREE.JS-FIRST "Checks before anything renders"); Stage 1 and Stage 2 look gates against references/look_locked; SCORECARD and tools/check_episode.py.
 - [ ] PROOF PAGE with every delivery: each panel beside its Rick frame, the judge's score, the measured numbers, and what is still below Rick. No proof page = unchecked work, do not send.
 - [ ] Every shot passes sections 2-6.
 - [ ] Frame 0, the last frame, every hand-on-object moment and every walk checked as stills.
@@ -85,3 +85,119 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 
 ### from 10. THE PROVEN BUILD METHOD (pin stretch test, the user, 2026-11-14: "Yes, rebuild film". 
 - Sheets made for every render and looked at by the builder AND the lead before the user: a strip at 4 frames per second, the LINE CHECK (each line's words beside its frames: do I see what it says?), feet and eyes zooms, a phone-size sheet.
+
+## FROM SKILL_BOOK.md: THE HOW-TO SECTIONS OF YOUR DEPARTMENT (moved word for word; USER_RULES above wins where they differ)
+### THE CREW: one agent per department (the user, 2026-11-11: "yes a full animation studio crew")
+Every department is an agent in `agents/` (installed to `~/.claude/agents/` by `tools/refresh_installed_skill.py`). Each one owns its part of USER_RULES.md, reads its slice `rules/dept/<department>.md` first (never the whole book; USER_RULES section 11, T1), works from the Rick reference board and the episode's `LOOK_BIBLE.md`, and before handing on puts its own work beside Rick frames of the same shot kind, names five specific details per main object and writes `episodes/<name>/crew/<agent>_check.md`. Below Rick = not done.
+| Dept | Agent | Owns (USER_RULES) | Stage | Gate |
+|---|---|---|---|---|
+| Script and voice | `writer` | 1, hook line, 6b build steps / light clock / ending, traits | 1-3 | script_stats, reading direction on every quote and energy change, the user OK |
+| Reference | `rick-researcher` | 0 reference first, 6 follow his move, 6b bands | 4 | 2+ Rick frames per beat, department index |
+| Camera | `camera-director` | Rick camera, 6, 6b travel + quick blends, body angle vs camera | 5 | film_plan 0 FAIL |
+| Sets and world | `set-builder` | 3 world, density, premium detail + close-up DETAIL NUMBER (90 % of Rick), lettering, haze; 5 micro motion, air life, weather | 6 (one per place) | density + detail numbers, five details |
+| Sky and far background | `background-painter` | 3 depth layers, haze, deep-blue night, far landmarks; 5 far air life | 6 (after set-builder, per place) | 3+ depth layers, haze steps vs Rick, five details per layer |
+| Props and hero object | `props-hero` | 3 hero object, real parts, held props 3D, 6b built on screen | 6 (first) | close-up DETAIL NUMBER: edges, colours, parts at 90 % of Rick |
+| Characters | `character-artist` | 4 in full, colour from the scene, traits, costume detail, crowds | 5-6 | check_views, line-up vs Rick, silhouette |
+| Animation | `animator` | 5 in full, STUDIO_MOTION, no teleport, physics | 5-7 | check_motion, motion gates, stop at every change |
+| VFX | `vfx-artist` | satisfying + cartoon power VFX, 6b world-changing effects, kicks | 6-7, 9 | effect on the word, build/pop/settle frame by frame |
+| Lighting and colour | `lighting-director` | key light, hard shadows, CONTACT SHADOW, light on characters, light clock, 6b colour, coded light kept | 6-7, 9 | cine_look 0 FAIL, feet zoom, coded vs Blender pair |
+| Blender 3D design | `3d-designer` | 3 real models, real materials and textures on world and props, BLENDER NEVER WEAKER, section 8 material fixes | 9 (one per place, before look-finisher) | close-up DETAIL NUMBER vs storyboard and Rick, every 0.5 s vs storyboard |
+| Blender look | `look-finisher` | Stage 2, real models, four passes, section 8 | 9-10 | check_episode + cine_look 0 FAIL |
+| Edit and final composite | `editor-compositor` | 6 joins, no teleport, pacing on the word, captions, final grade over the film, loop | 8, 11-12 | check_film 0 FAIL, tracker vs Rick, grade match shot to shot, captions at 360 px |
+| Sound | `sound-designer` | SFX on every action, ambience, mix, loop | 11 | mix gates, cue per action |
+| Panel judge | `storyboard-judge` | panel scores vs Rick, crew checks | 6 | 8.5+ per panel |
+| Final judge | `studio-director` | Rule No. 1, Hard Rule No. 2, section 7, proof page | before every user gate | PASS from every department |
+**The lead keeps the look one.** The lead (main session) owns `film.json` and writes `episodes/<name>/LOOK_BIBLE.md` before stage 5 (template `templates/LOOK_BIBLE_template.md`): palette, the light per chapter, contact-shadow numbers, grade numbers, lens, the chosen Rick frames. Every agent reads it and none changes it; requests go through the lead. Fix lists from the judges come back to the lead, who hands each fix to its department. Agents start only at their own stage (never the whole crew at once); places run in parallel, the GPU renders one job at a time. Small jobs stay in one session (WORKING RULES).
+
+**First run of the crew (the user, 2026-11-12 "yes add all 4"):** before the crew is trusted on a full episode, one real shot goes through every department and both judges, and the finished shot is shown to the user beside Rick's frame of the same kind. Plan: `crew/TEST_SHOT_PLAN.md`.
+
+### Universal cinematic director, still approval, QA loop, VFX, lip sync (the user, 2026-11-13; same text as USER_RULES.md sections 5, 6 and 7)
+DIALOGUE AND LIP SYNC (the user, 2026-11-13 02:23 Bangkok, universal master instruction point 8): the writer finds every line of direct character speech inside the narration and marks the speaker in the shot table; narrator-only lines are marked narrator. A speaking character's mouth follows the real voice audio with phoneme-to-viseme timing (our 10 lip-sync mouths), with face, eye direction, emotion and head gestures from their personality. Characters who are not speaking never move their mouths; they listen and react (eye line to the speaker, reaction delay, then still). The narrator voice never moves a character's mouth.
+
+HIGH-QUALITY VFX AND CAMERA WITH A PURPOSE (the user, 2026-11-13 02:23 Bangkok, universal master instruction points 6 and 9; the cart army 36-shot review found white spaghetti trails, flat orange circles and wheels shown instead of the loaded launcher). Effects are layered and follow the motion, never placeholders: PROJECTILES are real meshes on separate, believable flight paths with depth and perspective, trails aligned to velocity; SMOKE has plume shape, turbulence, soft see-through edges, density changes, a direction and fades out naturally, trails taper; EXPLOSIONS and IMPACTS = bright first flash, then expanding smoke, dust, sparks and debris, light thrown on the surroundings, and a fading trail; PARTICLES have a real emission point, speed, lifetime, drag and size variation; LIGHT EFFECTS are emissive with controlled glow and real reflected light. Camera response (small shake, focus change, impact framing) only when the action earns it. Motion blur on world, props and projectiles only, never on characters. Never random white curves, big flat circles or disconnected glowing shapes. CAMERA: CAMERA MOVEMENT, ALWAYS still holds (the camera never stops), and every move also has a story purpose: the framing shows what the sentence is about (a close-up when an object or action must be understood, never a wide instead; the event dominates the frame, e.g. the blast, not the wall). Keep screen direction, object positions and character relationships across cuts; no accidental cropping, repeated identical moves or wide empty space.
+
+UNIVERSAL CINEMATIC ANIMATION DIRECTOR, 15 PERMANENT STANDARDS (the user, 2026-11-13 02:23 Bangkok: "about 80% of that master prompt is universal... Keep this as Claude's permanent master instruction"; full texts kept in project files rules/USER_cinematic_master_2026-11-13.md). For every new script the crew works as a professional stylized 3D/2.5D studio and decides the visual direction, camera, environments, acting, materials, lighting, physics, VFX and transitions from the story itself: 1 character personality, 2 natural animation (anatomy, IK, balance, weight, contact), 3 facial acting, 4 dialogue and lip sync, 5 original context-aware gags, 6 narrative world building, 7 modeling and mechanics (primitives only for blocking, never as finished visible assets), 8 materials, 9 cinematic lighting (motivated key, soft fill so shadows are never black, controlled rim, contact shadows, atmosphere, a grade for the story and time of day; no flat even brightness, no over-saturated grass, no flat skies), 10 VFX, 11 cinematography, 12 physical consistency (no floating, sinking, clipping or foot sliding), 13 continuity, 14 stylized art direction (cartoon cast stays simple and clean, the world around it is rich and art-directed), 15 quality validation. Each standard already has its full rule in sections 2-6 (PERSONALITY, BODY MECHANICS, CHARACTER ACTING, DIALOGUE AND LIP SYNC, GAG SYSTEM, STORY-DRIVEN WORLD, PRODUCTION-READY MATERIALS, LIGHT, HIGH-QUALITY VFX, CAMERA); this line ties them together. Never force objects, effects, characters or gags into a scene that does not need them. Tools: three.js kit for set building, previs and the storyboard; Blender for detailed assets, materials, simulations and rendered passes; our own edit for sequencing (no Remotion in this pipeline). Never say an effect is built when the code only has a placeholder.
+REFERENCE STILL APPROVAL BEFORE ANIMATION (the user, 2026-11-13, master instruction section 7): after the user has seen the early storyboard and before a shot is animated, the camera-director writes a SHOT SPEC from the reference frame (camera position, height, angle, lens, subject size and place, foreground/midground/background, key, fill and rim direction, depth and haze, story action and focal point, key props and mechanical details, VFX and its purpose, character poses and expressions), the crew renders ONE finished still, and it is put beside the reference. It passes only when all 9 are true: 1 the camera matches the intended subject and shot type; 2 the main action reads at once; 3 models and machinery have enough detail; 4 materials look right for the objects; 5 lighting and depth match the scene; 6 characters are framed and posed right; 7 no floating, clipping or broken geometry; 8 VFX have coherent shape, direction and depth; 9 the shot fits the shots around it. Right objects but the wrong visual story = fail (the loaded projectiles, not the wheels).
+SHOT-BY-SHOT VISUAL QA LOOP, 12 SCORES (the user, 2026-11-13: "create the scene, render a preview, inspect the actual image, identify visible errors, and revise"): every shot is rendered and looked at, never judged from code. The storyboard-judge scores it 1-10 from visible evidence beside the reference in 12 categories: story accuracy, camera and framing, depth, environment richness, modeling detail, materials, lighting, character acting, physical grounding, VFX structure, colour grade, continuity. Any important category under 8 = revise before the next step. Never claim an improvement without rendering and inspecting it, and say plainly what is still below the reference. These scores go on the PROOF PAGE.
+
+### Signature detail and 16-frame check (the user, 2026-11-13; same text as USER_RULES.md sections 4 and 7)
+ONE FIXED SIGNATURE DETAIL PER CHARACTER (the user, 2026-11-13 11:53 Bangkok "ok then add them", from a character-consistency course): every character preset (CHARACTER PRESETS, the Character ID) names one small, odd, fixed detail that makes drift easy to spot in any frame (a patch on one sleeve, a chipped tooth, a bent hat brim, a mole, one odd button). For the locked cast it is a detail the approved drawing ALREADY has, written into the preset, never a redraw; a NEW character gets one designed in and shown on its preset sheet before the user locks it. The PRESET COMPLIANCE CHECK looks for it in every view used; missing or moved = drift.
+16-FRAME CHECK ON EVERY FINAL VIDEO (the user, 2026-11-13 11:53 Bangkok "ok then add them", from a character-consistency course): pull 16 evenly spaced frames from the finished MP4 (and the animatic) into one contact sheet and look at each for melting or duplicated props, a colour or shape change on a character or prop, a background that jumps inside a shot, a character sunk into the ground or floating, and a missing signature detail. Any hit = fix and re-check before the user sees it. It sits beside the RANDOM-FRAME STILL CHECK.
+
+## USER WORKFLOW (2026-11-04): NOTHING GENERIC, AUTONOMOUS BETWEEN GATES
+> Older process notes. FULL WORKFLOW above wins wherever this differs.
+1. **Autonomous pre-production:** topic (checked against all reference titles + fact-checked with sources)
+   → script (scripts_v2 positions below) → cast (view grammar, shared builds, mute-readable costumes)
+   → look plan (colour script per set: field colour / accent / light source — committed, sat 0.45-0.55)
+   → hero prop (+3 states) → **STORYBOARD**: one rendered still per beat + the narration line + camera
+   arrows + the transition into the next beat, on one board.
+2. **The user's gates are the ones in THE PIPELINE** (story, script, every storyboard scene, full preview, look). The older "one gate only" rule is replaced.
+3. **Between gates, work on your own to the finish:** problems are fixed, not asked about (WORKING RULES lists the steps that need no OK and the ones that do).
+4. **The anti-generic law (every beat, every set, every frame):** the GENERIC TEST — "could this frame be
+   ANY town / ANY office / ANY prison?" If yes, it fails and is redone. Every set carries 3 details only
+   this place+time would have, 1-2 in-world humour signs, and era-true props. Every adoption from the
+   reference carries a CREATIVITY GAP (study law below). Every episode has one signature moment the
+   reference has no equivalent of.
+5. **The learning loop (library/):** read library/INDEX.md before every episode and before any risky
+   step; write every pitfall THE MOMENT it is fixed; harvest solutions/modules/recipes after delivery.
+   A fix seen twice becomes code or a QA check. This is how each episode beats the last.
+6. **THE PERFORMANCE LAWS (studied 2026-11-05, references/reports/gravebell_lessons.md — verified
+   frame-by-frame on our own copy of that episode):**
+   a. **Faces change ON THE WORD.** Every episode ships an EXPRESSION TRACK: a word→(character,
+      expression) map built from words.json, swaps landing 0-3 f before onset. Beat-level acting is
+      not enough — the face is the second narrator.
+   b. **Mouths move with the voice** wherever the narration quotes a character, across the whole
+      quoted span (syllable timing from words.json).
+   c. **Sound lands on its word and carries a pattern** the audience can learn (his bell: three
+      short, one long). The signature sound is information, not texture.
+   d. **Shots, not panels:** the camera travels between framings inside one shot; CUT only when the
+      story jumps location (his 11 shots = 33 framings; our measured bar: 11.4 dissolves/min vs 0.6
+      cuts/min). Group the board's beats into shots before animating.
+   e. **Colour tells you where you are:** every location owns a colour family; consecutive cuts never
+      land in the same one. (Time-of-day/heat states ride on top of place identity.)
+   f. **Four named characters is the ceiling;** each gets one detail readable from across the room.
+   g. **THE SOUND-OFF TEST** (gate, before any user review): watch the cut muted — if a face does not
+      tell the story, that shot is the first fix. Plus: nothing may block the face a shot is about.
+   h. **EVERY ADOPTED DEVICE CARRIES A TRIGGER CONDITION** (the user, 2026-11-05): write beside it the
+      story situation that earns it, and use it only when an episode has that beat. A device used
+      because the reference used it is decoration — the same generic failure the anti-generic law
+      exists to stop. "No beat meets the trigger, so we did not use it" is a pass, not a gap.
+      (First application: the cutaway composition — rejected for EP01, kept for an episode whose
+      mechanism is genuinely hidden behind a surface.)
+7. **THE REFERENCE-FIRST LAW (the user, 2026-11-04 — earned the hard way on EP01's cast):** every EP01 cast
+   mistake (invented nape strip, invented shoulder stubs, stylized kneel, bleached heat palette, beige
+   heads) was something the reference never shows, added without checking. Therefore, structural rule:
+   **NOTHING NEW RENDERS WITHOUT A REFERENCE CHECK.** Before any new visual element (piece, pose,
+   palette state, framing habit) goes into code: (a) find 2+ reference frames showing how HE handles it
+   and copy the grammar, or (b) if the reference has no equivalent, it is a CREATIVITY-GAP experiment —
+   labelled as such on the board for the user, never silently shipped as style. And before ANY board/still
+   reaches the user: measure it — sat_mean ≥0.30 / sat_p75 ≥0.45 on day exteriors, key head ≥22 % of frame
+   width on character beats, every character consistent across all four views. Taste is not a check;
+   numbers and frames are.
+
+The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, sheets/ (20 contact sheets), frames/ (38 stills)).
+- Those videos are study material. Copying frames or clips to the cloud for analysis is allowed (the user removed the no-upload rule, 2026-11-09). Don't put them in published pages or in our videos.
+- Never copy their scripts, characters or shots; story, characters and voice are always our own. Reason: we learn his craft (staging, framing, timing, look), we do not reuse his work.
+- Never say the channel's name in a voice-over or a video description (project notes and messages to the user may name it).
+
+User rules that apply:
+- Character views (the user, 2026-11-04): exactly four, all with the SAME silhouette — front; 3/4 = the front drawing with
+  only the face features shifted to the facing side (ref: eyes +0.08 W); side = same head silhouette, side body; and
+  the standard back view (no face, hair/hat from behind). The view picker switches per key end, never mid-glide.
+- **Captions ON (the user, 2026-11-05, after ONODA: "you forgot to put captions on it").** Replaces "no captions or labels".
+  One white bold word at a time with a black outline, centred at about 60-74 % of frame height (the measured reference
+  style, references/reports/CONTEXT.md), timed to words.json (on the word onset). Keep faces clear of the band.
+  Words IN the world are allowed (the user, 2026-11-11: "remove the no text rule"): banners, signs and labels like Rick's; see
+  "Rick finish" in THE PIPELINE. Mask the caption band before running any measurement tool.
+- **Fewer cuts (the user, 2026-11-05, after ONODA: "i wish it had less cuts").** The user counts every dissolve as a cut. ONODA had
+  8 shots / 18 framings / 7 dissolves in 32.8 s - too many. Travel the camera between framings INSIDE a shot (glides,
+  `film.json` stations); hard-cut or dissolve only on a real location/time jump. Target fewer shots
+  with more travel: about 3-4 shots per 30 s.
+- English only.
+- Voice: one steady tone.
+- Jokes are researched real facts.
+- Mix: no music; effects and beds under the voice, see FULL WORKFLOW step 10.
+- Final export 2K vertical: 1440x2560.
+- A fresh agent that did not do the build verifies the gates where THE PIPELINE names one (the storyboard judge); the tools verify the rest.
+- Save after every step (no version control here; finished episodes also go to OneDrive).
+- "Just do it" once the script is approved: work on between the user's gates without asking (WORKING RULES).

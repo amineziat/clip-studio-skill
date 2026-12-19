@@ -1,12 +1,12 @@
 # What to keep and what can go (skill folder, updated 2026-11-09)
 
-Start here: SKILL.md section "THE PIPELINE", then `WORKFLOW.md` (the steps) and `DENSITY_RULES.md` (the density rules). After changing SKILL.md, run `python tools/refresh_installed_skill.py`: this folder is the master copy.
+Start here: SKILL.md (the step list, since 2026-12-18), then SKILL_BOOK.md section "THE PIPELINE", `WORKFLOW.md` (the steps) and `DENSITY_RULES.md` (the density rules). After changing SKILL.md, SKILL_BOOK.md or USER_RULES.md, run `python tools/refresh_installed_skill.py`: this folder is the master copy.
 
 Rule of thumb: **never delete, move to `_archive\` instead**, and empty the archive only after the OneDrive backup has it.
 Ask me before a big clean-up and I'll tell you what is safe.
 
 ## Keep: these are assets (hard or slow to rebuild)
-- `SKILL.md`, `HANDOFF.md`, `UPGRADE_PLAN.md`, `WHAT_IT_TAKES.md`, `NEXT_PROMPT.txt`: the rules and plans.
+- `SKILL.md`, `SKILL_BOOK.md`, `USER_RULES.md`, `CLAUDE.md`, `rules/`, `HANDOFF.md`, `UPGRADE_PLAN.md`, `WHAT_IT_TAKES.md`, `NEXT_PROMPT.txt`: the rules and plans.
 - `references\reports\`, `references\remeasure\`: all the measurements of his videos.
 - `references\sheets\` (20 contact sheets, one per short) and `references\frames\` (38 stills at 2 s and 6 s): the reference pictures, in the repo. `references\video\`: optional copies of his videos, not included.
 - `rick-shorts\src\`, `package.json`, `package-lock.json`: legacy Remotion code. It renders nothing since the toon.ts characters were removed on 2026-11-09 (a re-render of Onoda needs the copy in OneDrive `RicksClipsBackup\old_character_styles_2026-11-09\` put back). Safe to delete if Onoda will never be re-rendered.
@@ -37,7 +37,7 @@ working base instead of zero.
 
 Density rule for empty cells (the user, 2026-11-09): empty cells at or below his median for that light (night 18.8 %, day, golden and interior 14.6 %), measured with density_check.py --style 3d.
 
-The user, 2026-11-09: SKILL.md is the main skill for ALL Ricks Clips animation; its FULL WORKFLOW and MAIN LOOK apply to every episode. Blender materials are created in Step 5 from templates/blender_look/materials.py.
+The user, 2026-11-09: SKILL_BOOK.md (then named SKILL.md) is the main skill for ALL Ricks Clips animation; its FULL WORKFLOW and MAIN LOOK apply to every episode. Blender materials are created in Step 5 from templates/blender_look/materials.py.
 
 ## Pipeline (2026-11-09 audit)
 - `tools/film_plan.py`, `tools/check_film.py`, `tools/measure/film_motion.py`, `references/measure/gates_film.json`: the film gates. Keep.

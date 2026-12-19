@@ -1,4 +1,4 @@
-# LEGACY (the Remotion bridge short). Not used by new films: see SKILL.md, THE PIPELINE.
+# LEGACY (the Remotion bridge short). Not used by new films: see SKILL_BOOK.md, THE PIPELINE.
 # The old character files (toon.ts, cast.ts, cardshade.ts) were removed on 2026-11-09; characters are the vector puppets in templates/vector2d_characters.
 # Merge the look sandboxes back into the main bridge folder, by owned files.
 # Backs up main first (backup/bridge_<time>/), copies each sandbox's owned files, reports which owned files are

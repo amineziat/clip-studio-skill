@@ -1,4 +1,4 @@
-"""Round 3 post (SKILL.md 3D WORLD STYLE grade): bloom on practicals and speculars, cool near-black, blue shadows,
+"""Round 3 post (SKILL_BOOK.md 3D WORLD STYLE grade): bloom on practicals and speculars, cool near-black, blue shadows,
 vignette about 0.67, saturation well under 1.3, no grain.   python post_v3.py raw.png out.png"""
 import sys
 import numpy as np

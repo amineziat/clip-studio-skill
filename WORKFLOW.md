@@ -1,8 +1,10 @@
 # Ricks Clips workflow
 
-The main pipeline for every Ricks Clips style video, whatever the story, place, era or time of day. The binding version is "THE PIPELINE" in [SKILL.md](SKILL.md) (audit 2026-11-09); this page says the same thing in plain words. Density numbers: [DENSITY_RULES.md](DENSITY_RULES.md). Camera and action shots: [CINEMATOGRAPHY.md](CINEMATOGRAPHY.md).
+> Since 2026-12-18 the order of work is the step list in [SKILL.md](SKILL.md) (USER_RULES 11a, with a gate per step: `tools/gate.py`). This page is the 2026-11-09 stage list in plain words, kept for its craft rules; where it differs from SKILL.md, SKILL.md wins.
 
-## How to work (full text: SKILL.md, WORKING RULES)
+The main pipeline for every Ricks Clips style video, whatever the story, place, era or time of day. The binding version is "THE PIPELINE" in [SKILL_BOOK.md](SKILL_BOOK.md) (audit 2026-11-09); this page says the same thing in plain words. Density numbers: [DENSITY_RULES.md](DENSITY_RULES.md). Camera and action shots: [CINEMATOGRAPHY.md](CINEMATOGRAPHY.md).
+
+## How to work (full text: SKILL_BOOK.md, WORKING RULES)
 
 - Finish the whole job. An error or a timeout is not a reason to stop: find the cause, retry, or go another way.
 - No OK needed: retry a render or a check, re-make a panel or a still, fix a set until its check passes, back up to OneDrive.
@@ -29,7 +31,7 @@ Characters are the 2D vector puppets (drawn in code, 4 views, meme-level faces, 
 
 Building the whole world in Blender first (Stage A toon build, then Stage B materials) is still possible as the named option "full Blender world".
 
-## Cinematic rules (the user, 2026-11-10, full text: SKILL.md, THE PIPELINE, "Cinematic rules")
+## Cinematic rules (the user, 2026-11-10, full text: SKILL_BOOK.md, THE PIPELINE, "Cinematic rules")
 
 Our baboon film passed every check and still looked less cinematic than Rick's, because its world never changed. These seven rules fix that, most important first.
 
@@ -48,7 +50,7 @@ Checks: the plan check (step 5) warns on rules 1 to 3; `tools/measure/cine_look.
 The numbers below are only labels. The order of work is always the list above. Rules 5-7 describe the "full Blender world" option; in the default order their density, material and light rules apply to the Blender look pass (step 9 above), and the storyboard comes from three.js (step 6 above).
 
 1. **Topic and facts.** Pitch 3 true stories, each with its first line, the mocker, the twist and a title that hides the ending. Record sources.
-2. **Script, 55-75 s (the user, 2026-11-09).** 200-280 words at about 3.6-3.7 words per second. Rick's 24 scripts run 114-292 words, median 220. A soft target: the story always comes first, so never cut a story line to hit the time. An action hook of about 14 words, 3-4 beats, one quoted side line, a "You see" turn at about 70 %, the twist as the last line, a loop ending. Use the mocker formula and the writing rules (SKILL.md, UPGRADES 2-3), and show the script with seconds per line plus a beat list before any voice.
+2. **Script, 55-75 s (the user, 2026-11-09).** 200-280 words at about 3.6-3.7 words per second. Rick's 24 scripts run 114-292 words, median 220. A soft target: the story always comes first, so never cut a story line to hit the time. An action hook of about 14 words, 3-4 beats, one quoted side line, a "You see" turn at about 70 %, the twist as the last line, a loop ending. Use the mocker formula and the writing rules (SKILL_BOOK.md, UPGRADES 2-3), and show the script with seconds per line plus a beat list before any voice.
 3. **Voice.** The user records or downloads the whole voiceover as `episodes/<name>/voice/raw.mp3` (or .wav/.m4a; an ElevenLabs download is fine); `python tools/voice_prep.py episodes/<name>/voice/raw.mp3 1.0 episodes/<name>/voice` raises it to -12 LUFS (true peak under -1 dBTP), trims silence (keeps the breaths, never time-stretches) and writes `voice.wav`. Gate every take (words a second, gaps, dead air, whispered words); for a failing line, ask the user to re-record that line. Get word times with faster-whisper into `words.json`, and anchor everything to `T('word', n)` (UPGRADES 4-5).
 4. **Shot plan.** 3-4 shots per 30 s, so about 6-9 for a 55-75 s Short. The camera travels inside a shot; hard cut only on place or time jumps. A colour family per place, a signature sound, an expression track. For each shot, a camera plan: the subject's path and the camera rigs (chase, mount, orbit, catch, fly-by, follow-away) with their hand-offs.
    **Hero object first.** Build the story's hero object alone, as a detailed model, before the scene exists. Example: the airfield Po-2, about 38,000 triangles.

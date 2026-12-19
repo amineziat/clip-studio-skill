@@ -40,7 +40,7 @@ tools when the GUI is open.
 3. **One flat Principled material per part**, roughness ~0.85, no textures: build.ts recolours by
    material NAME (RECOLOR map) and converts to MeshLambert + twoTone. Name materials semantically
    (ironDark, brassLit, woodHandle).
-4. **Albedo rules** (SKILL.md): iron dark and desaturated; wood ochre; never lemon, never lavender.
+4. **Albedo rules** (SKILL_BOOK.md): iron dark and desaturated; wood ochre; never lemon, never lavender.
    Lit surfaces must land L* 60-82 on screen (SCORECARD texture row).
 5. **Real-world scale in metres**, origin at the prop's resting contact point, +Y up after export
    (Blender's glTF exporter converts Z-up -> Y-up itself).

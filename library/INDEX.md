@@ -6,7 +6,7 @@
 - [backlight-kills-rim-gate](pitfall/backlight-kills-rim-gate.md) — HIGH: on-axis halo fallback for screen-space rim
 - [parallel-chrome-renders-kill-batches](pitfall/parallel-chrome-renders-kill-batches.md) — MED: one Chrome render job at a time; count stills vs request
 - [sun-elevation-gates-ground-pools](pitfall/sun-elevation-gates-ground-pools.md) — MED: measure the lit-pool rgb before committing a sun change
-- Also binding (kept in SKILL.md Gotchas until migrated): teal Kenney materials; cameras inside houses; ink pass before DOF; px params scale with resolution; Remotion temp fills the drive; backslash paths; silent audio track; scratch .ts in out/; film grain off; SFX peak-align not threshold-align [adopted].
+- Also binding (kept in SKILL_BOOK.md Gotchas until migrated): teal Kenney materials; cameras inside houses; ink pass before DOF; px params scale with resolution; Remotion temp fills the drive; backslash paths; silent audio track; scratch .ts in out/; film grain off; SFX peak-align not threshold-align [adopted].
 
 - [vertical-frame-narrow-hfov](pitfall/vertical-frame-narrow-hfov.md) — HIGH: 9:16 hfov is ~0.56x; stage in depth, check lateral offsets
 - [camera-key-arrive-vs-depart](pitfall/camera-key-arrive-vs-depart.md) — MED: key frame = ARRIVAL; park-creep then move

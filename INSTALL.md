@@ -19,10 +19,10 @@
    ```
    python install.py
    ```
-   It fills in the real path of this folder (`<SKILL_ROOT>`) in every text file. It installs the skill to `~/.claude/skills/ricks-clips-v1-1/` and the agents to `~/.claude/agents/`. It prints what it did. You can run it again any time. It also works after you move the folder.
+   It fills in the real path of this folder (`<SKILL_ROOT>`) in every text file. It installs the skill (the short SKILL.md step list) to `~/.claude/skills/ricks-clips-v1-1/` and the agents to `~/.claude/agents/`. It prints what it did. You can run it again any time. It also works after you move the folder.
 7. Open Claude Code in the skill folder. Paste this first prompt:
 
-   > Read START_HERE.md, then make me a new Ricks Clips style short. Pitch me three true stories first.
+   > Read all of SKILL.md and write the read receipt, then make me a new Ricks Clips style short. Pitch me three true stories first.
 
 ## Rendering on Google Colab (no PC or no NVIDIA card)
 

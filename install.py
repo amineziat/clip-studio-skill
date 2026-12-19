@@ -2,7 +2,7 @@
 Run once from the skill folder:   python install.py
 It does three things:
  1. Replaces <SKILL_ROOT> in every text file with the real path of this folder (so the briefs work).
- 2. Writes ~/.claude/skills/ricks-clips-v1-1/SKILL.md (same text, absolute paths).
+ 2. Writes ~/.claude/skills/ricks-clips-v1-1/SKILL.md (the short step list, same text, absolute paths).
  3. Copies agents/*.md to ~/.claude/agents/ (same paths made absolute).
 It is safe to run again, also after you move the folder."""
 import os, re, glob, sys
@@ -41,8 +41,10 @@ master = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
 m = FRONT.match(master)
 front, body = m.group(0), master[m.end():]
 body = absolutize(body)
-body = re.sub(r"\]\((WORKFLOW|DENSITY_RULES|FILE_GUIDE|CINEMATOGRAPHY|USER_RULES|START_HERE|README)\.md\)",
+body = re.sub(r"\]\((WORKFLOW|DENSITY_RULES|FILE_GUIDE|CINEMATOGRAPHY|USER_RULES|SKILL_BOOK|CLAUDE|START_HERE|README)\.md\)",
               lambda k: "](%s/%s.md)" % (ROOT.replace(" ", "%20"), k.group(1)), body)
+for n in ("SKILL.md", "SKILL_BOOK.md", "USER_RULES.md", "CLAUDE.md", "CINEMATOGRAPHY.md"):     # the step list names the books in backticks
+    body = body.replace("`%s`" % n, "`%s/%s`" % (ROOT, n))
 note = "\n> Installed copy of `%s/SKILL.md`. Run `python \"%s/install.py\"` again after you change the master.\n" % (ROOT, ROOT)
 dst = os.path.join(HOME, ".claude", "skills", "ricks-clips-v1-1")
 os.makedirs(dst, exist_ok=True)
@@ -55,7 +57,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "agents", "*.md"))):
     a = open(p, encoding="utf-8").read(); mm = FRONT.match(a)
     h, b = (mm.group(0), a[mm.end():]) if mm else ("", a)
     b = absolutize(b)
-    for n in ("CINEMATOGRAPHY.md", "SKILL.md", "USER_RULES.md"):
+    for n in ("CINEMATOGRAPHY.md", "SKILL.md", "SKILL_BOOK.md", "USER_RULES.md"):
         b = b.replace("`%s`" % n, "`%s/%s`" % (ROOT, n))
     open(os.path.join(adst, os.path.basename(p)), "w", encoding="utf-8", newline="\n").write(h + b)
     print("agent  ->", os.path.basename(p))

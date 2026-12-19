@@ -3,7 +3,7 @@
 Film: "Why The Safest Tower Had A Spear On Top". The user confirmed the script and has seen ONE rough hook frame. This round is THE ONE GATE (USER_RULES 11a.2): 2-3 real three.js key frames for EVERY picture-plan row of your stretch, no polish, so the user can say yes or no to the whole film. HARD CAP 75 minutes of work. No judge, no department rounds, no Blender.
 
 ## Read, in this order, and nothing more
-1. `rules/dept/stretch-builder.md` (your rule slice; never USER_RULES.md or SKILL.md whole; grep for a word).
+1. `rules/dept/stretch-builder.md` (your rule slice; never USER_RULES.md or SKILL_BOOK.md whole; grep for a word).
 2. `episodes/lightning-spear/LOOK_BIBLE.md` (world, palette, the light of your rows, faces, camera, Never).
 3. `episodes/lightning-spear/PICTURE_PLAN.md`: the safety line at the top and YOUR rows (every row is a must).
 4. `episodes/lightning-spear/SCRIPT.md` section 1: only your script rows (the picture column) and your beats in section 6.
