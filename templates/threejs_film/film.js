@@ -451,14 +451,14 @@ function leanList(pl) {   // LEAN CLEARANCE: the solid set meshes of a place (ca
 // A slide never carries a card past another character on the same lens rays (their order on screen stays as staged).
 // Stateless per frame (a frame renders the same alone or in a run). If no slide within max_slide clears it, the card stays and a warning names the frame:
 // frame_checks then still FAILS it, because that card needs a new mark, not a depth trick.
-const UNP = { step: .02, max_slide: 1.5, near: .35, touch: .3, sand: 1.0, obj: 4, eps: .002, pad: .08, tol: .02, GW: 64, GH: 120 };   // pad: clearance past the first clean depth (a card never stops ON a surface)
+const UNP = { step: .02, max_slide: 1.5, near: .35, touch: .3, sand: 1.0, obj: 4, eps: .002, pad: .08, tol: .02, hide: .01, face: .1, GW: 64, GH: 120 };   // hide: a slide may cover at most 1 % more of the drawing than the mark does (5 % hid the chief's head behind the cowl)   // pad: clearance past the first clean depth (a card never stops ON a surface)
 const UNP_SEAT = /chair|sofa|couch|seat|cushion|stool|bench|armrest|saddle/i;
 function unpSamples(tex) {   // drawn points of the card (rig px), soles left out; cached per drawing
   const C = (R._unpS ||= new Map()); if (C.has(tex.uuid)) return C.get(tex.uuid);
   const cv = (R._unpC ||= Object.assign(document.createElement('canvas'), { width: UNP.GW, height: UNP.GH })), g = cv.getContext('2d', { willReadFrequently: true });
   g.clearRect(0, 0, UNP.GW, UNP.GH); g.drawImage(tex.image, 0, 0, UNP.GW, UNP.GH); const d = g.getImageData(0, 0, UNP.GW, UNP.GH).data, on = (x, y) => d[(y * UNP.GW + x) * 4 + 3] > 60;
   let y0 = -1, y1 = -1; for (let y = 0; y < UNP.GH; y++) for (let x = 0; x < UNP.GW; x++) if (on(x, y)) { if (y0 < 0) y0 = y; y1 = y; break; }
-  const pts = []; if (y0 >= 0) { const ycut = y0 + .94 * (y1 - y0); for (let y = y0; y <= ycut; y += 2) for (let x = (y >> 1) & 1; x < UNP.GW; x += 2) if (on(x, y)) pts.push([(x + .5) / UNP.GW * CARD.W, (y + .5) / UNP.GH * CARD.H]); }
+  const pts = []; if (y0 >= 0) { const ycut = y0 + .94 * (y1 - y0); const yh = y0 + .22 * (y1 - y0); for (let y = y0; y <= ycut; y += 2) for (let x = (y >> 1) & 1; x < UNP.GW; x += 2) if (on(x, y)) pts.push([(x + .5) / UNP.GW * CARD.W, (y + .5) / UNP.GH * CARD.H, y <= yh]); }   // [x, y, head] (head = top 22 %: head and hat)
   C.set(tex.uuid, pts); if (C.size > 120) C.delete(C.keys().next().value); return pts; }
 function unpSolids(pl) {   // the lean-clearance solids minus seats, held props and small scatter (rivets, grass blades)
   if (pl._unpList) return pl._unpList; const held = new Set(); for (const E of R.h3o || []) for (const M of [E.main, E.flip]) if (M) held.add(M.g);
@@ -502,8 +502,8 @@ function unpierce(who, card, st, tex, pl, f) {
   const U = R.film.unpierce, m = card.mesh; m.userData.unpierce = null;
   if (U === false || (U && typeof U === 'object' && U[who] === false) || lieOf(st)) return 1;
   const pts = unpSamples(tex); if (pts.length < 12) return 1;
-  m.updateMatrixWorld(true); const cp = R.camera.position, W = [], dist = [], dir = [];
-  for (const [qx, qy] of pts) { const w = new THREE.Vector3((qx - CARD.CX) / CARD.W, (CARD.GY - qy) / CARD.H, 0).applyMatrix4(m.matrixWorld), v = w.clone().sub(cp), L = v.length(); if (L < 1e-3) continue; W.push(w); dist.push(L); dir.push(v.divideScalar(L)); }
+  m.updateMatrixWorld(true); const cp = R.camera.position, W = [], dist = [], dir = [], head = [];
+  for (const [qx, qy, hd] of pts) { const w = new THREE.Vector3((qx - CARD.CX) / CARD.W, (CARD.GY - qy) / CARD.H, 0).applyMatrix4(m.matrixWorld), v = w.clone().sub(cp), L = v.length(); if (L < 1e-3) continue; W.push(w); dist.push(L); dir.push(v.divideScalar(L)); head.push(hd); }
   if (W.length < 12) return 1;
   const box = new THREE.Box3().setFromPoints(W), dc = box.getCenter(new THREE.Vector3()).distanceTo(cp), kmax = 1 + (UNP.max_slide + UNP.pad) / dc, dmin = Math.min(...dist);
   const wedge = box.clone().expandByPoint(cp); { const far = box.clone(); far.min.sub(cp).multiplyScalar(kmax).add(cp); far.max.sub(cp).multiplyScalar(kmax).add(cp); wedge.union(far); } wedge.expandByScalar(UNP.touch);
@@ -551,16 +551,23 @@ function unpierce(who, card, st, tex, pl, f) {
   const lim = Math.max(2, Math.round(UNP.tol * rays.length)); if (bad(1) <= lim) return 1;
   L = cands; rays = cast(L, j => dist[j] * kmax + Math.max(UNP.touch, UNP.sand));   // it is cut: every part the slides can meet
   const b0 = bad(1); let blockedBy = null; if (b0 <= lim) return 1;
+  // NEVER HIDE HIM (2026-12-20: a slide away from the lens put the chief wholly behind the wing; clean, but gone). Covered = some set surface on the lens
+  // ray in front of the point. A slide may not cover more than `hide` more of the drawing than the mark does (a slide toward the lens only uncovers).
+  const covered = k => { let n = 0; for (let j = 0; j < rays.length; j++) { const s = dist[j] * k - UNP.eps; for (const [, t] of rays[j]) if (t[0] < s) { n++; break; } } return n; };
+  const cov0 = covered(1), hideMax = cov0 + Math.round(UNP.hide * rays.length); let hidden = null;
+  // THE FACE SHOWS (USER_RULES: no face covered; 2026-12-20: pushed back behind the cowl, the chief's head was hidden instead of cut: the same picture
+  // to a viewer). A depth where more than `face` of the head and hat points have set geometry in front of them is not a fix.
+  const nHead = head.filter(Boolean).length, faceHid = k => { if (!nHead) return false; let n = 0; for (let j = 0; j < rays.length; j++) { if (!head[j]) continue; const s = dist[j] * k - UNP.eps; for (const [, t] of rays[j]) if (t[0] < s) { n++; break; } } return n > UNP.face * nHead; };
   let thin = null;   // a clean depth with less than `pad` of clear space past it: used only when no depth with the full clearance exists
   for (let i = 1; i * UNP.step <= UNP.max_slide; i++) { const dd = i * UNP.step;
     for (const sg of [-1, 1]) { const k = 1 + sg * dd / dc; if (k <= 0 || dmin * k < UNP.near) continue; const od = order(k); if (od !== true) { if (!blockedBy && bad(k) <= lim) blockedBy = { by: od, slide: +(sg * dd).toFixed(2) }; continue; }
-      const b = bad(k); if (b > lim) continue;
-      const k2 = 1 + sg * (dd + UNP.pad) / dc, ok2 = k2 > 0 && dmin * k2 >= UNP.near && order(k2) === true && bad(k2) <= lim;
+      const b = bad(k); if (b > lim) continue; if ((sg > 0 && covered(k) > hideMax) || faceHid(k)) { hidden ||= { slide: +(sg * dd).toFixed(2) }; continue; }
+      const k2 = 1 + sg * (dd + UNP.pad) / dc, ok2 = k2 > 0 && dmin * k2 >= UNP.near && order(k2) === true && bad(k2) <= lim && !(sg > 0 && covered(k2) > hideMax) && !faceHid(k2);
       if (!ok2) { thin ||= { k, slide: +(sg * dd).toFixed(2), cut: b }; continue; }
       m.userData.unpierce = { f, k: +k2.toFixed(4), slide: +(sg * (dd + UNP.pad)).toFixed(2), cut0: b0, cut: bad(k2), n: rays.length }; return k2; } }
   if (thin) { m.userData.unpierce = { f, k: +thin.k.toFixed(4), slide: thin.slide, cut0: b0, cut: thin.cut, n: rays.length, thin: true }; return thin.k; }
-  m.userData.unpierce = { f, k: 1, failed: true, cut0: b0, n: rays.length, blocked_by: blockedBy };
-  console.warn(`film.js unpierce: ${who} at frame ${f}: ${b0} of ${rays.length} drawn points are cut by the set and no slide within ${UNP.max_slide} m clears them${blockedBy ? ` without passing ${blockedBy.by} (a slide of ${blockedBy.slide} m would)` : ''}: move the mark`);
+  m.userData.unpierce = { f, k: 1, failed: true, cut0: b0, n: rays.length, blocked_by: blockedBy, hidden_by_slide: hidden };
+  console.warn(`film.js unpierce: ${who} at frame ${f}: ${b0} of ${rays.length} drawn points are cut by the set and no slide within ${UNP.max_slide} m clears them${blockedBy ? ` without passing ${blockedBy.by} (a slide of ${blockedBy.slide} m would)` : ''}${hidden ? ` without hiding him or his face behind the set (a slide of ${hidden.slide} m would)` : ''}: move the mark`);
   return 1; }
 window.renderFrame = async (f, opt = {}) => {
   f = Math.max(0, Math.min(R.end - 1, f)); const c = R.cam[f], pl = R.places[c.place] || Object.values(R.places)[0], t = f / R.fps;

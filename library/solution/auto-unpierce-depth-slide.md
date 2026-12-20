@@ -19,6 +19,9 @@ body inside a counter, legs in a sofa). Until now the frame checker found it and
   props and fists follow it (`lensK` = lens_pull times the slide). `pullK` carries it: frame_checks measures the feet, and decides "moving", at
   the MARK (a slide that changes with the camera is not a walk; without that the feet of a mark in the air were excused).
 - A slide that would carry the card past another character on the same lens rays is refused (their order stays as staged).
+- A slide that hides him is refused: a slide away from the lens may cover at most 1 % more of the drawing than the mark does, and no depth may
+  leave more than 10 % of the head and hat points behind set geometry (2026-12-20: pushed back behind the cowl, the chief's head was hidden instead
+  of cut, which looks the same; with 5 % allowed it still happened). A character wholly outside the shot is still slid; that changes nothing seen.
 - No clean slide: the card stays, the render prints `film.js unpierce: <who> at frame <f> ... move the mark` (naming the character in the way, if
   that is the reason), and frame_checks still FAILS it.
 - Cost: three.js raycasts first added ~550 ms per frame on the armor airfield (hull meshes of 7-15 k triangles with boxes that cover everyone).
