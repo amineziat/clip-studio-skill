@@ -125,7 +125,7 @@
     const tr = performance.now(); await window.renderFrame(f, { captions: false }); TM.render += performance.now() - tr; const pl = R.placeNow; pl.scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cp.setFromMatrixPosition(cam.matrixWorld);
     const S = solids(pl); nFrames++;
     for (const [who, card] of Object.entries(R.cards)) {
-      if (!card.mesh.visible || card.mesh.parent !== pl.scene || !card.mesh.material.map) continue; (posAt[who] ||= {})[f] = card.mesh.position.toArray(); tq = performance.now(); const A = art(card, card.mesh.material.map); if (!A.ok) continue; const mesh = card.mesh;
+      if (!card.mesh.visible || card.mesh.parent !== pl.scene || !card.mesh.material.map) continue; (posAt[who] ||= {})[f] = card.mesh.position.toArray(); tq = performance.now(); const A = art(card, card.mesh.userData.art || card.mesh.material.map); if (!A.ok) continue; const mesh = card.mesh;
       // silhouette on screen
       let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9, front = true;
       for (const [y, l, r] of A.rows) for (const x of [l, r + 1]) { const s = toScreen(toWorld(mesh, x * CS, (y + .5) * CS, w0)); if (s[2] <= .05) { front = false; continue; } bx0 = Math.min(bx0, s[0]); bx1 = Math.max(bx1, s[0]); by0 = Math.min(by0, s[1]); by1 = Math.max(by1, s[1]); }
