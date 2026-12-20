@@ -1,4 +1,4 @@
-# STEP 12: Judge and checks before the user sees the version (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 12: Judge and checks before the user sees the version (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The storyboard-judge scores the moving version once; the studio-director writes crew/PROOF_preview.md ending in VERDICT: PASS; the lead does the sound-off test and the three-point shot check and writes them in CHECKS.md; the user watches the half-size preview and gives notes in batches (one fix round per version, back to step 11) until it looks good.
 

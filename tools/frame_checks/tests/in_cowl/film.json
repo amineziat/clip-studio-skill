@@ -1851,5 +1851,6 @@
   "dust": 1,
   "bloom": 1,
   "vignette": 1
- }
+ },
+ "unpierce": false
 }

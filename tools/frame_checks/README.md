@@ -37,6 +37,15 @@ How each is measured:
 - `feet` uses the card's ground line (where the character stands), under the left and right foot of the drawing, only for feet that are inside the picture. A surface at foot height within 25 cm sideways (`--foot-reach`) counts, because a flat card is often placed a hand in front of the step or box it stands on; the row then says "(17 cm to the side)".
 - MOVING IS NOT A FAULT: on a frame where the character's place changes (walk in, hop off, carried) a cut or a foot in the air is not counted (`body_in_mesh` excepted: walking through a counter is counted). A FAIL that lasts under 4 frames of a longer rest (`--min-bad`) is shown as WARN.
 
+## Since 2026-12-20: the kit fixes piercing itself
+
+`film.js` AUTO UNPIERCE slides a cut card out of the set on every frame (`library/solution/auto-unpierce-depth-slide.md`), so `body_in_mesh` and
+`face_covered` now see the fixed picture. A FAIL on them means the kit could NOT clear that card (the render printed `film.js unpierce: ... move
+the mark`): fix the staging. `feet`, and whether a character is moving, are measured at the mark (`pullK`), so a mark in the air or inside furniture is still reported
+(before 2026-12-20 a slide that changed with the camera made the card look like it was walking, and its feet were excused).
+The card drawing is read from `card.mesh.userData.art` (the plain drawing); since the GPU card shading the shaded map is a render target the
+page cannot read (that crashed every run on a shaded film until 2026-12-20).
+
 ## Known limits
 
 - It checks the three.js stage only. A Blender look pass that moves a set part or the camera is not seen by it.

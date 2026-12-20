@@ -1,4 +1,4 @@
-# STEP 03: Voice (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 03: Voice (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The user's own voiceover at episodes/<name>/voice/raw.mp3 (or .wav/.m4a) through python tools/voice_prep.py episodes/<name>/voice/raw.mp3 1.0 episodes/<name>/voice.
 

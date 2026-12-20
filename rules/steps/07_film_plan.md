@@ -1,4 +1,4 @@
-# STEP 07: Film plan and camera (film.json) (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 07: Film plan and camera (film.json) (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** film.json with the camera idea, stations, acts, sound cues; python tools/film_plan.py check episodes/<name>/film.json shows 0 FAIL.
 

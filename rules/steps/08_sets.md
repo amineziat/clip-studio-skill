@@ -1,4 +1,4 @@
-# STEP 08: Hero props first, then the sets (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 08: Hero props first, then the sets (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The hero object alone first, then one shared sets folder (one set-builder per place, then the background-painter), the light in from the first day.
 

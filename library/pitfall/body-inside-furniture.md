@@ -11,3 +11,5 @@ or one part cutting 15 %+ of the body width with 8 cm+ running on behind the car
 rests (`--body-step 2`). Seats are known by name only (`seat|stool|bench|saddle|sofa|couch`, `--seat`). Proof copies:
 `episodes/continue-goldrush-from-handoff-md-section-0f-bui/out/checker_test/`. A version with a FAIL is not sent to the user.
 **Permanent rule:** USER_RULES 5 NO BODY INSIDE FURNITURE. **Priority:** HIGH.
+**Since 2026-12-20:** the kit slides a cut card out of the furniture by itself (`library/solution/auto-unpierce-depth-slide.md`). That clears
+the picture, not the staging: a mark whose feet stand inside a counter still reads wrong and still needs the fix above.

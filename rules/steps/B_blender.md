@@ -1,4 +1,4 @@
-# STEP B: Blender layer (only when the user asks for it by name) (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP B: Blender layer (only when the user asks for it by name) (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Only for a polished, glass or wet hero object the user names: tested on 2 frames first, only where that object covers at least 1.5 % of the picture. Runs after step 12 and before step 13 when asked.
 

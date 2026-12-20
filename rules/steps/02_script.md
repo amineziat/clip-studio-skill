@@ -1,4 +1,4 @@
-# STEP 02: Script and beat list (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 02: Script and beat list (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Script with seconds per line, beat list and reading directions; the user approves it.
 

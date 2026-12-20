@@ -1,4 +1,4 @@
-# USER RULES for the props-hero (GENERATED 2026-12-19 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
+# USER RULES for the props-hero (GENERATED 2026-12-20 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
 USER_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep USER_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.

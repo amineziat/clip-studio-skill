@@ -1,4 +1,4 @@
-# STEP 16: Delivery and clean-up (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 16: Delivery and clean-up (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** YOUTUBE.md, the token report (python tools/token_report.py) written into HANDOFF.md, frame folders and old versions deleted, the kept final decoded once.
 

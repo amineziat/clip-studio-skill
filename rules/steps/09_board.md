@@ -1,4 +1,4 @@
-# STEP 09: THE ONE GATE: the whole film rough plus the hook moving (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 09: THE ONE GATE: the whole film rough plus the hook moving (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** One stretch builder per stretch (agents/STRETCH_BUILDER_BRIEF.txt): 2-3 real key frames for every line at half size (540x960), the hook 10-15 s moving with voice and captions; frame checks 0 FAIL; the user sees the picture plan, the board with its line check and the moving hook together and says yes or no.
 

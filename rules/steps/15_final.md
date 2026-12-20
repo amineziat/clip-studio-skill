@@ -1,4 +1,4 @@
-# STEP 15: Final render, join, captions and final checks (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 15: Final render, join, captions and final checks (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The first and only full-size (1080x1920) render, made after the user approved the half-size preview: the final with sound, grade and captions as episodes/<name>/final.mp4; python tools/check_film.py episodes/<name>/final.mp4 --film episodes/<name>/film.json --out episodes/<name>/out/check_final; the 16-frame check; crew/PROOF_final.md ending in VERDICT: PASS; the user approves the final.
 

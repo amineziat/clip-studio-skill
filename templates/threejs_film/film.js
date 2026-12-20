@@ -262,7 +262,8 @@ function h3Fist() {   // the round ink fist of the cast as a 3D thing (grips.mjs
 }
 // LENS PULL for held props: a lens-pulled seated card (film.json lens_pull) is slid toward the camera and shrunk by k; its held props and fists
 // take the same k about the camera, so the fork stays in his fist (it was left behind the card, hidden)
-function lensK(who, f) { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (!lp) return 0; const s = tweened0(who, f); if (!s.upright || lieOf(s) || !s.pos) return 0;
+function lensK(who, f) { const a = R.autoK && R.autoK[who], ak = a && a.f === f ? a.k : 1, k = lensK0(who, f) * ak; return k === 1 ? 0 : k; }   // lens_pull times the AUTO UNPIERCE slide of this frame
+function lensK0(who, f) { const lp = R.film.lens_pull && R.film.lens_pull[who]; if (!lp) return 1; const s = tweened0(who, f); if (!s.upright || lieOf(s) || !s.pos) return 1;
   const D = R.camera.position.distanceTo(B2T(s.pos)), l = pullOf(lp, s.view); return Math.max(.2, (D - l) / D); }
 // lens_pull[who]: metres, or per view { front, '34', side, back } (the user, 2026-12-18): a number pulls every view but 'back', which it pushes
 // AWAY from the lens by the same amount (seen from behind he sits behind his chair; its back covers his); a missing view does not move
@@ -439,6 +440,128 @@ function leanList(pl) {   // LEAN CLEARANCE: the solid set meshes of a place (ca
   const bad = /sky|dome|cone|beam|haze|fog|dust|glow|halo|smoke|spark|cloud|backdrop|mote|rain|snow|glass|glint|shadow|light/i, out = [];
   pl.scene.traverse(o => { if (!o.isMesh || skip.has(o) || bad.test(o.name || '')) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m && m.transparent && (m.opacity ?? 1) < .6) return; out.push(o); });
   return (pl._leanList = out); }
+// AUTO UNPIERCE (the user, 2026-12-20: "isn't there an automatic system that would prevent the piercing entirely without us flagging it and fix every frame
+// manually?"). A flat card standing in a 3D set is cut wherever a solid crosses its plane (a head in an engine cowl, a body in a counter, legs in a sofa).
+// Every frame, every standing card is tested and, if a solid cuts it, slid along the lens rays (about the camera, scaled by the same ratio: the SAME picture
+// on screen, exactly as lens_pull does) to the nearest depth where nothing cuts it. Only what covers what changes; the drawing, its size on screen and
+// its feet on screen do not move. Measured on the drawing actually on the card (its alpha), from the neck... to just above the soles (the soles stand on the floor).
+// A point is CUT when it lies INSIDE a part (the lens ray crosses an odd number of the part's walls before the point AND after it), or when one part runs
+// just in front of some points of the drawing and just behind others (it crosses the card plane: a table top running on behind the body).
+// film.json "unpierce": false turns it off; { "<who>": false } for one character. Seats (chair, sofa, stool, bench ...) are left out, like the lean clearance.
+// A slide never carries a card past another character on the same lens rays (their order on screen stays as staged).
+// Stateless per frame (a frame renders the same alone or in a run). If no slide within max_slide clears it, the card stays and a warning names the frame:
+// frame_checks then still FAILS it, because that card needs a new mark, not a depth trick.
+const UNP = { step: .02, max_slide: 1.5, near: .35, touch: .3, sand: 1.0, obj: 4, eps: .002, pad: .08, tol: .02, GW: 64, GH: 120 };   // pad: clearance past the first clean depth (a card never stops ON a surface)
+const UNP_SEAT = /chair|sofa|couch|seat|cushion|stool|bench|armrest|saddle/i;
+function unpSamples(tex) {   // drawn points of the card (rig px), soles left out; cached per drawing
+  const C = (R._unpS ||= new Map()); if (C.has(tex.uuid)) return C.get(tex.uuid);
+  const cv = (R._unpC ||= Object.assign(document.createElement('canvas'), { width: UNP.GW, height: UNP.GH })), g = cv.getContext('2d', { willReadFrequently: true });
+  g.clearRect(0, 0, UNP.GW, UNP.GH); g.drawImage(tex.image, 0, 0, UNP.GW, UNP.GH); const d = g.getImageData(0, 0, UNP.GW, UNP.GH).data, on = (x, y) => d[(y * UNP.GW + x) * 4 + 3] > 60;
+  let y0 = -1, y1 = -1; for (let y = 0; y < UNP.GH; y++) for (let x = 0; x < UNP.GW; x++) if (on(x, y)) { if (y0 < 0) y0 = y; y1 = y; break; }
+  const pts = []; if (y0 >= 0) { const ycut = y0 + .94 * (y1 - y0); for (let y = y0; y <= ycut; y += 2) for (let x = (y >> 1) & 1; x < UNP.GW; x += 2) if (on(x, y)) pts.push([(x + .5) / UNP.GW * CARD.W, (y + .5) / UNP.GH * CARD.H]); }
+  C.set(tex.uuid, pts); if (C.size > 120) C.delete(C.keys().next().value); return pts; }
+function unpSolids(pl) {   // the lean-clearance solids minus seats, held props and small scatter (rivets, grass blades)
+  if (pl._unpList) return pl._unpList; const held = new Set(); for (const E of R.h3o || []) for (const M of [E.main, E.flip]) if (M) held.add(M.g);
+  const out = leanList(pl).filter(o => { for (let p = o; p; p = p.parent) { if (held.has(p) || (p.userData && (p.userData.inHand || p.userData.held))) return false; if (UNP_SEAT.test(p.name || '')) return false; if (p === pl.scene) break; }
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+    return !(o.isInstancedMesh && o.count > 400 && o.geometry.boundingSphere.radius < .08); });
+  return (pl._unpList = out); }
+const _unpRc = new THREE.Raycaster(), _unpM4 = new THREE.Matrix4(), _unpV = new THREE.Vector3();
+function unpTris(c) {   // a part's triangles in world space (9 numbers each) and their boxes, made once per part and pose; both faces count
+  const o = c.o, st = (o.userData.__unpT ||= new Map()), e = c.mat.elements, key = e.join(','); let T = st.get(c.i); if (T && T.key === key) return T;
+  const pos = o.geometry.attributes.position, idx = o.geometry.index, n = (idx ? idx.count : pos.count) / 3 | 0, v = new Float32Array(n * 9), bb = new Float32Array(n * 6);
+  for (let t = 0; t < n; t++) { let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
+    for (let q = 0; q < 3; q++) { const vi = idx ? idx.getX(t * 3 + q) : t * 3 + q; _unpV.fromBufferAttribute(pos, vi).applyMatrix4(c.mat); v[t * 9 + q * 3] = _unpV.x; v[t * 9 + q * 3 + 1] = _unpV.y; v[t * 9 + q * 3 + 2] = _unpV.z;
+      x0 = Math.min(x0, _unpV.x); y0 = Math.min(y0, _unpV.y); z0 = Math.min(z0, _unpV.z); x1 = Math.max(x1, _unpV.x); y1 = Math.max(y1, _unpV.y); z1 = Math.max(z1, _unpV.z); }
+    bb[t * 6] = x0; bb[t * 6 + 1] = y0; bb[t * 6 + 2] = z0; bb[t * 6 + 3] = x1; bb[t * 6 + 4] = y1; bb[t * 6 + 5] = z1; }
+  T = { key, n, v, bb }; st.set(c.i, T); if (st.size > 64) st.delete(st.keys().next().value); return T; }
+function unpHits(T, sel, o, d, far, out) {   // Moller-Trumbore on the selected triangles, both faces: the distances of every hit in (0, far]
+  out.length = 0; const v = T.v;
+  for (const t of sel) { const b = t * 9, ax = v[b], ay = v[b + 1], az = v[b + 2], e1x = v[b + 3] - ax, e1y = v[b + 4] - ay, e1z = v[b + 5] - az, e2x = v[b + 6] - ax, e2y = v[b + 7] - ay, e2z = v[b + 8] - az;
+    const px = d.y * e2z - d.z * e2y, py = d.z * e2x - d.x * e2z, pz = d.x * e2y - d.y * e2x, det = e1x * px + e1y * py + e1z * pz; if (Math.abs(det) < 1e-12) continue; const id = 1 / det;
+    const sx = o.x - ax, sy = o.y - ay, sz = o.z - az, u = (sx * px + sy * py + sz * pz) * id; if (u < 0 || u > 1) continue;
+    const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x, w = (d.x * qx + d.y * qy + d.z * qz) * id; if (w < 0 || u + w > 1) continue;
+    const tt = (e2x * qx + e2y * qy + e2z * qz) * id; if (tt > 0 && tt <= far) out.push(tt); }
+  return out; }
+function unpParts(o) {   // world boxes (one per instance), refreshed when the part moves
+  const e = o.matrixWorld.elements, key = (o.isInstancedMesh ? o.instanceMatrix.version + ':' + o.count : '') + ':' + e.join(','); let P = o.userData.__unp; if (P && P.key === key) return P;
+  P = o.userData.__unp = { key, boxes: [], mats: [] };
+  if (!o.isInstancedMesh) { P.boxes.push(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); P.mats.push(o.matrixWorld.clone()); }
+  else for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _unpM4); const m = new THREE.Matrix4().multiplyMatrices(o.matrixWorld, _unpM4); P.mats.push(m); P.boxes.push(o.geometry.boundingBox.clone().applyMatrix4(m)); }
+  return P; }
+function unpClusters(pl) {   // touching solid pieces joined into objects (an engine = cowl + ring + hub + blades), no object over UNP.obj m across; once per place
+  if (pl._unpClu) return pl._unpClu; const items = []; for (const o of unpSolids(pl)) { const P = unpParts(o); for (let i = 0; i < P.boxes.length; i++) { const b = P.boxes[i]; if (b.isEmpty()) continue; items.push({ key: o.uuid + ':' + i, box: b }); } }
+  const par = items.map((_, i) => i), bx = items.map(it => it.box.clone()), find = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+  const big = b => b.min.distanceTo(b.max) > UNP.obj, grid = new Map(), C = 1, g = v => Math.floor(v / C);
+  items.forEach((it, i) => { if (big(it.box)) return; const b = it.box; for (let x = g(b.min.x); x <= g(b.max.x); x++) for (let y = g(b.min.y); y <= g(b.max.y); y++) for (let z = g(b.min.z); z <= g(b.max.z); z++) { const k = x + ',' + y + ',' + z; (grid.get(k) || grid.set(k, []).get(k)).push(i); } });
+  const tmp = new THREE.Box3();
+  for (const L of grid.values()) for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) { const i = L[a], j = L[b]; if (!items[i].box.intersectsBox(tmp.copy(items[j].box).expandByScalar(.02))) continue;
+    const ri = find(i), rj = find(j); if (ri === rj) continue; tmp.copy(bx[ri]).union(bx[rj]); if (big(tmp)) continue; par[rj] = ri; bx[ri].copy(tmp); }
+  const out = new Map(); items.forEach((it, i) => out.set(it.key, 'c' + find(i))); return (pl._unpClu = out); }
+function unpierce(who, card, st, tex, pl, f) {
+  const U = R.film.unpierce, m = card.mesh; m.userData.unpierce = null;
+  if (U === false || (U && typeof U === 'object' && U[who] === false) || lieOf(st)) return 1;
+  const pts = unpSamples(tex); if (pts.length < 12) return 1;
+  m.updateMatrixWorld(true); const cp = R.camera.position, W = [], dist = [], dir = [];
+  for (const [qx, qy] of pts) { const w = new THREE.Vector3((qx - CARD.CX) / CARD.W, (CARD.GY - qy) / CARD.H, 0).applyMatrix4(m.matrixWorld), v = w.clone().sub(cp), L = v.length(); if (L < 1e-3) continue; W.push(w); dist.push(L); dir.push(v.divideScalar(L)); }
+  if (W.length < 12) return 1;
+  const box = new THREE.Box3().setFromPoints(W), dc = box.getCenter(new THREE.Vector3()).distanceTo(cp), kmax = 1 + (UNP.max_slide + UNP.pad) / dc, dmin = Math.min(...dist);
+  const wedge = box.clone().expandByPoint(cp); { const far = box.clone(); far.min.sub(cp).multiplyScalar(kmax).add(cp); far.max.sub(cp).multiplyScalar(kmax).add(cp); wedge.union(far); } wedge.expandByScalar(UNP.touch);
+  // the parts that can meet a lens ray to the card (camera to card, and on past it as far as the furthest slide)
+  const cands = []; for (const o of unpSolids(pl)) { let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) { vis = false; break; } if (!vis) continue; const P = unpParts(o);
+    for (let i = 0; i < P.boxes.length; i++) if (P.boxes[i].intersectsBox(wedge) && !P.boxes[i].containsPoint(cp)) cands.push({ o, i, box: P.boxes[i], mat: P.mats[i] }); }
+  if (!cands.length) return 1;
+  // one lens ray per drawn point: every wall it crosses, both faces, per part. FAST PATH: a cut at the mark needs a part that touches the card (within
+  // `touch`), so those are tested first; only a card that IS cut pays for the whole wedge (every part a slide could meet).
+  let rays = []; const cast = (L, far) => {   // only the triangles inside the box from the lens to the furthest slide of the card are tested
+    const sel = L.map(c => { const T = unpTris(c), bb = T.bb, out = []; for (let t = 0; t < T.n; t++) { const q = t * 6; if (bb[q + 3] < wedge.min.x || bb[q] > wedge.max.x || bb[q + 4] < wedge.min.y || bb[q + 1] > wedge.max.y || bb[q + 5] < wedge.min.z || bb[q + 2] > wedge.max.z) continue; out.push(t); } return [T, out]; });
+    const out = [], hs = []; for (let j = 0; j < W.length; j++) { _unpRc.set(cp, dir[j]); const fr = far(j), per = new Map();
+      for (let ci = 0; ci < L.length; ci++) { const [T, tl] = sel[ci]; if (!tl.length || !_unpRc.ray.intersectsBox(L[ci].box)) continue; unpHits(T, tl, cp, dir[j], fr, hs);
+        if (!hs.length) continue; hs.sort((a, b) => a - b); const u = []; for (const x of hs) if (!u.length || x - u[u.length - 1] > 1e-4) u.push(x); per.set(ci, u); }
+      out.push(per); }
+    return out; };
+  // at the mark, a part wholly below the camera AND below every drawn point (the floor under the soles) or wholly above both can never be in front of the
+  // drawing, so it cannot cut it there; it stays in the full test, where a slide away from a high lens could carry the card into the floor
+  const loY = Math.min(box.min.y, cp.y), hiY = Math.max(box.max.y, cp.y), nearBox = box.clone().expandByScalar(Math.max(UNP.touch, UNP.sand));
+  let L = cands.filter(c => c.box.intersectsBox(nearBox) && c.box.max.y > loY && c.box.min.y < hiY);
+  if (!L.length) return 1;
+  // the OTHER characters keep their order: a slide never carries this card past another card that shares a lens ray with it (each other card is taken
+  // as an upright rectangle at its mark, turned to the lens: its drawing's width and its height)
+  const others = []; for (const [w2, c2] of Object.entries(R.cards)) { if (w2 === who) continue; const s2 = tweened(w2, f); if (!s2.visible || !s2.pos || (s2.place && s2.place !== R.cam[f].place)) continue;
+    const p2 = B2T(s2.pos), n2 = new THREE.Vector3(cp.x - p2.x, 0, cp.z - p2.z); if (n2.lengthSq() < 1e-6) continue; n2.normalize(); const rt2 = new THREE.Vector3(n2.z, 0, -n2.x), hw = c2.m.headPx * c2.k * .6, h2 = c2.entry.height || 1.7;
+    for (let j = 0; j < W.length; j++) { const dn = dir[j].dot(n2); if (Math.abs(dn) < 1e-4) continue; const t = p2.clone().sub(cp).dot(n2) / dn; if (t <= 0) continue; const q = cp.clone().addScaledVector(dir[j], t).sub(p2);
+      if (Math.abs(q.dot(rt2)) <= hw && q.y >= 0 && q.y <= h2) others.push([j, t, t > dist[j] ? 1 : -1, w2]); } }
+  const order = k => { for (const [j, t, sg, w2] of others) if ((t - dist[j] * k) * sg < .05) return w2; return true; };
+  // INSIDE ONE OBJECT (2026-12-20, the user: "character still peaces"): an engine is many open pieces (a front ring wholly in front of the face, the cowl
+  // skin wholly behind it), so no single piece cuts the card. A drawn point is also cut when pieces of ONE object (unpClusters: touching pieces, up to
+  // 4 m across) lie within `sand` in front of it AND within `sand` behind it on its lens ray. Hits lower than 5 cm above the mark's floor do not count
+  // (the floor, deck or step he stands on runs on behind his legs).
+  const clu = unpClusters(pl), floorY = B2T(st.pos).y + .05, cluOf = ci => clu.get(L[ci].o.uuid + ':' + L[ci].i) ?? (L[ci].o.uuid + ':' + L[ci].i), fc = new Set();
+  const bad = k => { let n = 0; const fr = new Map(), bh = new Map();
+    for (let j = 0; j < rays.length; j++) { const s = dist[j] * k; let cut = false;
+      for (const [ci, t] of rays[j]) { let b = 0, a = 0, last = -1, first = -1; for (const x of t) { if (x < s - UNP.eps) { b++; last = x; } else if (x > s + UNP.eps) { a++; if (first < 0) first = x; } }
+        if (b % 2 && a % 2) cut = true;
+        const id = L[ci].o.uuid + ':' + L[ci].i; if (b && s - last < UNP.touch) fr.set(id, (fr.get(id) || 0) + 1); else if (!b && a && first - s < UNP.touch) bh.set(id, (bh.get(id) || 0) + 1); }
+      if (!cut) { fc.clear(); const dy = dir[j].y;
+        for (const [ci, t] of rays[j]) for (const x of t) if (x < s - UNP.eps && s - x < UNP.sand && cp.y + dy * x > floorY) { fc.add(cluOf(ci)); break; }
+        if (fc.size) for (const [ci, t] of rays[j]) { if (!fc.has(cluOf(ci))) continue; for (const x of t) if (x > s + UNP.eps && x - s < UNP.sand && cp.y + dy * x > floorY) { cut = true; break; } if (cut) break; } }
+      if (cut) n++; }
+    for (const [id, nf] of fr) if (bh.has(id)) n += Math.min(nf, bh.get(id)); return n; };
+  rays = cast(L, j => dist[j] * kmax + Math.max(UNP.touch, UNP.sand));   // the fast test, at the mark: the parts touching the card, each ray as long as the full test (a deep part's far wall counts)
+  const lim = Math.max(2, Math.round(UNP.tol * rays.length)); if (bad(1) <= lim) return 1;
+  L = cands; rays = cast(L, j => dist[j] * kmax + Math.max(UNP.touch, UNP.sand));   // it is cut: every part the slides can meet
+  const b0 = bad(1); let blockedBy = null; if (b0 <= lim) return 1;
+  let thin = null;   // a clean depth with less than `pad` of clear space past it: used only when no depth with the full clearance exists
+  for (let i = 1; i * UNP.step <= UNP.max_slide; i++) { const dd = i * UNP.step;
+    for (const sg of [-1, 1]) { const k = 1 + sg * dd / dc; if (k <= 0 || dmin * k < UNP.near) continue; const od = order(k); if (od !== true) { if (!blockedBy && bad(k) <= lim) blockedBy = { by: od, slide: +(sg * dd).toFixed(2) }; continue; }
+      const b = bad(k); if (b > lim) continue;
+      const k2 = 1 + sg * (dd + UNP.pad) / dc, ok2 = k2 > 0 && dmin * k2 >= UNP.near && order(k2) === true && bad(k2) <= lim;
+      if (!ok2) { thin ||= { k, slide: +(sg * dd).toFixed(2), cut: b }; continue; }
+      m.userData.unpierce = { f, k: +k2.toFixed(4), slide: +(sg * (dd + UNP.pad)).toFixed(2), cut0: b0, cut: bad(k2), n: rays.length }; return k2; } }
+  if (thin) { m.userData.unpierce = { f, k: +thin.k.toFixed(4), slide: thin.slide, cut0: b0, cut: thin.cut, n: rays.length, thin: true }; return thin.k; }
+  m.userData.unpierce = { f, k: 1, failed: true, cut0: b0, n: rays.length, blocked_by: blockedBy };
+  console.warn(`film.js unpierce: ${who} at frame ${f}: ${b0} of ${rays.length} drawn points are cut by the set and no slide within ${UNP.max_slide} m clears them${blockedBy ? ` without passing ${blockedBy.by} (a slide of ${blockedBy.slide} m would)` : ''}: move the mark`);
+  return 1; }
 window.renderFrame = async (f, opt = {}) => {
   f = Math.max(0, Math.min(R.end - 1, f)); const c = R.cam[f], pl = R.places[c.place] || Object.values(R.places)[0], t = f / R.fps;
   setCamera(c);
@@ -491,6 +614,8 @@ window.renderFrame = async (f, opt = {}) => {
     const dist = R.camera.position.distanceTo(pos), px = CARD.H * card.k / dist * (R.H / (2 * Math.tan(c.fov_v * Math.PI / 360)));
     const scale = [.25, .5, 1, 2].find(s => s * CARD.H >= px * 1.2) || 2;                                               // drawing resolution follows the card's size on screen, so close-ups stay sharp
     const key = stateKey(who, st), tex = await texture(key, svgFor(card.entry, st), scale);
+    { const k = unpierce(who, card, st, tex, pl, f); (R.autoK ||= {})[who] = { f, k };   // AUTO UNPIERCE: slide along the lens rays out of any solid that cuts the card
+      if (k !== 1) { pullAbout(card.mesh, k); card.mesh.userData.pullK = (card.mesh.userData.pullK || 1) * k; } }   // pullK: frame_checks still measures the feet at the mark
     // CARD SHADING ON THE GPU (2026-12-18, Amine: the card passes ran on the CPU and slowed full-size renders): the face tint, card_shade and costume_shade
     // are worked out here as a few numbers; cardShaded draws them on the GPU (no per-pixel work on the CPU).
     const tn = cardTint(who, f), tint = tn && tn.a > 0 ? tn : null; let shade = null;

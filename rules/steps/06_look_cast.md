@@ -1,4 +1,4 @@
-# STEP 06: Look bible and cast (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 06: Look bible and cast (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The lead writes LOOK_BIBLE.md (templates/LOOK_BIBLE_template.md, colour targets of USER_RULES 11c); the character-artist casts and dresses every role and writes CAST_PERSONALITY.md.
 

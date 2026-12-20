@@ -1,4 +1,4 @@
-# STEP 05: Rick reference board (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 05: Rick reference board (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** 2-4 Rick frames per beat from references/sheets/ and references/frames/, one line each on what to take; a per-department index.
 
