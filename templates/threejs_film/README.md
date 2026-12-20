@@ -61,6 +61,7 @@ ANY builder of an episode's `sets/<file>.js` can sit in a character's hand, with
 ## Added 2026-12-20, AUTO UNPIERCE (the user: "isn't there like an automatic system that would prevent the pearcing entirely")
 Every frame, every standing card that a solid set part cuts (inside it, a part crossing its plane, or inside one object made of many pieces) is slid along the lens rays to the nearest
 clean depth plus 8 cm, scaled by the same ratio: the same picture on screen, only what covers what changes. Never past another character; seats and lying
-cards are left alone; marks are not moved. No clean slide within 1.5 m = console `film.js unpierce: ... move the mark`, and frame_checks fails it.
+cards are left alone. MARK FIX (before frame 0): feet in the air are set on the floor under them and a body inside a solid part steps to the
+nearest free spot that keeps the framing (console `film.js marks: ...`, R.markFixes; off: film.json `"fix_marks": false`). No clean slide within 1.5 m = console `film.js unpierce: ... move the mark`, and frame_checks fails it.
 `card.mesh.userData.unpierce` holds `{ f, k, slide, cut0, cut, n }` (or `failed`, `blocked_by`). Off: film.json `"unpierce": false` or `{ who: false }`.
 Details, proof and cost: `library/solution/auto-unpierce-depth-slide.md`.

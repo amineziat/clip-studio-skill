@@ -31,7 +31,7 @@
 - [flicker-scan-flicker-py](solution/flicker-scan-flicker-py.md) — tools/frame_checks/flicker.py: motion-aligned floor/one-frame flicker scan, FAIL = 2+ pop frames; z-probe for the cause
 - [private-render-folder-per-stretch](solution/private-render-folder-per-stretch.md) — render_stretch.sh v2: private sNep/ per stretch, junctions to shared sets/cast/moves/voice
 - [one-episode-folder-seeded-merge-proof](solution/one-episode-folder-seeded-merge-proof.md) — merge proven pixel-identical with --seed 1 (Math.random needs a seed for any comparison)
-- [auto-unpierce-depth-slide](solution/auto-unpierce-depth-slide.md) — HIGH: film.js slides every cut card along the lens rays out of the set (same picture), every frame; frame_checks is only the net
+- [auto-unpierce-depth-slide](solution/auto-unpierce-depth-slide.md) — HIGH: film.js slides every cut card along the lens rays out of the set (same picture), every frame, and fixes bad marks first (feet in the air set down, a body inside a part stepped out, framing kept); frame_checks is only the net
 
 ## Recipes / modules
 - (grows per episode: hero props in templates/props/, transitions in story.ts TRANSIT, VFX cards)

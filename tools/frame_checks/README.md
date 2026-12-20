@@ -43,6 +43,8 @@ How each is measured:
 `face_covered` now see the fixed picture. A FAIL on them means the kit could NOT clear that card (the render printed `film.js unpierce: ... move
 the mark`): fix the staging. `feet`, and whether a character is moving, are measured at the mark (`pullK`), so a mark in the air or inside furniture is still reported
 (before 2026-12-20 a slide that changed with the camera made the card look like it was walking, and its feet were excused).
+The kit's MARK FIX also sets feet in the air down and steps a body out of a solid part before frame 0, so a `feet` FAIL means it could not
+(the render printed `film.js marks: ... move the mark`).
 The card drawing is read from `card.mesh.userData.art` (the plain drawing); since the GPU card shading the shaded map is a render target the
 page cannot read (that crashed every run on a shaded film until 2026-12-20).
 

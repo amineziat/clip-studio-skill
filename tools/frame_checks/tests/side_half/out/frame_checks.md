@@ -1,6 +1,6 @@
 # Frame checks: side_half/film.json
 
-6 FAIL, 0 WARN, 63 PASS. 267 of 356 frames checked (camera rests: f47-62, f96-127, f184-205, f222-283, f298-331), cast mathematician, chief, rivets, 74.7 s.
+6 FAIL, 0 WARN, 63 PASS. 267 of 356 frames checked (camera rests: f47-62, f96-127, f184-205, f222-283, f298-331), cast mathematician, chief, rivets, 76.3 s.
 Numbers: head_cut = % of head+hat inside the frame (100 = whole). body_side = % of the figure's width inside the frame. face_covered = face rays (head centre, two eyes) blocked by set geometry. feet = cm between the foot and the surface below (+ floats, - inside). body_in_mesh = % of the body (neck to sole) inside a solid set part (counter, table, tub, chair, cart).
 
 | result | who | rest | check | number | worst at | bad frames | what | crop |

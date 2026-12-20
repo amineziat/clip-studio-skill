@@ -33,8 +33,17 @@ the cowl, frames 0-45): body_in_mesh FAIL -> PASS, face_covered FAIL -> PASS, fe
 and without it. Pictures: `tests/unpierce_before_after.png`, judged by eye at full size: no piece of the engine crosses a face or a hat.
 **Lesson from the first round:** version 1 turned the checker green while the user still saw the ring over the face ("character still peaces").
 Judge a piercing fix by eye on the full-size frame; a PASS from a test of the same kind the fix was built on proves little.
-**Limits:** it does not move marks: a mark in the air is drawn whole in front of the engine (no longer cut) but still floats, and `feet` reports
-it. Seats are known by name only (as body_in_mesh). Lying cards are skipped. Another character is taken as an upright rectangle at its mark
+**Bad marks (MARK FIX, added the same day; the user: "Last picture still pearcing also why the other guy flying"):** a slide cannot save a body
+standing inside a cowl, or feet 1.2 m in the air. So `fixMarks()` runs once before the first frame, on every standing rest (6+ frames at one spot):
+feet more than 4 cm off the highest up-facing surface under them are set down on it; a body whose core column (60 % of a 15 cm radius, 20 cm above
+the floor to 8 cm under the hat top, so a graze moves nothing) meets a solid part steps to the nearest free spot on the same floor (10 cm rings to
+2.5 m, 16 angles, no other character there). In every shot of the rest the new spot must keep him as far inside the left, right and top edges as the
+old mark did (up to 8 % of the frame), and a character wholly out of the picture at the old mark must stay out; else the spot that loses least is
+taken and the render warns `film.js marks: ... move the mark or the camera`. Walks and hops between rests move with their ends. R.markFixes lists
+every change. Off: film.json `"fix_marks": false`. Proof (2026-12-20): in_cowl, the mathematician 119 cm in the air set down on the ground, every
+body_in_mesh, face_covered and feet FAIL gone; head_up_cowl, the 2.2 m chief stepped 60 cm out of the cowl (and warned for framing, because this
+test camera was never framed for him there); head_top (clean staging): no mark moved, checker rows identical.
+**Limits:** the mark fix cannot know a mark was meant to stand ON a prop (a crate, a chock): feet in the air drop to the floor under them. Seats are known by name only (as body_in_mesh). Lying cards are skipped. Another character is taken as an upright rectangle at its mark
 (head width x 1.2, its height). The old `held3d` lighter path (H3_ANCH) does not follow a slide yet. Objects are joined by touching boxes: two
 crates side by side are one object, so a character squeezed between them counts as inside.
 **Off:** film.json `"unpierce": false`, or `{ "<who>": false }`. **Permanent rule:** USER_RULES 5, PIERCING IS FIXED BY THE KIT, NOT BY HAND.

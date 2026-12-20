@@ -498,6 +498,75 @@ function unpClusters(pl) {   // touching solid pieces joined into objects (an en
   for (const L of grid.values()) for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) { const i = L[a], j = L[b]; if (!items[i].box.intersectsBox(tmp.copy(items[j].box).expandByScalar(.02))) continue;
     const ri = find(i), rj = find(j); if (ri === rj) continue; tmp.copy(bx[ri]).union(bx[rj]); if (big(tmp)) continue; par[rj] = ri; bx[ri].copy(tmp); }
   const out = new Map(); items.forEach((it, i) => out.set(it.key, 'c' + find(i))); return (pl._unpClu = out); }
+// MARK FIX (the user, 2026-12-20, on the depth slide alone: "why the other guy flying", "last picture still pearcing"). A slide changes only what
+// covers what; a mark in the air or with the body inside the set needs a NEW MARK. Once, before the first frame, every REST of every character
+// (a run of 6+ frames on one spot) is checked in 3D, whatever the camera:
+// 1. FEET: a ray down from 30 cm above the feet finds the walkable surface (facing up) under them; a mark more than 4 cm off it is put on it.
+// 2. BODY: a slim column (radius 15 cm or less, from 20 cm above the floor to the top of the head) must meet no solid set part (seats left out);
+//    (its core: 60 % of that radius, up to 8 cm under the hat top, so a graze moves nothing); if it does, the mark steps to the nearest spot on the same floor (rings of 10 cm out to 2.5 m) where the column is free and no other
+//    character stands at that time.
+// Moves between two rests (walks, hops) are shifted along with their ends, so a hop keeps its arc. Each change is printed (`film.js marks: ...`)
+// and kept in R.markFixes. Off: film.json "fix_marks": false (or { "<who>": false }); "unpierce": false turns it off too. Lying rests are left alone.
+const MFX = { rest: 6, settle: .04, probe: .3, step: .35, r: .15, core: .6, top: .08, low: .2, ring: .1, out: 2.5, angles: 16 };   // core/top: a mark moves only when the body's CORE (60 % of the radius, up to 8 cm under the hat top) is blocked (a graze leaves approved staging alone)
+function mfxParts(pl, box) { const out = []; for (const o of unpSolids(pl)) { const P = unpParts(o); for (let i = 0; i < P.boxes.length; i++) if (P.boxes[i].intersectsBox(box)) out.push({ o, i, box: P.boxes[i], mat: P.mats[i] }); } return out; }
+const _mfxTri = new THREE.Triangle(), _mfxA = new THREE.Vector3(), _mfxB = new THREE.Vector3(), _mfxC = new THREE.Vector3();
+function mfxFloor(pl, x, z, yTop, drop) {   // the highest surface facing up under (x, z), from yTop down by drop: its height, or null
+  const box = new THREE.Box3(new THREE.Vector3(x - .01, yTop - drop, z - .01), new THREE.Vector3(x + .01, yTop, z + .01)), o = new THREE.Vector3(x, yTop, z), d = new THREE.Vector3(0, -1, 0); let best = null;
+  for (const c of mfxParts(pl, box)) { const T = unpTris(c), v = T.v, bb = T.bb;
+    for (let t = 0; t < T.n; t++) { const q = t * 6; if (bb[q] > x || bb[q + 3] < x || bb[q + 2] > z || bb[q + 5] < z || bb[q + 1] > yTop) continue; const b = t * 9;
+      _mfxA.set(v[b], v[b + 1], v[b + 2]); _mfxB.set(v[b + 3], v[b + 4], v[b + 5]); _mfxC.set(v[b + 6], v[b + 7], v[b + 8]); _mfxTri.set(_mfxA, _mfxB, _mfxC); const n = _mfxTri.getNormal(_unpV); if (Math.abs(n.y) < .6) continue;
+      const hs = unpHits({ v: v.subarray(b, b + 9), n: 1 }, [0], o, d, drop, []); if (hs.length) { const y = yTop - hs[0]; if (best === null || y > best) best = y; } } }
+  return best; }
+function mfxBlocked(pl, x, y, z, r, h) {   // the body column meets a solid part: the first part's name, or null
+  const box = new THREE.Box3(new THREE.Vector3(x - r, y + MFX.low, z - r), new THREE.Vector3(x + r, y + h, z + r));
+  for (const c of mfxParts(pl, box)) { const T = unpTris(c), v = T.v, bb = T.bb;
+    for (let t = 0; t < T.n; t++) { const q = t * 6; if (bb[q] > box.max.x || bb[q + 3] < box.min.x || bb[q + 1] > box.max.y || bb[q + 4] < box.min.y || bb[q + 2] > box.max.z || bb[q + 5] < box.min.z) continue; const b = t * 9;
+      _mfxTri.set(_mfxA.set(v[b], v[b + 1], v[b + 2]), _mfxB.set(v[b + 3], v[b + 4], v[b + 5]), _mfxC.set(v[b + 6], v[b + 7], v[b + 8])); if (box.intersectsTriangle(_mfxTri)) return c.o.name || 'a set part'; } }
+  return null; }
+function fixMarks() {
+  R._marksFixed = true; R.markFixes = []; const U = R.film.unpierce, FM = R.film.fix_marks; if (U === false || FM === false) return;
+  const off = who => (U && typeof U === 'object' && U[who] === false) || (FM && typeof FM === 'object' && FM[who] === false);
+  const key = p => p.map(v => v.toFixed(4)).join(',');
+  for (const [who, runs] of Object.entries(R.perf)) { if (off(who) || !R.cards[who]) continue; const card = R.cards[who], H = card.entry.height || 1.7, r = Math.min(MFX.r, card.m.headPx * card.k * .3);
+    // segments of one spot; a segment of 6+ frames is a rest
+    const segs = []; for (let i = 0; i < runs.length; i++) { const s = runs[i].state; if (!s.pos) continue; const k = key(s.pos), last = segs[segs.length - 1], f1 = runs[i].f1 ?? runs[i].f0;
+      if (last && last.k === k) { last.i1 = i; last.f1 = f1; } else segs.push({ k, pos: s.pos.slice(), i0: i, i1: i, f0: runs[i].f0, f1 }); }
+    for (const sg of segs) { sg.rest = sg.f1 - sg.f0 + 1 >= MFX.rest; sg.to = sg.pos.slice(); const st = runs[sg.i0].state; if (!sg.rest || lieOf(st) || !st.visible) continue;
+      const pl = R.places[(R.cam[Math.min(R.end - 1, sg.f0)] || {}).place] || Object.values(R.places)[0]; pl.scene.updateMatrixWorld(true);
+      const W = B2T(sg.pos), why = []; let y = W.y; const fy = mfxFloor(pl, W.x, W.z, W.y + MFX.probe, 4);
+      if (fy !== null && Math.abs(fy - W.y) > MFX.settle) { why.push(`feet ${((W.y - fy) * 100).toFixed(0)} cm ${W.y > fy ? 'in the air' : 'inside the set'}`); y = fy; }
+      let x = W.x, z = W.z; const hit = mfxBlocked(pl, x, y, z, r * MFX.core, H - MFX.top);
+      if (hit) { const others = Object.keys(R.perf).filter(w => w !== who && R.cards[w]).map(w => { const s2 = perfAt(R.perf[w], sg.f0); return s2.visible && s2.pos ? [B2T(s2.pos), Math.min(MFX.r, R.cards[w].m.headPx * R.cards[w].k * .3)] : null; }).filter(Boolean);
+        // IN FRAME (2026-12-20: a step out of the cowl put the chief's head off the left edge): the shots of this rest are sampled (every 4th frame)
+        // and, in each one where he is in the picture at the old mark, a free spot may not bring his body (hat top, soles, both sides of the head and the chest)
+        // nearer the frame edge than the old mark did; the nearest spot that keeps that wins, else the one that loses the least
+        const fs = []; for (let f = sg.f0; f <= sg.f1; f += Math.max(1, Math.ceil((sg.f1 - sg.f0) / 48))) if (R.cam[f] && (R.places[R.cam[f].place] || pl) === pl) fs.push(f);
+        const hd = card.m.headPx * card.k, hw = hd * .6, edge = (px, py, pz) => fs.map(f => { const b = [1e9, -1e9, 1e9, -1e9]; setCamera(R.cam[f]); const cp = R.camera.position, n = new THREE.Vector3(cp.x - px, 0, cp.z - pz).normalize(), rt = new THREE.Vector3(n.z, 0, -n.x);
+            for (const q of [new THREE.Vector3(px, py + H, pz), new THREE.Vector3(px, py + .05, pz), new THREE.Vector3(px, py + H * .7, pz).addScaledVector(rt, hw), new THREE.Vector3(px, py + H * .7, pz).addScaledVector(rt, -hw), new THREE.Vector3(px, py + H - hd * .5, pz).addScaledVector(rt, hd * .6), new THREE.Vector3(px, py + H - hd * .5, pz).addScaledVector(rt, -hd * .6)]) {
+              const v = q.clone().project(R.camera); if (v.z > 1 || v.z < -1) return null; const u = (v.x + 1) / 2, w = (1 - v.y) / 2; b[0] = Math.min(b[0], u); b[1] = Math.max(b[1], u); b[2] = Math.min(b[2], w); b[3] = Math.max(b[3], w); } return b; });   // his screen box [left, right, top, bottom], or null (behind the lens)
+        // where the old mark has him wholly out of the picture, the new spot must keep him out (half a body coming in at the edge is worse than none);
+        // where it has him in, the left, right and top edges may come no nearer than at the old mark, up to an 8 % margin (the points are a rough body:
+        // arms and hat brims reach further). The bottom edge cutting his legs is plain framing.
+        const outside = b => !b || b[1] < 0 || b[0] > 1 || b[3] < 0 || b[2] > 1, e0 = edge(x, y, z), outOf = (px, py, pz) => { const e = edge(px, py, pz); let s = 0;
+          for (let i = 0; i < e.length; i++) { const a = e0[i], b = e[i]; if (outside(a)) { if (!outside(b)) s = Math.max(s, Math.min(b[1], 1) - Math.max(b[0], 0)); continue; } if (!b) { s = Math.max(s, 1); continue; }
+            s = Math.max(s, Math.min(a[0], .08) - b[0], Math.min(1 - a[1], .08) - (1 - b[1]), Math.min(a[2], .08) - b[2]); } return s; };
+        let best = null;
+        for (let rr = MFX.ring; rr <= MFX.out + 1e-6 && !(best && best.out <= .005); rr += MFX.ring) for (let a = 0; a < MFX.angles; a++) { const cx = x + rr * Math.cos(a * 2 * Math.PI / MFX.angles), cz = z + rr * Math.sin(a * 2 * Math.PI / MFX.angles);
+          const cy = mfxFloor(pl, cx, cz, y + MFX.step, 2 * MFX.step); if (cy === null || Math.abs(cy - y) > MFX.step) continue;
+          if (others.some(([p2, r2]) => Math.hypot(p2.x - cx, p2.z - cz) < r + r2 + .05)) continue; if (mfxBlocked(pl, cx, cy, cz, r, H)) continue;
+          const o = outOf(cx, cy, cz); if (!best || Math.max(o, .005) < Math.max(best.out, .005) - 1e-4) best = { x: cx, y: cy, z: cz, rr, out: o }; }
+        if (best) { why.push(`body in ${hit}: stepped ${(best.rr * 100).toFixed(0)} cm${best.out > .005 ? ` (${(best.out * 100).toFixed(0)} % of the frame nearer the edge than at his mark: no free spot keeps him in shot)` : ''}`); x = best.x; z = best.z; y = best.y;
+          if (best.out > .005) console.warn(`film.js marks: ${who} f${sg.f0}-${sg.f1}: every free spot near the mark puts him ${(best.out * 100).toFixed(0)} % of the frame nearer the edge (or past it): move the mark or the camera`); }
+        else { why.push(`body in ${hit}: NO free spot within ${MFX.out} m, mark left`); console.warn(`film.js marks: ${who} f${sg.f0}-${sg.f1}: body in ${hit} and no free spot within ${MFX.out} m: move the mark by hand`); } }
+      if (!why.length) continue; sg.to = T2B(new THREE.Vector3(x, y, z));
+      R.markFixes.push({ who, f0: sg.f0, f1: sg.f1, from: sg.pos, to: sg.to, why: why.join('; ') }); console.log(`film.js marks: ${who} f${sg.f0}-${sg.f1} [${sg.pos.join(', ')}] -> [${sg.to.join(', ')}] (${why.join('; ')})`); }
+    // write the rests, and carry the moves between them along (offset blended by frame between the rest before and the rest after)
+    const rests = segs.filter(sg => sg.rest);
+    for (const sg of segs) { const d = (a, b) => b.to.map((v, i) => v - b.pos[i]); let off3;
+      if (sg.rest) off3 = d(0, sg); else { const A = [...rests].reverse().find(x => x.f1 < sg.f0), B = rests.find(x => x.f0 > sg.f1); const dA = A ? d(0, A) : [0, 0, 0], dB = B ? d(0, B) : dA, dA2 = A ? dA : dB;
+        const t = A && B ? (sg.f0 - A.f1) / Math.max(1, B.f0 - A.f1) : 0; off3 = dA2.map((v, i) => v + (dB[i] - v) * t); }
+      if (!off3.some(v => Math.abs(v) > 1e-6)) continue; for (let i = sg.i0; i <= sg.i1; i++) { const s = runs[i].state; if (s.pos) runs[i].state = { ...s, pos: s.pos.map((v, j) => +(v + off3[j]).toFixed(4)) }; } } }
+}
 function unpierce(who, card, st, tex, pl, f) {
   const U = R.film.unpierce, m = card.mesh; m.userData.unpierce = null;
   if (U === false || (U && typeof U === 'object' && U[who] === false) || lieOf(st)) return 1;
@@ -570,6 +639,7 @@ function unpierce(who, card, st, tex, pl, f) {
   console.warn(`film.js unpierce: ${who} at frame ${f}: ${b0} of ${rays.length} drawn points are cut by the set and no slide within ${UNP.max_slide} m clears them${blockedBy ? ` without passing ${blockedBy.by} (a slide of ${blockedBy.slide} m would)` : ''}${hidden ? ` without hiding him or his face behind the set (a slide of ${hidden.slide} m would)` : ''}: move the mark`);
   return 1; }
 window.renderFrame = async (f, opt = {}) => {
+  if (!R._marksFixed) fixMarks();   // MARK FIX: once, before the first frame
   f = Math.max(0, Math.min(R.end - 1, f)); const c = R.cam[f], pl = R.places[c.place] || Object.values(R.places)[0], t = f / R.fps;
   setCamera(c);
   R.renderer.domElement.style.visibility = opt.overlayOnly ? 'hidden' : 'visible';

@@ -4,7 +4,7 @@ Step files hold the process sections; department slices (`rules/dept/`) hold the
 
 | master | section | bytes | step files | department slices |
 |---|---|---|---|---|
-| USER_RULES.md | (opening lines) | 860 | 00_start.md | - |
+| USER_RULES.md | (opening lines) | 875 | 00_start.md | - |
 | USER_RULES.md | RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wr | 956 | 00_start.md | writer, rick-researcher, set-builder, props-hero, background-painter, 3d-designer, character-artist, animator, camera-director, lighting-director, vfx-artist, sound-designer, look-finisher, editor-compositor, storyboard-judge, studio-director, stretch-builder |
 | USER_RULES.md | HARD RULE NO. 2: NOTHING GENERIC PASSES. EVERYTHING IS ULTRA DETAILED. | 1400 | 00_start.md | writer, rick-researcher, set-builder, props-hero, background-painter, 3d-designer, character-artist, animator, camera-director, lighting-director, vfx-artist, sound-designer, look-finisher, editor-compositor, storyboard-judge, studio-director, stretch-builder |
 | USER_RULES.md | 0. How to work (before anything is built) | 3424 | 00_start.md | - |
@@ -12,7 +12,7 @@ Step files hold the process sections; department slices (`rules/dept/`) hold the
 | USER_RULES.md | 2. Every picture (the mechanism) | 952 | 04_picture_plan.md, 07_film_plan.md | writer, set-builder, props-hero, animator, camera-director, stretch-builder |
 | USER_RULES.md | 3. World and look (Rick's 3D world, never a flat drawing) | 29091 | - | set-builder, props-hero, background-painter, 3d-designer, lighting-director |
 | USER_RULES.md | 4. Characters | 29872 | - | character-artist |
-| USER_RULES.md | 5. Movement and acting | 35841 | - | animator |
+| USER_RULES.md | 5. Movement and acting | 37077 | - | animator |
 | USER_RULES.md | 6. Camera, transitions, effects, sound | 10635 | - | camera-director, vfx-artist, stretch-builder |
 | USER_RULES.md | 6b. RICK REFERENCE LESSONS (2026-11-11, thread "Learn from Rick's Clip | 3371 | 05_reference.md | rick-researcher, camera-director |
 | USER_RULES.md | 7. Before sending to the user (sign every line by looking, not by the  | 9126 | 09_board.md, 12_review.md, 15_final.md | editor-compositor, storyboard-judge, studio-director |
