@@ -36,8 +36,8 @@ The order is USER_RULES 11a (the lean pipeline), which wins over the older stage
 | # | Step | Who | Done when (`gate.py check`) |
 |---|---|---|---|
 | 00 | Read the skill and write the read receipt | lead | READ_RECEIPT.md passes, shown to the user |
-| 01 | Story and facts | lead, writer | FACTS.md, sources.md; APPROVALS `story` |
-| 02 | Script and beat list | writer | SCRIPT.md, crew/writer_check.md; APPROVALS `script` |
+| 01 | Story and facts | lead, writer | FACTS.md, sources.md, FRESHNESS.md (social media check); APPROVALS `story` |
+| 02 | Script and beat list | writer | SCRIPT.md (block 1 clean, block 2 ElevenLabs tags), voice/elevenlabs_script.txt passing `tools/script_tags.py`, crew/writer_check.md; APPROVALS `script` |
 | 03 | Voice | lead | voice/voice.wav, words.json, voice_gates.json from `tools/voice_prep.py` |
 | 04 | Picture plan | writer, lead | PICTURE_PLAN.md table with a HOOK row |
 | 05 | Rick reference board | rick-researcher | refs/REFERENCE_BOARD.md, crew/rick-researcher_check.md |

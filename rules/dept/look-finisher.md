@@ -81,6 +81,18 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 
 
 
+### from 1. Script and voice
+- [ ] THE SCRIPT HAS TWO BLOCKS, AND BLOCK 2 IS THE ELEVENLABS v4 SCRIPT WITH AUDIO TAGS (the user, 2026-12-20: "eleven labs script should be like this so i can generate the voice"). Block 1 = the clean script (no tags, no caps for effect): the captions, the word anchors and the alignment of words.json use it. Block 2 = the same words with ElevenLabs v4 audio tags, saved also as `episodes/<name>/voice/elevenlabs_script.txt` so the user can paste it; `python tools/script_tags.py episodes/<name>/voice/elevenlabs_script.txt` must print PASS (step 02 gate). Block 2 replaces the plain reading directions of the rule above: the tags carry the energy and each quote's character tone. The user's rule, word for word:
+  ElevenLabs v4 Audio Tags (Block 2 Only — STRICT COMEDIC/HIGH-ENERGY RULE):
+  - ALWAYS start sentence 1 with a fitting high-energy hook tag (never leave the opening line tagless/neutral).
+  - You are NOT limited to a fixed list — choose or invent the best natural-language square-bracket tag for each sentence's exact comedic beat. Mix standard tags ([curious], [playful], [amazed], [startled], [skeptical], [confused], [excited], [rushed], [short pause], [chuckles], [gasps]) with expressive custom combos where they fit ([dryly sarcastic], [baffled, speeding up], [amused, holding back a laugh], [deadpan], [proudly], [losing patience]).
+  - Place tags inline with a single space after the preceding period, aiming for a tag every 1–2 sentences whenever the tone or pace shifts. Avoid repeating the same tag back-to-back, and use ALL CAPS sparingly on a single word for comedic punch.
+  - STRICTLY BAN low-energy/sad tags ([sighs], [drawn out], [quietly], [sad], [tired], [whispers]) and  [gasps], AND sound-effect tags ([footsteps], [door slam], etc. — all foley is added in post).
+  - The final twist line MUST land with an upbeat, ironic, or amused tag ([dryly sarcastic], [playful], [chuckles], [amused, laughing]).
+  How we read it: [gasps] is banned (the ban line is the stricter one, so it wins over the list that names it). A tag sits at the start of a sentence, after the period and one space; inside one tag's sentence the comma joins still apply (a full stop makes the voice reset with a gap, and the voice gates still measure every gap). ALL CAPS on one word at most once every few lines, never two caps words in one sentence.
+
+
+
 ### from 3. World and look (Rick's 3D world, never a flat drawing)
 - [ ] The WORLD is real 3D with real materials, light, shadow and reflection. Only the characters are flat 2D cards. A flat 2D drawing of the whole scene is wrong. ("oh no. what are you doing that is not like ricks")
 - [ ] HOW THE WORLD IS MADE, never skipped (the user, 2026-11-11: "make image in code first and we can compare", "and then put in blender", "totally different from the witch and airfield"; the user also corrected the skipping of Stage 1 twice on 2026-11-09):

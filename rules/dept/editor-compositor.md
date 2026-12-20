@@ -87,8 +87,6 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 - [ ] Told like a 10-year-old tells a friend; story lines are never cut for length.
 - [ ] Captions on, Rick style: Arial Bold white, thin black outline, 1-2 words, 3.9 % of frame height, baseline 71.5 %, no pop.
 
-
-
 ### from 3. World and look (Rick's 3D world, never a flat drawing)
 - [ ] HOW THE WORLD IS MADE, never skipped (the user, 2026-11-11: "make image in code first and we can compare", "and then put in blender", "totally different from the witch and airfield"; the user also corrected the skipping of Stage 1 twice on 2026-11-09):
   1. Hero object first, alone, as a detailed model (airfield: the Po-2, about 38,000 triangles; BlenderKit first).

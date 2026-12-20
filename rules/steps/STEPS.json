@@ -11,13 +11,15 @@
    "checks": [
     {"kind": "file", "path": "FACTS.md"},
     {"kind": "file", "path": "sources.md"},
+    {"kind": "file", "path": "FRESHNESS.md"},
     {"kind": "approval", "key": "story", "what": "the user picked or approved the story"}
    ]},
   {"n": "02", "id": "script", "title": "Script and beat list", "agents": ["writer"],
-   "does": "Script with seconds per line, beat list and reading directions; the user approves it.",
+   "does": "Script with seconds per line, beat list, block 1 (clean) and block 2 (ElevenLabs v4 audio tags, also in voice/elevenlabs_script.txt); the user approves it.",
    "checks": [
     {"kind": "file", "path": "SCRIPT.md"},
     {"kind": "file", "path": "crew/writer_check.md"},
+    {"kind": "cmd", "run": ["python", "{root}/tools/script_tags.py", "{ep}/voice/elevenlabs_script.txt"], "what": "script_tags.py: ElevenLabs tags follow the user's rule"},
     {"kind": "approval", "key": "script", "what": "the user approved the script"}
    ]},
   {"n": "03", "id": "voice", "title": "Voice", "agents": ["lead"],

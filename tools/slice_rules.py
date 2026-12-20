@@ -181,7 +181,7 @@ SID = {st["id"] for st in STEPS}
 # USER_RULES section -> step ids. Sections 3, 4, 5, 6 and 8 are craft books: they reach the crew whole through the department slices
 # (set-builder, props-hero, background-painter, 3d-designer, lighting-director own 3; character-artist 4; animator 5; camera-director
 # and vfx-artist 6; set-builder, props-hero, 3d-designer, look-finisher 8). Section 8 also goes to the sets and Blender steps.
-USER_STEPS = {"head": ["start"], "R1": ["start"], "R2": ["start"], "0": ["start"], "1": ["script", "voice"], "2": ["picture_plan", "film_plan"],
+USER_STEPS = {"head": ["start"], "R1": ["start"], "R2": ["start"], "0": ["start"], "1": ["story", "script", "voice"], "2": ["picture_plan", "film_plan"],
               "3": [], "4": [], "5": [], "6": [], "6b": ["reference"], "7": ["board", "review", "final"], "8": ["sets", "blender"],
               "9": ["film_plan", "polish"], "10": ["board", "polish"], "11": ["start"], "11a": ["start"], "11b": ["start"],
               "11c": ["look_cast", "grade"], "11d": ["picture_plan", "board", "polish"]}
