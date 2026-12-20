@@ -339,7 +339,8 @@ User rules that apply:
 > from SKILL_BOOK.md, section USER EPISODE RULES (2026-11-04, binding; they override older defaults below)
 
 ## USER EPISODE RULES (2026-11-04, binding; they override older defaults below)
-1. Topics: true stories AND tales / lore / fiction / moral stories — creative. Tales name their tradition,
+1. Topics: true stories AND tales / lore / fiction / moral stories — creative, but none built on magic, mythology, deities or
+   religious figures, and no proper names (USER_RULES 1, STORY LIMITS AND NO NAMES, 2026-12-20). Tales name their tradition,
    never sold as documented fact; the moral lands as the button.
 2. The hook is ACTION: someone DOING something unexpected/weird in the very first line — never a location
    or date first; the opening scene IS the hook. Prefer a LOOP ENDING (last beat echoes the opening image).

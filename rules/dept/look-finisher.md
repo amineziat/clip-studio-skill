@@ -89,7 +89,7 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
   - Place tags inline with a single space after the preceding period, aiming for a tag every 1–2 sentences whenever the tone or pace shifts. Avoid repeating the same tag back-to-back, and use ALL CAPS sparingly on a single word for comedic punch.
   - STRICTLY BAN low-energy/sad tags ([sighs], [drawn out], [quietly], [sad], [tired], [whispers]) and  [gasps], AND sound-effect tags ([footsteps], [door slam], etc. — all foley is added in post).
   - The final twist line MUST land with an upbeat, ironic, or amused tag ([dryly sarcastic], [playful], [chuckles], [amused, laughing]).
-  How we read it: [gasps] is banned (the ban line is the stricter one, so it wins over the list that names it). A tag sits at the start of a sentence, after the period and one space; inside one tag's sentence the comma joins still apply (a full stop makes the voice reset with a gap, and the voice gates still measure every gap). ALL CAPS on one word at most once every few lines, never two caps words in one sentence.
+  How we read it: [gasps] is banned, never used (the user, 2026-12-20: "Keep gasps banned"), even though the list of standard tags above names it. A tag sits at the start of a sentence, after the period and one space; inside one tag's sentence the comma joins still apply (a full stop makes the voice reset with a gap, and the voice gates still measure every gap). ALL CAPS on one word at most once every few lines, never two caps words in one sentence.
 
 
 

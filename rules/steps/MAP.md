@@ -8,7 +8,7 @@ Step files hold the process sections; department slices (`rules/dept/`) hold the
 | USER_RULES.md | RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wr | 956 | 00_start.md | writer, rick-researcher, set-builder, props-hero, background-painter, 3d-designer, character-artist, animator, camera-director, lighting-director, vfx-artist, sound-designer, look-finisher, editor-compositor, storyboard-judge, studio-director, stretch-builder |
 | USER_RULES.md | HARD RULE NO. 2: NOTHING GENERIC PASSES. EVERYTHING IS ULTRA DETAILED. | 1400 | 00_start.md | writer, rick-researcher, set-builder, props-hero, background-painter, 3d-designer, character-artist, animator, camera-director, lighting-director, vfx-artist, sound-designer, look-finisher, editor-compositor, storyboard-judge, studio-director, stretch-builder |
 | USER_RULES.md | 0. How to work (before anything is built) | 3424 | 00_start.md | - |
-| USER_RULES.md | 1. Script and voice | 5985 | 01_story.md, 02_script.md, 03_voice.md | writer |
+| USER_RULES.md | 1. Script and voice | 6183 | 01_story.md, 02_script.md, 03_voice.md | writer |
 | USER_RULES.md | 2. Every picture (the mechanism) | 952 | 04_picture_plan.md, 07_film_plan.md | writer, set-builder, props-hero, animator, camera-director, stretch-builder |
 | USER_RULES.md | 3. World and look (Rick's 3D world, never a flat drawing) | 29091 | - | set-builder, props-hero, background-painter, 3d-designer, lighting-director |
 | USER_RULES.md | 4. Characters | 29872 | - | character-artist |
@@ -94,7 +94,7 @@ Step files hold the process sections; department slices (`rules/dept/`) hold the
 | SKILL_BOOK.md | USER WORKFLOW (2026-11-04): NOTHING GENERIC, AUTONOMOUS BETWEEN GATES | 7243 | 00_start.md, 12_review.md | studio-director |
 | SKILL_BOOK.md | WHY THE MAIN LOOK IS THIS WAY: 3D WORLD STYLE (the user, 2026-11-08, f | 4377 | 06_look_cast.md | set-builder, lighting-director, background-painter |
 | SKILL_BOOK.md | DENSITY | 214 | 08_sets.md | set-builder |
-| SKILL_BOOK.md | USER EPISODE RULES (2026-11-04, binding; they override older defaults  | 1023 | 00_start.md, 01_story.md | writer |
+| SKILL_BOOK.md | USER EPISODE RULES (2026-11-04, binding; they override older defaults  | 1167 | 00_start.md, 01_story.md | writer |
 | SKILL_BOOK.md | Study law (the user): for every reference finding ask HOW he did it, W | 111 | 05_reference.md | rick-researcher |
 | SKILL_BOOK.md | HOW we do it in our stack — then leave a CREATIVITY GAP: each adoption | 102 | 05_reference.md | rick-researcher |
 | SKILL_BOOK.md | invention of our own. Parity is the floor; every episode must contain  | 103 | 05_reference.md | rick-researcher |
