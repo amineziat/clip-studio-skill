@@ -1,4 +1,4 @@
-# STEP 04: Picture plan (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 04: Picture plan (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** episodes/<name>/PICTURE_PLAN.md in the format of templates/PICTURE_PLAN.md: one row per thing or action the voice names, HOOK and LAST FRAME rows marked.
 

@@ -1,4 +1,4 @@
-# STEP 14: The grade, the last picture step (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 14: The grade, the last picture step (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Grade per light kind from the measured numbers (pattern: examples/lightning-spear/grade/), written up in grade/GRADE.md.
 

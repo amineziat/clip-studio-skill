@@ -1,4 +1,4 @@
-# STEP 10: Look test and still approval (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 10: Look test and still approval (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** A few representative shots polished first, one finished still each, beside the Rick frames; the user approves the still before the full build out.
 

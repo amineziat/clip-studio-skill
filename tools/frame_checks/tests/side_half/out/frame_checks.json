@@ -1,6 +1,6 @@
 {
  "summary": {
-  "film": "<HOME>\\Downloads\\Ricks Clips Animation Skill\\tools\\frame_checks\\tests\\side_half\\film.json",
+  "film": "/home/user/clip-studio-skill/tools/frame_checks/tests/side_half/film.json",
   "frames_in_film": 356,
   "frames_checked": 267,
   "rests": [
@@ -15,20 +15,20 @@
    "chief",
    "rivets"
   ],
-  "fail": 5,
+  "fail": 6,
   "warn": 0,
-  "pass": 59,
-  "seconds": 56.7,
-  "scan_seconds": 38.7,
-  "pose_seconds": 24.7,
+  "pass": 63,
+  "seconds": 76.3,
+  "scan_seconds": 58.9,
+  "pose_seconds": 48.8,
   "moving_exempt": 0,
   "ms": {
-   "render": 24689.699999332428,
-   "art": 2013.700000166893,
-   "face": 7347.599999785423,
-   "inside": 760.1000001430511,
-   "feet": 80.69999992847443,
-   "body": 1540.3000004291534
+   "render": 48821.200000000186,
+   "art": 2064.9000000087544,
+   "face": 4403.500000001863,
+   "inside": 287.79999999701977,
+   "feet": 120.70000000018626,
+   "body": 827.4999999934807
   },
   "settings": {
    "heldNames": [],
@@ -63,7 +63,7 @@
    "apron": {
     "solid": 6255,
     "instances": 34360,
-    "see-through": 279,
+    "see-through": 276,
     "small scatter (rivets, grass)": 2,
     "name": 85
    }
@@ -77,36 +77,36 @@
    "rest": "f222-283",
    "check": "body_side",
    "status": "FAIL",
-   "value": 49,
+   "value": 51,
    "unit": "% of width in frame",
-   "frame": 244,
+   "frame": 245,
    "bad_frames": 62,
    "frames": 62,
    "detail": "cut by the right edge",
    "mark": [
-    239,
-    215,
-    303,
-    337
+    235,
+    214,
+    304,
+    335
    ],
-   "crop": "frame_checks/FAIL_body_side_chief_f00244.jpg"
+   "crop": "frame_checks/FAIL_body_side_chief_f00245.jpg"
   },
   {
    "who": "chief",
    "rest": "f222-283",
    "check": "head_cut",
    "status": "FAIL",
-   "value": 13,
+   "value": 21,
    "unit": "% of head+hat in frame",
    "frame": 269,
    "bad_frames": 62,
    "frames": 62,
    "detail": "cut by the right edge",
    "mark": [
-    260,
-    217,
-    315,
-    262
+    257,
+    216,
+    308,
+    261
    ],
    "crop": "frame_checks/FAIL_head_cut_chief_f00269.jpg"
   },
@@ -115,17 +115,17 @@
    "rest": "f184-205",
    "check": "body_side",
    "status": "FAIL",
-   "value": 50,
+   "value": 48,
    "unit": "% of width in frame",
    "frame": 184,
    "bad_frames": 22,
    "frames": 22,
    "detail": "cut by the right edge",
    "mark": [
-    73,
-    157,
-    471,
-    873
+    72,
+    149,
+    488,
+    860
    ],
    "crop": "frame_checks/FAIL_body_side_chief_f00184.jpg"
   },
@@ -134,38 +134,57 @@
    "rest": "f184-205",
    "check": "head_cut",
    "status": "FAIL",
-   "value": 30,
+   "value": 31,
    "unit": "% of head+hat in frame",
-   "frame": 195,
+   "frame": 194,
    "bad_frames": 22,
    "frames": 22,
    "detail": "cut by the right edge",
    "mark": [
-    192,
-    165,
-    430,
-    429
+    185,
+    162,
+    427,
+    418
    ],
-   "crop": "frame_checks/FAIL_head_cut_chief_f00195.jpg"
+   "crop": "frame_checks/FAIL_head_cut_chief_f00194.jpg"
   },
   {
    "who": "chief",
    "rest": "f47-62",
    "check": "body_side",
    "status": "FAIL",
-   "value": 80,
+   "value": 77,
    "unit": "% of width in frame",
    "frame": 57,
-   "bad_frames": 12,
+   "bad_frames": 13,
    "frames": 16,
    "detail": "cut by the right edge",
    "mark": [
     96,
-    204,
-    313,
-    694
+    200,
+    323,
+    684
    ],
    "crop": "frame_checks/FAIL_body_side_chief_f00057.jpg"
+  },
+  {
+   "who": "mathematician",
+   "rest": "f96-127",
+   "check": "body_side",
+   "status": "FAIL",
+   "value": 84,
+   "unit": "% of width in frame",
+   "frame": 104,
+   "bad_frames": 7,
+   "frames": 32,
+   "detail": "cut by the right edge",
+   "mark": [
+    131,
+    110,
+    296,
+    494
+   ],
+   "crop": "frame_checks/FAIL_body_side_mathematician_f00104.jpg"
   },
   {
    "who": "mathematician",
@@ -179,10 +198,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    24,
-    190,
-    117,
-    373
+    33,
+    187,
+    127,
+    370
    ]
   },
   {
@@ -197,10 +216,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    24,
-    190,
-    117,
-    373
+    33,
+    187,
+    127,
+    370
    ]
   },
   {
@@ -215,10 +234,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    53,
-    190,
-    112,
-    251
+    59,
+    187,
+    120,
+    254
    ]
   },
   {
@@ -233,10 +252,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    53,
-    190,
-    112,
-    251
+    59,
+    187,
+    120,
+    254
    ]
   },
   {
@@ -251,9 +270,9 @@
    "frames": 1,
    "detail": "on briefcase_body/briefcase_pose/briefcase_body",
    "mark": [
-    64,
+    72,
     367,
-    79,
+    87,
     380
    ]
   },
@@ -270,9 +289,9 @@
    "detail": "",
    "mark": [
     174,
-    247,
-    251,
-    394
+    244,
+    254,
+    392
    ]
   },
   {
@@ -288,9 +307,9 @@
    "detail": "",
    "mark": [
     174,
-    247,
-    251,
-    394
+    244,
+    254,
+    392
    ]
   },
   {
@@ -305,10 +324,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    184,
-    247,
+    183,
+    245,
     237,
-    306
+    304
    ]
   },
   {
@@ -323,10 +342,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    184,
-    247,
+    183,
+    245,
     237,
-    306
+    304
    ]
   },
   {
@@ -359,10 +378,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    226,
-    279,
-    270,
-    384
+    224,
+    278,
+    272,
+    382
    ]
   },
   {
@@ -370,17 +389,17 @@
    "rest": "f0 (first)",
    "check": "body_side",
    "status": "PASS",
-   "value": 99,
+   "value": 95,
    "unit": "% of width in frame",
    "frame": 0,
    "bad_frames": 0,
    "frames": 1,
-   "detail": "",
+   "detail": "cut by the right edge",
    "mark": [
-    226,
-    279,
-    270,
-    384
+    224,
+    278,
+    272,
+    382
    ]
   },
   {
@@ -395,10 +414,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    230,
-    279,
+    229,
+    278,
     267,
-    315
+    313
    ]
   },
   {
@@ -413,10 +432,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    230,
-    279,
+    229,
+    278,
     267,
-    315
+    313
    ]
   },
   {
@@ -449,10 +468,10 @@
    "frames": 17,
    "detail": "",
    "mark": [
-    24,
-    190,
-    117,
-    373
+    32,
+    187,
+    127,
+    370
    ]
   },
   {
@@ -467,10 +486,10 @@
    "frames": 24,
    "detail": "",
    "mark": [
-    175,
-    247,
-    252,
-    394
+    174,
+    244,
+    255,
+    392
    ]
   },
   {
@@ -482,13 +501,13 @@
    "unit": "% of the body inside set geometry",
    "frame": 1,
    "bad_frames": 0,
-   "frames": 18,
+   "frames": 19,
    "detail": "",
    "mark": [
-    227,
-    279,
-    272,
-    384
+    225,
+    278,
+    274,
+    383
    ]
   },
   {
@@ -504,9 +523,9 @@
    "detail": "",
    "mark": [
     98,
-    204,
-    306,
-    665
+    199,
+    315,
+    656
    ]
   },
   {
@@ -521,10 +540,10 @@
    "frames": 16,
    "detail": "",
    "mark": [
-    138,
-    204,
+    131,
+    200,
     259,
-    351
+    345
    ]
   },
   {
@@ -539,10 +558,28 @@
    "frames": 16,
    "detail": "",
    "mark": [
-    138,
-    204,
+    131,
+    200,
     259,
-    351
+    345
+   ]
+  },
+  {
+   "who": "chief",
+   "rest": "f47-62",
+   "check": "feet",
+   "status": "PASS",
+   "value": 0,
+   "unit": "cm foot above (+) or inside (-) the surface",
+   "frame": 47,
+   "bad_frames": 0,
+   "frames": 16,
+   "detail": "on apron_concrete",
+   "mark": [
+    172,
+    654,
+    187,
+    667
    ]
   },
   {
@@ -550,17 +587,35 @@
    "rest": "f47-62",
    "check": "body_side",
    "status": "PASS",
-   "value": 2,
+   "value": 6,
    "unit": "% of width in frame",
    "frame": 47,
    "bad_frames": 0,
-   "frames": 6,
+   "frames": 16,
    "detail": "cut by the right edge",
    "mark": [
-    267,
-    291,
-    407,
-    605
+    262,
+    286,
+    405,
+    598
+   ]
+  },
+  {
+   "who": "rivets",
+   "rest": "f47-62",
+   "check": "feet",
+   "status": "PASS",
+   "value": 0,
+   "unit": "cm foot above (+) or inside (-) the surface",
+   "frame": 47,
+   "bad_frames": 0,
+   "frames": 16,
+   "detail": "on apron_concrete",
+   "mark": [
+    390,
+    597,
+    405,
+    610
    ]
   },
   {
@@ -572,13 +627,13 @@
    "unit": "% of the body inside set geometry",
    "frame": 63,
    "bad_frames": 0,
-   "frames": 10,
+   "frames": 9,
    "detail": "",
    "mark": [
-    45,
-    200,
-    282,
-    713
+    46,
+    195,
+    293,
+    702
    ]
   },
   {
@@ -593,10 +648,10 @@
    "frames": 8,
    "detail": "",
    "mark": [
-    -85,
-    78,
-    94,
-    535
+    -84,
+    72,
+    103,
+    527
    ]
   },
   {
@@ -611,28 +666,10 @@
    "frames": 32,
    "detail": "",
    "mark": [
-    119,
-    122,
-    270,
-    495
-   ]
-  },
-  {
-   "who": "mathematician",
-   "rest": "f96-127",
-   "check": "head_cut",
-   "status": "PASS",
-   "value": 100,
-   "unit": "% of head+hat in frame",
-   "frame": 96,
-   "bad_frames": 0,
-   "frames": 32,
-   "detail": "",
-   "mark": [
-    133,
-    125,
-    255,
-    271
+    131,
+    112,
+    294,
+    491
    ]
   },
   {
@@ -647,46 +684,46 @@
    "frames": 32,
    "detail": "",
    "mark": [
-    133,
-    125,
-    255,
-    271
+    145,
+    115,
+    270,
+    262
    ]
   },
   {
    "who": "mathematician",
    "rest": "f96-127",
-   "check": "body_side",
+   "check": "feet",
    "status": "PASS",
-   "value": 99,
-   "unit": "% of width in frame",
-   "frame": 104,
+   "value": 0,
+   "unit": "cm foot above (+) or inside (-) the surface",
+   "frame": 96,
    "bad_frames": 0,
    "frames": 32,
-   "detail": "cut by the right edge",
+   "detail": "on briefcase_body/briefcase_pose/briefcase_body",
    "mark": [
-    119,
-    121,
-    272,
-    499
+    193,
+    497,
+    208,
+    510
    ]
   },
   {
    "who": "mathematician",
-   "rest": "f128-183 move",
-   "check": "body_in_mesh",
+   "rest": "f96-127",
+   "check": "head_cut",
    "status": "PASS",
-   "value": 0,
-   "unit": "% of the body inside set geometry",
-   "frame": 128,
+   "value": 100,
+   "unit": "% of head+hat in frame",
+   "frame": 104,
    "bad_frames": 0,
-   "frames": 19,
+   "frames": 32,
    "detail": "",
    "mark": [
-    70,
-    123,
-    256,
-    513
+    145,
+    113,
+    272,
+    263
    ]
   },
   {
@@ -702,9 +739,9 @@
    "detail": "",
    "mark": [
     183,
-    181,
-    312,
-    404
+    178,
+    317,
+    401
    ]
   },
   {
@@ -719,10 +756,28 @@
    "frames": 10,
    "detail": "",
    "mark": [
-    236,
-    208,
-    305,
-    363
+    232,
+    206,
+    307,
+    361
+   ]
+  },
+  {
+   "who": "mathematician",
+   "rest": "f128-183 move",
+   "check": "body_in_mesh",
+   "status": "PASS",
+   "value": 0,
+   "unit": "% of the body inside set geometry",
+   "frame": 154,
+   "bad_frames": 0,
+   "frames": 19,
+   "detail": "inside chock_rope_12: torso-hips-thighs 0 %, legs 4 %, 3 cm of it in front of the card, 4 cm behind; cuts 0 % of the body width",
+   "mark": [
+    18,
+    249,
+    65,
+    351
    ]
   },
   {
@@ -737,10 +792,10 @@
    "frames": 22,
    "detail": "",
    "mark": [
-    73,
-    157,
-    471,
-    873
+    72,
+    149,
+    488,
+    860
    ]
   },
   {
@@ -755,10 +810,28 @@
    "frames": 22,
    "detail": "",
    "mark": [
-    193,
-    173,
-    423,
-    423
+    184,
+    163,
+    421,
+    414
+   ]
+  },
+  {
+   "who": "chief",
+   "rest": "f184-205",
+   "check": "feet",
+   "status": "PASS",
+   "value": 0,
+   "unit": "cm foot above (+) or inside (-) the surface",
+   "frame": 184,
+   "bad_frames": 0,
+   "frames": 22,
+   "detail": "on apron_concrete",
+   "mark": [
+    288,
+    861,
+    303,
+    874
    ]
   },
   {
@@ -773,10 +846,10 @@
    "frames": 3,
    "detail": "",
    "mark": [
-    178,
-    175,
-    462,
-    911
+    166,
+    166,
+    480,
+    898
    ]
   },
   {
@@ -791,10 +864,10 @@
    "frames": 4,
    "detail": "",
    "mark": [
-    -39,
-    249,
+    -42,
+    247,
     46,
-    396
+    394
    ]
   },
   {
@@ -809,10 +882,10 @@
    "frames": 3,
    "detail": "",
    "mark": [
-    202,
-    196,
-    278,
-    370
+    199,
+    193,
+    281,
+    367
    ]
   },
   {
@@ -827,10 +900,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    11,
-    238,
+    9,
+    237,
     58,
-    333
+    332
    ]
   },
   {
@@ -845,10 +918,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    11,
-    238,
+    9,
+    237,
     58,
-    333
+    332
    ]
   },
   {
@@ -864,9 +937,9 @@
    "detail": "",
    "mark": [
     21,
-    238,
-    56,
-    273
+    237,
+    55,
+    271
    ]
   },
   {
@@ -882,9 +955,9 @@
    "detail": "",
    "mark": [
     21,
-    238,
-    56,
-    273
+    237,
+    55,
+    271
    ]
   },
   {
@@ -917,10 +990,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    245,
-    218,
-    305,
-    335
+    243,
+    217,
+    309,
+    333
    ]
   },
   {
@@ -929,16 +1002,16 @@
    "check": "face_covered",
    "status": "PASS",
    "value": 0,
-   "unit": "of 2 face rays blocked",
+   "unit": "of 3 face rays blocked",
    "frame": 222,
    "bad_frames": 0,
-   "frames": 53,
+   "frames": 54,
    "detail": "",
    "mark": [
-    246,
-    218,
-    293,
-    262
+    243,
+    217,
+    284,
+    261
    ]
   },
   {
@@ -953,10 +1026,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    187,
-    200,
-    251,
-    347
+    185,
+    197,
+    254,
+    344
    ]
   },
   {
@@ -971,10 +1044,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    187,
-    200,
-    251,
-    347
+    185,
+    197,
+    254,
+    344
    ]
   },
   {
@@ -989,10 +1062,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    192,
-    200,
+    191,
+    197,
     245,
-    249
+    247
    ]
   },
   {
@@ -1007,10 +1080,10 @@
    "frames": 62,
    "detail": "",
    "mark": [
-    192,
-    200,
+    191,
+    197,
     245,
-    249
+    247
    ]
   },
   {
@@ -1032,6 +1105,24 @@
    ]
   },
   {
+   "who": "chief",
+   "rest": "f222-283",
+   "check": "feet",
+   "status": "PASS",
+   "value": 0,
+   "unit": "cm foot above (+) or inside (-) the surface",
+   "frame": 270,
+   "bad_frames": 0,
+   "frames": 62,
+   "detail": "on apron_concrete",
+   "mark": [
+    265,
+    329,
+    280,
+    342
+   ]
+  },
+  {
    "who": "mathematician",
    "rest": "f284-297 move",
    "check": "body_in_mesh",
@@ -1043,10 +1134,10 @@
    "frames": 8,
    "detail": "",
    "mark": [
-    2,
-    239,
+    -1,
+    237,
     57,
-    341
+    339
    ]
   },
   {
@@ -1061,10 +1152,10 @@
    "frames": 2,
    "detail": "",
    "mark": [
-    233,
-    232,
-    339,
-    333
+    231,
+    229,
+    338,
+    331
    ]
   },
   {
@@ -1079,10 +1170,10 @@
    "frames": 5,
    "detail": "",
    "mark": [
-    184,
-    201,
+    181,
+    198,
     257,
-    361
+    358
    ]
   },
   {
@@ -1097,10 +1188,10 @@
    "frames": 34,
    "detail": "",
    "mark": [
-    7,
-    191,
+    3,
+    189,
     84,
-    331
+    328
    ]
   },
   {
@@ -1115,10 +1206,10 @@
    "frames": 34,
    "detail": "",
    "mark": [
-    7,
-    191,
+    3,
+    189,
     84,
-    331
+    328
    ]
   },
   {
@@ -1134,9 +1225,9 @@
    "detail": "",
    "mark": [
     19,
-    191,
-    63,
-    244
+    189,
+    65,
+    242
    ]
   },
   {
@@ -1152,9 +1243,9 @@
    "detail": "",
    "mark": [
     19,
-    191,
-    63,
-    244
+    189,
+    65,
+    242
    ]
   },
   {
@@ -1169,9 +1260,9 @@
    "frames": 34,
    "detail": "on apron_concrete",
    "mark": [
-    33,
+    34,
     321,
-    48,
+    49,
     334
    ]
   },
@@ -1187,10 +1278,10 @@
    "frames": 4,
    "detail": "",
    "mark": [
-    9,
-    192,
-    72,
-    335
+    6,
+    190,
+    74,
+    333
    ]
   },
   {
@@ -1206,9 +1297,9 @@
    "detail": "",
    "mark": [
     236,
-    183,
-    344,
-    376
+    181,
+    345,
+    373
    ]
   },
   {
@@ -1223,10 +1314,10 @@
    "frames": 1,
    "detail": "",
    "mark": [
-    140,
-    184,
-    237,
-    421
+    135,
+    181,
+    241,
+    417
    ]
   }
  ]

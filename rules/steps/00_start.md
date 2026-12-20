@@ -1,4 +1,4 @@
-# STEP 00: Read the skill and write the read receipt (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 00: Read the skill and write the read receipt (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Read SKILL.md in full, then rules/steps/00_start.md and USER_RULES.md in full (the lead reads the whole book once per session). Make the film folder episodes/<name>/ (a working name until the story is picked; rename the one folder then). Copy templates/READ_RECEIPT_template.md to episodes/<name>/READ_RECEIPT.md, fill it in, and show it to the user before any other work.
 
@@ -16,7 +16,7 @@ The craft rules of each helper are in its slice `rules/dept/<agent>.md`; hand ea
 
 # USER RULES: the one list. The LEAD reads ALL of it at the start of a session and checks every shot against it before the user sees anything. HELPERS read only their slice `rules/dept/<department>.md` (section 11, T1).
 
-Owner: the user. Last update 2026-11-15 (section 11: lean pipeline and token rules). Earlier: 2026-11-11 (Rick reference lessons section 6b; magic bell review; words in the world + Rick finish added from the roller coaster thread). Newest rule wins. Each rule came from a correction the user had to make; the quote is the reason.
+Owner: the user. Last update 2026-12-20 (section 5: piercing and bad marks are fixed by the kit). Before: 2026-11-15 (section 11: lean pipeline and token rules). Earlier: 2026-11-11 (Rick reference lessons section 6b; magic bell review; words in the world + Rick finish added from the roller coaster thread). Newest rule wins. Each rule came from a correction the user had to make; the quote is the reason.
 This file is the single place for the user's rules. SKILL_BOOK.md keeps the how-to (tools, numbers); if the two differ, this file wins and SKILL_BOOK.md gets fixed.
 When the user gives a new rule: add it HERE first, in the same turn, then use it.
 

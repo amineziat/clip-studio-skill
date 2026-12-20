@@ -1,4 +1,4 @@
-# USER RULES for the editor-compositor (GENERATED 2026-12-19 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
+# USER RULES for the editor-compositor (GENERATED 2026-12-20 by tools/slice_rules.py from USER_RULES.md and SKILL_BOOK.md; do not edit)
 USER_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep USER_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.
@@ -128,8 +128,6 @@ Why: of the user's 23 notes on the armor film about 14 were "the thing the voice
 
 ### from 5. Movement and acting
 - [ ] NO FLICKERING FLOOR, NO SLIDING WALK, NO BODY INSIDE FURNITURE (the user, 2026-11-15 on the goldrush final v2: "0.11 floor is flicker, the seller also sliding insted of walking. also his body is in the table", "0.32 at the river 0.54 floor flickering", "0.59 the miner is in the table", "the women have shade on her face and also is in the table. please avpoid these"). (1) FLOOR AND GROUND NEVER FLICKER: shadows, light patches and textures on floors, decks and ground stay stable from frame to frame while the camera moves (no shadow-map shimmer, no lamp flicker that jumps the whole floor); a lamp may flicker only as a small, slow change on what it lights. Measured on the rendered frames before the user sees them (flicker scan of the floor region: frame-to-frame change no bigger than the camera's own move explains). (2) A WALK IS A WALK: a character who changes place walks with planted feet whose stride matches the distance travelled (motion library walk, foot locked per step); never a card gliding while the legs cycle or stand. (3) NO BODY INSIDE FURNITURE: counters, tables, chairs and tubs are solid: a character stands or sits BESIDE or BEHIND them with the whole body on the right side of the surface, seen from the camera; a seated character's legs go under a table only where the table is open. Checked per rest by the frame checker (body and head inside a set mesh) and by eye on a zoom sheet. (4) FACES CLEAN: no shadow, shade band or dark patch on a face from a table, hat, prop or light (extends NO HAT OR HAIR BRIM SHADOW ON FACES).
-
-
 
 ### from 6. Camera, transitions, effects, sound
 - [ ] Real viewpoints with depth: low and close, POV, over the shoulder; a new angle each shot. Faces above the caption line. Wides: characters at least a third of frame height, floor at most a third. No back view of the subject.

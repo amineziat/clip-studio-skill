@@ -57,3 +57,11 @@ ANY builder of an episode's `sets/<file>.js` can sit in a character's hand, with
 - Depth: the prop and fist slide along the camera ray to just in front of the card (a far-hand hold of a side or 3/4 view: just behind it, the locked grip rule), so the 3D fist is seen exactly on the card's fist. An arm that cannot reach a two-hand anchor gets no fist there and the page warns once.
 - Data: `window.held3dAll(f)` and `node render.mjs <film.json> --held <f,...> [--held-out <file>]` (default `out/plan/held3d.json`): grip, tip, every anchor of the builder, each fist in plan metres and on screen, `gap` in metres between arm end and fist (0 = locked). `window.held3dWorld(who, f)` answers with the same row. `window.handWorld` (`--hands`) now also gives plain-pose hands. `held3dDump` / `heldGLTF` carry the generic props (`generic: true`, `<key>:prop`, `:prop_flip`, `:fist`). Held groups are `noExport`.
 - Other optional keys: `scale`, `fist` (fist size factor), `far` / `behind` (force the depth side / metres), `shadow: false`, `flame`, `level`, `lid`.
+
+## Added 2026-12-20, AUTO UNPIERCE (the user: "isn't there like an automatic system that would prevent the pearcing entirely")
+Every frame, every standing card that a solid set part cuts (inside it, a part crossing its plane, or inside one object made of many pieces) is slid along the lens rays to the nearest
+clean depth plus 8 cm, scaled by the same ratio: the same picture on screen, only what covers what changes. Never past another character; seats and lying
+cards are left alone. MARK FIX (before frame 0): feet in the air are set on the floor under them and a body inside a solid part steps to the
+nearest free spot that keeps the framing (console `film.js marks: ...`, R.markFixes; off: film.json `"fix_marks": false`). No clean slide within 1.5 m = console `film.js unpierce: ... move the mark`, and frame_checks fails it.
+`card.mesh.userData.unpierce` holds `{ f, k, slide, cut0, cut, n }` (or `failed`, `blocked_by`). Off: film.json `"unpierce": false` or `{ who: false }`.
+Details, proof and cost: `library/solution/auto-unpierce-depth-slide.md`.

@@ -1,4 +1,4 @@
-# STEP 11: Build out and polish every stretch (GENERATED 2026-12-19 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 11: Build out and polish every stretch (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Every stretch polished from the approved board (the board is the floor), a fresh helper per round, frame checks 0 FAIL, the joined half-size (540x960) preview measured with python tools/check_film.py <preview.mp4> --film episodes/<name>/film.json --out episodes/<name>/out/check_preview.
 
