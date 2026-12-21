@@ -4,6 +4,9 @@
 // memes*.mjs, bodies.mjs, puppets.mjs or poses.mjs, and before a film is rendered.
 //
 //   node tools/check_views.mjs                  compare, exit 1 on any difference; writes views_golden/_last_run/ + _last_sheet.png
+//   node tools/check_views.mjs --legacy-sole  compare releases drawn at GY=1440 to the kit's FOOT=1424.
+//       Compare both on a padded canvas in ground coordinates. No auto-registration, no tolerance changes.
+//   --reports <folder>                       send comparison previews to a separate folder.
 //   node tools/check_views.mjs --update         re-make the approved pictures. ONLY after the user has approved the new sheet.
 //   node tools/check_views.mjs --add cast:name [--sheet path/to/sheet.mjs]   draw a new character's four views into
 //                                               _last_run/ for a look by eye against VIEW_RULES.md (add it to rows.json after the user's OK)
@@ -32,7 +35,13 @@ P.initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex 
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = require(path.join(KIT, 'node_modules/playwright'))); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); } }
 const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 800, height: 1500 } });
-const OUT = path.join(GOLD, '_last_run'); fs.mkdirSync(OUT, { recursive: true });
+const reports = val('--reports') ? path.resolve(val('--reports')) : GOLD;
+const legacy = has('--legacy-sole');
+if (legacy && (has('--update') || has('--add') || P.CARD.GY !== 1440 || P.CARD.FOOT !== 1424))
+  throw new Error('--legacy-sole is only for checking the 1440 baseline against the 1424 kit');
+const offset = legacy ? P.CARD.GY - P.CARD.FOOT : 0;
+if (legacy) console.log('Comparing legacy 1440 references with 1424 kit soles in common coordinates.');
+const OUT = path.join(reports, '_last_run'); fs.mkdirSync(OUT, { recursive: true });
 const update = has('--update'), adding = !!val('--add'), bad = [], rowsDone = [];
 const b64 = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
 for (const c of chars) {
@@ -47,11 +56,17 @@ for (const c of chars) {
     if (update) { fs.copyFileSync(now, gold); continue; }
     if (!fs.existsSync(gold)) { bad.push(`${name}: no approved picture`); continue; }
     // share of pixels that differ clearly from the approved picture (a small allowance covers anti-aliasing between Chromium builds)
-    const d = await page.evaluate(async ([a, b]) => { const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; }); const [A, B] = await Promise.all([load(a), load(b)]);
-      const px = im => { const c = document.createElement('canvas'); c.width = 800; c.height = 1500; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, 800, 1500).data; };
-      const p = px(A), q = px(B); let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    const d = await page.evaluate(async ([a, b, dy]) => { const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; }); const [A, B] = await Promise.all([load(a), load(b)]);
+      const px = (im, y) => {
+        const c = document.createElement('canvas'); c.width = 800; c.height = 1500 + dy;
+        const g = c.getContext('2d');
+        g.fillStyle = '#cfd8e6'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(im, 0, y);
+        return g.getImageData(0, 0, c.width, c.height).data;
+      };
+      const p = px(A, dy), q = px(B, 0); let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
       for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 120) { n++; const k = i / 4, x = k % 800, y = (k - x) / 800; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      return { pct: n / (800 * 1500) * 100, box: n ? [x0, y0, x1, y1] : null }; }, [b64(now), b64(gold)]);
+      return { pct: n / (800 * 1500) * 100, box: n ? [x0, y0, x1, y1] : null }; }, [b64(now), b64(gold), offset]);
     const ok = d.pct <= (c.allow_pct ?? cfg.max_diff_pct ?? 0.05);   // allow_pct: a character whose drawing holds lettering (system font, differs a little between Windows and Linux)
     console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name.padEnd(28)} differs ${d.pct.toFixed(3)} %${d.box ? '  in box ' + d.box.join(',') : ''}`);
     if (!ok) bad.push(`${name}: ${d.pct.toFixed(2)} % of the card differs from the approved view (box ${d.box.join(',')})`);
@@ -62,9 +77,9 @@ for (const c of chars) {
 if (rowsDone.length) { const W = 400, H = 750;
   await page.setViewportSize({ width: W * 4, height: H * rowsDone.length + 60 });
   await page.setContent(`<body style="margin:0;background:#cdd7e6;font:700 34px sans-serif;color:#2a1a22"><div style="display:flex;height:60px;align-items:center">${['Front', '3/4', 'Side', 'Back'].map(t => `<div style="width:${W}px;text-align:center">${t}</div>`).join('')}</div>${rowsDone.map(r => `<div style="display:flex">${r.map(f => `<img src="${b64(f)}" width="${W}" height="${H}">`).join('')}</div>`).join('')}</body>`);
-  await page.waitForTimeout(200); await page.screenshot({ path: path.join(GOLD, adding ? '_added_sheet.png' : '_last_sheet.png') }); }
+  await page.waitForTimeout(200); await page.screenshot({ path: path.join(reports, adding ? '_added_sheet.png' : '_last_sheet.png') }); }
 await browser.close(); fs.rmSync(TMP, { recursive: true, force: true });
 if (update) { console.log(`approved pictures re-made in ${GOLD} (only valid if the user approved this sheet)`); process.exit(0); }
-if (adding) { console.log(`drawn: ${path.join(GOLD, '_added_sheet.png')} - check it by eye against VIEW_RULES.md`); process.exit(0); }
-console.log(bad.length ? `RESULT: FAIL, ${bad.length} view tile(s) no longer match the sheet the user approved:\n  ` + bad.join('\n  ') + `\n  FIX: undo the change that altered the view, or show the user the new sheet (${path.join(GOLD, '_last_sheet.png')}) and run --update only after his OK.` : `RESULT: PASS, all views match the sheet the user approved (${rowsDone.length} characters x 4 views).`);
+if (adding) { console.log(`drawn: ${path.join(reports, '_added_sheet.png')} - check it by eye against VIEW_RULES.md`); process.exit(0); }
+console.log(bad.length ? `RESULT: FAIL, ${bad.length} view tile(s) no longer match the sheet the user approved:\n  ` + bad.join('\n  ') + `\n  FIX: undo the change that altered the view, or show the user the new sheet (${path.join(reports, '_last_sheet.png')}) and run --update only after his OK.` : `RESULT: PASS, all views match the sheet the user approved (${rowsDone.length} characters x 4 views).`);
 process.exit(bad.length ? 1 : 0);
