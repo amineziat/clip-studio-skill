@@ -10,8 +10,8 @@
 1. Pitch three true stories. The user picks one.
 2. Script, facts and sources. Then you record or download the voiceover (`episodes/<name>/voice/raw.mp3`, or .wav/.m4a) and `tools/voice_prep.py` makes it loud enough for social media (-12 LUFS) and turns it into `voice.wav` and `words.json`. Then the picture plan (`templates/PICTURE_PLAN.md`).
 3. Look bible, cast and sets. Hero props are built first. Helpers work in parallel, each with its rule slice.
-4. The one gate: the whole film as a rough board, plus the hook moving. The user approves it, or says what to change.
-5. After the gate, Claude works alone: build, render on the GPU (`render_gpu.mjs`), sound, grade, join. Measure numbers before looking at pictures. A fix round uses a fresh helper.
+4. Check the storyboard and look internally. Animate every stretch, add sound effects, mix, then grade. Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.
+5. The first visual review is the entire animation at 540×960, true 30 fps, with narration, captions, effects, ambience, the finished mix and colour grade. Keep stills, boards, hook tests and clips private. Render every frame through the ending. Never substitute a slideshow or duplicate frames to increase the frame rate. Revise from feedback. Wait for approval before rendering the final.
 6. Final film, `YOUTUBE.md` with titles, and the token report.
 
 ## Example film

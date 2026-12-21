@@ -1,4 +1,4 @@
-# STEP 05: Rick reference board (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 05: Rick reference board (GENERATED 2026-12-21 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** 2-4 Rick frames per beat from references/sheets/ and references/frames/, one line each on what to take; a per-department index.
 
@@ -30,7 +30,7 @@ Measured medians, his 24 films vs our 4: hard cuts 0.6 vs 2.5 per 10 s; soft sho
 > from SKILL_BOOK.md, section Follow the reference camera move, not only its stills (the user, 2026-11-11: "di
 
 ### Follow the reference camera move, not only its stills (the user, 2026-11-11: "didt you follow the camera movement?")
-Matching frames at fixed seconds is not a camera match (roller coaster: his camera moving 87 % of the time, ours 59 %, 30 of 64 seconds a different move, he cuts once and ours jumped about ten times). Track his move per second (push, pull, pan, tilt, speed) and build ours to the same move, start, end and speed; cut only where he cuts; use his transition kind. Always make the side-by-side video (his left, ours right) and watch it before the user sees the animatic. Full text: USER_RULES.md section 6.
+Matching frames at fixed seconds is not a camera match (roller coaster: his camera moving 87 % of the time, ours 59 %, 30 of 64 seconds a different move, he cuts once and ours jumped about ten times). Track his move per second (push, pull, pan, tilt, speed) and build ours to the same move, start, end and speed; cut only where he cuts; use his transition kind. Always make the side-by-side video (his left, ours right) and watch it before sharing the complete preview. Full text: USER_RULES.md section 6.
 
 > from SKILL_BOOK.md, section Rick reference lessons (2026-11-11; same text as USER_RULES.md section 6b, USER_
 

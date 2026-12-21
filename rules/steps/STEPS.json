@@ -63,52 +63,55 @@
     {"kind": "file", "path": "crew/background-painter_check.md"},
     {"kind": "file", "path": "crew/lighting-director_check.md"}
    ]},
-  {"n": "09", "id": "board", "title": "THE ONE GATE: the whole film rough plus the hook moving", "agents": ["lead", "stretch-builder"],
-   "does": "One stretch builder per stretch (agents/STRETCH_BUILDER_BRIEF.txt): 2-3 real key frames for every line at half size (540x960), the hook 10-15 s moving with voice and captions; frame checks 0 FAIL; the user sees the picture plan, the board with its line check and the moving hook together and says yes or no.",
+  {"n": "09", "id": "board", "title": "Internal storyboard and line check", "agents": ["lead", "stretch-builder"],
+   "does": "Keep the board private. Check every line, the hook and the ending against the picture plan using the existing key poses and frames. Record findings in stretch notes. No standalone hook video, user handoff or approval request.",
    "checks": [
     {"kind": "glob", "path": "**/STATE.md", "what": "a STATE.md from every stretch builder"},
     {"kind": "frame_checks"},
-    {"kind": "approval", "key": "board", "what": "the user said yes to the rough board and the moving hook"}
+    {"kind": "check_line", "key": "board_internal", "what": "opening, line coverage, actions and ending checked internally"}
    ]},
-  {"n": "10", "id": "look_test", "title": "Look test and still approval", "agents": ["lead", "lighting-director", "animator", "vfx-artist"],
-   "does": "A few representative shots polished first, one finished still each, beside the Rick frames; the user approves the still before the full build out.",
+  {"n": "10", "id": "look_test", "title": "Internal look test", "agents": ["lead", "lighting-director", "animator", "vfx-artist"],
+   "does": "Check representative stills against the references for framing, light, acting and effects. Correct issues in the shared sets and continue internally. Do not send a still or request approval.",
    "checks": [
-    {"kind": "approval", "key": "look", "what": "the user approved the look still"}
+    {"kind": "check_line", "key": "look_internal", "what": "representative frames compared internally to references"}
    ]},
   {"n": "11", "id": "polish", "title": "Build out and polish every stretch", "agents": ["stretch-builder", "animator", "vfx-artist", "lighting-director", "character-artist", "editor-compositor"],
-   "does": "Every stretch polished from the approved board (the board is the floor), a fresh helper per round, frame checks 0 FAIL, the joined half-size (540x960) preview measured with python tools/check_film.py <preview.mp4> --film episodes/<name>/film.json --out episodes/<name>/out/check_preview.",
+   "does": "Animate every stretch at 30 fps from the internally checked plan, including camera, acting, contact, effects and the full ending. Check all stretches. Keep tests private. Finish the sound and grade before producing the review video.",
    "checks": [
     {"kind": "frame_checks"},
-    {"kind": "film_check", "path": "out/check_preview/film_check.json"},
     {"kind": "file", "path": "crew/animator_check.md"},
     {"kind": "file", "path": "crew/vfx-artist_check.md"},
-    {"kind": "file", "path": "crew/editor-compositor_check.md"}
+    {"kind": "file", "path": "crew/editor-compositor_check.md"},
+    {"kind": "check_line", "key": "motion", "what": "every scene animated at native 30 fps without placeholder poses or a storyboard edit"}
    ]},
-  {"n": "12", "id": "review", "title": "Judge and checks before the user sees the version", "agents": ["storyboard-judge", "studio-director", "lead"],
-   "does": "The storyboard-judge scores the moving version once; the studio-director writes crew/PROOF_preview.md ending in VERDICT: PASS; the lead does the sound-off test and the three-point shot check and writes them in CHECKS.md; the user watches the half-size preview and gives notes in batches (one fix round per version, back to step 11) until it looks good.",
-   "checks": [
-    {"kind": "file", "path": "crew/storyboard-judge_check.md"},
-    {"kind": "verdict", "path": "crew/PROOF_preview.md"},
-    {"kind": "check_line", "key": "sound_off", "what": "the sound-off test"},
-    {"kind": "check_line", "key": "three_point", "what": "the three-point shot check"},
-    {"kind": "approval", "key": "preview", "what": "the user approved the half-size preview with no problems left in it"}
-   ]},
-  {"n": "13", "id": "sound", "title": "Sound", "agents": ["sound-designer"],
-   "does": "python tools/sfx_pick.py plan out/plan/sound_events.json --words voice/words.json --voice voice/voice.wav --out sound/sfx_plan.json, then render with --mix sound/mix.wav: -12 LUFS, true peak under -1 dBTP.",
+  {"n": "12", "id": "sound", "title": "Sound design and mix", "agents": ["sound-designer"],
+   "does": "Plan and synchronize effects and ambience to every scene. Mix them with the narration into sound/mix.wav before preview. Measure −12 LUFS and true peak at most −1 dBTP. See tools/sfx_pick.py and the sound designer brief.",
    "checks": [
     {"kind": "file", "path": "sound/sfx_plan.json"},
     {"kind": "loudness", "path": "sound/mix.wav", "lufs": -12.0, "tol": 1.0, "tp_max": -1.0},
     {"kind": "file", "path": "crew/sound-designer_check.md"}
    ]},
-  {"n": "14", "id": "grade", "title": "The grade, the last picture step", "agents": ["lighting-director", "editor-compositor"],
-   "does": "Grade per light kind from the measured numbers (pattern: examples/lightning-spear/grade/), written up in grade/GRADE.md.",
+  {"n": "13", "id": "grade", "title": "Colour grade", "agents": ["lighting-director", "editor-compositor"],
+   "does": "Finish the grade for each lighting setup before preview. Record the grade settings in grade/GRADE.md. Apply this same grade to both exports, including each revision.",
    "checks": [
     {"kind": "file", "path": "grade/GRADE.md"}
    ]},
-  {"n": "15", "id": "final", "title": "Final render, join, captions and final checks", "agents": ["editor-compositor", "studio-director", "lead"],
-   "does": "The first and only full-size (1080x1920) render, made after the user approved the half-size preview: the final with sound, grade and captions as episodes/<name>/final.mp4; python tools/check_film.py episodes/<name>/final.mp4 --film episodes/<name>/film.json --out episodes/<name>/out/check_final; the 16-frame check; crew/PROOF_final.md ending in VERDICT: PASS; the user approves the final.",
+  {"n": "14", "id": "review", "title": "Complete preview and user review", "agents": ["editor-compositor", "storyboard-judge", "studio-director", "lead"],
+   "does": "Produce preview.mp4 from all frames at 540×960, true 30 fps, with captions, finished mix and colour grade. Run tools/check_film.py on this exact file with --out <episode>/out/check_preview. Judge once, verify the complete moving film with and without sound and record the proof. Run gate.py ready before sharing. Send only the complete film. Collect notes and repeat 11–14 until approved.",
    "checks": [
-    {"kind": "file", "path": "final.mp4"},
+    {"kind": "cmd", "run": ["python", "{root}/tools/check_delivery.py", "{ep}", "preview"], "what": "check preview.mp4 for complete GPU frame coverage, dimensions, true 30 fps and full audio"},
+    {"kind": "film_check", "path": "out/check_preview/film_check.json"},
+    {"kind": "check_line", "key": "finished_preview", "what": "reviewed the full graded export with captions, voice, effects and ambience"},
+    {"kind": "file", "path": "crew/storyboard-judge_check.md"},
+    {"kind": "verdict", "path": "crew/PROOF_preview.md"},
+    {"kind": "check_line", "key": "sound_off", "what": "the sound-off test"},
+    {"kind": "check_line", "key": "three_point", "what": "the three-point shot check"},
+    {"kind": "approval", "key": "preview", "what": "the user approved this entire finished 540×960 preview"}
+   ]},
+  {"n": "15", "id": "final", "title": "Final render, join, captions and final checks", "agents": ["editor-compositor", "studio-director", "lead"],
+   "does": "The first and only full-size (1080×1920 at 30 fps) render, made after the user approved the half-size preview: the final with sound, grade and captions as episodes/<name>/final.mp4; python tools/check_film.py episodes/<name>/final.mp4 --film episodes/<name>/film.json --out episodes/<name>/out/check_final; the 16-frame check; crew/PROOF_final.md ending in VERDICT: PASS; the user approves the final.",
+   "checks": [
+    {"kind": "cmd", "run": ["python", "{root}/tools/check_delivery.py", "{ep}", "final"], "what": "check final.mp4 for complete GPU frame coverage, dimensions, true 30 fps and full audio"},
     {"kind": "film_check", "path": "out/check_final/film_check.json"},
     {"kind": "check_line", "key": "sixteen_frame", "what": "the 16-frame check"},
     {"kind": "verdict", "path": "crew/PROOF_final.md"},
@@ -121,8 +124,8 @@
     {"kind": "file", "path": "HANDOFF.md"},
     {"kind": "check_line", "key": "cleanup", "what": "the clean-up and the decode of the kept final"}
    ]},
-  {"n": "B", "id": "blender", "title": "Blender layer (only when the user asks for it by name)", "agents": ["3d-designer", "look-finisher"], "optional": "blender", "after": "12",
-   "does": "Only for a polished, glass or wet hero object the user names: tested on 2 frames first, only where that object covers at least 1.5 % of the picture. Runs after step 12 and before step 13 when asked.",
+  {"n": "B", "id": "blender", "title": "Blender layer (only when the user asks for it by name)", "agents": ["3d-designer", "look-finisher"], "optional": "blender", "after": "11",
+   "does": "Only for a polished, glass or wet hero object the user names: tested on 2 frames first, only where that object covers at least 1.5 % of the picture. Runs after step 11 and before step 12 on the verified free Colab GPU when asked.",
    "checks": [
     {"kind": "file", "path": "crew/3d-designer_check.md"},
     {"kind": "file", "path": "crew/look-finisher_check.md"}

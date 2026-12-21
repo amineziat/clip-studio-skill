@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 // Sheet: every hair style in the library, front / side / back on the standard template (3/4 = front hair, VIEW_RULES 2)
 import { buildChar } from './castkit.mjs'; import { drawCharacter } from './char2d.mjs'; import { HAIR_STYLES, withHair } from './hair_lib.mjs'; import fs from 'fs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
@@ -19,5 +20,5 @@ for (const key of only) {
   i++;
 }
 const W = perRow * (tw * views.length + 16) + 8, H = Math.ceil(i / perRow) * (th + 50) + 16;
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const pg = await b.newPage({ viewport: { width: W, height: H } });
 await pg.setContent(`<html><body style="margin:0;background:#e4e9f1;position:relative">${opt.title ? '' : ''}${h}</body></html>`); await pg.screenshot({ path: out }); await b.close(); console.log('ok', i);

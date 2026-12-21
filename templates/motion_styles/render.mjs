@@ -1,3 +1,4 @@
+import { launchGPU } from '../threejs_film/colab_gpu.mjs';
 // node render.mjs <move.mjs> <out.mp4> [--still t1,t2,...]
 import { chromium } from 'playwright';
 import { spawn } from 'child_process';
@@ -7,7 +8,7 @@ const [, , modSpec, out, flag, list] = process.argv;
 const [modPath, exp] = modSpec.split('#');
 const move = (await import(new URL(modPath, 'file://' + process.cwd() + '/').href))[exp || 'default'];
 const chars = move.styles.map(s => makeChar(s.form || move.form || 'standard', { coat: s.coat }));
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+const b = await launchGPU(chromium); const pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 await pg.setContent('<html><body style="margin:0;background:#000"></body></html>');
 const show = async t => pg.evaluate(s => { document.body.innerHTML = s; }, frameSvg(move, t, chars));
 if (flag === '--still') {

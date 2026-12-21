@@ -1,22 +1,21 @@
-// render_gpu.mjs = render.mjs + drawing on the PC's graphics card (2026-11-14). Same usage and options as render.mjs. See GPU_RENDER.md.
-//   Extra options: --software (the old software WebGL, for comparing) · --grab screenshot|canvas (how a frame is read back; default canvas = the page joins its canvases and hands back a PNG)
-//                  --frames a-b (a range, besides a,b,c) · --cache <dir> (private copy of the character package; default = a temp folder per process, so parallel runs never share one)
-//                  --headed (a real, off-screen window instead of the new headless mode) · --gpu-info (print the GPU facts and stop)
-//                  --angle d3d11|vulkan (graphics backend; default d3d11 on Windows, vulkan on Linux/Colab)
-// Differences from render.mjs are marked "GPU:".
+// Film renderer for verified free Colab GPUs. See GPU_RENDER.md.
+import { requireColab, isHardware, launchGPU, stop } from './colab_gpu.mjs';
 // Render the three.js film from the baked plan. Run tools/film_plan.py check first (it writes out/plan/*.json).
 //   node render.mjs <film.json> --storyboard            every station: START + END panel, one page (out/storyboard.html + .png)
 //   node render.mjs <film.json> --animatic [--step 1]   the whole film -> out/animatic.mp4 (voice/voice.wav is muxed if it exists)
 //   node render.mjs <film.json> --frames 0,45,120       stills -> out/stills/f_#####.png
 //   node render.mjs <film.json> --visibility            out/plan/visibility.json (who / what is inside the frame, per frame)
 //   node render.mjs <film.json> --export-lock           out/lock/: sets/<place>.glb, cards/<who>/s####.png + index.json, lock.json (what the Blender look pass reads)
-//   node render.mjs <film.json> --serve [port]          watch it play in a browser, with sound
 // Options: --scale 0.5 (of film.size) · --card-px 2 (lock drawings, pixels per rig pixel) · --no-captions · --puppets <dir-or-file,...> (the character package; wins over film.json "puppet_pkg") · --tmp <dir>
 import http from 'http'; import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { spawnSync } from 'child_process'; import { createRequire } from 'module'; import crypto from 'crypto'; import zlib from 'zlib';
 const KIT = path.dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url);
 const A = process.argv.slice(2), has = k => A.includes(k), val = (k, d) => { const i = A.indexOf(k); return i >= 0 && A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : d; };
-if (!A[0] || A[0].startsWith('--')) { console.log('usage: node render.mjs <film.json> --storyboard | --animatic | --frames a,b | --visibility | --export-lock | --overlay | --serve'); process.exit(1); }
+if (!A[0] || A[0].startsWith('--')) { console.log('usage: node render.mjs <film.json> --storyboard | --animatic | --frames a,b | --visibility | --export-lock | --overlay'); process.exit(1); }
+if (+val('--step', 1) !== 1) stop('Every frame must be rendered at step 1.');
+requireColab();
 const FILM = path.resolve(A[0]), EP = path.dirname(FILM), film = JSON.parse(fs.readFileSync(FILM, 'utf8')), OUT = path.join(EP, 'out');
+if ((film.fps ?? 30) !== 30) stop('The film plan must use native 30 fps.');
+const filmHash = crypto.createHash('sha256').update(fs.readFileSync(FILM)).digest('hex');
 if (!fs.existsSync(path.join(OUT, 'plan', 'camera_baked.json'))) { console.error('No out/plan/camera_baked.json. Run: python tools/film_plan.py check ' + A[0]); process.exit(1); }
 
 // ---- character package: copied into a cache so their folder is never touched and relative imports ('./char2d.mjs') still work.
@@ -58,24 +57,20 @@ const server = http.createServer((q, r) => {
   if (m[1] === 'kit' && m[2] === 'film.js') { let s = fs.readFileSync(f, 'utf8'); for (const [a, b] of FILM_PATCHES) { if (!s.includes(a)) console.warn('render_gpu: film.js patch did not find its place: ' + a.slice(0, 60)); s = s.replace(a, b); } r.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); return r.end(s + ' ;window.__R = () => R;'); }   // GPU: film.js is served with the small changes of FILM_PATCHES; the file on disk is never touched
   r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); fs.createReadStream(f).pipe(r);
 });
-const port = await new Promise(ok => server.listen(has('--serve') ? +val('--serve', 8765) : 0, '127.0.0.1', () => ok(server.address().port)));
+const port = await new Promise(ok => server.listen(0, '127.0.0.1', () => ok(server.address().port)));
 const BASE = `http://127.0.0.1:${port}`;
-if (has('--serve')) { console.log(`Open ${BASE}/kit/film_page.html?film=/ep/${path.basename(FILM)}   (space = pause, arrows = step, &captions=0 hides captions). Ctrl+C to stop.`); await new Promise(() => {}); }
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); }
-const [FW, FH] = film.size || [1080, 1920], scale = +val('--scale', has('--storyboard') ? 0.4 : 0.5), W = Math.round(FW * scale / 2) * 2, H = Math.round(FH * scale / 2) * 2;
-// GPU: the default launch is the old headless shell, which draws WebGL with SwiftShader (the CPU). The full Chromium in the new headless mode can use the graphics card through ANGLE:
-// Direct3D 11 on Windows, Vulkan on Linux (Google Colab: run tools/colab_setup.sh once per runtime so Chromium finds the NVIDIA driver). --angle d3d11|vulkan overrides the choice.
-const SOFT = has('--software'), GRAB = val('--grab', SOFT ? 'screenshot' : 'canvas');
-const ANGLE = val('--angle', process.platform === 'win32' ? 'd3d11' : 'vulkan');
-const ANGLE_ARGS = { d3d11: ['--use-angle=d3d11', '--use-gl=angle'], vulkan: ['--use-angle=vulkan', '--enable-features=Vulkan', '--disable-vulkan-surface'] }[ANGLE];
-if (!SOFT && !ANGLE_ARGS) { console.error(`--angle ${ANGLE}: use d3d11 (Windows) or vulkan (Linux, Colab).`); process.exit(1); }
-const GPU_ARGS = [...(ANGLE_ARGS || []), '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-vsync', '--disable-frame-rate-limit', '--force_high_performance_gpu',
+const [FW, FH] = film.size || [1080, 1920], scale = +val('--scale', 0.5), W = Math.round(FW * scale / 2) * 2, H = Math.round(FH * scale / 2) * 2;
+if (!(W === 540 && H === 960) && !(W === 1080 && H === 1920 && process.env.CLIP_PREVIEW_APPROVED === '1'))
+  stop('Use 540x960 until the user approves the full preview.');
+const GRAB = val('--grab', 'canvas');
+const args = ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--force_high_performance_gpu',
   '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--force-color-profile=srgb'];
-const browser = SOFT ? await chromium.launch() : await chromium.launch({ channel: 'chromium', headless: !has('--headed'), args: has('--headed') ? [...GPU_ARGS, '--window-position=-32000,-32000'] : GPU_ARGS });
+const browser = await launchGPU(chromium, {headless: !has('--headed'), args});
 process.on('exit', () => { if (!val('--cache')) fs.rmSync(CACHE, { recursive: true, force: true }); });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-if (!SOFT && !has('--no-guard')) await page.addInitScript(POW_GUARD.replace('__GUARD__', val('--guard', 'abs') === 'max' ? 'max(a, 0.)' : 'abs(a)'));
+if (!has('--no-guard')) await page.addInitScript(POW_GUARD.replace('__GUARD__', val('--guard', 'abs') === 'max' ? 'max(a, 0.)' : 'abs(a)'));
 if (has('--seed')) await page.addInitScript(`(() => { let a = ${+val('--seed', 1) >>> 0} || 1; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })()`);   // GPU: --seed N = the same 'random' dust and set scatter on every run, so two renders can be compared pixel by pixel
 page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(`${BASE}/kit/film_page.html`);
@@ -83,9 +78,21 @@ const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.bas
 const stage = page.locator('#stage');
 // GPU: prove which device draws (the film's own WebGL context), and stop if the graphics card was asked for but the CPU answered
 const glInfo = await page.evaluate(() => { const c = document.querySelector('#stage canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'), e = gl.getExtension('WEBGL_debug_renderer_info'); return { vendor: e ? gl.getParameter(e.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), renderer: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), version: gl.getParameter(gl.VERSION), maxTex: gl.getParameter(gl.MAX_TEXTURE_SIZE), maxSamples: gl.getParameter(gl.MAX_SAMPLES), aa: gl.getContextAttributes().antialias }; });
-console.log(`WebGL renderer: ${glInfo.renderer}  |  vendor: ${glInfo.vendor}  |  ${glInfo.version}  |  browser ${browser.version()}  |  mode ${SOFT ? 'software' : 'gpu'}, grab ${GRAB}`);
-const onCPU = /swiftshader|llvmpipe|software|basic render/i.test(glInfo.renderer);
-if (!SOFT && onCPU && !has('--allow-cpu')) { console.error('The graphics card is NOT drawing (renderer above is a CPU one). Stopped. On Linux/Colab run tools/colab_setup.sh first. Use --software to render on the CPU on purpose.'); await browser.close(); server.close(); process.exit(2); }
+console.log(`WebGL renderer: ${glInfo.renderer} | browser ${browser.version()} | grab ${GRAB}`);
+if (!isHardware(glInfo.renderer) || info.fps !== 30 || (Number.isInteger(film.end) && info.frames !== film.end)) {
+  await browser.close();
+  server.close();
+  stop('Check the active WebGL GPU and the baked plan against film.json.');
+}
+function recordRange(first, last, count) {
+  if (has('--eval') || has('--no-captions') || !Number.isInteger(first) || first < 0 ||
+      last >= info.frames || !count || count !== last - first + 1) return;
+  const dir = path.join(OUT, 'render_receipts', `${W}x${H}`);
+  fs.mkdirSync(dir, {recursive: true});
+  fs.writeFileSync(path.join(dir, `${first}-${last}.json`), JSON.stringify({
+    first, last, count, width: W, height: H, fps: info.fps, renderer: glInfo.renderer, film_sha256: filmHash
+  }));
+}
 if (has('--gpu-info')) { console.log(JSON.stringify(glInfo)); await browser.close(); server.close(); process.exit(0); }
 // GPU: 'canvas' grab = the page draws its canvases (the WebGL picture, then the drawn overlay) onto one 2D canvas and hands back the PNG bytes; no compositor screenshot is involved, so a GPU canvas can never come back black or a frame late
 const grab = async (file, clear) => {
@@ -103,6 +110,7 @@ if (has('--frames')) {
   const d = has('--stills-dir') ? path.resolve(val('--stills-dir', '')) : path.join(OUT, 'stills'); fs.mkdirSync(d, { recursive: true });   // kit_patch (animator): --stills-dir = a private folder, not the shared out/stills
   const list = val('--frames', '0').split(',').flatMap(x => { const m = /^(\d+)-(\d+)$/.exec(x); return m ? Array.from({ length: +m[2] - +m[1] + 1 }, (_, i) => +m[1] + i) : [Number(x)]; }), t0 = Date.now();   // GPU: a-b ranges, and the time per frame
   for (const f of list) { const p = path.join(d, `f_${String(f).padStart(5, '0')}.png`); await shot(f, p); if (list.length <= 12) console.log('still', p); }
+  if (list.every((f, i) => f === list[0] + i)) recordRange(list[0], list.at(-1), list.length);
   if (has('--eval')) { const code = fs.readFileSync(path.resolve(val('--eval', '')), 'utf8'); console.log('eval', JSON.stringify(await page.evaluate(code))); }   // GPU: debug hook, runs a script in the page after the last still
   console.log(`stills: ${list.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s = ${((Date.now() - t0) / list.length).toFixed(0)} ms/frame (draw ${(TM.draw / TM.n).toFixed(0)} + grab ${(TM.grab / TM.n).toFixed(0)}) -> ${d}`);
 }
@@ -143,15 +151,17 @@ if (has('--storyboard')) {
 }
 
 if (has('--animatic')) {
-  const step = +val('--step', 1), tmp = path.join(val('--tmp', process.env.FILM_TMP || os.tmpdir()), 'film_frames_' + process.pid); fs.mkdirSync(tmp, { recursive: true });   // frames go to a temp folder, never into the project
+  const tmp = path.join(val('--tmp', process.env.FILM_TMP || os.tmpdir()), 'film_frames_' + process.pid); fs.mkdirSync(tmp, { recursive: true });   // frames go to a temp folder, never into the project
   const t0 = Date.now(); let n = 0;
   // --range a-b (2026-12-18): only frames a..b, silent, to out/animatic_part_<a>.mp4: a long render in parts, each one safe once written
   const RG = /^(\d+)-(\d+)$/.exec(val('--range', '')), A0 = RG ? +RG[1] : 0, A1 = RG ? Math.min(info.frames - 1, +RG[2]) : info.frames - 1;
-  for (let f = A0; f <= A1; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
+  for (let f = A0; f <= A1; f++) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
   const voice = RG ? null : ['voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync), mp4 = path.join(OUT, RG ? `animatic_part_${String(A0).padStart(5, '0')}.mp4` : 'animatic.mp4');
-  const args = ['-y', '-v', 'error', '-framerate', String(info.fps / step), '-i', path.join(tmp, 'f_%05d.png'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
+  const args = ['-y', '-v', 'error', '-framerate', String(info.fps), '-i', path.join(tmp, 'f_%05d.png'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
   const r = spawnSync('ffmpeg', args, { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true, force: true });
   console.log(r.status === 0 ? `animatic -> ${mp4}  (${n} frames, ${((Date.now() - t0) / n).toFixed(0)} ms/frame${voice ? ', with voice' : ', silent: no voice/voice.wav'})` : 'ffmpeg failed');
+  if (r.status !== 0) process.exitCode = 1;
+  else recordRange(A0, A1, n);
 }
 if (has('--export-instances')) {      // only the instance colours, into an existing lock (the full --export-lock writes them too)
   const out = {}; for (const name of info.places) { await page.evaluate(n => window.lockIds(n), name); out[name] = await page.evaluate(n => window.exportInstances(n), name); }

@@ -15,7 +15,7 @@ catches what the plan cannot know (action rigs, parallax, a render that drifted 
 Writes <out>/film_check.md + film_check.json. Exit code 1 on any FAIL.
 What stays manual and is printed at the end: the sound-off test, the three-point shot check, the judge agent's score.
 """
-import os, sys, json
+import os, sys, json, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, os.path.join(HERE, "measure")); sys.path.insert(0, HERE)
 import numpy as np
 import film_motion as FM
@@ -86,7 +86,7 @@ for r in R:
     L.append("| %s | %s: %s | %s | %s | %s |" % (r["status"], r["group"], r["name"], r["value"], r["target"], r["fix"]))
     print("  %-4s %-7s %-52s %-10s target %s%s" % (r["status"], r["group"], r["name"], r["value"], r["target"], ("\n         FIX: " + r["fix"]) if r["fix"] else ""))
 L += ["", "Manual, every draft: sound-off test (does each face tell the story muted?); three-point shot check (face changes on its word, key event and its sound land on their word, nothing blocks the face); judge agent score 8.5+ per storyboard panel."]
-open(os.path.join(out, "film_check.md"), "w", encoding="utf-8").write("\n".join(L) + "\n"); json.dump(dict(gates=R, numbers={k: v for k, v in M.items()}), open(os.path.join(out, "film_check.json"), "w"), indent=1)
+open(os.path.join(out, "film_check.md"), "w", encoding="utf-8").write("\n".join(L) + "\n"); json.dump(dict(video_sha256=hashlib.sha256(open(video, "rb").read()).hexdigest(), gates=R, numbers={k: v for k, v in M.items()}), open(os.path.join(out, "film_check.json"), "w"), indent=1)
 print("MANUAL  sound-off test, three-point shot check, judge agent 8.5+ per panel")
 print("RESULT: %d FAIL, %d WARN of %d gates -> %s" % (fails, warns, len(R), os.path.join(out, "film_check.md")))
 sys.exit(1 if fails else 0)

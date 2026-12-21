@@ -70,7 +70,7 @@ BOOK_BLOCKS = blocks(book)
 BOOK = [
     ("", ["start"], []),
     ("LIGHT, MICRO MOTION, AIR LIFE, STUDIO MOTION", ["polish"], ["animator", "lighting-director", "vfx-artist", "set-builder"]),
-    ("STORYBOARD TO THE USER AS EARLY AS POSSIBLE", ["board", "review"], ["studio-director"]),
+    ("FIRST COMPLETE VIDEO REVIEW", ["board", "review"], ["studio-director"]),
     ("WORKING RULES", ["start"], []), ("Finish the whole job", ["start"], []),
     ("Steps that need NO OK from the user", ["start"], []), ("Steps that ALWAYS need the user's OK first", ["start"], []),
     ("When to split work across agents", ["start"], []), ("This pipeline code is ours", ["start"], []),
@@ -106,7 +106,7 @@ BOOK = [
     ("Story-driven world building", ["sets"], ["set-builder", "background-painter", "props-hero"]),
     ("Production-ready 3D materials", ["blender"], ["3d-designer", "look-finisher"]),
     ("Character personality, psychology", ["look_cast"], ["character-artist", "animator", "writer"]),
-    ("Universal cinematic director, still approval", ["look_test", "review"], ["studio-director", "storyboard-judge", "camera-director", "vfx-artist", "animator"]),
+    ("Universal cinematic director, internal look test", ["look_test", "review"], ["studio-director", "storyboard-judge", "camera-director", "vfx-artist", "animator"]),
     ("Character presets", ["look_cast"], ["character-artist"]),
     ("Short costumes, side view arms", ["look_cast"], ["character-artist"]),
     ("Mechanics, banners, effects, roller coaster round 2", ["sets"], ["set-builder", "props-hero", "vfx-artist"]),
@@ -183,7 +183,7 @@ SID = {st["id"] for st in STEPS}
 # and vfx-artist 6; set-builder, props-hero, 3d-designer, look-finisher 8). Section 8 also goes to the sets and Blender steps.
 USER_STEPS = {"head": ["start"], "R1": ["start"], "R2": ["start"], "0": ["start"], "1": ["story", "script", "voice"], "2": ["picture_plan", "film_plan"],
               "3": [], "4": [], "5": [], "6": [], "6b": ["reference"], "7": ["board", "review", "final"], "8": ["sets", "blender"],
-              "9": ["film_plan", "polish"], "10": ["board", "polish"], "11": ["start"], "11a": ["start"], "11b": ["start"],
+              "9": ["film_plan", "polish"], "10": ["board", "polish"], "11": ["start"], "11a": ["start", "board", "look_test", "polish", "sound", "grade", "review", "blender", "final"], "11b": ["start"],
               "11c": ["look_cast", "grade"], "11d": ["picture_plan", "board", "polish"]}
 def user_key(head):
     if head == "": return "head"

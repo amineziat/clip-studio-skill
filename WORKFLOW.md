@@ -1,31 +1,26 @@
 # Ricks Clips workflow
 
-> Since 2026-12-18 the order of work is the step list in [SKILL.md](SKILL.md) (USER_RULES 11a, with a gate per step: `tools/gate.py`). This page is the 2026-11-09 stage list in plain words, kept for its craft rules; where it differs from SKILL.md, SKILL.md wins.
+> [SKILL.md](SKILL.md) and USER_RULES 11a define the order. Run tools/gate.py at each step.
 
-The main pipeline for every Ricks Clips style video, whatever the story, place, era or time of day. The binding version is "THE PIPELINE" in [SKILL_BOOK.md](SKILL_BOOK.md) (audit 2026-11-09); this page says the same thing in plain words. Density numbers: [DENSITY_RULES.md](DENSITY_RULES.md). Camera and action shots: [CINEMATOGRAPHY.md](CINEMATOGRAPHY.md).
+See [DENSITY_RULES.md](DENSITY_RULES.md) for density and [CINEMATOGRAPHY.md](CINEMATOGRAPHY.md) for camera and action.
 
 ## How to work (full text: SKILL_BOOK.md, WORKING RULES)
 
-- Finish the whole job. An error or a timeout is not a reason to stop: find the cause, retry, or go another way.
-- No OK needed: retry a render or a check, re-make a panel or a still, fix a set until its check passes, back up to OneDrive.
+- Diagnose errors and retry within the approved workflow.
+- Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.
 - The user's OK needed: the checks marked **the user** below, deleting or moving files, changing anything locked (characters, faces, main look, voice), changing a rule file, extra spending, publishing.
 - Split across agents only where the order below says so (one agent per place, sound, references). Small jobs stay in one session.
 - Reports to the user: result first, plain words, short.
 
 ## The order (each check must pass before the next step)
 
-1. **Pick the story.** Pitch 3 true stories with first line, mocker, twist and title. Each pitch also names its places (5 to 8) and its kinds of light (2 or 3). The user picks.
-2. **Write the script.** Show it with seconds per line and a beat list. The user approves. From here on: just do it.
-3. **Make the voice.** Same voice, about 1.2x pace, a little less dramatic. Word times go into `voice/words.json`. Check: 3.5 to 4.5 words a second, no long gaps.
-4. **Collect Rick's examples.** 2 to 4 of his frames for every beat (from `references/sheets/` and `references/frames/`), one line each on what to take (staging, framing, timing; never the shot).
-5. **Plan the film in one file, `film.json`.** The camera director agent invents one camera idea for this story and writes every camera stop, every pose and face, every sound cue, all tied to words. Check: `python tools/film_plan.py check episodes/<name>/film.json` must show 0 FAIL. The cinematic checks in it (places, light, world-led frames, medium shots, rests, one long flowing move) may stay on WARN only with a reason from the scene. Nothing is rendered before that.
-6. **Build simple sets in three.js and make the storyboard.** One agent per place. Each camera move gets a START and an END picture with the caption on, all on one page. The judge agent scores every picture; only 8.5 or better goes to the user. **The user sees every scene.**
-7. **Make the whole film in three.js.** First 3 sample shots for the look, then everything, with voice, captions and rough sound. It renders in minutes. Check: `python tools/check_film.py out/animatic.mp4 --film film.json`, then watch it with the sound off. **The user watches the full preview.**
-8. **Lock it.** `node templates/threejs_film/render.mjs film.json --export-lock`. From now on nobody changes layout, camera or timing.
-9. **Blender look pass, last.** `from_lock.build()` rebuilds the locked film in Blender; then only materials, light, air, dressing and effects are added (MAIN LOOK; BlenderKit first for hero props). One agent per place, one render on the GPU at a time. Check: `python tools/check_episode.py`, and `python tools/measure/cine_look.py <look frames folder>` with 0 FAIL. **The user approves one still per place and one short clip.**
-10. **Final render.** Slowest frame of each place first, then all frames. Check: `check_film.py` on the final, and `cine_look.py` on the final mp4 with 0 FAIL.
-11. **Sound** (runs beside steps 9 and 10), from the cue list the plan wrote.
-12. **Captions, QA, delivery.** MP4, 1080p preview, clean thumbnail, metadata, NOTES.md, OneDrive backup, lessons into `library/`.
+- 00–04. Read the rules, confirm story and script, prepare the voice and map each line to its picture.
+- 05–08. Collect references, lock the cast, plan the camera and build the props and sets.
+- 09–10. Check the opening, every line and the ending against the storyboard internally. Compare representative frames with references and correct the look. Continue without a user handoff.
+- 11. Animate and polish every stretch at 30 fps. Only if explicitly requested, finish the optional Blender layer here.
+- 12–13. Sync sound effects and ambience, mix with the voice, then finish the colour grade.
+- 14. The first visual review is the entire animation at 540×960, true 30 fps, with narration, captions, effects, ambience, the finished mix and colour grade. Keep stills, boards, hook tests and clips private. Render every frame through the ending. Never substitute a slideshow or duplicate frames to increase the frame rate. Run `python tools/gate.py ready episodes/<name>` before sharing. Collect feedback and revise the complete preview until approved.
+- 15–16. After explicit preview approval, render the same film at 1080×1920 and 30 fps. Check the final, obtain approval and deliver.
 
 Characters are the 2D vector puppets (drawn in code, 4 views, meme-level faces, lip-sync mouths, blinks). The plan decides, per frame, what each one does; three.js and Blender show the same drawings.
 
@@ -63,8 +58,8 @@ The numbers below are only labels. The order of work is always the list above. R
    - Target for every Stage 1 and Stage 2, compared side by side, not only by the gates: `references/look_locked/stage1_airfield_approved.png`, `stage1_camp_approved.png` (Stage 1), `night_airfield_approved.png`, `night_camp_approved.png` (Stage 2).
    - Pass 2, fine pass, in the finished toon-and-ink look of airfield round 2: softness, surfaces, light and atmosphere, until all 7 gates of `tools/measure/density_check.py` pass or the gap is clear.
    - Every pass is render, look, fix, and ends when the picture is right, not only when the numbers pass. Guide from the airfield: about 8 rounds for pass 1, about 10 for pass 2, about 4 for Stage B. Keep a render log per pass: what changed, what the picture showed, the gate numbers.
-   - A page for the user: rounds, gate scores, empty-cell grids.
-6. **Storyboard ("full Blender world" option only).** Stills from the finished Stage A scene, one per beat, with captions. The user approves it. Action shots also get a quick low-res camera animatic.
+   - Keep scores and grids internal.
+6. **Internal storyboard.** Check every beat with captions and continue without sending frames.
 7. **Stage 2 (Stage B): convert the same finished scene to the main look.** Worked example: `build_density_v3.py` + `post_v3.py`. The scene is not rebuilt.
    - Pick the light preset: night, morning, midday (`day`), golden or interior.
    - Build every surface as a Blender material from `templates/blender_look/materials.py`: shader nodes, no downloaded textures. Painted images are allowed for big surfaces.
@@ -78,9 +73,9 @@ The numbers below are only labels. The order of work is always the list above. R
 8. **Characters.** The 2D vector puppets as cards at real depth, half self-lit, 4 named characters at most, faces change on the word (baked from `film.json`).
 9. **Camera.** Moving about 68 % of frames, f/5.6. Each beat holds with a slow push, then travels to the next with smootherstep easing. Motion blur on travels and fast passes only. Low lens, a big close-up for the mocker, a 3-5 s macro proof insert, the payoff coming at the lens. Card acting and 0-to-1 change controls as in UPGRADES 6-8. Action shots use the `blender_cine` rigs: track the moving subject about 30 % of the time, hand one rig to the next instead of cutting, catch the subject with lead room, let fly-bys pass above or below the lens. Rules in CINEMATOGRAPHY.md.
 10. **Sound.** No music. Library first, an effect on every visible action and on its word, an ambience bed under every place from the first frame to the last. Pick: `python tools/sfx_pick.py plan out/plan/sound_events.json --words voice/words.json --voice voice/voice.wav --out sound/sfx_plan.json` (rename any weak or missing sound to what it plainly IS and run it again; add `--via colab` when the cue sheet says online search was refused here, so the search runs on the user's Colab). Mix: `python tools/sfx_pick.py render sound/sfx_plan.json --out sound/stem_sfx.wav --voice voice/voice.wav --mix sound/mix.wav`: every effect's loudness is fixed (quiet raised, loud tamed), one-shots about 3.5 LU under the voice while it speaks, beds about 13 LU under, every effect 4 dB further down under each spoken word, master -12 LUFS integrated, true peak below -1 dBTP, measured with ffmpeg ebur128.
-11. **Render.** EEVEE on the RTX 2070 Super, 64 samples, 1440x2560, slowest frame first, local only.
+11. **Render.** Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.
 12. **Captions.** One white bold word at a time, black outline, about 70 % height. It pops from 108 % to 100 % in 0.09 s and shows 0.1 s before the word.
 13. **QA.** Scorecard, `tools/check_episode.py`, density, frame QA, the sound-off test, measured gaps listed. Plus a contact sheet of the first and last frame of every hold, and a glitch scan for jumps, flickers and pop-ins.
-14. **Delivery.** MP4, 1080p preview, thumbnail (a clean payoff frame, no text), metadata (title "The [thing] That [strange act]" or "Why [something odd]"), NOTES.md, OneDrive backup.
+14. **Delivery.** MP4, thumbnail (a clean payoff frame, no text), metadata (title "The [thing] That [strange act]" or "Why [something odd]"), NOTES.md, OneDrive backup.
 
 Colour always follows MAIN LOOK (Rick's newest 3D style), whatever any other reference does.

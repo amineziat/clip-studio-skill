@@ -18,15 +18,15 @@ Next step: <the step python tools/gate.py status names>
 - 06 Look bible and cast: <who does it, as in the SKILL.md table>
 - 07 Film plan and camera (film.json): <who does it, as in the SKILL.md table>
 - 08 Hero props first, then the sets: <who does it, as in the SKILL.md table>
-- 09 THE ONE GATE: the whole film rough plus the hook moving: <who does it, as in the SKILL.md table>
-- 10 Look test and still approval: <who does it, as in the SKILL.md table>
+- 09 Internal storyboard and line check: <who does it, as in the SKILL.md table>
+- 10 Internal look test: <who does it, as in the SKILL.md table>
 - 11 Build out and polish every stretch: <who does it, as in the SKILL.md table>
-- 12 Judge and checks before the user sees the version: <who does it, as in the SKILL.md table>
-- B Blender layer (only when the user asks for it by name): <who does it, as in the SKILL.md table>
-- 13 Sound: <who does it, as in the SKILL.md table>
-- 14 The grade, the last picture step: <who does it, as in the SKILL.md table>
+- 12 Sound design and mix: <who does it, as in the SKILL.md table>
+- 13 Colour grade: <who does it, as in the SKILL.md table>
+- 14 Complete preview and user review: <who does it, as in the SKILL.md table>
 - 15 Final render, join, captions and final checks: <who does it, as in the SKILL.md table>
 - 16 Delivery and clean-up: <who does it, as in the SKILL.md table>
+- B Blender layer (only when the user asks for it by name): <who does it, as in the SKILL.md table>
 
 ## USER_RULES, one sentence per section on what it asks (proves the whole book was read)
 - USER_RULES R1: <one sentence>

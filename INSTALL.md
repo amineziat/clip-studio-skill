@@ -24,13 +24,11 @@
 
    > Read all of SKILL.md and write the read receipt, then make me a new Ricks Clips style short. Pitch me three true stories first.
 
-## Rendering on Google Colab (no PC or no NVIDIA card)
+## Rendering through Colab CLI
 
-The GPU render (`templates/threejs_film/render_gpu.mjs`) also runs on a free Colab T4 GPU runtime. Copy the skill folder (with your episode) to the runtime, then:
+Use only the official Google Colab CLI with a verified free GPU, even for internal checks. If sign-in, free quota, GPU access or verification is unavailable, stop and ask the user. No local, software or paid rendering.
 
-```
-bash tools/colab_setup.sh
-node templates/threejs_film/render_gpu.mjs <episode>/film.json --gpu-info
-```
-
-`colab_setup.sh` installs the Node and Python packages and Playwright's Chromium, and adds the NVIDIA driver files Chromium needs. Run it once per fresh runtime. `--gpu-info` must print `NVIDIA Tesla T4`; if it prints SwiftShader, the setup step was skipped and the render stops instead of running slowly on the CPU.
+1. Install with `pip install google-colab-cli`. Run `colab sessions` and sign in directly through the CLI. Keep codes, credentials and tokens out of chat, project files and uploads.
+2. Confirm the account is using the free tier and check `colab usage`. If billing is uncertain, stop. A GPU model alone cannot establish that a runtime is free.
+3. Run `colab new -s film --gpu T4`, then `colab status -s film` and `colab usage`. Confirm the correct runtime and zero paid usage before continuing.
+4. Follow [the rendering guide](templates/threejs_film/GPU_RENDER.md) for setup, GPU checks, full frame coverage and shutdown.

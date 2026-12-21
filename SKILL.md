@@ -31,7 +31,7 @@ A new session on a film already under way (USER_RULES 11b, T7) does the same: re
 5. Every OK the user gives goes into `episodes/<name>/APPROVALS.md` as `- <key>: <the user's own words> (date)`. Every check the lead does by looking goes into `episodes/<name>/CHECKS.md` as `- <key>: PASS <what you saw>`. Write only what the user really said and what you really looked at.
 
 ## The steps
-The order is USER_RULES 11a (the lean pipeline), which wins over the older stage table in SKILL_BOOK.md "THE PIPELINE". The steps keep every quality step 11a did not remove: the reference board, the look test and still approval, one judge pass per version after the gate, the sound-off test, the three-point shot check and the 16-frame check.
+The order is USER_RULES 11a (the lean pipeline), which wins over the older stage table in SKILL_BOOK.md "THE PIPELINE". The steps keep every quality step 11a did not remove: the reference board, internal board and look checks, one judge pass per complete version, the sound-off test, the three-point shot check and the 16-frame check.
 
 | # | Step | Who | Done when (`gate.py check`) |
 |---|---|---|---|
@@ -44,20 +44,21 @@ The order is USER_RULES 11a (the lean pipeline), which wins over the older stage
 | 06 | Look bible and cast | lead, character-artist | LOOK_BIBLE.md, CAST_PERSONALITY.md, crew/character-artist_check.md |
 | 07 | Film plan and camera (film.json) | camera-director, character-artist, animator | film.json; `tools/film_plan.py check` 0 FAIL |
 | 08 | Hero props first, then the sets | props-hero, set-builder, background-painter, lighting-director | sets/; a crew check from each of the four |
-| 09 | THE ONE GATE: the whole film rough plus the hook moving | lead, stretch-builder | STATE.md per stretch; frame checks 0 FAIL; APPROVALS `board` |
-| 10 | Look test and still approval | lead, lighting-director, animator, vfx-artist | APPROVALS `look` |
-| 11 | Build out and polish every stretch | stretch-builder, animator, vfx-artist, lighting-director, character-artist, editor-compositor | frame checks 0 FAIL; `check_film.py` on the preview 0 FAIL; crew checks |
-| 12 | Judge and checks before the user sees the version | storyboard-judge, studio-director, lead | judge check; PROOF_preview.md VERDICT: PASS; CHECKS `sound_off`, `three_point`; APPROVALS `preview` |
-| 13 | Sound | sound-designer | sound/sfx_plan.json; sound/mix.wav at -12 LUFS, true peak under -1 dBTP |
-| 14 | The grade, the last picture step | lighting-director, editor-compositor | grade/GRADE.md |
-| 15 | Final render, join, captions and final checks | editor-compositor, studio-director, lead | final.mp4 (full size, only after APPROVALS `preview`); `check_film.py` on it 0 FAIL; CHECKS `sixteen_frame`; PROOF_final.md VERDICT: PASS; APPROVALS `final` |
-| 16 | Delivery and clean-up | lead | YOUTUBE.md, HANDOFF.md with the token report; CHECKS `cleanup` |
-| B | Blender layer, only when the user asks for it by name | 3d-designer, look-finisher | runs after step 12 and before step 13, only with APPROVALS `blender` |
+| 09 | Internal storyboard and line check | lead, stretch-builder | stretch states, frame checks, CHECKS `board_internal` |
+| 10 | Internal look test | lead, lighting-director, animator, vfx-artist | CHECKS `look_internal` |
+| 11 | Build out and polish every stretch | stretch-builder, animator, vfx-artist, lighting-director, character-artist, editor-compositor | frame and crew checks, CHECKS `motion` |
+| 12 | Sound design and mix | sound-designer | synchronized effects, ambience and narration in sound/mix.wav at -12 LUFS, peak ≤ -1 dBTP |
+| 13 | Colour grade | lighting-director, editor-compositor | grade/GRADE.md with the settings for preview and final |
+| 14 | Complete preview and user review | editor-compositor, storyboard-judge, studio-director, lead | complete graded preview.mp4 at 540×960 and 30 fps, finished mix and captions, film checks, judge and director PASS, CHECKS `finished_preview`, `sound_off`, `three_point`, APPROVALS `preview` |
+| 15 | Final render, join, captions and final checks | editor-compositor, studio-director, lead | full 1080×1920 final.mp4 at 30 fps after preview approval, same grade and mix, film and 16-frame checks, proof, APPROVALS `final` |
+| 16 | Delivery and clean-up | lead | YOUTUBE.md, HANDOFF.md with the token report, CHECKS `cleanup` |
+| B | Blender layer (only when the user asks for it by name) | 3d-designer, look-finisher | optional after 11, before 12, only with APPROVALS `blender` |
 
 Notes on the order:
-- Every board, animatic and preview the user sees is rendered at half size, 540x960; the full-size 1080x1920 render is made only in step 15, after the user approved the half-size version with no problems left (USER_RULES 9, PREVIEWS AT HALF SIZE).
-- Step 12 loops: the user's notes on a version come in one batch, one fix round goes back through step 11, then step 12 again (USER_RULES 11a.4, stall rule). Aim for two rounds.
-- Previews go to the user as soon as there is something to see (USER_RULES 7, storyboard as early as possible); the gates decide what may start, not when the user may look.
+- Render only via Colab CLI on a verified free GPU, including internal frames. See INSTALL.md. If access, free quota or hardware verification fails, stop and ask the user. No local, software or paid rendering.
+- Steps 09–10 are private production checks. No user approval, storyboard, still or hook clip. Record internal observations in CHECKS.md only.
+- First video and every revision at step 14 must be the whole animation at 540×960, true 30 fps, including the ending, voice, effects, ambience, captions and grade. Never fill the timeline with repeated samples. Use `python tools/gate.py ready episodes/<name>` before sharing. Only submit the complete preview.
+- Batch notes and repeat 11–14. Keep only the current version's active preview approval. Render at 1080×1920 only in step 15 after explicit approval of that preview.
 - "lead" is the main session. A stretch builder is a general helper briefed with `agents/STRETCH_BUILDER_BRIEF.txt` and `rules/dept/stretch-builder.md`.
 - The agents are installed to `~/.claude/agents/` by `python install.py` (or `python tools/refresh_installed_skill.py`). If one is missing, run that first.
 

@@ -1,15 +1,17 @@
 """Refresh the installed skill from the master SKILL.md, and install the agents. Run after EVERY change to SKILL.md, SKILL_BOOK.md, USER_RULES.md or agents/:
     python tools/refresh_installed_skill.py
-Master = this folder. Installed copy = ~/.claude/skills/cartoon-3d-short/SKILL.md: same body, absolute paths, its own name + description (kept from the installed file on every refresh).
+Master = this folder. Installed copy = ~/.claude/skills/ricks-clips-v1-1/SKILL.md (or an existing cartoon-3d-short installation): same body, absolute paths, its own name + description (kept from the installed file on every refresh).
 Agents: every agents/*.md is copied to ~/.claude/agents/ with the skill's paths made absolute, so the camera-director and storyboard-judge agents can be called from any folder."""
 import os, re, glob, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
 DST = os.path.join(os.path.expanduser("~"), ".claude", "skills", "cartoon-3d-short", "SKILL.md")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "slice_rules.py")], check=True, stdout=subprocess.DEVNULL)   # USER_RULES section 11, T1: fresh rule slices on every refresh
-if not os.path.exists(DST): sys.exit("no installed skill at %s: run python install.py from the skill folder (the rule slices and step files are refreshed)" % DST)
+if not os.path.exists(DST):
+    DST = os.path.join(os.path.expanduser("~"), ".claude", "skills", "ricks-clips-v1-1", "SKILL.md")
+    os.makedirs(os.path.dirname(DST), exist_ok=True)
 master = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
-installed = open(DST, encoding="utf-8").read()
+installed = open(DST, encoding="utf-8").read() if os.path.exists(DST) else master
 front = FRONT.match(installed).group(0); body = master[FRONT.match(master).end():]
 ABS = lambda s: re.sub(r"(?<![\w/\\.:-])(templates|tools|references|library|agents|rules)/", ROOT + r"/\1/", s)
 body = re.sub(r"(?<![\w/\\.:-])(templates|tools|references|library|episodes|rick-shorts|agents|rules)/", ROOT + r"/\1/", body)

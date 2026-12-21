@@ -1,3 +1,4 @@
+import { launchGPU } from './colab_gpu.mjs';
 // node test_grips.mjs out.png '<json opts>'   - grip / kneel / lie test sheet on the three locked body sizes, 4 views
 // opts: { poses: [[pose, gripSpec|null, label]], views: [...], sizes: [...] }
 import { buildChar } from '../vector2d_characters/code/castkit.mjs';
@@ -44,5 +45,5 @@ for (const [pose, grip, label, X] of poses) { BED = !!(X && X.bed); FX = X || nu
   Y += th + 26;
 }
 const W = 16 + cols * (tw + 4), H = Y + 6;
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: O.dpr || 1 });
+const b = await launchGPU(chromium); const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: O.dpr || 1 });
 await pg.setContent(`<html><body style="margin:0;background:#e4e9f1;position:relative;width:${W}px;height:${H}px">${h}</body></html>`); await pg.screenshot({ path: process.argv[2], fullPage: true }); await b.close(); console.log('ok', W, H);

@@ -1,3 +1,4 @@
+import { launchGPU } from './colab_gpu.mjs';
 // node test_faces.mjs out.png '<json>'  - acting face close-ups: rows of presets x views (head and shoulders)
 // opts: { faces: [[preset, label, {side}]], views: ['front','34','side'], dir, tw, th }
 import { buildChar } from '../vector2d_characters/code/castkit.mjs';
@@ -15,5 +16,5 @@ function card(face, view, X) {
 let h = '', Y = 10;
 for (const [face, label, X = {}] of O.faces) { h += `<div style="position:absolute;left:8px;top:${Y}px;font:bold 20px sans-serif;color:#1d2f6f">${label}</div>`; Y += 28;
   views.forEach((v, i) => { h += `<div style="position:absolute;left:${8 + i * (tw + 4)}px;top:${Y}px;border:1px solid #c5cddb;width:${tw}px;height:${th}px">${card(face, v, X)}</div>`; }); Y += th + 12; }
-const W = 16 + views.length * (tw + 4), b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: Y }, deviceScaleFactor: O.dpr || 1 });
+const W = 16 + views.length * (tw + 4), b = await launchGPU(chromium), pg = await b.newPage({ viewport: { width: W, height: Y }, deviceScaleFactor: O.dpr || 1 });
 await pg.setContent(`<html><body style="margin:0;background:#e4e9f1;position:relative;width:${W}px;height:${Y}px">${h}</body></html>`); await pg.screenshot({ path: process.argv[2], fullPage: true }); await b.close(); console.log('ok', W, Y);

@@ -1,4 +1,4 @@
-# STEP 00: Read the skill and write the read receipt (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 00: Read the skill and write the read receipt (GENERATED 2026-12-21 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** Read SKILL.md in full, then rules/steps/00_start.md and USER_RULES.md in full (the lead reads the whole book once per session). Make the film folder episodes/<name>/ (a working name until the story is picked; rename the one folder then). Copy templates/READ_RECEIPT_template.md to episodes/<name>/READ_RECEIPT.md, fill it in, and show it to the user before any other work.
 
@@ -16,7 +16,7 @@ The craft rules of each helper are in its slice `rules/dept/<agent>.md`; hand ea
 
 # USER RULES: the one list. The LEAD reads ALL of it at the start of a session and checks every shot against it before the user sees anything. HELPERS read only their slice `rules/dept/<department>.md` (section 11, T1).
 
-Owner: the user. Last update 2026-12-20 (section 1: story limits, no names, ElevenLabs v4 audio tags in script block 2; section 5: piercing and bad marks are fixed by the kit). Before: 2026-11-15 (section 11: lean pipeline and token rules). Earlier: 2026-11-11 (Rick reference lessons section 6b; magic bell review; words in the world + Rick finish added from the roller coaster thread). Newest rule wins. Each rule came from a correction the user had to make; the quote is the reason.
+Owner: the user. Last update 2026-12-21 (internal shot checks, finished first preview and free Colab GPU rendering). Previous update 2026-12-20 (section 1: story limits, no names, ElevenLabs v4 audio tags in script block 2; section 5: piercing and bad marks are fixed by the kit). Before: 2026-11-15 (section 11: lean pipeline and token rules). Earlier: 2026-11-11 (Rick reference lessons section 6b; magic bell review; words in the world + Rick finish added from the roller coaster thread). Newest rule wins. Each rule came from a correction the user had to make; the quote is the reason.
 This file is the single place for the user's rules. SKILL_BOOK.md keeps the how-to (tools, numbers); if the two differ, this file wins and SKILL_BOOK.md gets fixed.
 When the user gives a new rule: add it HERE first, in the same turn, then use it.
 
@@ -44,18 +44,18 @@ Full detail list: section 3, "PREMIUM DETAIL IN EVERYTHING".
 
 ## 0. How to work (before anything is built)
 - [ ] OPTIMIZE FIRST (the user, 2026-11-13 20:5x Bangkok, bomber armor thread: "anything that help us to optimized and make it better is always first rule"). Whenever a film shows a way to make the pipeline faster or the result better, that improvement goes into the rules and the tools FIRST, in the same turn, before the next step of the film. Say plainly what went wrong, why, and what changes.
-- [ ] BUILD ORDER: HOOK FRAME, THEN SETS, THEN CAMERA FROM THE BUILT SETS (the user, 2026-11-13 "2. ok", lessons of the bomber armor storyboard, which needed four fix rounds for faults that were knowable before anything was built):
-  1. ONE HOOK FRAME FIRST (since 2026-11-15 the gate is section 11a step 2: the whole film as a rough board plus the hook moving). After the script and voice, frame 0 is built and finished alone (hero, hero object, the strange act readable at phone size with the sound off) and shown to the user. Nothing else is staged until the user has seen it.
+- [ ] BUILD ORDER. Test the hook and check the camera from the built sets.
+  1. Check frame 0 internally. The hero, hero object and action must read on a phone with sound off. Continue without waiting for user feedback.
   2. SETS BEFORE CAMERA. The camera-director plans from the BUILT sets' real anchors (dumped from the set modules), never from the lead's set-map numbers. The set map is a brief, not a contract: the lead checks it for geometry before anyone builds from it (can one lens at character height hold every thing a line names together? do wingspans, doors and lanes clear each other?).
   3. PICTURE SENTENCE CHECK BEFORE ANY RENDER. For every script line the shot table names the doer, the thing and the result, the character's view toward his work (never facing the lens with his back to it), and the hands on the object. A line whose picture sentence is not in the plan is not rendered.
   4. PROPS IN HANDS ON DAY ONE. Before the first storyboard, every held prop of the film is tested in its character's hand in the kit (fist on the grip, three views). A storyboard with placeholder props is not sent.
 - [ ] Load this file, SKILL_BOOK.md (THE PIPELINE, movement rule, MAIN LOOK, 3D WORLD STYLE) and HANDOFF.md from the PC skill at the start of every session. Notes and memory are not the skill. ("it install in the skill. and everytime you should check the skill")
-- [ ] THE ORDER OF WORK IS SECTION 11a (lean pipeline, 2026-11-15): story and voice, the one gate (whole film rough plus the hook moving), build out and polish, notes in batches, sound, grade. Older order, kept for the reasoning: script, voice, storyboard, movement, camera, look. Staging and story pictures first, look details last. Do not fix look details one at a time while the staging is wrong.
+- [ ] Follow section 11a and the step table in SKILL.md. Solve staging before look details. Finish sound and grading before the first user preview.
 - [ ] Collect the user's notes into one fix list, fix all, then do ONE full self-check of every shot by LOOKING at the frames. Passing the automatic checks is not a review. ("no excuse. you need to follow", "im not happy to correct you everytime")
 - [ ] Never send half-fixed work. Never skip a trained tool because it is not connected: connect it first.
 - [ ] Reference first: look at Rick's frames for the same kind of shot before building; never copy his story, characters or shots. Reference frames stay private (they are in `references/sheets/` and `references/frames/`).
-- [ ] Show the user everything in the chat. No steps for the user at the PC. Only the final film is saved on the PC (and copied to OneDrive).
-- [ ] Need the user's OK: any online/RunPod render, changes to the locked cast or MAIN LOOK. One Blender job at a time.
+- [ ] Report progress briefly in chat. Keep boards, line checks, sample shots, look tests, stills, clips and contact sheets internal. Never send them or ask the user to approve them. Only share a progress image if the user explicitly requests one.
+- [ ] Keep the locked cast and main look unless the user approves a change. Follow the free Colab GPU rule in section 11a.
 
 > from USER_RULES.md, section 11. THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15 after the armor 
 
@@ -65,15 +65,17 @@ Why: the armor film (63.5 s) cost 1.66 billion tokens, 41 helpers and 22.7 worki
 > from USER_RULES.md, section 11a. The lean pipeline (the order of work)
 
 ### 11a. The lean pipeline (the order of work)
+- RENDERING RULE. Render only through Colab CLI on a verified free Google Colab GPU. Before any frame, verify free allocation, the connected Colab runtime and hardware acceleration. If the CLI, login, free quota, runtime, GPU or verification is unavailable, stop and ask the user before proceeding. Never render on a local CPU, software renderer, local GPU, paid runtime or alternate provider. This includes tests, checks that draw frames, previews, optional Blender layers and finals. Local planning, file checks, audio processing and encoding existing frames are allowed.
+- FIRST VIDEO. The first video the user receives is the entire animated film at 540×960, true constant 30 fps, with synchronized narration, captions, sound effects, ambience, final mix and colour grade. Render every frame of every scene, including the ending. No slideshows, reduced-rate motion, skipped frames, repeated frames to inflate the rate, or interpolated substitutes. Intentional story holds are allowed. Keep boards, line checks, sample shots, look tests, stills, clips and contact sheets internal. Never send them or ask the user to approve them. Only share a progress image if the user explicitly requests one.
 1. STORY AND VOICE, THEN THE PICTURE PLAN. One story unless the user asks for a choice; facts checked; voice recorded; `words.json`; then `PICTURE_PLAN.md` (11d): what the viewer sees on each word, written for this story.
-2. THE ONE GATE: THE WHOLE FILM ROUGH, PLUS THE HOOK MOVING. As soon as script, voice and the first character are locked, one builder per stretch starts at once (section 10) with a cap of 60-90 minutes and brings 2-3 real three.js key frames for EVERY line of its stretch: no polish, stand-in cast allowed. The hook builder also brings its 10-15 s in motion with voice and captions. The user sees the picture plan, the whole board with its line check and the moving hook together, and says yes or no. Nothing is polished and no judge runs before this gate. Why both: the armor film showed that stills cannot prove motion or camera (the user rejected what the stills had passed); the Moonrakers film showed that polishing one scene for a day before the user has seen the whole film wastes the day (the user, 2026-11-14: "til now i dint see the storybaord", then "Board all 20 lines now"). This replaces the hook-frame gate of section 0.
-3. BUILD OUT AND POLISH THE STRETCHES from the approved board, in parallel (section 10), from ONE shared sets folder from the first day (never a copy of the sets per stretch), with the strong colours already in (11c). The user's approved board is the FLOOR: a polished frame keeps every story element its board panel shows (props, characters, the gag, the named thing) and the light of its chapter; the builder checks board beside polish before reporting.
-4. THE USER'S NOTES IN BATCHES. The lead collects all notes on a version, runs the automatic checks first, then sends ONE fix round per version. Aim: two rounds.
-   - STALL RULE (the user, 2026-12-18: "Add the stall rule"; idea from the dream-loop repo). A shot is STALLED when its judge score rose less than one full point since the last version, or when the judge names the same gap on it two versions in a row. A stalled shot gets no more small tweaks: its next fix round rethinks the whole shot from its picture-plan row (camera position and move, set and what stands behind the subject, staging and poses, light) and rebuilds it. If the rethought shot still does not rise a full point, stop fixing it: show the user the shot with its scores and the judge's gap, and ask which way to go. This works inside the two-round limit below; it never adds a judge round.
-5. SOUND, then THE GRADE as the last picture step, then delivery.
+2. INTERNAL CHECKS. In 09, each builder checks the key poses for every line against the picture plan, including the opening and ending. Reuse the shot plan and existing frames. No separate moving hook export. In 10, compare representative stills with the references. The lead records board_internal and look_internal in CHECKS.md and continues without user approval.
+3. BUILD OUT AND POLISH THE STRETCHES from the internally checked board, in parallel (section 10), from ONE shared sets folder from the first day (never a copy of the sets per stretch), with the strong colours already in (11c). The internally checked board is the FLOOR: a polished frame keeps every story element its board panel shows (props, characters, the gag, the named thing) and the light of its chapter; the builder checks board beside polish before reporting. Finish every stretch at 30 fps in step 11. If explicitly requested, complete the Blender layer before sound.
+4. SOUND, GRADE AND FIRST REVIEW. Finish effects, ambience and mix at 12 and colour grade at 13. At 14, check the full video with sound on and off, then present it. Collect notes in one batch per version and repeat 11–14 as needed. Aim for two rounds.
+   - STALL RULE (the user, 2026-12-18: "Add the stall rule"; idea from the dream-loop repo). A shot is STALLED when its judge score rose less than one full point since the last version, or when the judge names the same gap on it two versions in a row. A stalled shot gets no more small tweaks: its next fix round rethinks the whole shot from its picture-plan row (camera position and move, set and what stands behind the subject, staging and poses, light) and rebuilds it. If the rethought shot still does not rise a full point, stop fixing it: describe the gap in text and ask for direction without sending a partial video. This works inside the two-round limit below; it never adds a judge round.
+5. After explicit preview approval, render the same film at full size in 15, check it and get final approval, then deliver in 16.
 ONE FOLDER PER FILM (the user, 2026-11-15: "never create so many subfolder. for one keep same name and create inside subfolder with version"). A film lives in ONE folder, `episodes/<name>/`, named after the film, never after a prompt or a task. Stretches, versions, fixes and tests go INSIDE it: `episodes/<name>/s2/`, `episodes/<name>/v3/`, `episodes/<name>/_tmp/`. Never a sibling folder such as `<name>-s2`, `<name>-s4a-raid`, `_ridefix_tmp_s4a` or `continue-<name>-from-handoff...`. Every helper brief names its subfolder inside the film folder. Temp folders are deleted when their stretch lands. At delivery the film folder keeps the final video, the scripts, the notes and the code; frame folders, old versions and logs are deleted. DELETE DIRECTLY, WITHOUT ASKING, as soon as the final is approved (the user, 2026-11-15: "next time please delete directly after everything final keep only neccessary files and final files"): keep the final video(s), scripts, notes, code, cast, refs, sets and sound; delete every frame folder, old version, old animatic, log and temp folder. Then decode the kept final once to prove it plays.
-Not in the pipeline any more, used only when the user asks for them by name:
-- Department rounds on still pictures BEFORE the gate (camera, light, props and effects each sending fix rounds on a storyboard) and judge loops. On the armor film three such rounds chased judge scores of 5.5 and 6.8 and none of that work reached the film; on Moonrakers six judge and fix rounds went into 7.5 s while 18 lines were not started. A judge runs at most ONCE per version, AFTER the gate, on the moving clip and its sheets; never judge, fix, judge more than twice without the user seeing the version. The lead still LOOKS at the check sheets before the user sees anything (section 7 stays).
+Avoid rounds of judging stills. The lead checks them internally. The independent judge runs once per complete moving version before user review.
+Only when the user asks by name:
 - A Blender layer. It cost about 80 million tokens and 6 hours for a gain that is hard to see on a phone. Use it only when a polished, glass or wet hero object is the star of the story, test it on 2 frames first, and put it only where that object covers at least 1.5 % of the picture.
 - A repaint of finished sets. Colour is decided before the sets are built (11c).
 
@@ -126,12 +128,12 @@ Do not stop while work the user asked for is still owed. A status note is welcom
 > from SKILL_BOOK.md, section Steps that ALWAYS need the user's OK first
 
 ### Steps that ALWAYS need the user's OK first
-- THE PIPELINE's own user gates: the story pick, the script, every scene of the storyboard, the full preview, the look.
+- Ask for decisions on story, script, the complete preview and the final.
 - Delete or move anything outside the episode's own `out/` folder. Reason: this folder has no version control, and episode files were lost once (2026-11-06).
 - Change a LOCKED part: the vector puppet package `templates/vector2d_characters/`, the cast, the faces, MAIN LOOK, the locked voice. Reason: the user approved each one by eye.
 - Change a rule in SKILL_BOOK.md, WORKFLOW.md or the agents. Back the file up first.
 - Ask the user to re-record a voice line (only they can; say which line and why it failed the voice gates).
-- Spend beyond normal use: any RunPod or other online render, any new paid service or asset.
+- Any new paid service or asset requires permission. Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.
 - Publish or send anything outside the project.
 Once the user gives the OK for a step, that OK covers the whole step; do not ask again.
 
@@ -159,8 +161,14 @@ Every "never" and "always" in this file has a scope and, where it is not obvious
 
 ## THE LEAN PIPELINE AND THE TOKEN RULES (the user, 2026-11-15; same text as USER_RULES.md section 11, USER_RULES wins; wins over THE PIPELINE stages below where they differ)
 The armor film cost 1.66 billion tokens and 22.7 working hours; about 750 million of that went into a still-picture storyboard with judge rounds that user rejected once it moved, and 97 % of all tokens were re-reading. Target for the next film: at most 450 million tokens and 12 working hours.
-**Order of work:** 1 story and voice, then the PICTURE PLAN (`templates/PICTURE_PLAN.md`: one row per named thing, what we see on its word, close or in scene and why in THIS story, feeling, effect; a format, never copied content; the user approves it with the board). 2 THE ONE GATE: the whole film rough (2-3 real key frames for every line, one builder per stretch, 60-90 min cap, no polish) plus the hook stretch moving for 10-15 s; the user says yes or no; nothing is polished and no judge runs before it. 3 build out and polish the stretches in parallel from ONE shared sets folder, strong colours in from the first day; the approved board is the floor. 4 the user's notes in batches, one fix round per version; a shot whose judge score rises less than a full point, or keeps the same gap, between versions is rethought, not tweaked, and if that fails it goes to the user (STALL RULE, USER_RULES 11a.4). 5 sound, then the grade as the last picture step, then delivery.
-**Not done any more:** department fix rounds on still pictures before the gate, and judge loops (a judge runs at most once per version, after the gate, on the moving clip). **Used only when the user asks by name:** a Blender layer (stages 8-10 below; only for a polished, glass or wet hero object, tested on 2 frames, on RunPod); a repaint of finished sets.
+- 00–04. Read the rules, confirm story and script, prepare the voice and map each line to its picture.
+- 05–08. Collect references, lock the cast, plan the camera and build the props and sets.
+- 09–10. Check the opening, every line and the ending against the storyboard internally. Compare representative frames with references and correct the look. Continue without a user handoff.
+- 11. Animate and polish every stretch at 30 fps. Only if explicitly requested, finish the optional Blender layer here.
+- 12–13. Sync sound effects and ambience, mix with the voice, then finish the colour grade.
+- 14. The first visual review is the entire animation at 540×960, true 30 fps, with narration, captions, effects, ambience, the finished mix and colour grade. Keep stills, boards, hook tests and clips private. Render every frame through the ending. Never substitute a slideshow or duplicate frames to increase the frame rate. Run `python tools/gate.py ready episodes/<name>` before sharing. Collect feedback and revise the complete preview until approved.
+- 15–16. After explicit preview approval, render the same film at 1080×1920 and 30 fps. Check the final, obtain approval and deliver.
+Judge the complete moving film once per version. Keep all earlier checks internal.
 **Token rules (T1-T9, full text USER_RULES section 11b):** helpers read only their slice `rules/dept/<department>.md` (`python tools/slice_rules.py`; the refresh tool runs it); a fresh helper for every fix round, handover in `STATE.md`; numbers before pictures, small sheets only; one command per cycle, no waiting wake-ups; reports of at most 25 lines; the small model for mechanical work; a fresh lead session per phase; nothing built twice; `python tools/token_report.py` at delivery. Brief template for a builder: `agents/STRETCH_BUILDER_BRIEF.txt`.
 
 > from SKILL_BOOK.md, section THE PIPELINE (audit 2026-11-09, the user: "check everything and optimize ... mak
@@ -171,23 +179,7 @@ The armor film cost 1.66 billion tokens and 22.7 working hours; about 750 millio
 > from SKILL_BOOK.md, section The stages (each gate must pass before the next stage starts)
 
 ### The stages (each gate must pass before the next stage starts)
-| # | Stage | Made by | Gate |
-|---|---|---|---|
-| 1 | Topic and facts: pitch 3 stories (UPGRADES 1); each pitch names its 5-8 places and 2-3 kinds of light (CINEMATIC RULES 1) | lead + `writer` | the user picks |
-| 2 | Script with seconds per line and a beat list (UPGRADES 2-3) | `writer` (lead approves) | `tools/measure/script_stats.py`; the user approves, then "just do it" |
-| 3 | Voice: the user's own voiceover (recorded or downloaded) through `tools/voice_prep.py` (loudness to -12 LUFS, silence trim), `words.json` (UPGRADES 4-5; about 1.2x pace, a little less dramatic) | user + lead | voice gates; pace 3.5-4.5 words/s |
-| 4 | Rick reference board: 2-4 of his frames per beat (from `references/sheets/` and `references/frames/`), one line on what to take | `rick-researcher` | hard gate: no storyboard without it |
-| 5 | Shot blueprint and camera: `film.json` | `camera-director` (with `character-artist`, `animator`) | `film_plan.py check`: 0 FAIL, at most 2 WARN; a cinematic gate (places, light, world-led, medium, rests, long travel) may stay on WARN only with the scene's reason in CAMERA_NOTE.md |
-| 6 | three.js sets (simple toon, real sizes) and storyboard: START and END frame of every camera move, captions on, one page | `props-hero` first, then per place `set-builder` + `background-painter`; `character-artist`, `animator`, `vfx-artist`, `lighting-director`; lead keeps the look | `storyboard-judge` agent 8.5+ per panel, then the user sees EVERY scene |
-| 7 | Look on 3 sample shots, then the whole three.js film with voice, captions, rough sound | lead with `animator`, `vfx-artist`, `lighting-director`; `editor-compositor` cuts the preview | `check_film.py` 0 FAIL; sound-off test; three-point shot check; the user watches a full preview |
-| 8 | LOCK: `render.mjs --export-lock` freezes sets (.glb), card drawings, camera, performance into `out/lock/` | lead | no layout, camera or timing change after this; `from_lock.py` refuses a changed plan |
-| 9 | Blender look pass per place: `from_lock.build()` then ONLY materials, light, air, dressing, effects (MAIN LOOK; BlenderKit first for hero props; dressing stays out of `keep_clear`) | per place `3d-designer` (models, materials, textures) then `look-finisher` (render, passes), `lighting-director`; the GPU renders one job at a time | `tools/check_episode.py` (density + 3D look); `tools/measure/cine_look.py` on the look frames: 0 FAIL; one still per place + one short clip; the user approves the look |
-| 10 | Final render: slowest frame per place first, then frames | `look-finisher` | `check_film.py` on the final: plan vs picture, scan; `cine_look.py` on the final mp4: 0 FAIL |
-| 11 | Sound from `sound_events.json` (runs beside stages 9-10) | `sound-designer` | mix gates (FULL WORKFLOW step 10) |
-| 12 | Captions, QA, delivery | `editor-compositor`, then `studio-director` PASS before the user | `short_qa`, hold contact sheet, OneDrive backup, lessons into `library/` |
-Kit commands (`templates/threejs_film/`): `node render.mjs film.json --storyboard | --animatic | --frames 0,45 | --visibility | --export-lock`. Renders in minutes on any machine; no Remotion, no GPU.
-Parallel work (the user: split big work across agents; scope in WORKING RULES): after stage 5 the sets (one agent per place), the sound, the BlenderKit search and the reference board run side by side; the lead owns `film.json` and the look. Only one job renders on the GPU at a time.
-Blender order: the default is this three.js-first order. FULL WORKFLOW steps 5-7 (Stage A toon build, Stage B materials, both in Blender) are the named option "full Blender world", and their density, material and light rules are the rules of stage 9.
+Follow the step and agent table in SKILL.md and the checks in rules/steps/STEPS.json. Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider. The lead owns film.json and the look. Run one render job at a time.
 
 > from SKILL_BOOK.md, section THE CREW: one agent per department (the user, 2026-11-11: "yes a full animation 
 
@@ -210,7 +202,7 @@ Every department is an agent in `agents/` (installed to `~/.claude/agents/` by `
 | Edit and final composite | `editor-compositor` | 6 joins, no teleport, pacing on the word, captions, final grade over the film, loop | 8, 11-12 | check_film 0 FAIL, tracker vs Rick, grade match shot to shot, captions at 360 px |
 | Sound | `sound-designer` | SFX on every action, ambience, mix, loop | 11 | mix gates, cue per action |
 | Panel judge | `storyboard-judge` | panel scores vs Rick, crew checks | 6 | 8.5+ per panel |
-| Final judge | `studio-director` | Rule No. 1, Hard Rule No. 2, section 7, proof page | before every user gate | PASS from every department |
+| Final judge | `studio-director` | Rule No. 1, Hard Rule No. 2, section 7, proof page | before the complete preview and final | PASS from every department |
 **The lead keeps the look one.** The lead (main session) owns `film.json` and writes `episodes/<name>/LOOK_BIBLE.md` before stage 5 (template `templates/LOOK_BIBLE_template.md`): palette, the light per chapter, contact-shadow numbers, grade numbers, lens, the chosen Rick frames. Every agent reads it and none changes it; requests go through the lead. Fix lists from the judges come back to the lead, who hands each fix to its department. Agents start only at their own stage (never the whole crew at once); places run in parallel, the GPU renders one job at a time. Small jobs stay in one session (WORKING RULES).
 
 **First run of the crew (the user, 2026-11-12 "yes add all 4"):** before the crew is trusted on a full episode, one real shot goes through every department and both judges, and the finished shot is shown to the user beside Rick's frame of the same kind. Plan: `crew/TEST_SHOT_PLAN.md`.
@@ -242,7 +234,7 @@ Older detail that no longer steers production (the bridge pipeline, its look val
 - Fine surface detail on the look stills is about half of Rick's (edge 0.069-0.128 against 0.141). Next gain at stage 9.
 - The golden and interior light presets are written but have not been rendered on a real set.
 - The plan's speed model and the rest motion were fitted on one 15 s example film, and with close cameras the plan reads moving speeds low. Re-fit `SEEN` and `REST_PX` in `tools/film_plan.py` after the first real episode (compare `plan_report.json` with `film_check.json`).
-- The plan tool trusts the `shows` and `subject` labels: it does not test whether a caption, hat or figure covers a noun. The storyboard judge and the user's look at every scene are the check.
+- The plan tool trusts the `shows` and `subject` labels: it does not test whether a caption, hat or figure covers a noun. Internal checks and the judge’s review of the full preview are the check.
 - `rigs` in `film.json` is free text for the Blender stage; no tool builds a rig from it yet.
 - Moods do not reach Blender yet: `lock2.py` and the look scripts have no mood keys, so the baboon film's planned mood changes (15.5 per minute in the plan) never reached the final picture. Build it at the next look pass (light strength and colour keys per mood, or a per-frame grade), and prove it with `cine_look.py` (spread of L >= 10).
 - The day grade used on the baboon film (`karoo_day`, pc_post vignette 0.3) measured vignette 0.87, shadow b* -0.8 and haze -0.6 against MAIN LOOK's 0.67 and -8. Tune the day preset and the grade against `cine_look.py` on a few frames before the next look gate.
@@ -253,8 +245,8 @@ Older detail that no longer steers production (the bridge pipeline, its look val
 
 ## 5. Working with the user
 - A face or look rule the user states in one episode's thread applies to all running episodes. Apply it at once and say so in one line, do not wait to be told per episode.
-- Look frames go to the user only after a full self-check by looking at every sheet. State plainly what is still weak. Measured numbers (L*, cast, clipping) back the check but do not replace it.
-- If the PC is offline when the user approves, say so in one line; the instruction is kept and runs when the PC wakes.
+- Inspect the look internally. Back visual checks with measured lightness, cast and clipping.
+- If Colab is unavailable, stop and ask the user.
 
 > from SKILL_BOOK.md, section USER WORKFLOW (2026-11-04): NOTHING GENERIC, AUTONOMOUS BETWEEN GATES
 
@@ -265,7 +257,7 @@ Older detail that no longer steers production (the bridge pipeline, its look val
    → look plan (colour script per set: field colour / accent / light source — committed, sat 0.45-0.55)
    → hero prop (+3 states) → **STORYBOARD**: one rendered still per beat + the narration line + camera
    arrows + the transition into the next beat, on one board.
-2. **The user's gates are the ones in THE PIPELINE** (story, script, every storyboard scene, full preview, look). The older "one gate only" rule is replaced.
+2. **User decisions** cover story, script, complete preview and final.
 3. **Between gates, work on your own to the finish:** problems are fixed, not asked about (WORKING RULES lists the steps that need no OK and the ones that do).
 4. **The anti-generic law (every beat, every set, every frame):** the GENERIC TEST — "could this frame be
    ANY town / ANY office / ANY prison?" If yes, it fails and is redone. Every set carries 3 details only
@@ -304,8 +296,8 @@ Older detail that no longer steers production (the bridge pipeline, its look val
    **NOTHING NEW RENDERS WITHOUT A REFERENCE CHECK.** Before any new visual element (piece, pose,
    palette state, framing habit) goes into code: (a) find 2+ reference frames showing how HE handles it
    and copy the grammar, or (b) if the reference has no equivalent, it is a CREATIVITY-GAP experiment —
-   labelled as such on the board for the user, never silently shipped as style. And before ANY board/still
-   reaches the user: measure it — sat_mean ≥0.30 / sat_p75 ≥0.45 on day exteriors, key head ≥22 % of frame
+   labelled on the internal board and fixed before delivery. Before the complete preview
+   reaches the user, measure it — sat_mean ≥0.30 / sat_p75 ≥0.45 on day exteriors, key head ≥22 % of frame
    width on character beats, every character consistent across all four views. Taste is not a check;
    numbers and frames are.
 
@@ -331,7 +323,7 @@ User rules that apply:
 - Voice: one steady tone.
 - Jokes are researched real facts.
 - Mix: no music; effects and beds under the voice, see FULL WORKFLOW step 10.
-- Final export 2K vertical: 1440x2560.
+- Final export at 1080×1920, 30 fps after preview approval.
 - A fresh agent that did not do the build verifies the gates where THE PIPELINE names one (the storyboard judge); the tools verify the rest.
 - Save after every step (no version control here; finished episodes also go to OneDrive).
 - "Just do it" once the script is approved: work on between the user's gates without asking (WORKING RULES).

@@ -1,5 +1,5 @@
 """NIGHT WITCHES - DENSITY TEST builder (the user, 2026-11-07: "maximum density, no empty space, maximum details").
-Builds ONE location per run and renders ONE full-size still (1440x2560, EEVEE), timed.
+Builds ONE location per run and renders ONE internal still (540x960, EEVEE), timed.
 
   blender -b --factory-startup --python build_density.py -- --loc airfield|camp [--samples 32] [--res 100]
 
@@ -14,6 +14,8 @@ from mathutils import Vector, Matrix, Euler
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, "tex"); CARDS = os.path.join(HERE, "cards"); OUT = os.path.join(HERE, "out")
 sys.path.insert(0, HERE)
+from colab_gpu import require_gpu
+require_gpu()
 import aircraft
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -26,7 +28,7 @@ R = random.Random(7)
 for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
 SC = bpy.context.scene
 SC.render.engine = "BLENDER_EEVEE"
-SC.render.resolution_x, SC.render.resolution_y, SC.render.resolution_percentage = 1440, 2560, RES
+SC.render.resolution_x, SC.render.resolution_y, SC.render.resolution_percentage = 540, 960, RES
 SC.view_settings.view_transform = "Khronos PBR Neutral"
 SC.view_settings.look = "None"
 SC.eevee.taa_render_samples = SAMPLES

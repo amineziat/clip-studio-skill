@@ -1,7 +1,7 @@
 # PICTURE PLAN: what the viewer sees on each word (format, USER_RULES section 11d, the user, 2026-11-15)
 
 This is a FORMAT, not content. Every film gets its own plan, written fresh from its own script. No row is ever copied from another film.
-The user approves it together with the rough board (the one gate). It is text: a change here costs seconds; the same change on a built film costs hours.
+The lead checks it privately against the board in step 09. It is text: a change here costs seconds; the same change on a built film costs hours.
 Why it exists: on the armor film about 14 of the user's 23 notes were "the thing the voice names is not shown, not close enough or not highlighted" ("When you say hole, you need to show a hole", "Chalk the circle"). Every one of them could have been decided on paper.
 
 ## How to write it

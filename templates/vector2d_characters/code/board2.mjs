@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 import { SETS, setHead, memes2Defs } from './memes2.mjs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const set = process.argv[2], cols = +(process.argv[3] || 8), K = 1.5, CW = 470, CH = 620;
@@ -14,5 +15,5 @@ names.forEach((n, i) => {
 });
 const W = CW * cols, H = Math.ceil(names.length / cols) * CH + 20;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${memes2Defs()}</defs><rect width="${W}" height="${H}" fill="#e9e4da"/>${body}</svg>`;
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const p = await b.newPage({ viewport: { width: W, height: H } });
 await p.setContent(`<html><body style="margin:0">${svg}</body></html>`); await p.screenshot({ path: `out/${set}_board.png` }); await b.close(); console.log('ok', set, names.length, W, H);

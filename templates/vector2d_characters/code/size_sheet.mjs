@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 import { buildChar } from './castkit.mjs'; import { drawCharacter } from './char2d.mjs'; import { withHair } from './hair_lib.mjs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const sizes = ['thin', 'standard', 'fat', 'extremeFat'], NAMES = { extremeFat: 'extreme fat' }, views = ['front', '34', 'side', 'back'], tw = 360, th = 600, O = JSON.parse(process.argv[3] || '{}');
@@ -11,5 +12,5 @@ views.forEach((v, r) => { const Y = r * (th + 8) + 44;
     if (!r) h += `<div style="position:absolute;left:${66 + j * (tw + 6)}px;top:10px;width:${tw}px;text-align:center;font:bold 20px sans-serif;color:#1d2f6f">${j + 1}. ${NAMES[sz] || sz}</div>`;
     h += `<div style="position:absolute;left:${66 + j * (tw + 6)}px;top:${Y}px;width:${tw}px;height:${th}px;background:#fff;border:1px solid #c5cddb"><img width="${tw}" height="${th}" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}"></div>`; }); });
 const W = 66 + 4 * (tw + 6) + 6, H = 4 * (th + 8) + 50;
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 });
+const b = await launchGPU(chromium); const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 });
 await pg.setContent(`<html><body style="margin:0;background:#e4e9f1;position:relative">${h}</body></html>`); await pg.screenshot({ path: process.argv[2] }); await b.close(); console.log('ok');

@@ -1,3 +1,4 @@
+import { launchGPU } from './colab_gpu.mjs';
 // dump_decals.mjs (kit 2026-11-13, from the fireworks test): canvas-texture decals on set meshes (footprints, ruts, soot, scorch, wet marks...)
 // are written WHITE by --export-lock. This dumps them as PNGs + look/decals/DECALS.json so Blender lays the same alpha decals. Data only.
 // Run in the episode folder:  node <kit>/dump_decals.mjs [film.json] [--mats snow_dent,scorch,...]
@@ -10,7 +11,7 @@ const PORT = 18000 + Math.floor(Math.random() * 2000);
 const srv = spawn(process.execPath, [path.join(KIT, 'render.mjs'), FILM, '--serve', String(PORT)], { cwd: EP, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((ok, no) => { let buf = ''; srv.stdout.on('data', d => { buf += d; if (/Open http/.test(buf)) ok(); }); srv.on('exit', c => no(new Error('kit server exited ' + c))); });
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); }
-const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 270, height: 480 } });
+const browser = await launchGPU(chromium), page = await browser.newPage({ viewport: { width: 270, height: 480 } });
 page.on('pageerror', e => console.log('[page error]', e.message));
 try {
   await page.goto(`http://127.0.0.1:${PORT}/kit/film_page.html`);

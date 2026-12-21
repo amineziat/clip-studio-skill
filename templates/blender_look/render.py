@@ -1,9 +1,9 @@
-"""EEVEE on the local GPU (never cloud): 1440x2560, 64 samples, raytraced reflections, volumetrics, f/5.6, optional motion blur."""
+"""EEVEE on a verified free Colab GPU: 540x960 preview, 1080x1920 final, 64 samples, raytraced reflections, volumetrics, f/5.6, optional motion blur."""
 import bpy, time, json, os
 from mathutils import Vector
 
-def setup_eevee(scene, samples=64, res=100, motion_blur=False):
-    r = scene.render; r.engine = "BLENDER_EEVEE"; r.resolution_x, r.resolution_y, r.resolution_percentage = 1440, 2560, res; r.film_transparent = False; r.use_motion_blur = motion_blur; r.filter_size = 2.2
+def setup_eevee(scene, samples=64, res=50, motion_blur=False):
+    r = scene.render; r.engine = "BLENDER_EEVEE"; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, res; r.film_transparent = False; r.use_motion_blur = motion_blur; r.filter_size = 2.2
     v = scene.view_settings; v.view_transform = "Khronos PBR Neutral"; v.look = "None"
     e = scene.eevee; e.taa_render_samples = samples
     for k, val in (("use_shadows", True), ("shadow_pool_size", "1024"), ("use_raytracing", True), ("ray_tracing_method", "SCREEN"), ("fast_gi_method", "GLOBAL_ILLUMINATION"),
@@ -20,10 +20,14 @@ def camera(scene, loc, look_at, lens=20, focus=4.5, fstop=5.6):
 
 def still(scene, path, frame=None):
     """absolute path. Returns seconds."""
+    import runpy
+    runpy.run_path(os.path.join(os.path.dirname(__file__), "colab_gpu.py"))["require_gpu"]()
+    if scene.render.resolution_percentage > 50 and os.environ.get("CLIP_PREVIEW_APPROVED") != "1":
+        raise RuntimeError("Wait for approval of the complete preview.")
     if frame is not None: scene.frame_set(frame)
     scene.render.filepath = os.path.abspath(path); scene.render.image_settings.file_format = "PNG"; t = time.time(); bpy.ops.render.render(write_still=True); return round(time.time() - t, 1)
 
 def slowest_frame_test(scene, outdir, frames, budget=15.0):
-    """render the candidate frames of a shot at full size first; flags anything over budget before animation."""
+    """render the candidate frames of a shot at preview size first; flags anything over budget before animation."""
     os.makedirs(outdir, exist_ok=True); r = {f: still(scene, os.path.join(outdir, "test_%04d.png" % f), f) for f in frames}
     s = {"seconds": r, "slowest": max(r, key=r.get), "over_budget": [f for f, v in r.items() if v > budget]}; json.dump(s, open(os.path.join(outdir, "slowest_frame.json"), "w"), indent=1); return s

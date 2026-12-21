@@ -2,13 +2,14 @@
     python tools/gate.py receipt  episodes/<name>        # READ_RECEIPT.md lists every step with its agents and every USER_RULES section
     python tools/gate.py start    episodes/<name> NN     # before step NN: re-checks every earlier step; FAIL = do not start NN
     python tools/gate.py check    episodes/<name> NN     # after step NN: checks its outputs
+    python tools/gate.py ready    episodes/<name>        # before sharing the complete preview, excluding only its user approval
     python tools/gate.py status   episodes/<name>        # every step, and the first one that does not pass
     python tools/gate.py selftest                        # rules/steps/STEPS.json, SKILL.md's table, the agents and the step files agree
 The step list and each step's checks are in rules/steps/STEPS.json. A check changes no file of the film, except that film_plan.py check
 rewrites the baked plan in out/plan/ as it always does. Exit code 1 on any FAIL.
 The heavy checks are not re-run here: the gate reads the reports the tools already wrote (frame checks, check_film, the voice gates)
 and re-runs only the quick ones (film_plan.py check, the mix loudness)."""
-import os, re, sys, json, glob, subprocess
+import os, re, sys, json, glob, subprocess, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 STEPS = json.load(open(os.path.join(ROOT, "rules", "steps", "STEPS.json"), encoding="utf-8"))["steps"]
 BY_N = {s["n"]: s for s in STEPS}
@@ -104,7 +105,11 @@ def one(ep, c):
         return R
     if k == "film_check":
         if not os.path.exists(P(c["path"])): return [("FAIL", "missing %s: run python tools/check_film.py <video> --film %s --out %s" % (c["path"], P("film.json"), os.path.dirname(P(c["path"]))))]
-        g = json.load(open(P(c["path"]), encoding="utf-8")).get("gates", [])
+        report = json.load(open(P(c["path"]), encoding="utf-8"))
+        movie = P("preview.mp4" if "check_preview" in c["path"] else "final.mp4")
+        if not os.path.isfile(movie) or report.get("video_sha256") != hashlib.sha256(open(movie, "rb").read()).hexdigest():
+            return [("FAIL", "missing video or stale report: run check_film.py on the current export")]
+        g = report.get("gates", [])
         n = sum(1 for x in g if x.get("status") == "FAIL")
         return [("PASS" if n == 0 and g else "FAIL", "%s: %d FAIL of %d gates" % (c["path"], n, len(g)))]
     if k == "verdict":
@@ -174,7 +179,7 @@ def selftest():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("receipt", "start", "check", "status", "selftest"): sys.exit(__doc__)
+    if not a or a[0] not in ("receipt", "start", "check", "status", "ready", "selftest"): sys.exit(__doc__)
     if a[0] == "selftest": sys.exit(selftest())
     if len(a) < 2: sys.exit(__doc__)
     ep = episode(a[1])
@@ -190,6 +195,18 @@ if __name__ == "__main__":
             if show(s, check(ep, s)) == "FAIL" and first is None: first = s
         if first: print("RESULT: FAIL, do not start step %s: step %s (%s) is not done. Finish it first." % (a[2], first["n"], first["title"])); sys.exit(1)
         print("RESULT: PASS, step %s may start. Read rules/steps/%s_%s.md." % (a[2], s0["n"], s0["id"])); sys.exit(0)
+    if a[0] == "ready":
+        failed = False
+        for s in order():
+            if s["n"] == "14":
+                s = dict(s, checks=[c for c in s["checks"]
+                                    if not (c["kind"] == "approval" and c["key"] == "preview")])
+            if show(s, check(ep, s)) == "FAIL":
+                failed = True
+            if s["n"] == "14":
+                break
+        print("RESULT: FAIL, hold preview" if failed else "RESULT: PASS, share only the complete preview")
+        sys.exit(int(failed))
     if a[0] == "status":
         first = None
         for s in order():

@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 import { drawCharacter } from './char2d.mjs';
 import { memes2Defs } from './memes2.mjs';
 import { FORMS, ORDER, formChar } from './bodies.mjs';
@@ -14,5 +15,5 @@ for (const n of ORDER) {
 }
 const W = x, H = GROUND + 110;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="#e9e4da"/><path d="M0,${GROUND} L${W},${GROUND}" stroke="#2a1a1f" stroke-opacity=".25" stroke-width="3"/>${body}${labels}</svg>`;
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const p = await b.newPage({ viewport: { width: W, height: H } });
 await p.setContent(`<html><body style="margin:0">${svg}</body></html>`); await p.screenshot({ path: out }); await b.close(); console.log('ok', W, H);

@@ -1,3 +1,4 @@
+import { launchGPU } from '../templates/threejs_film/colab_gpu.mjs';
 // check_views.mjs - guards the CHARACTER VIEW RULES (the user approved sheet v5 on 2026-11-10 03:32, "now is fully correct").
 // It draws the reference characters in the four views (front, 3/4, side, back) and compares every tile with the approved
 // picture in templates/vector2d_characters/views_golden/. Run it after ANY change to char2d.mjs, castkit.mjs, cast.mjs,
@@ -34,7 +35,7 @@ for (const f of fs.readdirSync(path.join(TMP, 'sheets')).sort()) { const m = awa
 P.initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex });
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = require(path.join(KIT, 'node_modules/playwright'))); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); } }
-const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 800, height: 1500 } });
+const browser = await launchGPU(chromium), page = await browser.newPage({ viewport: { width: 800, height: 1500 } });
 const reports = val('--reports') ? path.resolve(val('--reports')) : GOLD;
 const legacy = has('--legacy-sole');
 if (legacy && (has('--update') || has('--add') || P.CARD.GY !== 1440 || P.CARD.FOOT !== 1424))

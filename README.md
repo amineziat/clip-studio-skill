@@ -4,7 +4,7 @@
 A Claude skill. It makes Ricks Clips style 3D cartoon true-story Shorts on your own PC.
 
 How it works:
-- The world is built in a three.js kit and rendered on your graphics card.
+- Build the world in three.js. Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.
 - The characters are 2D cards that stand inside the 3D world.
 - The voice is your own voiceover: you read the script, or download it from a voice site such as ElevenLabs. The skill raises it to -12 LUFS (loud on TikTok and Reels; YouTube turns it down to -14) without clipping or lifting the background noise, trims it and times every word with faster-whisper.
 - Captions come word by word.
@@ -14,7 +14,7 @@ How it works:
 You ask Claude for a Short. Claude pitches true stories, writes the script, builds the film, and hands you an MP4.
 
 ## What is new in V1.1
-- The lean pipeline. There is one gate for you: the whole film as a rough board, plus the hook moving. After that Claude works alone to the final.
+- The first visual review is the entire animation at 540×960, true 30 fps, with narration, captions, effects, ambience, the finished mix and colour grade. Keep stills, boards, hook tests and clips private. Render every frame through the ending. Never substitute a slideshow or duplicate frames to increase the frame rate.
 - Each helper reads only its own slice of the rules (`rules/dept/`).
 - Every fix round uses a fresh helper.
 - Numbers before pictures: checks are measured first, then looked at.
@@ -33,7 +33,7 @@ See CHANGELOG.md for the bug fixes.
 
 ## Requirements
 - Claude Max or Ultra plan, with Claude Code.
-- An NVIDIA graphics card: a Windows PC, or a free Google Colab GPU runtime (Linux; see INSTALL.md and `templates/threejs_film/GPU_RENDER.md`).
+- Google Colab CLI and a free GPU allocation. See INSTALL.md and `templates/threejs_film/GPU_RENDER.md`.
 - Node.js 18 or newer.
 - Python 3.11 or newer.
 - ffmpeg on your PATH.

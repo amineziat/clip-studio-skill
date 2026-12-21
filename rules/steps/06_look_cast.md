@@ -1,4 +1,4 @@
-# STEP 06: Look bible and cast (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 06: Look bible and cast (GENERATED 2026-12-21 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** The lead writes LOOK_BIBLE.md (templates/LOOK_BIBLE_template.md, colour targets of USER_RULES 11c); the character-artist casts and dresses every role and writes CAST_PERSONALITY.md.
 
@@ -124,10 +124,4 @@ caps/pockets); cards cast shadows on the floor.
 **Camera: unchanged** (motion.md §2.1: hold ~9 %, move ~2/3 of frames, p90 ~24 px/f). New angles he now uses, each
 needs a story trigger: POV / vehicle-mounted (driver seat, ride car), dash-cam with a screen overlay, top-down aerials,
 dissolve / double exposure between places.
-**RENDER: GPU FIRST, LOCAL (the user, 2026-11-08: "render on gpu first ... online render takes too long").**
-- Default engine: **Blender EEVEE on the local RTX 2070 Super.** With no world ink there is no Freestyle and no CPU line
-  pass, so the whole frame renders on the GPU. EEVEE gives raytraced reflections, volumetrics, bloom, soft/hard shadows.
-- Cycles GPU (OptiX) only for a hero still or a single shot that needs real GI; never for the whole film by default.
-- No cloud/online render: the user's upload is ~45 KB/s, so sending scenes costs hours (tested 2026-11-05, RunPod).
-- Order: GPU test frame of the slowest shot at full size first; optimise anything over ~15 s/frame; then render
-  shots in sequence (one Blender instance on the GPU; extra CPU instances only for comp/encode).
+**Rendering** Render only through Colab CLI on a verified free Google Colab GPU. This applies to every frame, including tests. If sign-in, free quota, the runtime or GPU verification is unavailable, stop and ask the user. Never switch to local rendering, software, paid compute or another provider.

@@ -1,4 +1,4 @@
-# STEP 01: Story and facts (GENERATED 2026-12-20 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
+# STEP 01: Story and facts (GENERATED 2026-12-21 by tools/slice_rules.py from rules/steps/STEPS.json, USER_RULES.md and SKILL_BOOK.md; do not edit)
 
 **What this step does:** One true story, or three pitches when the user asks for a choice; facts checked with sources.
 

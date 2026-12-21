@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 // face board for the v2 sets: node board3.mjs teen|villain|monster [cols]  -> out/<set>_board.png
 import { TEEN, VILLAIN, MONSTER, memes3Defs } from './memes3.mjs';
 import { headPts, smooth, inkRing } from './char2d.mjs';
@@ -19,5 +20,5 @@ names.forEach((n, i) => {
 });
 const W = CW * cols, H = Math.ceil(names.length / cols) * CH + 20;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${memes3Defs()}</defs><rect width="${W}" height="${H}" fill="#e9e4da"/>${body}</svg>`;
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const p = await b.newPage({ viewport: { width: W, height: H } });
 await p.setContent(`<html><body style="margin:0">${svg}</body></html>`); await p.screenshot({ path: `out/${set}_board.png` }); await b.close(); console.log('ok', set, names.length, W, H);

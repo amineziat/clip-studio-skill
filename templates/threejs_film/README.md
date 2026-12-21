@@ -1,5 +1,7 @@
 # threejs_film: storyboard, animatic and layout lock from the baked plan
 
+Use [GPU_RENDER.md](GPU_RENDER.md) for all commands below. Only render via Colab CLI with a verified free GPU. If unavailable, stop and ask the user. Keep these files internal. Share only the full graded 540×960, 30 fps preview with the finished mix.
+
 The film is planned once (`tools/film_plan.py check film.json` writes `out/plan/camera_baked.json` and `performance_baked.json`). This kit only PLAYS that plan: toon sets, the vector2d puppets as flat cards, one-word captions. It owns no timing and no camera maths.
 
 ```
@@ -8,10 +10,9 @@ node render.mjs <film.json> --animatic        # out/animatic.mp4 at half size (v
 node render.mjs <film.json> --frames 0,45     # out/stills/f_#####.png
 node render.mjs <film.json> --visibility      # out/plan/visibility.json: where every character and prop sits in frame, per frame
 node render.mjs <film.json> --export-lock     # out/lock/: what the Blender look pass reads (below)
-node render.mjs <film.json> --serve           # watch it play in a browser
 ```
 
-Options: `--scale 0.5`, `--no-captions`, `--card-px 2`, `--puppets <dir-or-file,...>`. Needs node 18+, playwright with its Chromium (`npm i playwright` then `npx playwright install chromium`, once) and ffmpeg on the PATH. Built and tested in the cloud session; not yet run on the PC. three.js r165 is in `vendor/`.
+Options: `--scale 0.5`, `--no-captions`, `--card-px 2`, `--puppets <dir-or-file,...>`. Needs node 18+, playwright with its Chromium (`npm i playwright` then `npx playwright install chromium`, once) and ffmpeg on the PATH. three.js r165 is in `vendor/`.
 
 - **Files.** `film.js` + `film_page.html`: the player (`window.setup(cfg)`, `window.renderFrame(f)`). `render.mjs`: the command line. `puppets.mjs`: adapter to the character package (`stateKey`, `svgFor`). `poses.mjs`: pose library (hand targets, held props drawn at the hand). `sets/<name>.js`: one module per set.
 - **Characters.** The package path is one value: `--puppets`, else env `PUPPET_PKG`, else film.json `"puppet_pkg"`, else the locked package `templates/vector2d_characters/code/` (the characters work owns it; this kit never edits it). It is copied to `out/.puppet_cache/` and never edited. Cast entry: `"puppet": "stationmaster"` (a name in cast.mjs) or `"form:<name>"` (a body form: kid, lady, elder, baby, ...), plus `"height"` in metres.

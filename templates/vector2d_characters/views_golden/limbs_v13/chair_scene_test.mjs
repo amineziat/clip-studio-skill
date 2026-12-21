@@ -1,3 +1,4 @@
+import { launchGPU } from '../../../threejs_film/colab_gpu.mjs';
 import * as char2d from './char2d.mjs'; import * as memes from './memes.mjs'; import * as memes2 from './memes2.mjs'; import * as memes3 from './memes3.mjs'; import * as bodies from './bodies.mjs'; import * as cast from './cast.mjs';
 import { initPuppets, svgFor } from './puppets.mjs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('/opt/node-tools/node_modules/playwright');
@@ -37,5 +38,5 @@ ${chair(cx - 680, '#23a3a0', '#16706d')}
 ${chair(cx, '#ec6f5f', '#b84d42')}
 <image x="${ox}" y="${oy}" width="${800 * KS}" height="${1500 * KS}" href="data:image/svg+xml;base64,${Buffer.from(card).toString('base64')}"/>
 </svg>`;
-const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const pg = await b.newPage({ viewport: { width: W, height: H } });
 await pg.setContent(`<html><body style="margin:0">${svg}</body></html>`); await pg.screenshot({ path: out }); await b.close(); console.log('ok');

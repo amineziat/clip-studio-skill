@@ -1,3 +1,4 @@
+import { launchGPU } from '../../threejs_film/colab_gpu.mjs';
 // node castsheet.mjs sheets/sheet01.mjs [out.png]  -> 10 characters (2 rows x 5) + a far-away silhouette strip
 import { renderChar } from './castkit.mjs';
 import { createRequire } from 'module'; import path from 'path'; import { pathToFileURL } from 'url';
@@ -21,5 +22,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <rect width="${W}" height="${H}" fill="#e9e4da"/><text x="40" y="76" font-family="Arial Black,Arial" font-weight="900" font-size="54" fill="#2a1a1f">${TITLE}</text>
 ${[0, 1].map(r => `<path d="M0,${TOPPAD + r * ROWH + DY + 1010} L${W},${TOPPAD + r * ROWH + DY + 1010}" stroke="#2a1a1f" stroke-opacity=".2" stroke-width="3"/>`).join('')}
 ${body}${labels}<rect x="0" y="${STRIP}" width="${W}" height="250" fill="#f6f3ec"/><text x="${W - 30}" y="${H - 20}" font-family="sans-serif" font-size="24" text-anchor="end" fill="#2a1a1f" opacity=".6">far-away silhouette check</text>${sil}</svg>`;
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
+const b = await launchGPU(chromium); const p = await b.newPage({ viewport: { width: W, height: H } });
 await p.setContent(`<html><body style="margin:0">${svg}</body></html>`); await p.screenshot({ path: out }); await b.close(); console.log('ok', out, W, H);

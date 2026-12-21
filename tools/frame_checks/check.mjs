@@ -44,7 +44,7 @@ const LOCKED = path.join(KIT, '..', 'vector2d_characters', 'code');
 let pup = val('--puppets'); if (!pup && film.puppet_pkg) { const list = [].concat(film.puppet_pkg).map(p => path.resolve(EP, p)).map(p => fs.existsSync(p) ? p : /vector2d_characters/.test(p) ? LOCKED : p); pup = list.join(','); }
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'frame_checks_')), evalFile = path.join(TMP, 'eval.js');
 fs.writeFileSync(evalFile, 'window.__FC = ' + JSON.stringify(cfg) + ';\n' + fs.readFileSync(path.join(HERE, 'page_check.js'), 'utf8'));
-const args = ['render_gpu.mjs', FILM, '--frames', String(frames[0][0]), '--scale', val('--scale', '0.25'), '--seed', '7', '--no-captions', '--stills-dir', path.join(TMP, 'still'), '--eval', evalFile, ...(pup ? ['--puppets', pup] : []), ...(has('--software') ? ['--software'] : [])];
+const args = ['render_gpu.mjs', FILM, '--frames', String(frames[0][0]), '--scale', val('--scale', '0.5'), '--seed', '7', '--no-captions', '--stills-dir', path.join(TMP, 'still'), '--eval', evalFile, ...(pup ? ['--puppets', pup] : []), ...(has('--software') ? ['--software'] : [])];
 const run = spawnSync(process.execPath, args, { cwd: KIT, encoding: 'utf8', maxBuffer: 1 << 29 });
 const line = (run.stdout || '').split(/\r?\n/).find(l => l.startsWith('eval {'));
 if (!line) { console.error('frame_checks: the film page gave no result.\n' + (run.stdout || '').split(/\r?\n/).filter(l => !l.startsWith('eval')).slice(-15).join('\n') + '\n' + (run.stderr || '').slice(-1500)); process.exit(2); }

@@ -1,3 +1,4 @@
+import { launchGPU } from './colab_gpu.mjs';
 // node test_lie3d.mjs out.png '<json>'  - lying characters in a real three.js perspective scene, many camera angles (lie_cam.mjs picks the drawing)
 // rows: [[pose, label, {bed, size, outfit, hair, yaw}]]; each row is shot from every camera in CAMS
 import { buildChar } from '../vector2d_characters/code/castkit.mjs';
@@ -48,7 +49,7 @@ window.shoot = async (cs, cam0) => {
 };
 window.ready = true;</script></body></html>`;
 const srv = http.createServer((q, s) => { const u = q.url.split('?')[0]; if (u === '/') { s.writeHead(200, { 'content-type': 'text/html' }); return s.end(html); } const f = path.join(HERE, u); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': 'text/javascript' }); fs.createReadStream(f).pipe(s); }).listen(0);
-const port = srv.address().port, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), pg = await b.newPage({ viewport: { width: W, height: H } });
+const port = srv.address().port, b = await launchGPU(chromium), pg = await b.newPage({ viewport: { width: W, height: H } });
 pg.on('console', m => console.log('page:', m.text())); pg.on('pageerror', e => console.log('ERR', e.message));
 await pg.goto(`http://localhost:${port}/`); await pg.waitForFunction('window.ready');
 let out = '', Y = 10;
